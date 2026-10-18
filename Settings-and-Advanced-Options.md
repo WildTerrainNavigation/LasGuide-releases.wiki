@@ -9,14 +9,27 @@ Where settings are kept, how **▸ Show advanced options** works, recent project
 ## Steps
 
 **1. Show or hide advanced options.** Each tab shows the essential settings first. Click **▸ Show advanced options** to see the rest. The app remembers this per tab, and when values differ from the defaults, the toggle says how many (for example *▸ Show advanced options (2 changed from default)*).
-![Map tab advanced options with callouts 1-9](images/simple-map-advanced-options-annotated.png)
+![Map tab advanced options with callouts 1-10](images/simple-map-advanced-options-annotated.png)
 See [Simple Mode](Simple-Mode#steps) for what each numbered control does.
 
-**2. Reopen a recent project.**
-![Recent menu open, listing the last projects with mode and date, plus Clear list](images/recent-menu.png)
-**Recent ▾** lists your last 10 projects (input files, output folder, mode, CRS choices) with their mode and date. Click one to reopen it. Projects whose files are gone drop out, and **Clear list** empties it.
+**2. Reopen a recent project, or its results.**
+![Recent menu open with callouts 1-3: the Recent button, a project with its mode, date and result, and its submenu with Open project and Show results](images/recent-menu-annotated.png)
+1. **Recent ▾** lists your last 10 projects (input files, output folder, mode, CRS choices).
+2. Each project shows its files, mode, date and time, and how the last run ended (*ok*). Point at one to open its submenu.
+3. **Open project** loads its files and settings again. **Show results…** reopens the Finished pop-up of its last run, without running anything.
 
-**3. Edit the pullauta ini (experts).** Map tab → advanced options → **Edit ini…** opens pullauta's settings file. **Reset ini** restores the app's default. **pullauta defaults** resets only the elevation and form line fields.
+Projects whose files are gone drop out, and **Clear list** empties the menu.
+
+**3. Look at an earlier run's results.**
+![The Finished pop-up reopened from Recent → Show results, with callouts 1-3: the summary line, the elapsed time and estimate, and the list of output files](images/recent-show-results-annotated.png)
+**Show results…** opens the same Finished pop-up you saw at the end of the run, built from the saved list of output files.
+1. The summary line. In v1.3.1 it says *0 of 0 tile(s) processed* here, because nothing was run this time.
+2. The elapsed time and the estimate from the original run, and the output folder.
+3. The output files that are still on disk. **Open selected**, **Open output folder**, **Open map** and **View log** work as usual.
+
+If some files were moved or deleted, the pop-up says how many are missing. If none are left, or the run's file list wasn't saved, a short message says so instead of opening an empty list.
+
+**4. Edit the pullauta ini (experts).** Map tab → advanced options → **Edit ini…** opens pullauta's settings file. **Reset ini** restores the app's own short default ini. **pullauta defaults** resets only the elevation and form line fields.
 
 ## Options
 | Setting | Where | Default |
@@ -33,7 +46,7 @@ See [Simple Mode](Simple-Mode#steps) for what each numbered control does.
 | `settings.json`, `pullauta(.exe)`, `pullauta_base.ini`, `work/` | Next to the app if that folder is writable (portable, installed Windows app). Otherwise, and **always on macOS**, the per-user data folder below. |
 | Per-user data folder (map tile cache `tile_cache/`, `logs/`) | Windows `%LOCALAPPDATA%\KarttapullautinGUI` · macOS `~/Library/Application Support/KarttapullautinGUI` · Linux `~/.local/share/KarttapullautinGUI` (or `$XDG_DATA_HOME`) |
 | `recent_projects.json` | Windows `%APPDATA%\KarttapullautinGUI` · macOS `~/Library/Application Support/KarttapullautinGUI` · Linux `~/.config/KarttapullautinGUI` |
-| `work/input` | Links or copies of the ticked files under unique lowercase names (your originals are never changed) |
+| `work/input` | Links or copies of the checked files under unique lowercase names (your originals are never changed) |
 | `work/prep` | Reprojected / merged / clipped LAZ |
 
 The log shows *Working folder:* and *Map tile cache:* at startup. `work/` can get big, so clear it from **Work folder** (Map tab, advanced options).

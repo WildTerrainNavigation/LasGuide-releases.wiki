@@ -9,26 +9,39 @@ Make a first orienteering base map from a LiDAR tile in a few minutes. The examp
 ## Steps
 
 **1. Start the app.**
-![Main window on first launch in Simple mode, with numbered callouts on the mode switch, Add folder, Add files, Output, Contour interval, Start and Log](images/gs-01-launch-empty-annotated.png)
-The app opens in **Simple** mode with an empty file list and a map of your last view.
+![Main window on first launch in Simple mode, with numbered callouts 1-10 on the mode switch, Add folder, Add files, Find USGS, Output, Contour interval, the cores line, the start panel, Start and Log](images/gs-01-launch-empty-annotated.png)
+The app opens in **Simple** mode with an empty file list. The map starts where you last left it. On the very first launch it makes a rough guess from your computer's time zone (here Europe).
 1. **✓ Simple** is selected. Leave it.
-2. **Add folder…** adds every `.laz`/`.las` in a folder. Tick **subfolders** first to search below it.
+2. **Add folder…** adds every `.laz`/`.las` in a folder. Check **subfolders** first to search below it.
 3. **Add files…** picks single files. You can mix files from several folders.
-4. **Output:** is where results go. It's filled in when you add files.
-5. **Contour interval (m):**: 5 m is the best start for pullauta's form lines.
-6. **▶ Start** is grayed out until a file is ticked.
-7. **Log ▴** opens the log drawer.
+4. **Find USGS…** searches for free USGS LiDAR for an area in the United States and downloads it.
+5. **Output:** is where results go. It's filled in when you add files.
+6. **Contour interval (m):** 5 m is the best start for pullauta's form lines.
+7. **Using 7 of 8 cores**: how many tiles pullauta works on at once. The app picks this for your PC.
+8. **How do you want to start?** shows while the file list is empty. **Use my own LiDAR files** is the same as **Add files…**, and **Find USGS LiDAR for an area** is the same as **Find USGS…**.
+9. **▶ Start** is grayed out until a file is checked.
+10. **Log ▴** opens the log drawer.
 
 **2. Add your tiles.**
-![One tile loaded: file list row, red tile outline on the map, selection summary, Info / CRS button and Start, numbered 1-5](images/gs-02-file-loaded-annotated.png)
-Click **Add files…** and pick your tile(s).
-1. Each file gets a row. The **Use** box ticks it in or out (Space works too), and **Status** says *to process*.
+![One tile loaded: file list row, red tile outline on the map, selection summary, Info / CRS button, the cores line, Start and the run-time estimate, numbered 1-7](images/gs-02-file-loaded-annotated.png)
+Click **Add files…** and pick your tile(s). The map moves to your files.
+1. Each file gets a row. The **Use** box checks it in or out (Space works too), and **Status** says *to process*.
 2. The tile is drawn as a **red outline** on the map. Check it's in the right place. If it lands in the ocean, see [File Info and CRS](File-Info-and-CRS).
 3. The line under the list shows how many files are selected and their total size.
 4. **Info / CRS…** shows each file's coordinate system and units ([File Info and CRS](File-Info-and-CRS)).
-5. **▶ Start** is now active.
+5. **Using N of M cores** is how many tiles run at once. Change it under **▸ Show advanced options** → **Processes:**.
+6. **▶ Start** is now active.
+7. The **run-time estimate** (here *~2 s*) says roughly how long the run will take.
 
-**3. Press Start.** Press **▶ Start** or Ctrl+Enter. Feet and lat/lon files are reprojected to UTM in meters first:
+**3. Check the estimate, then press Start.**
+![The bottom bar: Start, the run-time estimate next to it, and Cancel, numbered 1-3](images/start-bar-eta-annotated.png)
+1. **▶ Start** (or Ctrl+Enter) runs every checked file.
+2. The **estimate** is worked out from the number of points, the steps that will run and the cores in use. It's shown as *~45 s*, *~10 min* or *~2 h*, and changes when you add files or change settings.
+3. **Cancel** becomes active once the run starts.
+
+The first estimates on a new PC are rough. In our test the first run was estimated at ~2 s and took 10 s. The app learns from every finished run on your PC, so the estimates get closer.
+
+Feet and lat/lon files are reprojected to UTM in meters first:
 ![Run in progress: Map chip waiting, file status "reprojecting", status bar "Reprojecting tile…", progress 17 %, Cancel, numbered 1-5](images/gs-03-reprojecting-annotated.png)
 1. The **Map** chip shows ◌ (waiting) while the data is prepared.
 2. The file's **Status** changes to *reprojecting*, and its outline turns blue.
@@ -38,16 +51,19 @@ Click **Add files…** and pick your tile(s).
 
 **4. pullauta makes the map.**
 ![pullauta running: status bar "Pullauta: tile 1 of 1 running…" and a blue tile outline](images/gs-04-pullauta-running.png)
-The status changes to *Pullauta: tile 1 of 1 running…*. The first run also downloads pullauta (about a second). In testing, this 1.5 km tile took 9 seconds from Start to Finished, including the reprojection.
+The status changes to *Pullauta: tile 1 of 1 running…*. The first run also downloads pullauta (about a second). In testing, this 1.5 km tile took 10 seconds from Start to Finished, including the reprojection.
 
 **5. Read the Finished pop-up.**
-![Finished pop-up: summary lines, list of output files, and buttons Open selected, Open output folder, Open map, View log, numbered 1-6](images/gs-05-finished-annotated.png)
-1. Summary: tiles processed, elapsed time, output folder, and a note when files were **reprojected to UTM automatically**.
-2. Every file that was written: map PNGs, DXF vectors, and the prepared LAZ.
-3. **Open selected** opens the file you clicked in the list.
-4. **Open output folder** opens the folder in Explorer, Finder or your file manager.
-5. **Open map** opens the main map PNG.
-6. **View log** opens the log.
+![Finished pop-up: tiles processed, elapsed time with the estimate, list of output files, and buttons Open selected, Open output folder, Open map, View log, numbered 1-7](images/gs-05-finished-annotated.png)
+1. How many tiles were processed.
+2. **Elapsed** time (with pullauta's share), then the **estimate** in brackets, so you can compare them, and the output folder. The line below says when files were **reprojected to UTM automatically**.
+3. Every file that was written: map PNGs, DXF vectors, and the prepared LAZ.
+4. **Open selected** opens the file you clicked in the list.
+5. **Open output folder** opens the folder in Explorer, Finder or your file manager.
+6. **Open map** opens the main map PNG.
+7. **View log** opens the log.
+
+To see this pop-up again later, use **Recent ▾ → your project → Show results…** ([Settings and Advanced Options](Settings-and-Advanced-Options#steps)).
 
 **6. Check the map on the basemap.**
 ![The finished map drawn over OpenStreetMap inside a green (done) tile outline](images/gs-06-map-overlay.png)
@@ -61,7 +77,7 @@ For each tile, in the output folder: `NAME.png` (the map), `NAME_depr.png` (with
 
 ## Notes and tips
 - Your original files are never changed. The app works on links or copies in its `work` folder.
-- pullauta skips tiles that already have a finished PNG. To run them again, tick **Re-process tiles that already have output (old files → backup folder)**.
+- pullauta skips tiles that already have a finished PNG. To run them again, check **Re-process tiles that already have output (old files → backup folder)**.
 - If the result looks 3× too big or the contours look odd, the units were wrong. See [US State Plane data](US-State-Plane-Data).
 
 ## See also

@@ -28,9 +28,9 @@ Need help with one part of the window? Each step in the step strip and each tab 
 **Info** → [File Info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Clip** → [Merge and Clip](Merge-and-Clip) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map Generation](Map-Generation) · **Log ▴** / **About** → [Log and Diagnostics](Log-and-Diagnostics)
 
 ## What's new
-The latest release is **v1.3.0**: Windows installer, macOS disk images, automatic reprojection of US feet data in Simple mode, and a CRS check that stops wrong file headers. See [Version History](Version-History).
+The latest release is **v1.3.1**: Simple mode never runs feet data as-is, a run-time estimate next to **▶ Start**, CPU cores set for your PC, a resizable File info window, **Recent → Show results…**, and a new app icon. See [Version History](Version-History).
 
 ## Downloads
 Ready-to-run builds for Windows, macOS and Linux are on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest).
 
-*Screenshots in this wiki are from v1.3.0 (commit `6433031`) on Linux in the light theme, unless a caption says otherwise.*
+*Screenshots in this wiki are from v1.3.1 (commit `b636ae8`) on Linux in the light theme, unless a caption says otherwise. The installer and macOS screenshots are from v1.3.0.*

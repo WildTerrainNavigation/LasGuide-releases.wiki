@@ -8,24 +8,32 @@ Converts your LiDAR files to UTM in meters, X/Y and Z, so pullauta draws the map
 ## Steps
 
 **1. Open the Reproject tab and its advanced options.**
-![Reproject tab with all options shown, numbered 1-12](images/reproject-tab-annotated.png)
+![Reproject tab with all options shown, numbered 1-13](images/reproject-tab-annotated.png)
 For most data you only need number 1. The rest is for special cases.
 1. **Reproject to UTM before processing**: on by default. The line below it explains the automatic choice: UTM zone from the data, ETRS89 in Europe, WGS84 elsewhere, and feet converted to meters.
-2. **▸ Show advanced options / ▾ Hide advanced options** shows or hides everything below.
-3. **Target datum:** *Auto (ETRS89 in Europe)*, *ETRS89 (258xx)* or *WGS84 (326xx/327xx)*.
-4. **UTM zone:** *Auto – one zone for batch* (default), *Auto – per tile*, or *Force zone →*.
-5. **Force:** zone number and N/S. Only active when **Force zone →** is chosen.
-6. **Source CRS (if none in file):** an EPSG code (for example `EPSG:2271`), a preset, or a WKT/PROJ string. It's used for files with no CRS, or for all files when 7 is ticked.
-7. **Override file CRS**: ignores the CRS stored in the files and uses the Source CRS for all of them. **Not saved between sessions.** While it's on, a warning bar with **Turn off** shows under the file list.
-8. **No vertical CRS → Z in XY unit (ft)**: if a file has no height system, its heights are assumed to use the X/Y unit. Keep it on for US feet data.
-9. **Precision (m):** 0.01 (1 cm, default) or 0.001.
-10. **Use PDAL if on PATH**: uses PDAL if it's installed. Otherwise the built-in engine runs, with the same results.
-11. **PROJ network grids (online)**: downloads datum-shift grids for sub-meter datum changes.
-12. **Next ▸** goes to Merge/Clip.
+2. **Your area is in zone 18N, 4 km from the zone 17 edge.** The app says which UTM zone your tiles will go to, and how close they are to the next zone.
+3. **▸ Show advanced options / ▾ Hide advanced options** shows or hides everything below.
+4. **Target datum:** *Auto (ETRS89 in Europe)*, *ETRS89 (258xx)* or *WGS84 (326xx/327xx)*.
+5. **UTM zone:** *Auto – one zone for batch* (default), *Auto – per tile*, or *Force zone →*.
+6. **Force:** zone number and N/S. Only active when **Force zone →** is chosen.
+7. **Source CRS (if none in file):** an EPSG code (for example `EPSG:2271`), a preset, or a WKT/PROJ string. It's used for files with no CRS, or for all files when 8 is checked.
+8. **Override file CRS**: ignores the CRS stored in the files and uses the Source CRS for all of them. **Not saved between sessions.** While it's on, a warning bar with **Turn off** shows under the file list.
+9. **No vertical CRS → Z in XY unit (ft)**: if a file has no height system, its heights are assumed to use the X/Y unit. Keep it on for US feet data.
+10. **Precision (m):** 0.01 (1 cm, default) or 0.001.
+11. **Use PDAL if on PATH**: uses PDAL if it's installed. Otherwise the built-in engine runs, with the same results.
+12. **PROJ network grids (online)**: downloads datum-shift grids for sub-meter datum changes.
+13. **Next ▸** goes to Merge/Clip.
 
-**2. Press ▶ Start.** The **Reproject** chip turns ◐ while it runs, then ✔ with a count. Each file's status becomes *reprojected*.
+**2. Press ▶ Start.** The **Reproject** chip shows a turning circle (◒) while it runs, then ✔ with a count. Each file's status becomes *reprojected*.
 ![Run in progress with the Reproject chip done and the next step running](images/hillshade-running.png)
 When the Reproject chip shows ✔ 1/1, the reprojected file is in `work/prep/utm/` and the next step has started.
+
+### Run it again
+**3. A second run skips tiles that are already done.** If a tile's reprojected file is already in `work/prep/utm/` (same name, and not older than your original file), the app reuses it instead of reprojecting again. The log says so:
+![Log drawer with callout 1 on the line "…laz: already reprojected (…laz) – skipped"](images/reproject-skipped-log-annotated.png)
+1. *NAME.laz: already reprojected (NAME.laz) – skipped*. The next line shows the step finishing in 0.0 s.
+
+If you change the original file, its new date makes the app reproject it again. To force a fresh reprojection, delete `work/prep/utm/`.
 
 ## Options
 | Label | What it does | Default |

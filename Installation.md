@@ -5,20 +5,20 @@ Download a ready-to-run build for Windows, macOS or Linux. You don't need Python
 ## Where to find it
 All builds are on the public [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest). Each release also has a `SHA256SUMS.txt` file for checking downloads.
 
-| System | File (v1.3.0) | Notes |
+| System | File (v1.3.1) | Notes |
 |---|---|---|
-| Windows 10/11 64-bit, **installer (recommended)** | `KarttapullautinGUI-v1.3.0-Setup-x64.exe` | Installs for your user only. No admin rights needed. |
-| Windows 10/11 64-bit, portable | `KarttapullautinGUI-v1.3.0-windows-x64.zip` | One file inside: `KarttapullautinGUI.exe`. No install. |
-| macOS, Apple Silicon (M1 and later) | `KarttapullautinGUI-v1.3.0-macos-arm64.dmg` (or `.zip`) | Unsigned: see below. |
-| macOS, Intel | `KarttapullautinGUI-v1.3.0-macos-intel.dmg` (or `.zip`) | Unsigned: see below. |
-| Linux x86_64 (Ubuntu 22.04+ / Debian 12+) | `KarttapullautinGUI-v1.3.0-linux-x86_64.tar.gz` | One file inside: `KarttapullautinGUI`. |
+| Windows 10/11 64-bit, **installer (recommended)** | `KarttapullautinGUI-v1.3.1-Setup-x64.exe` | Installs for your user only. No admin rights needed. |
+| Windows 10/11 64-bit, portable | `KarttapullautinGUI-v1.3.1-windows-x64.zip` | One file inside: `KarttapullautinGUI.exe`. No install. |
+| macOS, Apple Silicon (M1 and later) | `KarttapullautinGUI-v1.3.1-macos-arm64.dmg` (or `.zip`) | Unsigned: see below. |
+| macOS, Intel | `KarttapullautinGUI-v1.3.1-macos-intel.dmg` (or `.zip`) | Unsigned: see below. |
+| Linux x86_64 (Ubuntu 22.04+ / Debian 12+) | `KarttapullautinGUI-v1.3.1-linux-x86_64.tar.gz` | One file inside: `KarttapullautinGUI`. |
 
-> The installer screenshots below come from the real v1.3.0 installer, run under Wine on Linux, so the window frame looks a little different from Windows. TODO: replace them with captures from a real Windows 11 PC, including the SmartScreen prompt.
+> The installer screenshots below come from the real v1.3.0 installer (the v1.3.1 installer has the same pages), run under Wine on Linux, so the window frame looks a little different from Windows. TODO: replace them with captures from a real Windows 11 PC, including the SmartScreen prompt.
 
 ## Steps
 
 ### Windows, installer
-**1. Run the installer.** Download `KarttapullautinGUI-v1.3.0-Setup-x64.exe` and double-click it. If **SmartScreen** says "Windows protected your PC", click **More info**, then **Run anyway**. The app isn't code-signed yet.
+**1. Run the installer.** Download `KarttapullautinGUI-v1.3.1-Setup-x64.exe` and double-click it. If **SmartScreen** says "Windows protected your PC", click **More info**, then **Run anyway**. The app isn't code-signed yet.
 > TODO: screenshot of the SmartScreen prompt on real Windows.
 
 **2. Choose the install mode.**
@@ -30,9 +30,9 @@ This is the first window you'll see. Click **Install for me only (recommended)**
 The default folder is `C:\Users\<you>\AppData\Local\Programs\Karttapullautin GUI`. Keep it and click **Next**.
 
 **4. Pick extra tasks.**
-![Select Additional Tasks page with two unticked options and the Next button, numbered 1-3](images/install-03-tasks-annotated.png)
+![Select Additional Tasks page with two unchecked options and the Next button, numbered 1-3](images/install-03-tasks-annotated.png)
 1. **Create a desktop shortcut**: off by default.
-2. **Open .laz / .las files with Karttapullautin GUI**: off by default. Tick it if you want to double-click LiDAR files to open them in the app.
+2. **Open .laz / .las files with Karttapullautin GUI**: off by default. Check it if you want to double-click LiDAR files to open them in the app.
 3. **Next** takes you to the summary.
 
 **5. Install.**
@@ -40,17 +40,17 @@ The default folder is `C:\Users\<you>\AppData\Local\Programs\Karttapullautin GUI
 Check the summary and click **Install**. It takes a few seconds.
 
 **6. Finish.**
-![Completing the Karttapullautin GUI Setup Wizard page with "Launch Karttapullautin GUI" ticked](images/install-05-finish.png)
-Leave **Launch Karttapullautin GUI** ticked and click **Finish**. Next time, start the app from the Start menu.
+![Completing the Karttapullautin GUI Setup Wizard page with "Launch Karttapullautin GUI" checked](images/install-05-finish.png)
+Leave **Launch Karttapullautin GUI** checked and click **Finish**. Next time, start the app from the Start menu.
 
 **7. First launch.**
 ![The app's main window right after installing: Simple mode, an empty file list, and "Not installed – will be downloaded on Start" in the pullauta box](images/install-06-first-launch.png)
-The app opens in **Simple** mode with an empty file list. The **pullauta** box says it isn't installed yet. It downloads automatically when you first press **Start**. Carry on with [Getting Started](Getting-Started).
+The app opens in **Simple** mode with an empty file list. The **pullauta** box says it isn't installed yet. It downloads automatically when you first press **Start**. From v1.3.1 the map area also shows **How do you want to start?** with two buttons: your own LiDAR files, or USGS LiDAR for an area. Carry on with [Getting Started](Getting-Started).
 
 To uninstall, use **Settings → Apps → Installed apps**. The uninstaller also removes what the app created in its folder, plus its map-tile cache and logs.
 
 ### Windows, portable
-1. Download `KarttapullautinGUI-v1.3.0-windows-x64.zip` and unzip it to a folder you can write to, such as `Documents\KarttapullautinGUI`.
+1. Download `KarttapullautinGUI-v1.3.1-windows-x64.zip` and unzip it to a folder you can write to, such as `Documents\KarttapullautinGUI`.
 2. Double-click `KarttapullautinGUI.exe`. If SmartScreen warns, click **More info → Run anyway**. You'll see the same first window as in step 7 above.
 
 The portable app keeps its settings and `work` folder next to the `.exe` if that folder is writable (see [Settings and Advanced Options](Settings-and-Advanced-Options#where-files-live)).
@@ -67,10 +67,14 @@ The portable app keeps its settings and `work` folder next to the `.exe` if that
 
 ### Linux
 ```sh
-tar xzf KarttapullautinGUI-v1.3.0-linux-x86_64.tar.gz
+tar xzf KarttapullautinGUI-v1.3.1-linux-x86_64.tar.gz
 ./KarttapullautinGUI
 ```
 You need a desktop session (X11 or Wayland). Tk is bundled, and the binary needs glibc 2.35 or newer (Ubuntu 22.04 or later). The window looks like the screenshots in [Getting Started](Getting-Started), which were taken on Linux.
+
+## The app icon
+![The v1.3.1 app icon at 256, 48, 32 and 16 pixels: an orange and white orienteering control flag with a punch pin](images/app-icon.png)
+From v1.3.1 the app's icon is an **orange and white orienteering control flag** with a pin punch. Look for it in the Start menu, on the taskbar, in the Dock on macOS, and on the desktop shortcut if you made one. If you still see the old icon after updating, Windows may be showing a cached copy. Unpin and pin the app again, or sign out and back in.
 
 ## First start: pullauta download
 The release builds don't include `pullauta`. The first time you press **Start**, the app downloads the right pullauta build for your system from the [Karttapullautin releases](https://github.com/karttapullautin/karttapullautin/releases), which needs internet access. After that, the **pullauta** box on the Map tab shows the installed version and has a **Download latest** button.

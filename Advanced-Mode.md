@@ -10,7 +10,7 @@ The **Advanced** button at the top left.
 **1. Switch to Advanced.**
 ![Advanced mode with callouts 1-6: Advanced button, step strip, the four tabs, Draw clip, Browser, Start](images/advanced-overview-annotated.png)
 1. **✓ Advanced** is selected.
-2. The **step strip** has one chip per step: ○ off, ● on and waiting, ◐ running, ✔ done, with a count. Click a chip to jump to its tab.
+2. The **step strip** has one chip per step: ○ off, ● on and waiting, a turning circle (◐ ◓ ◑ ◒) running, ✔ done, with a count. Click a chip to jump to its tab.
 3. Four tabs: **Map**, **Reproject**, **Merge/Clip**, **Hillshade**.
 4. **Draw clip** in the map toolbar lets you drag a clip box on the map ([Merge and Clip](Merge-and-Clip)).
 5. **Browser** opens the alignment check in your web browser.
@@ -19,7 +19,7 @@ The **Advanced** button at the top left.
 **2. Set the Advanced-only Map options.**
 ![Map tab in Advanced mode with callouts 1-5 on Run pullauta, Open alignment map, Detect buildings, the UTM guard and Copy prepared LAZ](images/advanced-map-advanced-options-annotated.png)
 These only show in Advanced:
-1. **Run pullauta (map step)**: untick it to prepare data only (reproject, clip, hillshade) without making a map.
+1. **Run pullauta (map step)**: uncheck it to prepare data only (reproject, clip, hillshade) without making a map.
 2. **Open alignment map in browser after run**: opens the web alignment check when the run ends.
 3. **Detect buildings (experimental pullauta feature)**: off by default.
 4. **Only run on UTM in metres (guard)**: blocks feet and lat/lon files when Reproject is off.
@@ -30,7 +30,7 @@ These only show in Advanced:
 **4. Press ▶ Start and follow the chips.**
 ![Run in progress: Info and Reproject chips done, Hillshade chip running, status bar "Hillshade tile…", progress 95 %, Cancel](images/hillshade-running-annotated.png)
 1. ✔ **Reproject 1/1**: done.
-2. ◓ **Hillshade**: running.
+2. ◒ **Hillshade**: running.
 3. The status bar shows the current step and tile.
 4. Percent and elapsed time.
 5. **Cancel** stops the run cleanly. A cancelled run is never reported as a success.

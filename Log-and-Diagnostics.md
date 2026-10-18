@@ -18,7 +18,7 @@ The log is color-coded: green for success, red for errors, gray for details, eac
 
 **2. Find the log file in About.**
 ![About dialog with callouts 1-4: version and build, log file path, Open log folder, Copy diagnostics](images/about-dialog-annotated.png)
-1. **Version** and build. Release builds show the commit and build date, for example *1.3.0 (6433031, built 2026-10-18)*. This screenshot was run from source, so it says *(unknown)*.
+1. **Version** and build. Release builds show the commit and build date, for example *1.3.1 (b636ae8, built 2026-10-18)*. This screenshot was run from source, so it says *(unknown)*.
 2. **Log file:** the full path of `karttapullautin-gui.log`. The file is rotated at 1 MB, and 3 old copies are kept.
 3. **Open log folder** opens that folder.
 4. **Copy diagnostics**, the same as in the log drawer.
@@ -39,6 +39,8 @@ The log is color-coded: green for success, red for errors, gray for details, eac
 - **Unexpected errors** are logged with the full details and shown in a short "Something went wrong" message that points to the log file and Copy diagnostics. They no longer disappear silently.
 - **Self-test:** start the app with the environment variable `KP_SELFTEST=1`. It runs headless, writes a small LAZ, reprojects it, writes `selftest.txt` and exits with 0 (pass) or 1. CI uses this.
 - The first log lines at startup list the app version, Python, OS, library versions, PROJ data folder, LAZ backends, working folder and tile cache.
+
+**3. Reopen the results of an earlier run.** You don't need the log to find an old run's files. Use **Recent ▾ → your project → Show results…** to reopen its Finished pop-up, with **View log** and **Open output folder**. See [Settings and Advanced Options](Settings-and-Advanced-Options#steps).
 
 ## See also
 [FAQ and Troubleshooting](FAQ) · [Settings and Advanced Options](Settings-and-Advanced-Options)

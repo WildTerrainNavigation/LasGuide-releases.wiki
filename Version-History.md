@@ -2,6 +2,24 @@
 
 What's new in each release, newest first. Each line is **Area: change**, with a link to the page that explains it. Downloads are on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases).
 
+## v1.3.1 (2026-10-18)
+*Safer feet handling in Simple mode, a sharper File info window, a smarter map start, automatic CPU cores and a run-time estimate.* Built from commit `b636ae8`.
+
+- **Simple mode:** never offers "Run anyway" for data in feet (US survey feet, international feet, or a wrong header CRS). It reprojects the data, or stops and offers the CRS that fits. → [Simple Mode](Simple-Mode#what-simple-does-for-you)
+- **Reproject:** tiles that are already reprojected and up to date (same name, not older than the source file) are skipped, so a second run starts sooner. → [Reproject to UTM](Reproject-to-UTM#run-it-again)
+- **Clip:** the size estimate names the unit of the CRS it's in (for example *US survey foot*) instead of always saying meters. → [Merge and Clip](Merge-and-Clip#clip-units)
+- **File info:** the window can be resized, the columns use short values, there's a horizontal scroll bar, and the summary wraps. Rows are no longer cut off on high-resolution screens (in the Finished list too). → [File Info and CRS](File-Info-and-CRS)
+- **Map preview:** starts at the files you loaded, otherwise at the last position you used, otherwise at a rough guess from your computer's time zone. → [Getting Started](Getting-Started#steps)
+- **Speed:** the number of pullauta processes is set for your PC (about one less than your CPU cores, limited by memory at about 2 GB per process) and shown as *Using N of M cores*. You can change it under advanced options. → [Map Generation](Map-Generation#options)
+- **Run-time estimate:** a rough time (for example *~10 min*) shows next to **▶ Start** before you press it. It learns from your runs on this PC, and the Finished pop-up shows the actual time next to the estimate. → [Getting Started](Getting-Started#steps)
+- **Recent:** **Recent ▾ → project → Show results…** reopens the Finished pop-up of an earlier run without running it again. → [Settings and Advanced Options](Settings-and-Advanced-Options#steps)
+- **Look:** new app icon, an orange and white orienteering control flag. → [Installation](Installation#the-app-icon)
+- **Wording:** US English in messages (*check*, *center*, *color*). A few labels still say "metres".
+- **Also in this build** (not listed in the release notes):
+  - **Start:** an empty window shows **How do you want to start?** with **Use my own LiDAR files** and **Find USGS LiDAR for an area**, and there's a **Find USGS…** button by the file list. → [Getting Started](Getting-Started#steps)
+  - **Reproject:** the tab says which UTM zone your area is in and how far it is from the zone edge. → [Reproject to UTM](Reproject-to-UTM#steps)
+  - **Map:** **Reset ini** restores the app's own short pullauta ini, and the contour hint has its own row. → [Settings and Advanced Options](Settings-and-Advanced-Options#steps)
+
 ## v1.3.0 (2026-10-18)
 *Windows installer, easier first run, safer US data.* Built from commit `6433031`.
 
@@ -27,11 +45,5 @@ What's new in each release, newest first. Each line is **Area: change**, with a 
 - **Workflow:** Info → Reproject to UTM → Merge → Clip → Hillshade → Map (pullauta), with each step optional. Simple and Advanced modes, the File info / CRS view, and the live map preview. → [Advanced Mode](Advanced-Mode)
 - TODO: the v1.2.0 release notes list only downloads. Add the feature list from the repo history if needed.
 
-## Coming next (on main, not released yet)
-These are in the source repository but not in a release. They'll move into a version section when they ship.
-- **Start screen:** "Find USGS LiDAR for an area": draw an area, choose your data, resumable download, hand-off clipped to the box.
-- **Reproject:** the UTM zone grid on the map, the chosen zone and footprint, a one-line explanation and a zone picker.
-- **Simple mode:** blocks "Run anyway" on feet data, skips an up-to-date reprojection, and clip units (commit labeled "v1.3.1").
-- **Map:** the app's own minimal pullauta ini template.
-
-TODO: confirm the scope of v1.3.1 / v1.4 with the maintainer before publishing this section.
+## Coming next
+Features that are on the main branch but not released yet are listed here. There are none right now. New builds appear on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases).

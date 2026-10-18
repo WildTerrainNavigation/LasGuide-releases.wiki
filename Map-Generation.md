@@ -7,7 +7,7 @@ The **Map** tab and **Map** chip, in both modes. In Simple mode it's the only st
 
 ## Steps
 
-**1. Set the map options.** See the numbered screenshots in [Simple Mode](Simple-Mode#steps): **Contour interval (m):**, **Form lines:**, and the advanced options.
+**1. Set the map options.** See the numbered screenshots in [Simple Mode](Simple-Mode#steps): **Contour interval (m):**, **Form lines:**, and the advanced options. The line **Using N of M cores** tells you how many tiles pullauta will work on at once. The app sets this for your PC: about one less than your CPU cores, and fewer if memory is short (each pullauta process needs about 2 GB). To change it, open **▸ Show advanced options** and set **Processes:**.
 
 **2. Choose form lines.**
 ![The same area with Form lines Off (left) and Extra in flat areas (right)](images/formlines-off-vs-extra.png)
@@ -16,13 +16,14 @@ The **Map** tab and **Map** chip, in both modes. In Simple mode it's the only st
 **3. Press ▶ Start and follow pullauta.**
 ![pullauta running: Hillshade chip done, Map chip running 0/1, status "Pullauta: tile 1 of 1 running…", log lines from pullauta](images/map-pullauta-running-annotated.png)
 1. The previous step (here **Hillshade**) is ✔ done.
-2. The **Map** chip shows ◐ and *0/1* tiles done.
+2. The **Map** chip shows a turning circle (◒) and *0/1* tiles done.
 3. The status bar shows *Pullauta: tile N of M running…*.
 4. The log shows pullauta's progress (*Identifying dotknolls*, *Vegetation generation*, …).
 
 **4. Check the result.**
-![Finished pop-up after an Advanced run, listing map PNGs, DXFs, the hillshade and the prepared LAZ](images/map-finished.png)
+![Finished pop-up after an Advanced run, with callout 1 on the elapsed time and estimate, listing map PNGs, DXFs, the hillshade and the prepared LAZ](images/map-finished-annotated.png)
 The Finished pop-up lists every output file. A run with Hillshade on also lists the hillshade PNG.
+1. **Elapsed** is how long the run took. The **estimate** you saw next to **▶ Start** is in brackets after it (here *Elapsed 0:07 (estimated ~14 s)*). Each run teaches the app how fast your PC is, so later estimates get closer.
 
 ![Finished map over OpenStreetMap with callouts 1-4 on Layers, Opacity, Fit and the tile](images/map-overlays-annotated.png)
 1. **Layers ▾** picks what's drawn: footprints, map, hillshade.
@@ -35,11 +36,11 @@ The Finished pop-up lists every output file. A run with Hillshade on also lists 
 |---|---|---|
 | Contour interval (m): | Contour interval. "5 m suits pullauta's form lines best." With Form lines Off, contours are drawn at half this interval. | 5 |
 | Form lines: | Off / Normal (pullauta default) / Extra in flat areas. | Normal (pullauta default) |
-| Run pullauta (map step) | (Advanced) Untick it to prepare data only. The prepared LAZ files are then copied to `<output>/prepared_laz`. | On |
+| Run pullauta (map step) | (Advanced) Uncheck it to prepare data only. The prepared LAZ files are then copied to `<output>/prepared_laz`. | On |
 | Open alignment map in browser after run | (Advanced) Opens the web alignment check. | Off |
 | Show completion pop-up | Finished window. | On |
 | Re-process tiles that already have output (old files → backup folder) | Runs finished tiles again. | Off |
-| Processes: | Parallel tiles. | Number of CPU cores, at most 4 |
+| Processes: | Parallel tiles, shown as *Using N of M cores*. Setting it yourself turns off the automatic choice. | About one less than your CPU cores, limited by memory (about 2 GB per process) |
 | Detect buildings (experimental pullauta feature) | (Advanced) pullauta's experimental building detection. | Off |
 | Write plain .dxf files (output_dxf=1) | `.dxf` as well as `.dxf.bin`. | On |
 | Only run on UTM in metres (guard) | (Advanced) Blocks feet/lat-lon input when Reproject is off. | On |
@@ -60,6 +61,7 @@ The Finished pop-up lists every output file. A run with Hillshade on also lists 
 *Wild Horse Island, Montana (EPSG:6514, meters). The lake stays white.*
 
 ## Notes and tips
+- **How long will it take?** Look at the estimate next to **▶ Start** before you press it. See [Getting Started](Getting-Started#steps) and the [FAQ](FAQ#how-long-will-a-run-take).
 - pullauta skips a tile when `NAME.png` already exists. Use the Re-process option to run it again.
 - pullauta only reads lowercase `.laz/.las`. The app copies or links your files under lowercase names in `work/input`, so you don't have to rename anything.
 - pullauta's PNGs come out at 0.4233 m per pixel (seen in all test runs). TODO: confirm the intended print scale/dpi with pullauta's docs and explain it for 1:7 500 / 1:10 000 printing ([Large Areas](Large-Areas)).

@@ -24,13 +24,14 @@ Some older files store the wrong CRS. The PA statewide 2006-2008 tiles say *NAD8
 1. ⚠ in the CRS column. 2. The **CRS CHECK** line with the suggested EPSG:2271. 3. The summary warning.
 
 **2. Press ▶ Start: the CRS check stops the run.**
-![CRS check dialog with callouts 1-4: the message, Use EPSG:2271, Cancel, Run anyway](images/crs-check-dialog-annotated.png)
+![CRS check dialog in Simple mode with callouts 1-3: the message, Use EPSG:2271 and Cancel](images/crs-check-dialog-annotated.png)
 1. The message: the CRS doesn't fit where the coordinates are, so reprojecting would put the map in the wrong UTM zone. It also names the CRS that fits.
 2. **Use EPSG:2271** uses that CRS as the source for this run. **This is usually the right choice.**
 3. **Cancel** stops so you can check the data.
-4. **Run anyway** runs with the header as it is. Only use it if you're sure.
 
-**3. Or set it by hand (Advanced):** Reproject tab → ▸ Show advanced options → **Source CRS (if none in file):** `EPSG:2271` and tick **Override file CRS**. Override isn't saved between sessions, and a warning bar with **Turn off** reminds you while it's on.
+In **Advanced** mode the dialog also has **Run anyway**, which runs with the header as it is. Only use it if you're sure. **Simple** mode never offers it for feet data, as in this screenshot.
+
+**3. Or set it by hand (Advanced):** Reproject tab → ▸ Show advanced options → **Source CRS (if none in file):** `EPSG:2271` and check **Override file CRS**. Override isn't saved between sessions, and a warning bar with **Turn off** reminds you while it's on.
 
 **What the difference looks like:**
 
