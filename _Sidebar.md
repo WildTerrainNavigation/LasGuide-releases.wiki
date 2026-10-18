@@ -1,0 +1,29 @@
+**[Home](Home)**
+
+**Get started**
+- [Installation](Installation)
+- [Getting Started](Getting-Started)
+- [Simple Mode](Simple-Mode)
+- [Advanced Mode](Advanced-Mode)
+
+**Steps (in run order)**
+- [File Info and CRS](File-Info-and-CRS)
+- [Reproject to UTM](Reproject-to-UTM)
+- [Merge and Clip](Merge-and-Clip)
+- [Hillshade](Hillshade)
+- [Map Generation (pullauta)](Map-Generation)
+
+**Settings and support**
+- [Settings and Advanced Options](Settings-and-Advanced-Options)
+- [Log and Diagnostics](Log-and-Diagnostics)
+
+**Workflows**
+- [US State Plane data](US-State-Plane-Data)
+- [Large Areas](Large-Areas)
+
+**Reference**
+- [FAQ and Troubleshooting](FAQ)
+- [Glossary](Glossary)
+- [Version History](Version-History)
+
+[Download the latest release](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest)

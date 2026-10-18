@@ -1,0 +1,68 @@
+# Map Generation (pullauta)
+
+Runs [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`) in batch mode on the prepared tiles. It writes a map PNG, vegetation images and DXF vectors for each tile.
+
+## Where to find it
+The **Map** tab and **Map** chip, in both modes. In Simple mode it's the only step.
+
+## Steps
+
+**1. Set the map options.** See the numbered screenshots in [Simple Mode](Simple-Mode#steps): **Contour interval (m):**, **Form lines:**, and the advanced options.
+
+**2. Choose form lines.**
+![The same area with Form lines Off (left) and Extra in flat areas (right)](images/formlines-off-vs-extra.png)
+*Left: **Off**, so contours are drawn at half the interval with no form lines. Right: **Extra in flat areas**, with dashed form lines added in gentle terrain.* **Normal (pullauta default)** is in between.
+
+**3. Press ▶ Start and follow pullauta.**
+![pullauta running: Hillshade chip done, Map chip running 0/1, status "Pullauta: tile 1 of 1 running…", log lines from pullauta](images/map-pullauta-running-annotated.png)
+1. The previous step (here **Hillshade**) is ✔ done.
+2. The **Map** chip shows ◐ and *0/1* tiles done.
+3. The status bar shows *Pullauta: tile N of M running…*.
+4. The log shows pullauta's progress (*Identifying dotknolls*, *Vegetation generation*, …).
+
+**4. Check the result.**
+![Finished pop-up after an Advanced run, listing map PNGs, DXFs, the hillshade and the prepared LAZ](images/map-finished.png)
+The Finished pop-up lists every output file. A run with Hillshade on also lists the hillshade PNG.
+
+![Finished map over OpenStreetMap with callouts 1-4 on Layers, Opacity, Fit and the tile](images/map-overlays-annotated.png)
+1. **Layers ▾** picks what's drawn: footprints, map, hillshade.
+2. **Opacity** fades the overlay to compare with the basemap.
+3. **Fit** zooms to all tiles.
+4. The finished map inside the tile's green (done) outline. Click a tile for its info and outputs.
+
+## Options
+| Label | What it does | Default |
+|---|---|---|
+| Contour interval (m): | Contour interval. "5 m suits pullauta's form lines best." With Form lines Off, contours are drawn at half this interval. | 5 |
+| Form lines: | Off / Normal (pullauta default) / Extra in flat areas. | Normal (pullauta default) |
+| Run pullauta (map step) | (Advanced) Untick it to prepare data only. The prepared LAZ files are then copied to `<output>/prepared_laz`. | On |
+| Open alignment map in browser after run | (Advanced) Opens the web alignment check. | Off |
+| Show completion pop-up | Finished window. | On |
+| Re-process tiles that already have output (old files → backup folder) | Runs finished tiles again. | Off |
+| Processes: | Parallel tiles. | Number of CPU cores, at most 4 |
+| Detect buildings (experimental pullauta feature) | (Advanced) pullauta's experimental building detection. | Off |
+| Write plain .dxf files (output_dxf=1) | `.dxf` as well as `.dxf.bin`. | On |
+| Only run on UTM in metres (guard) | (Advanced) Blocks feet/lat-lon input when Reproject is off. | On |
+| Elevation offset (m): | Added to every height before contours are made (to match a benchmark). | 0 |
+| Index contours (m, form lines Off): | Index contour interval, used only with Form lines Off. | 12.5 |
+| Form line mode (0/1/2): | pullauta `formline`. | 2 |
+| Form line steepness: | More form lines when bigger. *Extra in flat areas* sets 0.55. | 0.37 |
+| Form line extra length: · Minimum gap: · Dash length: · Gap length: | pullauta form line tuning. | 17 · 30 · 60 · 12 |
+| Edit ini… / Reset ini | Edit or reset pullauta's ini file. | – |
+
+## Output files (per tile)
+`NAME.png` and `NAME_depr.png` with `.pgw` world files, `NAME_vege.png`, `NAME_undergrowth.png`, and DXF vectors `NAME_contours`, `_contours03`, `_c2g`, `_c3g`, `_dotknolls`, `_formlines`, `_detected` as `.dxf` (with *Write plain .dxf*) and `.dxf.bin`.
+
+![Map crop of the Circle K hog farm in Duplin County, NC: long barns as black building blocks](images/out-nc-hog-farm-map.png)
+*North Carolina, Duplin County: the hog barns appear as crisp black blocks. The waste lagoons have no ground returns, so they show as open land without a water symbol.*
+
+![Map of tile 247410 on Wild Horse Island, Montana](images/out-montana-wild-horse-map.png)
+*Wild Horse Island, Montana (EPSG:6514, meters). The lake stays white.*
+
+## Notes and tips
+- pullauta skips a tile when `NAME.png` already exists. Use the Re-process option to run it again.
+- pullauta only reads lowercase `.laz/.las`. The app copies or links your files under lowercase names in `work/input`, so you don't have to rename anything.
+- pullauta's PNGs come out at 0.4233 m per pixel (seen in all test runs). TODO: confirm the intended print scale/dpi with pullauta's docs and explain it for 1:7 500 / 1:10 000 printing ([Large Areas](Large-Areas)).
+
+## See also
+[Simple Mode](Simple-Mode) · [Hillshade](Hillshade) · [Large Areas](Large-Areas) · [Settings and Advanced Options](Settings-and-Advanced-Options)
