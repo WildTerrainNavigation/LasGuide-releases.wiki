@@ -4,7 +4,7 @@
 
 It's for orienteering mappers, course setters and clubs who have LiDAR data and want a usable contour and vegetation base map to finish in OCAD or OpenOrienteering Mapper.
 
-![The main window in Simple mode with one LiDAR tile loaded: file list on the left, the tile's red outline on the map, Start at the bottom](images/gs-02-file-loaded.png)
+![The main window (v1.3.3) with two LiDAR tiles loaded: file list on the left, the tiles' red outlines on the map, Start at the bottom](images/v133-main-window.jpg)
 *The main window: input files and settings on the left, a live map of your tiles on the right, **▶ Start** at the bottom.*
 
 ## Quick start
@@ -28,9 +28,11 @@ Need help with one part of the window? Each step in the step strip and each tab 
 **Info** → [File Info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Clip** → [Merge and Clip](Merge-and-Clip) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map Generation](Map-Generation) · **Log ▴** / **About** → [Log and Diagnostics](Log-and-Diagnostics)
 
 ## What's new
-The latest release is **v1.3.1**: Simple mode never runs feet data as-is, a run-time estimate next to **▶ Start**, CPU cores set for your PC, a resizable File info window, **Recent → Show results…**, and a new app icon. See [Version History](Version-History).
+The next version, **v1.3.3** (coming soon), adds: Canada (NRCan) and BC (LidarBC) LiDAR in the finder, lakes and ponds, a soft-grey dark mode, map types (Forest / Sprint), park outline as the crop area, **New project**, **Feedback ▾**, **Windows ▾**, and old LiDAR with no ground points now makes a map. See [Version History](Version-History).
+
+New pages: [Finding LiDAR](Finding-LiDAR) · [Crop and Map Types](Crop-and-Map-Types) · [Feedback and License](Feedback-and-License)
 
 ## Downloads
 Ready-to-run builds for Windows, macOS and Linux are on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest).
 
-*Screenshots in this wiki are from v1.3.1 (commit `b636ae8`) on Linux in the light theme, unless a caption says otherwise. The installer and macOS screenshots are from v1.3.0.*
+*The Home, Finding LiDAR, Crop and Map Types and Feedback and License screenshots are from v1.3.3. Other screenshots in this wiki are from v1.3.1 (commit `b636ae8`) on Linux in the light theme, unless a caption says otherwise. The installer and macOS screenshots are from v1.3.0.*

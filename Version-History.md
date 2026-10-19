@@ -2,6 +2,21 @@
 
 What's new in each release, newest first. Each line is **Area: change**, with a link to the page that explains it. Downloads are on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases).
 
+## v1.3.3 (coming soon)
+*Canada and BC LiDAR, lakes and ponds, dark mode, and old LiDAR that just works.*
+
+- **Find LiDAR:** Canada (NRCan) and British Columbia (LidarBC) next to USGS. Download is at the top of the finder, and old US results link to NOAA. → [Finding LiDAR](Finding-LiDAR)
+- **Old LiDAR with no ground points** (e.g. USGS 2001): the app marks the ground itself and says so. If pullauta still stops, the message is plain. → [FAQ](FAQ#troubleshooting)
+- **Crop:** draw before adding files; your crop wins over the search area; park outline + 100 m buffer. → [Crop and Map Types](Crop-and-Map-Types)
+- **Map type:** Forest 1:10000, Forest 1:7500, Sprint 1:4000. **Lakes and ponds** in blue, no contours on water. → [Crop and Map Types](Crop-and-Map-Types#map-type)
+- **Look:** light / dark theme (**Theme ▾**), soft-grey dark mode, readable step chips.
+- **Toolbar:** **New project** (asks first), **Feedback ▾**, **Windows ▾**. → [Feedback and License](Feedback-and-License)
+- **License:** free for non-commercial use (PolyForm Noncommercial 1.0.0). → [Feedback and License](Feedback-and-License#license)
+- **Fixed:** a crash after Search in the finder.
+
+## v1.3.2
+*Fast USGS download, crop with a box or polygon, no freezes, one window per project.* See the [release notes](https://github.com/wdickin/karttapullautin-gui-releases/releases/tag/v1.3.2).
+
 ## v1.3.1 (2026-10-18)
 *Safer feet handling in Simple mode, a sharper File info window, a smarter map start, automatic CPU cores and a run-time estimate.* Built from commit `b636ae8`.
 

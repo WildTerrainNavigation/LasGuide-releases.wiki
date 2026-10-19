@@ -5,6 +5,8 @@
 - [Getting Started](Getting-Started)
 - [Simple Mode](Simple-Mode)
 - [Advanced Mode](Advanced-Mode)
+- [Finding LiDAR (USGS, NRCan, BC)](Finding-LiDAR)
+- [Crop and Map Types](Crop-and-Map-Types)
 
 **Steps (in run order)**
 - [File Info and CRS](File-Info-and-CRS)
@@ -16,6 +18,7 @@
 **Settings and support**
 - [Settings and Advanced Options](Settings-and-Advanced-Options)
 - [Log and Diagnostics](Log-and-Diagnostics)
+- [Feedback and License](Feedback-and-License)
 
 **Workflows**
 - [US State Plane data](US-State-Plane-Data)

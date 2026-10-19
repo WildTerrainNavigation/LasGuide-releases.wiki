@@ -44,6 +44,8 @@ No. It works on links or copies in its `work` folder and writes new files to you
 
 | Problem | Likely cause | Fix |
 |---|---|---|
+| Log says "no ground points marked (class 2)" | Old LiDAR (e.g. USGS 2001) without a ground class | Nothing to do: the app marks the ground itself. The map may be rougher; newer LiDAR is better. → [Finding LiDAR](Finding-LiDAR) |
+| "pullauta couldn't build the ground model for this data" | pullauta stopped on this data | Try a smaller crop or newer LiDAR. If it keeps happening, **Feedback ▾ → Report a bug**. |
 | The map is 3× too big, contours look odd | Data in feet was mapped as meters (a version before v1.3.0, or **Run anyway** on feet in Advanced mode) | Run again with Reproject on. In Simple it's automatic. → [US State Plane data](US-State-Plane-Data) |
 | A **CRS check** dialog appears at Start | The header CRS doesn't fit the data's location | Click **Use EPSG:xxxx**. → [US State Plane data](US-State-Plane-Data#wrong-header-crs) |
 | A **UTM check** dialog: "no CRS … can't be checked" | The file has no CRS | Advanced → Reproject → **Source CRS** with the right EPSG code |
