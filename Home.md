@@ -28,7 +28,7 @@ Need help with one part of the window? Each step in the step strip and each tab 
 **Info** → [File Info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Clip** → [Merge and Clip](Merge-and-Clip) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map Generation](Map-Generation) · **Log ▴** / **About** → [Log and Diagnostics](Log-and-Diagnostics)
 
 ## What's new
-The next version, **v1.3.3** (coming soon), adds: Canada (NRCan) and BC (LidarBC) LiDAR in the finder, lakes and ponds, a soft-grey dark mode, map types (Forest / Sprint), park outline as the crop area, **New project**, **Feedback ▾**, **Windows ▾**, and old LiDAR with no ground points now makes a map. See [Version History](Version-History).
+The current version, **v1.3.3** (released 2026-10-19, [download](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest)), adds: Canada (NRCan) and BC (LidarBC) LiDAR in the finder, lakes and ponds, a soft-grey dark mode, map types (Forest / Sprint), park outline as the crop area, **New project**, **Feedback ▾**, **Windows ▾**, and old LiDAR with no ground points now makes a map. See [Version History](Version-History).
 
 New pages: [Finding LiDAR](Finding-LiDAR) · [Crop and Map Types](Crop-and-Map-Types) · [Feedback and License](Feedback-and-License)
 

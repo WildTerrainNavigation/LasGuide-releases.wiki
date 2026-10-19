@@ -2,7 +2,8 @@
 
 What's new in each release, newest first. Each line is **Area: change**, with a link to the page that explains it. Downloads are on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases).
 
-## v1.3.3 (coming soon)
+## v1.3.3 (released 2026-10-19)
+See the [release notes](https://github.com/wdickin/karttapullautin-gui-releases/releases/tag/v1.3.3).
 *Canada and BC LiDAR, lakes and ponds, dark mode, and old LiDAR that just works.*
 
 - **Find LiDAR:** Canada (NRCan) and British Columbia (LidarBC) next to USGS. Download is at the top of the finder, and old US results link to NOAA. → [Finding LiDAR](Finding-LiDAR)
