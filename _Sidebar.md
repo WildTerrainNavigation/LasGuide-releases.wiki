@@ -1,4 +1,4 @@
-**[Home](Home)**
+**[Home](Home)** · [About LasGuide](About)
 
 **Get started**
 - [Installation](Installation)

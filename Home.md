@@ -1,11 +1,20 @@
 # Karttapullautin GUI wiki
 
+**Point cloud in. Orienteering map out.**
+
+LasGuide walks you from raw LiDAR to a finished orienteering map, step by step. (LasGuide is the app's new name. [About LasGuide](About))
+
 **Karttapullautin GUI** is a desktop app for Windows, macOS and Linux. It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map using [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`). You don't need LAStools or the command line. The app can also reproject, merge, clip and hillshade your data first, and it shows every tile on a live map.
 
 It's for orienteering mappers, course setters and clubs who have LiDAR data and want a usable contour and vegetation base map to finish in OCAD or OpenOrienteering Mapper.
 
 ![The v1.3.4 main window: input files and map options on the left, the map with "How do you want to start?" in the middle, the Layers panel on the right](images/v134-start-screen.jpg)
 *The main window (v1.3.4): input files and settings on the left, a live map in the middle, **Layers** on the right, **▶ Start** at the bottom. On an empty window, pick **Use my own LiDAR files** or **Find LiDAR for an area**.*
+
+## Find the data. Draw the park. Make the map.
+1. **Find the data:** [Finding LiDAR](Finding-LiDAR), or add your own `.laz` / `.las` files.
+2. **Draw the park:** [Crop and Map Types](Crop-and-Map-Types).
+3. **Make the map:** [Map Generation (pullauta)](Map-Generation).
 
 ## Quick start
 New to the app? Start here:
@@ -32,7 +41,7 @@ Need help with one part of the window? Each step in the step strip and each tab 
 ## What's new
 The latest release is **v1.3.4** (Windows): **Save as .omap…** for OpenOrienteering Mapper, OpenStreetMap layers as ISOM, exact polygon crop, and a clearer Finished window. Earlier in v1.3.2–v1.3.3: the LiDAR finder for the US and Canada, polygon crop, map types (Forest 1:10000 / 1:7500, Sprint 1:4000), light and dark themes, lake detection and crash logs. See [Version History](Version-History).
 
-Pages on the newer features: [Finding LiDAR](Finding-LiDAR) · [Crop and Map Types](Crop-and-Map-Types) · [Export to OOM (.omap)](Export-to-OOM) · [Feedback and License](Feedback-and-License)
+Pages on the newer features: [Finding LiDAR](Finding-LiDAR) · [Crop and Map Types](Crop-and-Map-Types) · [Export to OOM (.omap)](Export-to-OOM) · [Feedback and License](Feedback-and-License) · [About LasGuide](About)
 
 ## Downloads
 Ready-to-run builds are on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest). v1.3.4 is for Windows only. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/karttapullautin-gui-releases/releases/tag/v1.3.3).
