@@ -4,7 +4,7 @@
 
 LasGuide walks you from raw LiDAR to a finished orienteering map, step by step.
 
-**Find the data. Draw the park. Make the map.**
+**Find the data. Draw your desired area. Let LasGuide make the map.**
 
 LasGuide is the new name for the app this wiki calls Karttapullautin GUI. Some pages and screenshots still use the old name.
 

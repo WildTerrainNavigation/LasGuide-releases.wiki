@@ -11,7 +11,7 @@ It's for orienteering mappers, course setters and clubs who have LiDAR data and 
 ![The v1.3.4 main window: input files and map options on the left, the map with "How do you want to start?" in the middle, the Layers panel on the right](images/v134-start-screen.jpg)
 *The main window (v1.3.4): input files and settings on the left, a live map in the middle, **Layers** on the right, **▶ Start** at the bottom. On an empty window, pick **Use my own LiDAR files** or **Find LiDAR for an area**.*
 
-## Find the data. Draw the park. Make the map.
+## Find the data. Draw your desired area. Let LasGuide make the map.
 1. **Find the data:** [Finding LiDAR](Finding-LiDAR), or add your own `.laz` / `.las` files.
 2. **Draw the park:** [Crop and Map Types](Crop-and-Map-Types).
 3. **Make the map:** [Map Generation (pullauta)](Map-Generation).
