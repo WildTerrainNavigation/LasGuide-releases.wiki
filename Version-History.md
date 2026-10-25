@@ -2,6 +2,24 @@
 
 What's new in each release, newest first. Each line is **Area: change**, with a link to the page that explains it. Downloads are on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases).
 
+## v1.3.5 (in development)
+*Smaller, correctly coded .omap files, and fixes from Will's report.*
+
+- **.omap:** knolls and depressions use ISOM 2017-2 codes (112, 115) on forest maps; sprint keeps ISSprOM 2019-2 (109, 111). OpenStreetMap features are included with their ISOM codes. Only the current run's tiles are exported, and shapes are simplified, so files are much smaller. Progress and time left are shown while saving. → [Export to OOM](Export-to-OOM)
+- **Lakes and ponds:** shows progress and time left, and runs about 4× faster.
+- **Find LiDAR:** after the download, *Writing the tiles* replaces the false *Stalled* message. A second window no longer fails with a TLS certificate error.
+- **Look:** headings keep their large bold font after switching to the dark theme. With the finder docked, the dataset list shows Year and Quality, and the map toolbar uses two rows so the basemap name and the Opacity slider stay visible.
+- **Fixed:** a mouse-wheel error in the log after a panel closed.
+
+## v1.3.4
+*Windows only. The Mac stays on v1.3.3.*
+
+- **Save as .omap…** on the Results panel. → [Export to OOM](Export-to-OOM)
+- **OpenStreetMap as ISOM:** roads, paths, buildings and water drawn with ISOM symbols.
+- **Clear crop and selection:** one toolbar button drops the polygon being drawn, the crop and the selected tiles. → [Crop and Map Types](Crop-and-Map-Types)
+- **Theme ▾ menu:** System, Light or Dark, remembered.
+- **Finder:** a **Back** button returns from the dataset list to the search. → [Finding LiDAR](Finding-LiDAR)
+
 ## v1.3.3 (released 2026-10-19)
 See the [release notes](https://github.com/wdickin/karttapullautin-gui-releases/releases/tag/v1.3.3).
 *Canada and BC LiDAR, lakes and ponds, dark mode, and old LiDAR that just works.*

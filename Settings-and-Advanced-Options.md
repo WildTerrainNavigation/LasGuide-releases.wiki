@@ -36,7 +36,7 @@ If some files were moved or deleted, the pop-up says how many are missing. If no
 |---|---|---|
 | Simple / Advanced | Top left | Simple on first launch, then remembered |
 | Show advanced options (per tab) | Bottom of each tab | Collapsed, then remembered |
-| Theme | Follows the system light/dark setting. Set the environment variable `KP_THEME=light` or `KP_THEME=dark` to force one. | System |
+| Theme | **Theme ▾** menu: System, Light or Dark (remembered). The environment variable `KP_THEME=light` or `KP_THEME=dark` still forces one. | System |
 | Override file CRS | Reproject tab | Off, **never saved** between sessions |
 | Recent projects | Recent ▾ | Last 10 |
 

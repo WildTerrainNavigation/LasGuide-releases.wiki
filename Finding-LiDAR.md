@@ -1,6 +1,6 @@
 # Finding LiDAR (USGS, NRCan, BC)
 
-**Toolbar › Find LiDAR…** opens the finder beside the map. Draw or type your area, press **Find**, pick a dataset and press **Download** (at the top of the list).
+**Toolbar › Find LiDAR…** opens the finder beside the map. Draw or type your area, press **Find**, pick a dataset and press **Download** (at the top of the list). **Back** (v1.3.4) returns from the dataset list to the search so you can change the area. After the download, the finder shows *Writing the tiles* while it saves your area to disk; that step uses no network.
 
 ![The finder: Download at the top, the dataset list below, more options under ▸ Advanced options](images/v133-finder-download-top.jpg)
 

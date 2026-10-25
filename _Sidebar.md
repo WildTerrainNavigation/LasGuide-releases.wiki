@@ -14,6 +14,7 @@
 - [Merge and Clip](Merge-and-Clip)
 - [Hillshade](Hillshade)
 - [Map Generation (pullauta)](Map-Generation)
+- [Export to OOM (.omap)](Export-to-OOM)
 
 **Settings and support**
 - [Settings and Advanced Options](Settings-and-Advanced-Options)

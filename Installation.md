@@ -5,6 +5,8 @@ Download a ready-to-run build for Windows, macOS or Linux. You don't need Python
 ## Where to find it
 All builds are on the public [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest). Each release also has a `SHA256SUMS.txt` file for checking downloads.
 
+> **v1.3.4 and later are Windows only.** On a Mac, keep using v1.3.3 (the last Mac build).
+
 | System | File (v1.3.1) | Notes |
 |---|---|---|
 | Windows 10/11 64-bit, **installer (recommended)** | `KarttapullautinGUI-v1.3.1-Setup-x64.exe` | Installs for your user only. No admin rights needed. |
