@@ -1,6 +1,6 @@
 # Export to OpenOrienteering Mapper (.omap)
 
-**Save as .omap…** (v1.3.4) writes the finished map as an [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) file with real, editable objects, not a picture. It's on the **Results** panel after a run.
+**Save as .omap…** (v1.3.4) writes the finished map as an [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) file with real, editable objects, not a picture. It's at the bottom of the **▾ Layers** panel on the right of the window (open it with **View ▾ → Layers panel**).
 
 ## The Layers panel (v1.3.4)
 In v1.3.4, **Save as .omap…** and **Export checked layers…** are at the bottom of the **▾ Layers** panel on the right of the window.
@@ -44,7 +44,8 @@ Open the `.omap` file in OpenOrienteering Mapper and start mapping.
 | pullauta `_contours.dxf` (already smoothed by pullauta: `smoothing`, `curviness` in the ini) | contours, index contours, form lines, depressions | lines |
 | pullauta `_dotknolls.dxf` | small knolls and depressions | points |
 | pullauta `_c2g` / `_c3g` cliff DXFs | cliffs | lines |
-| pullauta `_vege.png` (pullauta has no vegetation DXF) | open land, undergrowth, forest | areas, traced and smoothed |
+| pullauta `_vege.png` (pullauta has no vegetation DXF) | rough open land, slow running / walk / fight forest | areas, traced and smoothed |
+| pullauta `_undergrowth.png` (v1.3.5) | undergrowth (407 / 409) from the stroke density | areas |
 | `water/<tile>_water.geojson` | lakes and ponds | areas |
 | OpenStreetMap as ISOM (`<tile>_osm_isom.geojson`) | roads, paths, buildings, water, ditches | lines and areas |
 | hillshade and map images | background templates | linked files (not copied in) |
@@ -60,19 +61,36 @@ Forest maps use **ISOM 2017-2**. Sprint 1:4000 uses **ISSprOM 2019-2**.
 | Object | Before v1.3.5 | ISOM 2017-2 (forest) | ISSprOM 2019-2 (sprint) |
 |---|---|---|---|
 | Contour | 101 | 101 | 101 |
+| Slope line on a depression contour (new) | – | 101.1 | 101.1 |
 | Index contour | 102 | 102 | 102 |
 | Form line | 103 | 103 | 103 |
-| Small knoll | 109 | **112** | 109 |
-| Small depression | 111 | **115** | 111 |
+| Small knoll | 109 | 109 | 109 |
+| Small depression | 111 | 111 | 111 |
 | Impassable cliff | 201 | 201 | 201 |
 | Cliff | 202 | 202 | 202 |
 | Lake / pond | 301 | 301 | 301 |
-| Open land | 401 | 401 | 401 |
+| Marsh, from OSM `natural=wetland` up to 0.5 ha (new, check in the field) | – | 308 | 308 |
+| Rough open land (pullauta's pale yellow) | 401 | **403** | **403** |
 | Vegetation, slow running | 406 | 406 | 406 |
+| Undergrowth, slow running (new) | – | 407 | 407 |
 | Vegetation, walk | 408 | 408 | 408 |
+| Undergrowth, walk (new, density threshold not yet checked on real data) | – | 409 | 409 |
 | Vegetation, fight | 410 | 410 | 410 |
 | Building | 521 | 521 | 521 |
-| OpenStreetMap roads, paths, ditches… | not exported | ISOM code of each feature (e.g. 505, 305) | same |
+| Magnetic north lines (optional, new) | – | 601 | 601 |
+| OpenStreetMap roads, paths, ditches… | not exported | ISOM code of each feature (e.g. 505, 306; 306 minor/seasonal channels and ditches are flagged for a field check) | same |
+
+This page briefly listed 112/115 for forest knolls and depressions. That was wrong: ISOM 2017-2 uses 109 and 111, like ISSprOM.
+
+**Not made**, because pullauta's output has nothing reliable for them: erosion gullies (107/108), slope lines on form lines (103.1), and marsh from the LiDAR itself. Add these by hand.
+
+**To check in the field**: marsh (308) and the minor/seasonal channels and ditches (306) are in a separate map part called *To check in the field*. The map notes give how many there are.
+
+## Magnetic north
+
+The .omap is written with grid north up. After saving, the results dialog and the map notes (**Map → Map notes**) give the magnetic declination at the map center for today (World Magnetic Model 2025) and the angle to rotate by. In OpenOrienteering Mapper 0.9.6: **Map → Rotate map…**, enter the given **Angle (counter-clockwise)**: negative when magnetic north is west of grid north (eastern US), positive when it is east. Choose **Rotate around: Georeferencing reference point**, tick **Adjust georeferencing declination**, and click OK.
+
+Tick **Add magnetic north lines** on the Layers panel before saving to get 601 lines (450 m apart for ISOM, 120 m for ISSprOM). They are drawn along magnetic north, so they are upright after the rotation.
 
 ## OCAD
 
@@ -80,3 +98,10 @@ The app doesn't write OCAD files. To get an OCAD 12 `.ocd`, open the `.omap` in 
 
 ## See also
 [Map Generation](Map-Generation) · [Crop and Map Types](Crop-and-Map-Types) · [Glossary](Glossary)
+
+## Symbol set
+
+The .omap uses OpenOrienteering Mapper's own symbol sets, unchanged (Mapper commit 2b6fe4c, GPL-3.0-or-later):
+ISOM 2017-2 1:10000 for Forest 1:10000 and 1:7500, and ISSprOM 2019-2 1:4000 for Sprint. Our layers are coded
+in ISOM 2017-2; for sprint they are translated with Mapper's "ISOM 2017-2-ISSprOM 2019.crt" (for example 202 Cliff
+becomes 202.3, and 301.4 bank line becomes 301.6). Pick the set with the map type (Forest / Sprint).
