@@ -6,7 +6,7 @@ LasGuide walks you from raw LiDAR to a finished orienteering map, step by step.
 
 **Find the data. Draw your desired area. Let LasGuide make the map.**
 
-LasGuide is the new name for the app this wiki calls Karttapullautin GUI. Some pages and screenshots still use the old name.
+Formerly called Karttapullautin GUI.
 
 ## The name
 LAS is the standard LiDAR file format, and `.laz` is compressed LAS. Hence the name: a guide for your LAS files.

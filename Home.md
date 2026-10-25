@@ -1,10 +1,10 @@
-# Karttapullautin GUI wiki
+# LasGuide wiki
 
 **Point cloud in. Orienteering map out.**
 
-LasGuide walks you from raw LiDAR to a finished orienteering map, step by step. (LasGuide is the app's new name. [About LasGuide](About))
+LasGuide walks you from raw LiDAR to a finished orienteering map, step by step.
 
-**Karttapullautin GUI** is a desktop app for Windows, macOS and Linux. It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map using [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`). You don't need LAStools or the command line. The app can also reproject, merge, clip and hillshade your data first, and it shows every tile on a live map.
+**LasGuide** is a desktop app for Windows, macOS and Linux. It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map using [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`). You don't need LAStools or the command line. The app can also reproject, merge, clip and hillshade your data first, and it shows every tile on a live map.
 
 It's for orienteering mappers, course setters and clubs who have LiDAR data and want a usable contour and vegetation base map to finish in OCAD or OpenOrienteering Mapper.
 

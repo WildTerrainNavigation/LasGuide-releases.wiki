@@ -15,6 +15,8 @@ All builds are on the public [releases page](https://github.com/wdickin/karttapu
 
 > **v1.3.4 is Windows only.** On macOS and Linux, stay on [v1.3.3](https://github.com/wdickin/karttapullautin-gui-releases/releases/tag/v1.3.3) for now. It has everything except the .omap export and the v1.3.4 fixes.
 
+> The v1.3.4 files, the installer and the app window still use the old name, Karttapullautin GUI (for example `KarttapullautinGUI-v1.3.4-Setup-x64.exe` and the install folder below). They are the same app as LasGuide.
+
 > The installer screenshots below come from the real v1.3.0 installer (later installers have the same pages), run under Wine on Linux, so the window frame looks a little different from Windows. TODO: replace them with captures from a real Windows 11 PC, including the SmartScreen prompt.
 
 ## Steps
