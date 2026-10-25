@@ -3,17 +3,17 @@
 Download a ready-to-run build for Windows, macOS or Linux. You don't need Python.
 
 ## Where to find it
-All builds are on the public [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest). Each release also has a `SHA256SUMS.txt` file for checking downloads.
+All builds are on the public [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). Each release also has a `SHA256SUMS.txt` file for checking downloads.
 
 | System | File | Notes |
 |---|---|---|
 | Windows 10/11 64-bit, **installer (recommended)** | `KarttapullautinGUI-v1.3.4-Setup-x64.exe` | Installs for your user only. No admin rights needed. |
 | Windows 10/11 64-bit, portable | `KarttapullautinGUI-v1.3.4-windows-x64.zip` | One file inside: `KarttapullautinGUI.exe`. No install. |
-| macOS, Apple Silicon (M1 and later) | `KarttapullautinGUI-v1.3.3-macos-arm64.dmg` (or `.zip`) from [v1.3.3](https://github.com/wdickin/karttapullautin-gui-releases/releases/tag/v1.3.3) | Unsigned: see below. |
+| macOS, Apple Silicon (M1 and later) | `KarttapullautinGUI-v1.3.3-macos-arm64.dmg` (or `.zip`) from [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3) | Unsigned: see below. |
 | macOS, Intel | `KarttapullautinGUI-v1.3.3-macos-intel.dmg` (or `.zip`) from v1.3.3 | Unsigned: see below. |
 | Linux x86_64 (Ubuntu 22.04+ / Debian 12+) | `KarttapullautinGUI-v1.3.3-linux-x86_64.tar.gz` from v1.3.3 | One file inside: `KarttapullautinGUI`. |
 
-> **v1.3.4 is Windows only.** On macOS and Linux, stay on [v1.3.3](https://github.com/wdickin/karttapullautin-gui-releases/releases/tag/v1.3.3) for now. It has everything except the .omap export and the v1.3.4 fixes.
+> **v1.3.4 is Windows only.** On macOS and Linux, stay on [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3) for now. It has everything except the .omap export and the v1.3.4 fixes.
 
 > The v1.3.4 files, the installer and the app window still use the old name, Karttapullautin GUI (for example `KarttapullautinGUI-v1.3.4-Setup-x64.exe` and the install folder below). They are the same app as LasGuide.
 

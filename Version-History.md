@@ -1,6 +1,6 @@
 # Version History
 
-What's new in each release, newest first. Each line is **Area: change**, with a link to the page that explains it. Downloads are on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases).
+What's new in each release, newest first. Each line is **Area: change**, with a link to the page that explains it. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
 ## v1.3.5 (in development)
 *Smaller, correctly coded .omap files, and fixes from Will's report.*
@@ -92,4 +92,4 @@ What's new in each release, newest first. Each line is **Area: change**, with a 
 - TODO: the v1.2.0 release notes list only downloads. Add the feature list from the repo history if needed.
 
 ## Coming next
-See **v1.3.5 (in development)** at the top for what's already done. Also planned: NOAA Digital Coast 2024 LiDAR in the finder, a map info / README file with your outputs, North Carolina state LiDAR with source scoring, and magnetic north in the .omap and other exports. New builds appear on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases).
+See **v1.3.5 (in development)** at the top for what's already done. Also planned: NOAA Digital Coast 2024 LiDAR in the finder, a map info / README file with your outputs, North Carolina state LiDAR with source scoring, and magnetic north in the .omap and other exports. New builds appear on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).

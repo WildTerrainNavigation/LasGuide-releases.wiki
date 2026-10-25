@@ -44,6 +44,6 @@ The latest release is **v1.3.4** (Windows): **Save as .omap…** for OpenOriente
 Pages on the newer features: [Finding LiDAR](Finding-LiDAR) · [Crop and Map Types](Crop-and-Map-Types) · [Export to OOM (.omap)](Export-to-OOM) · [Feedback and License](Feedback-and-License) · [About LasGuide](About)
 
 ## Downloads
-Ready-to-run builds are on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest). v1.3.4 is for Windows only. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/karttapullautin-gui-releases/releases/tag/v1.3.3).
+Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). v1.3.4 is for Windows only. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3).
 
 *Screenshots named `v134-…` are from v1.3.4 (commit `5d72e39`): the main window, Find LiDAR, Layers, the Finished window and the Theme menu. Step and tab screenshots are from v1.3.1 (commit `b636ae8`) on Linux in the light theme, unless a caption says otherwise, so some labels there still say *Clip* where the app now says *Crop*. The installer and macOS screenshots are from v1.3.0.*

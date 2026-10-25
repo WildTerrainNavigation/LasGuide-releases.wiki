@@ -30,4 +30,4 @@
 - [Glossary](Glossary)
 - [Version History](Version-History)
 
-[Download the latest release](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest)
+[Download the latest release](https://github.com/wdickin/LasGuide-releases/releases/latest)

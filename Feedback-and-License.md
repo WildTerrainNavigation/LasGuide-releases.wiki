@@ -7,10 +7,10 @@ Toolbar › **Feedback ▾**:
 
 ![Feedback menu](images/v133-feedback-menu.jpg)
 
-The forms are on the [releases page's issues](https://github.com/wdickin/karttapullautin-gui-releases/issues/new/choose). You need a free GitHub account, which keeps spam out.
+The forms are on the [releases page's issues](https://github.com/wdickin/LasGuide-releases/issues/new/choose). You need a free GitHub account, which keeps spam out.
 
 ## License
-LasGuide is free for personal, club, school and other non-commercial use under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use needs written permission: use the [Commercial use request form](https://github.com/wdickin/karttapullautin-gui-releases/issues/new?template=commercial_use.yml).
+LasGuide is free for personal, club, school and other non-commercial use under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use needs written permission: use the [Commercial use request form](https://github.com/wdickin/LasGuide-releases/issues/new?template=commercial_use.yml).
 
 pullauta (Karttapullautin) is a separate program under the GPL-3.0 ([source](https://github.com/karttapullautin/karttapullautin)). It is not covered by this license.
 
