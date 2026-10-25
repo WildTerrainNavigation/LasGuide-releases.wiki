@@ -13,8 +13,8 @@ It's for orienteering mappers, course setters and clubs who have LiDAR data and 
 
 ## Find the data. Draw your desired area. Let LasGuide make the map.
 1. **Find the data:** [Finding LiDAR](Finding-LiDAR), or add your own `.laz` / `.las` files.
-2. **Draw the park:** [Crop and Map Types](Crop-and-Map-Types).
-3. **Make the map:** [Map Generation (pullauta)](Map-Generation).
+2. **Draw your desired area:** [Crop and Map Types](Crop-and-Map-Types).
+3. **Let LasGuide make the map:** [Map Generation (pullauta)](Map-Generation).
 
 ## Quick start
 New to the app? Start here:
