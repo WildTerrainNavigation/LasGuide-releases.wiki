@@ -7,7 +7,7 @@ The **Map** tab and **Map** chip, in both modes. In Simple mode it's the only st
 
 ## Steps
 
-**1. Set the map options.** See the numbered screenshots in [Simple Mode](Simple-Mode#steps): **Contour interval (m):**, **Form lines:**, and the advanced options. The line **Using N of M cores** tells you how many tiles pullauta will work on at once. The app sets this for your PC: about one less than your CPU cores, and fewer if memory is short (each pullauta process needs about 2 GB). To change it, open **▸ Show advanced options** and set **Processes:**.
+**1. Set the map options.** Pick the **Map type:** **Forest 1:10000 (ISOM)**, **Forest 1:7500 (ISOM, 150% enlargement)** or **Sprint 1:4000 (ISSprOM)**. Each one sets the contour interval (5 m / 5 m / 2.5 m), index contours (every 5th) and pullauta's symbol scale. If you type your own interval, the map type becomes *Custom*. See the numbered screenshots in [Simple Mode](Simple-Mode#steps): **Contour interval (m):**, **Form lines:**, and the advanced options. The line **Using N of M cores** tells you how many tiles pullauta will work on at once. The app sets this for your PC: about one less than your CPU cores, and fewer if memory is short (each pullauta process needs about 2 GB). To change it, open **▸ Show advanced options** and set **Processes:**.
 
 **2. Choose form lines.**
 ![The same area with Form lines Off (left) and Extra in flat areas (right)](images/formlines-off-vs-extra.png)
@@ -21,6 +21,10 @@ The **Map** tab and **Map** chip, in both modes. In Simple mode it's the only st
 4. The log shows pullauta's progress (*Identifying dotknolls*, *Vegetation generation*, …).
 
 **4. Check the result.**
+![The v1.3.4 Finished window: "Finished with warnings", the warning line, output files grouped under the tile (map PNG first, OSM to ISOM DXF, Other files folded), and the buttons Open map, Open selected file, Open output folder, View log and Close](images/v134-finished-window.jpg)
+*The v1.3.4 Finished window. Files are grouped by tile, with the map PNG first and the rest under **Other files**. **Open map** is the main button. **Open selected file** turns on once you pick a file. This test run finished with a warning (*no contours*: the tile had no ground points), so check the warning line and **View log** when you see one.*
+
+The older v1.3.1 pop-up below shows the same information as one flat list.
 ![Finished pop-up after an Advanced run, with callout 1 on the elapsed time and estimate, listing map PNGs, DXFs, the hillshade and the prepared LAZ](images/map-finished-annotated.png)
 The Finished pop-up lists every output file. A run with Hillshade on also lists the hillshade PNG.
 1. **Elapsed** is how long the run took. The **estimate** you saw next to **▶ Start** is in brackets after it (here *Elapsed 0:07 (estimated ~14 s)*). Each run teaches the app how fast your PC is, so later estimates get closer.
@@ -43,7 +47,7 @@ The Finished pop-up lists every output file. A run with Hillshade on also lists 
 | Processes: | Parallel tiles, shown as *Using N of M cores*. Setting it yourself turns off the automatic choice. | About one less than your CPU cores, limited by memory (about 2 GB per process) |
 | Detect buildings (experimental pullauta feature) | (Advanced) pullauta's experimental building detection. | Off |
 | Write plain .dxf files (output_dxf=1) | `.dxf` as well as `.dxf.bin`. | On |
-| Only run on UTM in metres (guard) | (Advanced) Blocks feet/lat-lon input when Reproject is off. | On |
+| Only run on UTM in meters (guard) | (Advanced) Blocks feet/lat-lon input when Reproject is off. | On |
 | Elevation offset (m): | Added to every height before contours are made (to match a benchmark). | 0 |
 | Index contours (m, form lines Off): | Index contour interval, used only with Form lines Off. | 12.5 |
 | Form line mode (0/1/2): | pullauta `formline`. | 2 |
@@ -61,10 +65,13 @@ The Finished pop-up lists every output file. A run with Hillshade on also lists 
 *Wild Horse Island, Montana (EPSG:6514, meters). The lake stays white.*
 
 ## Notes and tips
+- **Lakes and ponds** found in the LiDAR are kept free of contours, form lines and open land, and are saved as `water/<tile>_water.geojson` and `.dxf` (Map tab, advanced: **Detect lakes and ponds**, on by default).
+- **Old data with no ground points:** the app marks ground itself before pullauta runs, and says so in plain words.
+- To finish the map in OpenOrienteering Mapper, use **Layers › Save as .omap…**. See [Export to OOM (.omap)](Export-to-OOM).
 - **How long will it take?** Look at the estimate next to **▶ Start** before you press it. See [Getting Started](Getting-Started#steps) and the [FAQ](FAQ#how-long-will-a-run-take).
 - pullauta skips a tile when `NAME.png` already exists. Use the Re-process option to run it again.
 - pullauta only reads lowercase `.laz/.las`. The app copies or links your files under lowercase names in `work/input`, so you don't have to rename anything.
 - pullauta's PNGs come out at 0.4233 m per pixel (seen in all test runs). TODO: confirm the intended print scale/dpi with pullauta's docs and explain it for 1:7 500 / 1:10 000 printing ([Large Areas](Large-Areas)).
 
 ## See also
-[Simple Mode](Simple-Mode) · [Hillshade](Hillshade) · [Large Areas](Large-Areas) · [Settings and Advanced Options](Settings-and-Advanced-Options)
+[Simple Mode](Simple-Mode) · [Hillshade](Hillshade) · [Export to OOM (.omap)](Export-to-OOM) · [Large Areas](Large-Areas) · [Settings and Advanced Options](Settings-and-Advanced-Options)

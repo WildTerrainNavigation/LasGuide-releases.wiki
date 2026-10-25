@@ -4,14 +4,15 @@
 
 It's for orienteering mappers, course setters and clubs who have LiDAR data and want a usable contour and vegetation base map to finish in OCAD or OpenOrienteering Mapper.
 
-![The main window (v1.3.3) with two LiDAR tiles loaded: file list on the left, the tiles' red outlines on the map, Start at the bottom](images/v133-main-window.jpg)
-*The main window: input files and settings on the left, a live map of your tiles on the right, **▶ Start** at the bottom.*
+![The v1.3.4 main window: input files and map options on the left, the map with "How do you want to start?" in the middle, the Layers panel on the right](images/v134-start-screen.jpg)
+*The main window (v1.3.4): input files and settings on the left, a live map in the middle, **Layers** on the right, **▶ Start** at the bottom. On an empty window, pick **Use my own LiDAR files** or **Find LiDAR for an area**.*
 
 ## Quick start
 New to the app? Start here:
 1. [Installation](Installation): Windows installer or portable, macOS, Linux.
 2. [Getting Started](Getting-Started): your first map in Simple mode.
-3. Using US data? Read [Working with US State Plane data](US-State-Plane-Data) first.
+3. No data yet? [Find LiDAR for an area](Finding-LiDAR) (US and Canada, free).
+4. Using US data? Read [Working with US State Plane data](US-State-Plane-Data) first.
 
 ## Main topics
 
@@ -21,18 +22,19 @@ New to the app? Start here:
 | [Getting Started](Getting-Started) | [Reproject to UTM](Reproject-to-UTM) | [Hillshade](Hillshade) | [Log and Diagnostics](Log-and-Diagnostics) |
 | [Simple Mode](Simple-Mode) | [Merge and Clip](Merge-and-Clip) | [Large Areas](Large-Areas) | [Glossary](Glossary) |
 | [Advanced Mode](Advanced-Mode) | [US State Plane data](US-State-Plane-Data) | [Settings and Advanced Options](Settings-and-Advanced-Options) | [Version History](Version-History) |
+| [Finding LiDAR](Finding-LiDAR) | [Crop and Map Types](Crop-and-Map-Types) | [Export to OOM (.omap)](Export-to-OOM) | |
 
 ## Screens and steps
 Need help with one part of the window? Each step in the step strip and each tab has its own page:
 
-**Info** → [File Info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Clip** → [Merge and Clip](Merge-and-Clip) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map Generation](Map-Generation) · **Log ▴** / **About** → [Log and Diagnostics](Log-and-Diagnostics)
+**Info** → [File Info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and Clip](Merge-and-Clip) and [Crop and Map Types](Crop-and-Map-Types) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map Generation](Map-Generation) · **Layers** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **Log ▴** / **About** → [Log and Diagnostics](Log-and-Diagnostics)
 
 ## What's new
-The current version, **v1.3.3** (released 2026-10-19, [download](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest)), adds: Canada (NRCan) and BC (LidarBC) LiDAR in the finder, lakes and ponds, a soft-grey dark mode, map types (Forest / Sprint), park outline as the crop area, **New project**, **Feedback ▾**, **Windows ▾**, and old LiDAR with no ground points now makes a map. See [Version History](Version-History).
+The latest release is **v1.3.4** (Windows): **Save as .omap…** for OpenOrienteering Mapper, OpenStreetMap layers as ISOM, exact polygon crop, and a clearer Finished window. Earlier in v1.3.2–v1.3.3: the LiDAR finder for the US and Canada, polygon crop, map types (Forest 1:10000 / 1:7500, Sprint 1:4000), light and dark themes, lake detection and crash logs. See [Version History](Version-History).
 
-New pages: [Finding LiDAR](Finding-LiDAR) · [Crop and Map Types](Crop-and-Map-Types) · [Feedback and License](Feedback-and-License)
+Pages on the newer features: [Finding LiDAR](Finding-LiDAR) · [Crop and Map Types](Crop-and-Map-Types) · [Export to OOM (.omap)](Export-to-OOM) · [Feedback and License](Feedback-and-License)
 
 ## Downloads
-Ready-to-run builds for Windows, macOS and Linux are on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest).
+Ready-to-run builds are on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases/latest). v1.3.4 is for Windows only. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/karttapullautin-gui-releases/releases/tag/v1.3.3).
 
-*The Home, Finding LiDAR, Crop and Map Types and Feedback and License screenshots are from v1.3.3. Other screenshots in this wiki are from v1.3.1 (commit `b636ae8`) on Linux in the light theme, unless a caption says otherwise. The installer and macOS screenshots are from v1.3.0.*
+*Screenshots named `v134-…` are from v1.3.4 (commit `5d72e39`): the main window, Find LiDAR, Layers, the Finished window and the Theme menu. Step and tab screenshots are from v1.3.1 (commit `b636ae8`) on Linux in the light theme, unless a caption says otherwise, so some labels there still say *Clip* where the app now says *Crop*. The installer and macOS screenshots are from v1.3.0.*

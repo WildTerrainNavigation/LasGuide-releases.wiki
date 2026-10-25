@@ -2,6 +2,41 @@
 
 **Save as .omap…** (v1.3.4) writes the finished map as an [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) file with real, editable objects, not a picture. It's on the **Results** panel after a run.
 
+## The Layers panel (v1.3.4)
+In v1.3.4, **Save as .omap…** and **Export checked layers…** are at the bottom of the **▾ Layers** panel on the right of the window.
+
+![The Layers panel: map symbols with ISOM codes, Templates, the Tile outlines legend, and the Export checked layers and Save as .omap buttons](images/v134-layers-panel.jpg)
+
+**1. Pick what to show.** The checkboxes only change the preview on the map, not your saved files.
+- **Map symbols (ISOM):** contours, form lines, vegetation, open land, cliffs and rocks, water, buildings. The number is the ISOM symbol code (for example 401 = open land).
+- **Templates:** the finished map image, the tile outlines and **Water (detected)**.
+- **Tile outlines** legend: ○ To process, ◐ Running, ✓ Done, ⚠ Failed, ▭ Selected.
+
+**2. Export checked layers…** saves the checked layers as separate DXF / GeoJSON files.
+
+**3. Save as .omap…** writes a ready-to-open OOM map in a new `omap-<time>` folder:
+- Contours, index contours, form lines, small knolls and depressions, cliffs, lakes and ponds, open land, green vegetation and buildings, on ISOM 2017-2 symbols (ISSprOM 2019-2 for Sprint).
+- The scale follows the map type: 1:10000, 1:7500 or 1:4000. See [Map Generation](Map-Generation).
+- Georeferenced in its UTM zone, grid north up. The hillshade and the map image come along as georeferenced templates.
+- Only the crop area is included.
+
+Open the `.omap` file in OpenOrienteering Mapper and start mapping.
+
+### Layers options
+| Label | What it does | Default |
+|---|---|---|
+| Map symbol checkboxes | Show or hide each symbol on the map preview | All on |
+| Finished map image | Shows pullauta's map image on the map | On |
+| Tile outlines | Shows each tile's outline and status | On |
+| Water (detected) | Shows lakes and ponds the app found in the LiDAR | On |
+
+### Layers notes
+- Contours and form lines share one brown in the map image, so they hide together there. The DXF and .omap files keep them apart.
+- **Vegetation is traced automatically** from pullauta's vegetation image. Check it in the field.
+- **OpenStreetMap layers:** roads, paths, buildings and water from OSM are saved as ISOM / ISSprOM DXF and GeoJSON, cut to your crop area, and listed in the Finished window.
+- **Lakes and ponds** come from LAS class 9 (water) or from flat areas with no returns. The smallest kept is 100 m² (Sprint) or 500 m² (Forest).
+- Magnetic north isn't in the .omap yet (planned for v1.3.5). Rotate the map in OOM if you need it.
+
 ## What goes into the file
 
 | Source | What | Objects |
@@ -42,3 +77,6 @@ Forest maps use **ISOM 2017-2**. Sprint 1:4000 uses **ISSprOM 2019-2**.
 ## OCAD
 
 The app doesn't write OCAD files. To get an OCAD 12 `.ocd`, open the `.omap` in OpenOrienteering Mapper (free) and use **File → Save as…**, then choose *OCAD version 12*.
+
+## See also
+[Map Generation](Map-Generation) · [Crop and Map Types](Crop-and-Map-Types) · [Glossary](Glossary)

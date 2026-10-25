@@ -14,3 +14,43 @@
 - **Old US data (before 2010):** the finder links to NOAA Digital Coast, which may have newer LiDAR for the same area.
 - Old LiDAR with **no ground points** (for example USGS 2001 in North Carolina) still works: the app marks the ground itself and says so in the log. → [FAQ](FAQ#troubleshooting)
 - **Search a park:** a park or reserve with an OpenStreetMap outline offers **Use park outline + 100 m buffer** as the crop area. → [Crop and Map Types](Crop-and-Map-Types)
+
+## Where to find it
+- On an empty window: **How do you want to start?** → **Find LiDAR for an area (United States and Canada, free)**.
+- Any time: the toolbar's **Find LiDAR…** button (the magnifier).
+
+The finder docks beside the map, so you can still see and draw on the map.
+
+## Steps (v1.3.4)
+**1. Area: draw or search your area.**
+Search for a place (for example a park name), or draw a box or polygon on the map. If the place is a park or reserve with an OpenStreetMap outline, you can pick **Use park outline + 100 m buffer**. The buffer can be changed. A crop area you already drew is used as the search area.
+
+**2. Choose your data.**
+![The Find LiDAR panel docked beside the map at the "Choose your data" step: Download, Back and Cancel at the top, one recommended dataset, its date, quality and coordinates, and the Save to folder](images/v134-finder-choose-data.jpg)
+1. The steps across the top: **1 Area › 2 Choose your data › 3 Download**.
+2. **Download**, **‹ Back** and **Cancel** are always at the top. **‹ Back** returns to the Area step with your area kept, so you can change it and search again.
+3. The summary says how many tiles and how much data will be downloaded, and to which folder.
+4. The dataset list. **★** marks the recommended one (newest, best density, covers your whole area). **⚡ Fast** marks datasets with a fast copy (see Notes).
+5. Details for the picked dataset: when it was collected, quality, point density and its **coordinates** in plain words (for example *State Plane (MT), meters (EPSG:6514)*). Feet and State Plane data are converted to UTM for you.
+6. **Save to:** the folder for the downloaded tiles. Point density, single tiles and fast/full tiles are under **▸ Advanced options**.
+
+**3. Download.**
+Each tile shows its speed and time left, for example *Tile 1 of 2: NAME · 3.1 MB of 189.9 MB · 2.4 MB/s · about 1 min 20 s left*. Cancel keeps the finished tiles, and **Retry** downloads only the rest. When it's done, the tiles are added to the file list, cropped to your area. Then press **▶ Start**.
+
+## Options
+| Label | What it does | Default |
+|---|---|---|
+| Use park outline + 100 m buffer | Uses the park's OpenStreetMap outline, plus a buffer, as the crop area | 100 m |
+| Fast download (Amazon copy, only your crop area) | Downloads only the parts of the files inside your area | On when a ⚡ copy exists |
+| Use a 1 km test area in the middle | For big areas: try a small piece first | – |
+| Switch to fast download | Shown when a normal USGS download is slower than 500 KB/s and a fast copy exists | – |
+
+## Notes and tips
+- **Fast download (⚡).** Many USGS projects have a copy on Amazon's public servers. The app reads only the parts that touch your area and writes about 1 km tiles in UTM meters (NAD83(2011) / UTM in the US). It's often much faster: about 5 MB/s against about 0.1 MB/s from the USGS server in one test.
+- **Big areas.** For an area over 5 × 5 km (25 km²) or a download over 1 GB, the finder gives the size and a rough time, and offers **Use a 1 km test area in the middle**. See [Large Areas](Large-Areas).
+- **Canada.** NRCan downloads only your area (cloud-optimized files). LidarBC tiles are downloaded whole (often several hundred MB each), then cropped. Output is NAD83(CSRS) / UTM with CGVD2013 heights.
+- **Old US data.** If the newest USGS data is from before 2010, the finder links to **NOAA Digital Coast**, which may have newer LiDAR.
+- **Search area vs crop area.** The search area is a blue dotted outline with its own **Clear**. A crop area you draw on the map is also used as the search area. See [Crop and Map Types](Crop-and-Map-Types).
+
+## See also
+[Crop and Map Types](Crop-and-Map-Types) · [Getting Started](Getting-Started) · [US State Plane data](US-State-Plane-Data) · [Large Areas](Large-Areas)

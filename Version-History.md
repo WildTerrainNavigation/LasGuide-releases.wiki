@@ -11,30 +11,42 @@ What's new in each release, newest first. Each line is **Area: change**, with a 
 - **Look:** headings keep their large bold font after switching to the dark theme. With the finder docked, the dataset list shows Year and Quality, and the map toolbar uses two rows so the basemap name and the Opacity slider stay visible.
 - **Fixed:** a mouse-wheel error in the log after a panel closed.
 
-## v1.3.4
-*Windows only. The Mac stays on v1.3.3.*
+## v1.3.4 (2026-10-22)
+*Save your map straight to OpenOrienteering Mapper, plus a batch of fixes. Windows only: on macOS and Linux, stay on v1.3.3.* Built from commit `5d72e39`.
 
-- **Save as .omap…** on the Results panel. → [Export to OOM](Export-to-OOM)
-- **OpenStreetMap as ISOM:** roads, paths, buildings and water drawn with ISOM symbols.
-- **Clear crop and selection:** one toolbar button drops the polygon being drawn, the crop and the selected tiles. → [Crop and Map Types](Crop-and-Map-Types)
-- **Theme ▾ menu:** System, Light or Dark, remembered.
-- **Finder:** a **Back** button returns from the dataset list to the search. → [Finding LiDAR](Finding-LiDAR)
+- **Export:** **Layers › Save as .omap…** writes a georeferenced OpenOrienteering Mapper map with contours, form lines, knolls, cliffs, lakes, open land, vegetation and buildings on ISOM 2017-2 symbols (ISSprOM 2019-2 for Sprint), at your map type's scale. The hillshade and map image come along as templates. → [Export to OOM (.omap)](Export-to-OOM)
+- **Export:** OpenStreetMap roads, paths, buildings and water are saved as ISOM / ISSprOM DXF and GeoJSON, cut to your crop area. → [Layers and .omap Export](Export-to-OOM#layers-notes)
+- **Finished window:** no more false "missing on disk" entries. **Open selected file** stays off until you pick a file. **Open results** works for reopened runs. → [Map Generation](Map-Generation#steps)
+- **Crop:** a polygon drawn with the mouse crops exactly to the polygon. **Clear crop and selection** clears a polygon in progress or the picked files, and asks before it clears a drawn crop. → [Crop and Map Types](Crop-and-Map-Types)
+- **Recent:** opened files show right away, and submenus no longer pile up.
+- **Themes:** legend icons and the Finished icon match the light and dark themes.
+- **Includes the v1.3.3.1 hotfix:** the Theme menu is no longer blank, all menus are readable in both themes, **Select: All · None** are easier to see, the finder no longer searches Canada for US-only areas (for example north Idaho / Montana), and **‹ Back** / **‹ Change area** let you edit the area and search again. → [Finding LiDAR](Finding-LiDAR)
 
-## v1.3.3 (released 2026-10-19)
-See the [release notes](https://github.com/wdickin/karttapullautin-gui-releases/releases/tag/v1.3.3).
-*Canada and BC LiDAR, lakes and ponds, dark mode, and old LiDAR that just works.*
+## v1.3.3 (2026-10-19)
+*Light and dark themes, map types, Canada in the finder, lake detection and a license.* Built from commit `a16ee01`.
 
-- **Find LiDAR:** Canada (NRCan) and British Columbia (LidarBC) next to USGS. Download is at the top of the finder, and old US results link to NOAA. → [Finding LiDAR](Finding-LiDAR)
-- **Old LiDAR with no ground points** (e.g. USGS 2001): the app marks the ground itself and says so. If pullauta still stops, the message is plain. → [FAQ](FAQ#troubleshooting)
-- **Crop:** draw before adding files; your crop wins over the search area; park outline + 100 m buffer. → [Crop and Map Types](Crop-and-Map-Types)
-- **Map type:** Forest 1:10000, Forest 1:7500, Sprint 1:4000. **Lakes and ponds** in blue, no contours on water. → [Crop and Map Types](Crop-and-Map-Types#map-type)
-- **Look:** light / dark theme (**Theme ▾**), soft-grey dark mode, readable step chips.
-- **Toolbar:** **New project** (asks first), **Feedback ▾**, **Windows ▾**. → [Feedback and License](Feedback-and-License)
-- **License:** free for non-commercial use (PolyForm Noncommercial 1.0.0). → [Feedback and License](Feedback-and-License#license)
+- **Look:** **Theme ▾** → Same as system, Light or Dark. The dark theme is a softer gray. → [Settings and Advanced Options](Settings-and-Advanced-Options#steps)
+- **Map:** **Map type** → Forest 1:10000, Forest 1:7500 (150% enlargement) or Sprint 1:4000. Each one sets the contour interval, index contours and symbol scale. → [Map Generation](Map-Generation#steps)
+- **Finder:** Canada (NRCan) and British Columbia (LidarBC) LiDAR, **Use park outline + 100 m buffer**, a NOAA hint for old US data, and Download / Back / Cancel at the top. → [Finding LiDAR](Finding-LiDAR)
+- **Water:** lakes and ponds are found in the LiDAR, shown as **Water (detected)** and kept free of contours and open land. → [Export to OOM (.omap)](Export-to-OOM)
+- **Old data:** files with no ground points get ground marked by the app instead of a pullauta error. → [Map Generation](Map-Generation#notes-and-tips)
+- **Toolbar:** **New project**, **Windows ▾** and **Feedback ▾**. → [Settings and Advanced Options](Settings-and-Advanced-Options#steps)
+- **Crop:** a crop area can be drawn before adding files. The finder's search area is its own blue dotted outline. → [Crop and Map Types](Crop-and-Map-Types)
+- **License:** About opens with the license: free for personal, club, school and other non-commercial use (PolyForm Noncommercial 1.0.0). → [Log and Diagnostics](Log-and-Diagnostics)
 - **Fixed:** a crash after Search in the finder.
+- Wording and layout fixes from the v1.3.2 review: fast download says "only your crop area", Choose location reads "lands about 3 km from X", "Crop to extent" isn't cut off, **Resume run** shows only after a real interruption, the Layers legend scrolls, and the opacity value has a fixed width.
 
-## v1.3.2
-*Fast USGS download, crop with a box or polygon, no freezes, one window per project.* See the [release notes](https://github.com/wdickin/karttapullautin-gui-releases/releases/tag/v1.3.2).
+## v1.3.2 (2026-10-18)
+*No more freezes, crash logs, polygon crop and a faster USGS download.* Built from commit `1209e6c`.
+
+- **Stability:** slow work (file headers, map tiles, hillshade, USGS calls, trimming the map to the crop area) runs in the background, so the window doesn't freeze. File info in Advanced mode no longer hangs. → [File Info and CRS](File-Info-and-CRS)
+- **Crash logs:** errors and native crashes are written to the log folder. On the next start the app offers **Copy diagnostics** and **Open log**. → [Log and Diagnostics](Log-and-Diagnostics#crash-logs-and-session-restore)
+- **Crop:** "Clip" is now **Crop** everywhere. Draw a **Box** or a **Polygon**, with a drawing hint on the map. Points are cropped to the exact polygon. → [Crop and Map Types](Crop-and-Map-Types)
+- **Map:** a **Hillshade** toggle on the map toolbar, no gray slabs outside the data, and the step chips zoom to your files. → [Crop Area](Crop-and-Map-Types#crop-options)
+- **Finder:** ⚡ **Fast download** from the Amazon copy of USGS data (only your crop area), live speed and time left, a **Coordinates** column, and a big-area warning with a 1 km test area. → [Finding LiDAR](Finding-LiDAR)
+- **Reproject:** US NAD83 data stays on NAD83 UTM (no 4 m datum step). → [Reproject to UTM](Reproject-to-UTM)
+- **Choose location:** one choice can be used for all files in a folder that have no location.
+- **Review fixes:** *Using N of M cores* on its own line, **Show results** shows the real tile count, better time estimates, "Yes (meters, not UTM)" in File info, and *meters* spelled the US way everywhere.
 
 ## v1.3.1 (2026-10-18)
 *Safer feet handling in Simple mode, a sharper File info window, a smarter map start, automatic CPU cores and a run-time estimate.* Built from commit `b636ae8`.
@@ -80,4 +92,4 @@ See the [release notes](https://github.com/wdickin/karttapullautin-gui-releases/
 - TODO: the v1.2.0 release notes list only downloads. Add the feature list from the repo history if needed.
 
 ## Coming next
-Features that are on the main branch but not released yet are listed here. There are none right now. New builds appear on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases).
+See **v1.3.5 (in development)** at the top for what's already done. Also planned: NOAA Digital Coast 2024 LiDAR in the finder, a map info / README file with your outputs, North Carolina state LiDAR with source scoring, and magnetic north in the .omap and other exports. New builds appear on the [releases page](https://github.com/wdickin/karttapullautin-gui-releases/releases).

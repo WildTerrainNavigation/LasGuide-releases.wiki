@@ -22,7 +22,7 @@ These only show in Advanced:
 1. **Run pullauta (map step)**: uncheck it to prepare data only (reproject, clip, hillshade) without making a map.
 2. **Open alignment map in browser after run**: opens the web alignment check when the run ends.
 3. **Detect buildings (experimental pullauta feature)**: off by default.
-4. **Only run on UTM in metres (guard)**: blocks feet and lat/lon files when Reproject is off.
+4. **Only run on UTM in meters (guard)**: blocks feet and lat/lon files when Reproject is off.
 5. **Copy prepared LAZ to output folder**: keeps the reprojected/clipped LAZ next to the maps.
 
 **3. Work through the tabs.** Each tab has **Next ▸** at the bottom (Enter does the same), and on the last visible step it becomes **▶ Start**. The tab pages are [Reproject to UTM](Reproject-to-UTM), [Merge and Clip](Merge-and-Clip), [Hillshade](Hillshade) and [Map Generation](Map-Generation).
@@ -44,7 +44,7 @@ These only show in Advanced:
 | Hillshade | Make hillshade (ground DEM → PNG + world file) | Off | [Hillshade](Hillshade) |
 | Map | Run pullauta (map step) | On | [Map Generation](Map-Generation) |
 | Map (advanced) | Detect buildings (experimental pullauta feature) | Off | [Map Generation](Map-Generation) |
-| Map (advanced) | Only run on UTM in metres (guard) | On | this page |
+| Map (advanced) | Only run on UTM in meters (guard) | On | this page |
 | Map (advanced) | Copy prepared LAZ to output folder | Off | this page |
 | Map | Open alignment map in browser after run | Off | [File Info and CRS](File-Info-and-CRS) |
 

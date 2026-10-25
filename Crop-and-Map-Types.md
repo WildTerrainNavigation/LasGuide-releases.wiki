@@ -12,6 +12,35 @@ Map toolbar › **Crop area**, then **Box** (drag) or **Polygon** (click corners
 
 ![New project asks first; Cancel is the default](images/v133-new-project-warning.jpg)
 
+
+### Step by step (v1.3.4)
+![The main window in v1.3.4 with the map toolbar at the top of the map: basemap, Opacity at 70 %, and the Clear crop and selection button with its tooltip](images/v134-start-screen.jpg)
+
+**1. Press Crop area and pick Box or Polygon.** The map zooms to your files first. A note at the bottom of the map says what to do.
+
+**2. Draw.**
+- **Box:** left-click and drag.
+- **Polygon:** click to add corners. A dashed line follows the pointer. Finish with a double-click, **Enter**, or a click on the first corner. **Backspace** removes the last corner. **Esc** or right-click cancels.
+
+The area shows in m² or ha. A polygon needs at least 3 corners and its edges can't cross.
+
+**3. Press ▶ Start.** Points are cropped to the exact shape (not just a rectangle around it). The crop area is saved with your settings and session.
+
+**To start over:** **Clear crop and selection** on the map toolbar clears a polygon you're drawing and the files picked in the list. It asks before it removes a drawn crop area.
+
+### Crop options
+| Label | What it does | Default |
+|---|---|---|
+| Box / Polygon | The shape you draw | Box |
+| Opacity | How strongly the map overlay (hillshade, map image) covers the basemap | 70 % |
+| Hillshade toggle | Shows or hides the hillshade on the map. Grayed out until a hillshade exists | Remembered |
+| Check alignment (crosshair) | Makes a quick hillshade and lays it over the basemap with the tile outlines, so you can see whether the files sit in the right place | – |
+
+### Crop notes
+- You can draw a crop area before adding any files, for example to pick the area for [Finding LiDAR](Finding-LiDAR).
+- If the crop area is somewhere else (not over your files), the Merge/Crop tab says *"⚠ Your crop box is somewhere else (about N km from these files). Redraw?"* and Start stops before doing any work.
+- Use the basemap list (OpenStreetMap and others) to see trails and roads while you draw.
+
 ## Map type
 Map tab › **Map type**:
 
@@ -24,4 +53,7 @@ Map tab › **Map type**:
 Typing your own interval sets the map type to Custom.
 
 ## Lakes and ponds
-After each run, water found in the LiDAR is shown in blue (**Water (detected)** layer). No contours or open land are drawn on water.
+After each run, water found in the LiDAR is shown in blue (**Water (detected)** layer). No contours or open land are drawn on water. Detection is on by default (Map tab, advanced: **Detect lakes and ponds**). See [Export to OOM](Export-to-OOM).
+
+## See also
+[Merge and Clip](Merge-and-Clip) · [Finding LiDAR](Finding-LiDAR) · [Export to OOM (.omap)](Export-to-OOM)

@@ -27,8 +27,8 @@ There's no separate screen. Large areas use the normal flow: [Simple Mode](Simpl
 ## Notes and tips
 - Measured in testing: 1-1.5 km tiles take about 5-15 s each for pullauta and about 0.5-1.3 GB of RAM. TODO: measure a full 10 × 10 km run (about 100 tiles) on a typical laptop and note the time and disk space.
 - `work/` can get big. Clear it from **Work folder** when you're done.
-- **Scale 1:7 500:** TODO. The app has **no map-scale setting** in v1.3.1. pullauta's output is the same whatever your print scale. Document how to use the output for 1:7 500 (symbol sizes and print dpi) once the planned scale option exists.
-- **Size warnings:** v1.3.1 shows a run-time estimate next to **▶ Start**, so you can see roughly how long a big run will take before you start it. There's still no size warning except the hillshade coarsening. TODO: add here when a warning ships.
+- **Scale 1:7 500:** from v1.3.3, Map tab → **Map type** → **Forest 1:7500 (ISOM, 150% enlargement)** sets pullauta's symbol scale to 0.75. The .omap export uses 1:7500 too. → [Map Generation](Map-Generation)
+- **Size warnings:** a run-time estimate shows next to **▶ Start**. When you download with [Finding LiDAR](Finding-LiDAR), an area over 5 × 5 km or a download over 1 GB gets a size and time warning and a **Use a 1 km test area in the middle** button.
 - **Downloading big areas:** a USGS "draw an area and download" start screen is on the main branch but not in a release yet. Document it when it ships.
 
 ## See also

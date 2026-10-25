@@ -18,7 +18,7 @@ The log is color-coded: green for success, red for errors, gray for details, eac
 
 **2. Find the log file in About.**
 ![About dialog with callouts 1-4: version and build, log file path, Open log folder, Copy diagnostics](images/about-dialog-annotated.png)
-1. **Version** and build. Release builds show the commit and build date, for example *1.3.1 (b636ae8, built 2026-10-18)*. This screenshot was run from source, so it says *(unknown)*.
+1. **Version** and build. Release builds show the commit and build date, for example *1.3.1 (b636ae8, built 2026-10-18)*. This screenshot was run from source, so it says *(unknown)*. From v1.3.3, About also opens with the app's license (free for personal, club, school and other non-commercial use).
 2. **Log file:** the full path of `karttapullautin-gui.log`. The file is rotated at 1 MB, and 3 old copies are kept.
 3. **Open log folder** opens that folder.
 4. **Copy diagnostics**, the same as in the log drawer.
@@ -28,6 +28,17 @@ The log is color-coded: green for success, red for errors, gray for details, eac
 - Windows: `%LOCALAPPDATA%\KarttapullautinGUI\logs\`
 - macOS: `~/Library/Application Support/KarttapullautinGUI/logs/`
 - Linux: `~/.local/share/KarttapullautinGUI/logs/`
+
+## Crash logs and session restore
+If the app crashes, it leaves logs behind in the same `logs` folder:
+- Python errors (main window, background jobs, button handlers) go to the crash log.
+- Native crashes go to `crash-native.log`, and print output to `stdio.log`.
+- Every button click is logged before it runs, so the last line shows what you clicked.
+- If the window stops responding for more than 5 s, a stack dump is written there too.
+
+On the next start the app says **"The app closed unexpectedly last time."** with **Copy diagnostics** and **Open log**. Send the diagnostics with your bug report (**Feedback ▾ → Report a bug**).
+
+Your session (files, crop area, settings) is saved as soon as a run ends and restored at the next start. **Resume run** appears only when a run was really interrupted.
 
 ## Options
 | Label | What it does | Default |
