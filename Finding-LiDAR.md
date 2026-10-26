@@ -1,4 +1,6 @@
-# Finding LiDAR (USGS, NRCan, BC)
+# Finding LiDAR (USGS, NOAA, Kentucky, Pennsylvania, New York, NRCan, BC)
+
+The finder searches seven free sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada. Only the sources that cover your area are asked. Outside the United States and Canada, use your own LiDAR files.
 
 **Toolbar › Find LiDAR…** opens the finder beside the map. Draw or type your area, press **Find**, pick a dataset and press **Download** (at the top of the list). **Back** returns from the dataset list to the search so you can change the area. After the download, the finder shows *Writing the tiles* while it saves your area to disk; that step uses no network.
 
@@ -9,11 +11,16 @@
 | Where | Source | How it downloads |
 |---|---|---|
 | United States | USGS 3DEP | ⚡ Fast: only your area, from Amazon's free copy. Otherwise whole tiles from USGS. |
+| United States (coasts and more) | NOAA Digital Coast | Only your area, from NOAA's free Amazon copy. Missions NOAA only lists (order only) are greyed out and open in the NOAA viewer. |
+| Kentucky | KyFromAbove | Only your area (cloud-optimized files, phases 2 and 3). |
+| Pennsylvania | PASDA (Penn State) | Whole tiles (about 60 MB each), then only your crop area is kept. Replaces the slower USGS copy of the same data. |
+| New York | NYS GIS | Whole tiles (often 200 to 400 MB each), then only your crop area is kept. |
 | Canada | Natural Resources Canada (NRCan) | Fast: only your area. Heights are CGVD2013. |
 | British Columbia | LidarBC (tagged **BC**) | Whole tiles (the size is shown first), then only your crop area is kept. Projects that NRCan also has are shown once, from NRCan. |
 
 - Results show the year and point density. Newer is usually better.
-- **Old US data (before 2010):** the finder links to NOAA Digital Coast, which may have newer LiDAR for the same area.
+- The same data from two sources (for example NOAA's copy of a USGS project) is shown once.
+- **Old US data (before 2010):** the finder also links to the NOAA Digital Coast viewer, which may have newer LiDAR for the same area.
 - Old LiDAR with **no ground points** (for example USGS 2001 in North Carolina) still works: the app marks the ground itself and says so in the log. → [FAQ](FAQ#troubleshooting)
 - **Search a park:** a park or reserve with an OpenStreetMap outline offers **Use park outline + 100 m buffer** as the crop area. → [Crop and Map Types](Crop-and-Map-Types)
 
@@ -51,7 +58,8 @@ Each tile shows its speed and time left, for example *Tile 1 of 2: NAME · 3.1 M
 - **Fast download (⚡).** Many USGS projects have a copy on Amazon's public servers. The app reads only the parts that touch your area and writes about 1 km tiles in UTM meters (NAD83(2011) / UTM in the US). It's often much faster: about 5 MB/s against about 0.1 MB/s from the USGS server in one test.
 - **Big areas.** For an area over 5 × 5 km (25 km²) or a download over 1 GB, the finder gives the size and a rough time, and offers **Use a 1 km test area in the middle**. See [Large Areas](Large-Areas).
 - **Canada.** NRCan downloads only your area (cloud-optimized files). LidarBC tiles are downloaded whole (often several hundred MB each), then cropped. Output is NAD83(CSRS) / UTM with CGVD2013 heights.
-- **Old US data.** If the newest USGS data is from before 2010, the finder links to **NOAA Digital Coast**, which may have newer LiDAR.
+- **US states.** Kentucky and Pennsylvania tiles are in state plane feet; the app converts state data to UTM meters (NAD83(2011) / UTM of your area, NAVD88 heights in meters).
+- **Old US data.** If the newest USGS data is from before 2010, the finder also links to the **NOAA Digital Coast** viewer, which may have newer LiDAR.
 - **Search area vs crop area.** The search area is a blue dotted outline with its own **Clear**. A crop area you draw on the map is also used as the search area. See [Crop and Map Types](Crop-and-Map-Types).
 
 ## See also

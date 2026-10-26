@@ -35,7 +35,7 @@ The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less
 **Recent ▾ → your project → Show results…** reopens the Finished pop-up with the list of output files, without running anything. → [Settings and Advanced Options](Settings-and-Advanced-Options#steps)
 
 ### I don't have LiDAR. Where do I get it?
-Use **Find LiDAR for an area**. It searches free USGS (US) and NRCan / LidarBC (Canada) data for your area and downloads only what you need. → [Finding LiDAR](Finding-LiDAR)
+Use **Find LiDAR for an area**. It searches free USGS 3DEP, NOAA Digital Coast, Kentucky, Pennsylvania and New York data (US) and NRCan / LidarBC data (Canada) for your area and downloads only what you need. → [Finding LiDAR](Finding-LiDAR)
 
 ### Can I open the result in OpenOrienteering Mapper?
 Yes. From v1.3.6 every run saves a georeferenced OOM map on ISOM symbols automatically, in a new `omap-<time>` folder. **Layers › Save as .omap…** is still there for other options. → [Export to OOM (.omap)](Export-to-OOM)

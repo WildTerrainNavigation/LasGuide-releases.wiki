@@ -5,7 +5,7 @@
 - [Getting Started](Getting-Started)
 - [Simple Mode](Simple-Mode)
 - [Advanced Mode](Advanced-Mode)
-- [Finding LiDAR (USGS, NRCan, BC)](Finding-LiDAR)
+- [Finding LiDAR (US and Canada)](Finding-LiDAR)
 - [Crop and Map Types](Crop-and-Map-Types)
 
 **Steps (in run order)**
