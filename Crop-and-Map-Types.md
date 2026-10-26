@@ -1,5 +1,10 @@
 # Crop and map types
 
+> **FYI: Select vs. Crop.** **Select** grabs an area and brings in the 1×1 km tiles that cover it, shown with a cyan outline. **Crop** trims those tiles down to just what you need, shown with a dashed orange line, and anything outside it is left off the map.
+
+![Select vs. Crop in the v1.3.5 test build: the selected tile has a cyan outline, the crop area is the dashed orange line, and the legend under Tile outlines shows Selected, Crop area and Search area](images/select-vs-crop-v135.png)
+*v1.3.5 test build. Cyan = selected tile. Dashed orange = crop area.*
+
 ## Crop area
 Map toolbar › **Crop area**, then **Box** (drag) or **Polygon** (click corners; double-click, Enter or click the first corner to finish). You can draw it before adding any files.
 

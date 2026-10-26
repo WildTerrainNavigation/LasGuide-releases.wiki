@@ -16,6 +16,8 @@ It's for orienteering mappers, course setters and clubs who have LiDAR data and 
 2. **Draw your desired area:** [Crop and Map Types](Crop-and-Map-Types).
 3. **Let LasGuide make the map:** [Map Generation (pullauta)](Map-Generation).
 
+> **FYI: Select vs. Crop.** **Select** grabs an area and brings in the 1×1 km tiles that cover it, shown with a cyan outline. **Crop** trims those tiles down to just what you need, shown with a dashed orange line, and anything outside it is left off the map.
+
 ## Quick start
 New to the app? Start here:
 1. [Installation](Installation): Windows installer or portable, macOS, Linux.

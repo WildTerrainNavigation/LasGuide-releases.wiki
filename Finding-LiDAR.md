@@ -2,6 +2,8 @@
 
 **Toolbar › Find LiDAR…** opens the finder beside the map. Draw or type your area, press **Find**, pick a dataset and press **Download** (at the top of the list). **Back** (v1.3.4) returns from the dataset list to the search so you can change the area. After the download, the finder shows *Writing the tiles* while it saves your area to disk; that step uses no network.
 
+> **FYI: Select vs. Crop.** **Select** grabs an area and brings in the 1×1 km tiles that cover it, shown with a cyan outline. **Crop** trims those tiles down to just what you need, shown with a dashed orange line, and anything outside it is left off the map.
+
 ![The finder: Download at the top, the dataset list below, more options under ▸ Advanced options](images/v133-finder-download-top.jpg)
 
 | Where | Source | How it downloads |
