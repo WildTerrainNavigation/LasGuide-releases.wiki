@@ -17,38 +17,38 @@ All builds are on the public [releases page](https://github.com/wdickin/LasGuide
 
 > **The current version, v1.3.6, is Windows only.** On macOS and Linux, use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3) for now. It doesn't have the .omap export, and it still uses the old name, Karttapullautin GUI (`KarttapullautinGUI`).
 
-> The installer screenshots below show the old name, Karttapullautin GUI. The pages are the same, but now say LasGuide. They were taken under Wine on Linux, so the window frame looks a little different from Windows. TODO: replace them with captures from a real Windows 11 PC, including the SmartScreen prompt.
+> The installer screenshots below are from the v1.3.6 installer (`LasGuide-v1.3.6-Setup-x64.exe`). They were taken under Wine on Linux, so the fonts and window frame look a little different from Windows.
 
 ## Steps
 
 ### Windows, installer
-**1. Run the installer.** Download `LasGuide-v1.3.6-Setup-x64.exe` and double-click it. If **SmartScreen** says "Windows protected your PC", click **More info**, then **Run anyway**. The app isn't code-signed yet.
-> TODO: screenshot of the SmartScreen prompt on real Windows.
+**1. Run the installer.** Download `LasGuide-v1.3.6-Setup-x64.exe` and double-click it. If **SmartScreen** says "Windows protected your PC", click **More info**, then **Run anyway**. The app isn't code-signed.
 
 **2. Choose the install mode.**
-![Inno Setup "Select Install Mode" dialog with "Install for me only (recommended)" highlighted](images/install-01-mode.png)
+![The "Select install mode" dialog: "LasGuide can be installed for you only, or for all users", with "Install for me only (recommended)" highlighted](images/v136-install-01-mode.png)
 This is the first window you'll see. Click **Install for me only (recommended)**. It needs no admin rights. "Install for all users" asks for an administrator password.
 
 **3. Check the folder.**
-![Select Destination Location page showing the default folder under AppData\Local\Programs\Karttapullautin GUI](images/install-02-destination.png)
+![Select Destination Location page: "Where should LasGuide be installed?" with the default folder under AppData\Local\Programs\LasGuide](images/v136-install-02-destination.png)
 The default folder is `C:\Users\<you>\AppData\Local\Programs\LasGuide`. Keep it and click **Next**. If Karttapullautin GUI is already installed, the installer upgrades it in its existing folder, and your settings, logs, recent projects and tile cache move over on first start.
 
 **4. Pick extra tasks.**
-![Select Additional Tasks page with two unchecked options and the Next button, numbered 1-3](images/install-03-tasks-annotated.png)
+![Select Additional Tasks page with two unchecked options, "Create a desktop shortcut" and "Open .laz / .las files with LasGuide", and the Next button](images/v136-install-03-tasks.png)
 1. **Create a desktop shortcut**: off by default.
 2. **Open .laz / .las files with LasGuide**: off by default. Check it if you want to double-click LiDAR files to open them in the app.
 3. **Next** takes you to the summary.
 
 **5. Install.**
-![Ready to Install page listing the destination folder, with the Install button](images/install-04-ready.png)
+![Ready to Install page: "Setup is now ready to begin installing LasGuide on your computer", listing the destination folder, with the Install button](images/v136-install-04-ready.png)
 Check the summary and click **Install**. It takes a few seconds.
 
 **6. Finish.**
-![Completing the Karttapullautin GUI Setup Wizard page with "Launch Karttapullautin GUI" checked](images/install-05-finish.png)
+![Completing the LasGuide Setup Wizard page with "Launch LasGuide" checked](images/v136-install-05-finish.png)
 Leave **Launch LasGuide** checked and click **Finish**. Next time, start the app from the Start menu.
 
 **7. First launch.**
-![The app's main window right after installing: Simple mode, an empty file list, and "Not installed – will be downloaded on Start" in the pullauta box](images/install-06-first-launch.png)
+![The main window in Simple mode: input files and map options on the left, the map with "How do you want to start?" in the middle, the Layers panel on the right](images/v135-start-screen.jpg)
+*The main window (shown from v1.3.5; v1.3.6 looks the same).*
 The app opens in **Simple** mode with an empty file list. The **pullauta** box says it isn't installed yet. It downloads automatically when you first press **Start**. The map area also shows **How do you want to start?** with two buttons: **Use my own LiDAR files** or **Find LiDAR for an area** (see [Finding LiDAR](Finding-LiDAR)). Carry on with [Getting Started](Getting-Started).
 
 To uninstall, use **Settings → Apps → Installed apps**. The uninstaller also removes what the app created in its folder, plus its map-tile cache and logs.
@@ -62,9 +62,7 @@ The portable app keeps its settings and `work` folder next to the `.exe` if that
 ### macOS
 1. Download the `.dmg` that matches your Mac: **arm64** for Apple Silicon, **intel** for Intel. To check, open  → About This Mac.
 2. Open the `.dmg` and drag **KarttapullautinGUI** onto **Applications**.
-   > TODO: screenshot of the dmg window, which needs a real Mac.
 3. **The first time only:** in Applications, **right-click (or Ctrl-click) the app → Open**, then click **Open** again. The builds aren't signed or notarized by Apple, so a normal double-click shows "unidentified developer" or "can't be opened". If there's no Open button (newer macOS), go to **System Settings → Privacy & Security** and click **Open Anyway**. Or run this in Terminal: `xattr -dr com.apple.quarantine /Applications/KarttapullautinGUI.app`
-   > TODO: screenshot of the Gatekeeper prompt and confirm the wording on macOS 15. Needs a real Mac.
 4. The app opens.
    ![The app on macOS Apple Silicon (CI test run) in Advanced mode with a test tile over Helsinki](images/macos-arm64-v1.3.0.png)
    An Apple Silicon Mac in the automatic CI test (an earlier build). The window and controls are the same as on Windows, with the macOS menu bar on top.
