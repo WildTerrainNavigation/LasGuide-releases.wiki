@@ -18,6 +18,7 @@
 
 **Settings and support**
 - [Settings and Advanced Options](Settings-and-Advanced-Options)
+- [Help menu](Help-Menu)
 - [Log and Diagnostics](Log-and-Diagnostics)
 - [Feedback and License](Feedback-and-License)
 

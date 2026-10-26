@@ -18,13 +18,13 @@ The app opens in **Simple** mode with an empty file list. The map starts where y
 5. **Output:** is where results go. It's filled in when you add files.
 6. **Contour interval (m):** 5 m is the best start for pullauta's form lines.
 7. **Using 7 of 8 cores**: how many tiles pullauta works on at once. The app picks this for your PC.
-8. **How do you want to start?** shows while the file list is empty. **Use my own LiDAR files** is the same as **Add files…**, and **Find USGS LiDAR for an area** is the same as **Find USGS…**.
+8. **How do you want to start?** shows while the file list is empty. **Use my own LiDAR files** is the same as **Add files…**, and **Find LiDAR for an area** is the same as **Find LiDAR…**.
 9. **▶ Start** is grayed out until a file is checked.
 10. **Log ▴** opens the log drawer.
 
 **2. Add your tiles.**
 ![One tile loaded: file list row, red tile outline on the map, selection summary, Info / CRS button, the cores line, Start and the run-time estimate, numbered 1-7](images/gs-02-file-loaded-annotated.png)
-Click **Add files…** and pick your tile(s). The map moves to your files.
+Click **Add files…** and pick your tiles. The map moves to your files.
 1. Each file gets a row. The **Use** box checks it in or out (Space works too), and **Status** says *to process*.
 2. The tile is drawn as a **red outline** on the map. Check it's in the right place. If it lands in the ocean, see [File Info and CRS](File-Info-and-CRS).
 3. The line under the list shows how many files are selected and their total size.

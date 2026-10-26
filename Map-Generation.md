@@ -67,7 +67,8 @@ The Finished pop-up lists every output file. A run with Hillshade on also lists 
 ## Notes and tips
 - **Lakes and ponds** found in the LiDAR are kept free of contours, form lines and open land, and are saved as `water/<tile>_water.geojson` and `.dxf` (Map tab, advanced: **Detect lakes and ponds**, on by default).
 - **Old data with no ground points:** the app marks ground itself before pullauta runs, and says so in plain words.
-- To finish the map in OpenOrienteering Mapper, use **Layers › Save as .omap…**. See [Export to OOM (.omap)](Export-to-OOM).
+- **One map for the whole area:** a run with two or more tiles or blocks also writes `OUT/merged/` (`merged.png`, `merged_vege.png` and the merged DXFs). → [Large Areas](Large-Areas)
+- To finish the map in OpenOrienteering Mapper, open the `.omap` that every run saves automatically. **Layers › Save as .omap…** has the other options. See [Export to OOM (.omap)](Export-to-OOM).
 - **How long will it take?** Look at the estimate next to **▶ Start** before you press it. See [Getting Started](Getting-Started#steps) and the [FAQ](FAQ#how-long-will-a-run-take).
 - pullauta skips a tile when `NAME.png` already exists. Use the Re-process option to run it again.
 - pullauta only reads lowercase `.laz/.las`. The app copies or links your files under lowercase names in `work/input`, so you don't have to rename anything.

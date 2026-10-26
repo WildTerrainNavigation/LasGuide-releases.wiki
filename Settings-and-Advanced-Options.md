@@ -4,7 +4,7 @@ Where settings are kept, how **▸ Show advanced options** works, recent project
 
 ## Where to find it
 - **▸ Show advanced options** at the bottom of each tab (Map, Reproject, Merge/Clip, Hillshade).
-- **Recent ▾** (the clock), **Theme ▾**, **Windows ▾**, **Feedback ▾** and **About** (ⓘ) in the toolbar.
+- **Recent ▾** (the clock), **Theme ▾**, **Windows ▾**, **Feedback ▾** and **Help ▾** in the toolbar.
 - **New project** at the left of the toolbar.
 
 ## Steps
@@ -24,7 +24,7 @@ Projects whose files are gone drop out, and **Clear list** empties the menu.
 **3. Look at an earlier run's results.**
 ![The Finished pop-up reopened from Recent → Show results, with callouts 1-3: the summary line, the elapsed time and estimate, and the list of output files](images/recent-show-results-annotated.png)
 **Show results…** opens the same Finished pop-up you saw at the end of the run, built from the saved list of output files.
-1. The summary line. It shows the real tile count from the output folder (for example *3 of 4 tile(s) processed*).
+1. The summary line. It shows the real tile count from the output folder (for example *3 of 4 tiles processed*).
 2. The elapsed time and the estimate from the original run, and the output folder.
 3. The output files that are still on disk. **Open selected**, **Open output folder**, **Open map** and **View log** work as usual.
 
@@ -39,6 +39,7 @@ If some files were moved or deleted, the pop-up says how many are missing. If no
 - **New project** clears the file list, crop area and results. It always asks first. Nothing is deleted from disk.
 - **Windows ▾** lists the open app windows by project and brings the one you pick to the front. A fifth window asks first, because each map run uses a lot of memory.
 - **Feedback ▾** → **Report a bug** (with the app version and OS filled in) or **Suggest a feature**.
+- **Help ▾** → About LasGuide, Report a problem…, Copy diagnostics, Open logs folder, Check file origin… and Check data sources…. → [Help menu](Help-Menu)
 
 **6. Edit the pullauta ini (experts).** Map tab → advanced options → **Edit ini…** opens pullauta's settings file. **Reset ini** restores the app's own short default ini. **pullauta defaults** resets only the elevation and form line fields.
 

@@ -2,36 +2,53 @@
 
 How to handle a typical club project: about **10 × 10 km**, mapped for **1:7 500** or 1:10 000.
 
-> **Known limit:** areas bigger than about 5 × 5 km can be slow or fail. Keep each run to 5 × 5 km or smaller for now. On very large areas the map preview may say *image is too large to preview*; the map files are still made.
+From v1.3.6, big areas just work. LasGuide splits big files into blocks, maps the blocks side by side and merges them back into one map. You don't need to keep runs small or merge anything yourself.
 
 ## Where to find it
-There's no separate screen. Large areas use the normal flow: [Simple Mode](Simple-Mode) or [Advanced Mode](Advanced-Mode) with many tiles checked.
+There's no separate screen. Large areas use the normal flow: [Simple Mode](Simple-Mode) or [Advanced Mode](Advanced-Mode) with many tiles checked, or one big file.
+
+## How it works
+- **Split:** a file bigger than 2.5 km on a side is cut into equal blocks of about 2 × 2 km before mapping, with no thin slivers at the edges. Normal 1-1.5 km tiles go in as they are.
+- **Map:** the blocks are mapped side by side, one per CPU core (fewer when memory is short). Each block looks at its neighbours, so the joins match.
+- **Merge:** every run with two or more tiles or blocks ends with one map in `OUT/merged/`. Only this run's tiles are merged, never older maps in the same output folder. The separate tile maps are kept too.
+- **.omap:** the OpenOrienteering Mapper file is saved automatically at the end of the run. → [Export to OOM (.omap)](Export-to-OOM)
+
+![Split and merge: one 6 × 6 km file cut into 9 blocks of 2 × 2 km, mapped and merged into one merged.png with no visible seams](images/v136-merged-quicklook.jpg)
+*One 6 × 6 km file, cut into 9 blocks of 2 × 2 km, mapped and merged into one `merged.png`.*
 
 ## Steps
-1. **Download tiles, not one huge file.** A 10 × 10 km area is about 100 one-km tiles (Montana), or about 45 tiles of 5 000 ft (North Carolina).
+1. **Get the data.** Download tiles, or one big file. A 10 × 10 km area is about 100 one-km tiles (Montana), or about 45 tiles of 5 000 ft (North Carolina). [Finding LiDAR](Finding-LiDAR) does this for you.
 2. **Add them all with Add folder…** (check *subfolders* if needed). Check the outlines on the map form one block with no gaps.
-   ![Tile outlines on the map: red = waiting, blue = running, green = done](images/gs-02-file-loaded.png)
+   ![Tile outlines on the map](images/gs-02-file-loaded.png)
    Each tile is drawn as an outline. Look for missing tiles before you start.
-3. **Leave Merge off.** pullauta works per tile and writes one PNG + DXF set per tile. Merging 10 × 10 km into one file makes a very large LAZ.
-4. **Clip only to the competition area**, with a margin, if you don't need the whole block ([Merge and Clip](Merge-and-Clip)).
-5. **Check Processes:** The Map tab shows *Using N of M cores*. The app picks about one less than your CPU cores and fewer if memory is short, so you rarely need to change it (advanced options on the Map tab).
-6. **Press ▶ Start.** The bottom bar shows tiles done (*Pullauta: tile 3/8 done, 2 running*), elapsed time and a rough time left. **Cancel** works at any point. Finished tiles are kept and skipped next time.
-7. **Combine the per-tile PNGs** in OCAD or OpenOrienteering Mapper as georeferenced templates (each PNG has a `.pgw` world file).
+3. **Crop only to the competition area**, with a margin, if you don't need the whole block ([Merge and Clip](Merge-and-Clip)). You don't need **Merge**: the tiles are combined into one map at the end anyway.
+4. **Check Processes:** the Map tab shows *Using N of M cores*. The app picks about one less than your CPU cores and fewer if memory is short, so you rarely need to change it (advanced options on the Map tab).
+5. **Press ▶ Start.** For an area larger than 20 × 20 km, or a run that would take more than about 1 hour on your computer, LasGuide asks first (**Start anyway** or **Cancel**). The bottom bar shows tiles done, elapsed time and a rough time left. **Cancel** works at any point. Finished tiles are kept and skipped next time.
+6. **Open the result.** The merged map is in `OUT/merged/`, and the `.omap` in a new `omap-<time>` folder in the output folder (the log shows its path). **Open output folder** in the Finished window takes you there. Open the `.omap` in OpenOrienteering Mapper and start mapping.
+
+## What you get in OUT/merged/
+| File | What it is |
+|---|---|
+| `merged.png` | Contours and the full map, with a world file. Very big areas get a smaller picture (at most 16 000 pixels on the long side) so it opens in normal image viewers. |
+| `merged_vege.png` | Vegetation. |
+| merged DXFs | Contours, cliffs and the other pullauta vectors for the whole area. |
 
 ## Options
 | Label | What it does for big areas | Default |
 |---|---|---|
-| Processes: | More tiles in parallel. Each used about 0.5-1.3 GB of RAM in testing; the automatic choice allows about 2 GB each. | About one less than your CPU cores, limited by memory |
+| Processes: | More tiles or blocks in parallel. Each used about 0.5-1.3 GB of RAM in testing; the automatic choice allows about 2 GB each. | About one less than your CPU cores, limited by memory |
 | Re-process tiles that already have output | Leave it off so a restarted run continues where it stopped. | Off |
-| Resolution (m): (Hillshade) | The grid holds at most 25 M cells (≈5 × 5 km at 1 m). Larger merged areas are coarsened automatically. | 1.0 |
+| Resolution (m): (Hillshade) | The grid holds at most 25 M cells (≈5 × 5 km at 1 m). Larger areas are coarsened automatically. | 1.0 |
 | UTM zone: | *Auto – one zone for batch* keeps all tiles in one zone, so they line up. | Auto – one zone for batch |
 
 ## Notes and tips
-- Measured in testing: 1-1.5 km tiles take about 5-15 s each for pullauta and about 0.5-1.3 GB of RAM. TODO: measure a full 10 × 10 km run (about 100 tiles) on a typical laptop and note the time and disk space.
+- **How long?** On our 8-core test computer, mapping a 10 × 10 km area (1.2 billion points) took about 8 minutes in 2 × 2 km blocks, and a 6 × 6 km area went from **Start** to a finished .omap in about 7 minutes. Your time depends on your cores and memory; the estimate next to **▶ Start** is worked out for your computer.
+- **Preview:** the map preview shows very big maps too (a 24 000 × 24 000 pixel map takes about 15 s). The sharper zoomed-in preview is made for map pictures up to about 150 million pixels; bigger maps keep the normal preview when you zoom in.
+- **.omap backgrounds:** for split areas the .omap gets one background picture per block (for example 9 for a 6 × 6 km area) instead of the single merged picture.
+- **Over 20 × 20 km** works, but takes a long time.
 - `work/` can get big. Clear it from **Work folder** when you're done.
-- **Scale 1:7 500:** Map tab → **Map type** → **Forest 1:7500 (ISOM, 150% enlargement)** sets pullauta's symbol scale to 0.75. The .omap export uses 1:7500 too. → [Map Generation](Map-Generation)
-- **Size warnings:** a run-time estimate shows next to **▶ Start**. When you download with [Finding LiDAR](Finding-LiDAR), an area over 5 × 5 km or a download over 1 GB gets a size and time warning and a **Use a 1 km test area in the middle** button.
-- **Downloading big areas:** a USGS "draw an area and download" start screen is on the main branch but not in a release yet. Document it when it ships.
+- **Scale 1:7 500:** Map tab → **Map type** → **Forest 1:7500 (ISOM, 150% enlargement)** sets pullauta's symbol scale to 0.75. The .omap uses 1:7500 too. → [Map Generation](Map-Generation)
+- **Downloading big areas:** when you download with [Finding LiDAR](Finding-LiDAR), an area over 5 × 5 km or a download over 1 GB gets a size and time warning and a **Use a 1 km test area in the middle** button.
 
 ## See also
-[Map Generation](Map-Generation) · [Merge and Clip](Merge-and-Clip) · [Hillshade](Hillshade) · [FAQ and Troubleshooting](FAQ)
+[Map Generation](Map-Generation) · [Merge and Clip](Merge-and-Clip) · [Hillshade](Hillshade) · [Export to OOM (.omap)](Export-to-OOM) · [FAQ and Troubleshooting](FAQ)

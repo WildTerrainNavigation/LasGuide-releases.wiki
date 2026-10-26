@@ -4,7 +4,7 @@
 
 LasGuide walks you from raw LiDAR to a finished orienteering map, step by step.
 
-**LasGuide** is a desktop app for Windows, macOS and Linux. It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map using [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`). You don't need LAStools or the command line. The app can also reproject, merge, crop and hillshade your data first, and it shows every tile on a live map.
+**LasGuide** is a free desktop app for Windows (macOS and Linux are on v1.3.3 for now). It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map using [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`). You don't need LAStools or the command line. The app can also reproject, merge, crop and hillshade your data first, and it shows every tile on a live map.
 
 It's for orienteering mappers, course setters and clubs who have LiDAR data and want a usable contour and vegetation base map to finish in OCAD or OpenOrienteering Mapper.
 
@@ -33,16 +33,16 @@ New to the app? Start here:
 | [Getting Started](Getting-Started) | [Reproject to UTM](Reproject-to-UTM) | [Hillshade](Hillshade) | [Log and Diagnostics](Log-and-Diagnostics) |
 | [Simple Mode](Simple-Mode) | [Merge and Clip](Merge-and-Clip) | [Large Areas](Large-Areas) | [Glossary](Glossary) |
 | [Advanced Mode](Advanced-Mode) | [US State Plane data](US-State-Plane-Data) | [Settings and Advanced Options](Settings-and-Advanced-Options) | [Version History](Version-History) |
-| [Finding LiDAR](Finding-LiDAR) | [Crop and Map Types](Crop-and-Map-Types) | [Export to OOM (.omap)](Export-to-OOM) | |
+| [Finding LiDAR](Finding-LiDAR) | [Crop and Map Types](Crop-and-Map-Types) | [Export to OOM (.omap)](Export-to-OOM) | [Help menu](Help-Menu) |
 
 ## Screens and steps
 Need help with one part of the window? Each step in the step strip and each tab has its own page:
 
-**Info** → [File Info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and Clip](Merge-and-Clip) and [Crop and Map Types](Crop-and-Map-Types) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map Generation](Map-Generation) · **Layers** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **Log ▴** / **About** → [Log and Diagnostics](Log-and-Diagnostics)
+**Info** → [File Info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and Clip](Merge-and-Clip) and [Crop and Map Types](Crop-and-Map-Types) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map Generation](Map-Generation) · **Layers** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **Log ▴** → [Log and Diagnostics](Log-and-Diagnostics) · **Help ▾** → [Help menu](Help-Menu)
 
 Also: [Feedback and License](Feedback-and-License) · [About LasGuide](About)
 
 ## Downloads
-The current version is **v1.3.5**, for Windows. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3). Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). What changed in each release is in [Version History](Version-History).
+The current version is **v1.3.6**, for Windows. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3). Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). What changed in each release is in [Version History](Version-History).
 
 *Some screenshots come from earlier builds, so a few labels differ: step and tab screenshots may say *Clip* where the app says *Crop*, and the installer screenshots show the old name, Karttapullautin GUI.*

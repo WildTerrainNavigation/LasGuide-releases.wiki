@@ -1,24 +1,24 @@
 # Export to OpenOrienteering Mapper (.omap)
 
-**Save as .omap…** writes the finished map as an [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) file with real, editable objects, not a picture. It's at the bottom of the **▾ Layers** panel on the right of the window (open it with **View ▾ → Layers panel**).
+LasGuide writes the finished map as an [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) file with real, editable objects, not a picture.
+
+From v1.3.6 the .omap is **saved automatically at the end of every run**, with no extra dialogs, in a new `omap-<time>` folder in the output folder. The log shows its path. **Save as .omap…** at the bottom of the **▾ Layers** panel (open it with **View ▾ → Layers panel**) is still there for other options, such as **Add magnetic north lines**.
 
 ## The Layers panel
-![The Layers panel: map symbols with ISOM codes, Templates, the Tile outlines legend, and the Export checked layers and Save as .omap buttons](images/v134-layers-panel.jpg)
+![The Layers panel: map symbols with ISOM codes, Templates, the Tile outlines legend, and the Save as .omap button (v1.3.4 screenshot; the Export checked layers button is gone)](images/v134-layers-panel.jpg)
 
 **1. Pick what to show.** The checkboxes only change the preview on the map, not your saved files.
 - **Map symbols (ISOM):** contours, form lines, vegetation, open land, cliffs and rocks, water, buildings. The number is the ISOM symbol code (for example 401 = open land).
 - **Templates:** the finished map image, the tile outlines and **Water (detected)**.
 - **Tile outlines** legend: ○ To process, ◐ Running, ✓ Done, ⚠ Failed, ▭ Selected.
 
-**2. Export checked layers…** saves the checked layers as separate DXF / GeoJSON files.
-
-**3. Save as .omap…** writes a ready-to-open OOM map in a new `omap-<time>` folder:
+**2. The .omap** (saved after every run, or with **Save as .omap…**) is a ready-to-open OOM map in a new `omap-<time>` folder:
 - Contours, index contours, form lines, small knolls and depressions, cliffs, lakes and ponds, open land, green vegetation and buildings, on ISOM 2017-2 symbols (ISSprOM 2019-2 for Sprint).
 - The scale follows the map type: 1:10000, 1:7500 or 1:4000. See [Map Generation](Map-Generation).
 - Georeferenced in its UTM zone, grid north up. The hillshade and the map image come along as georeferenced templates.
-- Only the crop area and this run's tiles are included.
+- Only the crop area and this run's tiles are included. For split big areas, the background map is one picture per block (for example 9 for a 6 × 6 km area). → [Large Areas](Large-Areas)
 - The 0.2 m detail contours are added as a template, in front of the map at 50%.
-- The map notes (OOM: **Map › Map notes**) start with *Created with LasGuide*, the date, the LiDAR source, the scale and the contour interval.
+- The map notes (OOM: **Map › Map notes**) start with *Created with LasGuide*, the date, the LiDAR source, the scale and the contour interval, plus an origin code. **Help › Check file origin…** uses it to tell whether the file was made by LasGuide and edited since. → [Help menu](Help-Menu#check-file-origin)
 
 Open the `.omap` file in OpenOrienteering Mapper and start mapping.
 

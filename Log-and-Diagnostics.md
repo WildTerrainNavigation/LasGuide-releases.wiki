@@ -4,7 +4,7 @@ Every run is logged on screen and to a file. **Copy diagnostics** puts everythin
 
 ## Where to find it
 - **Log ▴ / Log ▾** at the bottom right opens or closes the log drawer.
-- **About** (top right, or the app menu on macOS) shows the version, build and log file.
+- **Help ▾ → About LasGuide** (top right; on macOS v1.3.3, **About** in the app menu) shows the version, build and log file. **Help ▾** also has **Copy diagnostics** and **Open logs folder**. → [Help menu](Help-Menu)
 
 ## Steps
 
@@ -35,7 +35,7 @@ If the app crashes, it leaves logs behind in the same `logs` folder:
 - Every button click is logged before it runs, so the last line shows what you clicked.
 - If the window stops responding for more than 5 s, a stack dump is written there too.
 
-On the next start the app says **"The app closed unexpectedly last time."** with **Copy diagnostics** and **Open log**. Send the diagnostics with your bug report (**Feedback ▾ → Report a bug**).
+On the next start the app says **"The app closed unexpectedly last time."** with **Copy diagnostics** and **Open log**. Send the diagnostics with your bug report (**Help › Report a problem…**).
 
 Your session (files, crop area, settings) is saved as soon as a run ends and restored at the next start. **Resume run** appears only when a run was really interrupted.
 

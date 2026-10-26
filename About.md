@@ -15,7 +15,7 @@ LAS is the standard LiDAR file format, and `.laz` is compressed LAS. Hence the n
 LasGuide finds or opens your LiDAR, prepares it (file info, reprojection to UTM, merge, crop, hillshade) and then makes the map with [pullauta (Karttapullautin)](https://github.com/karttapullautin/karttapullautin). pullauta is a separate program under the GPL-3.0. It is not part of LasGuide's license.
 
 ## License
-Free for personal, club, school and other non-commercial use under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/). Commercial use needs written permission. See [Feedback and License](Feedback-and-License).
+Free for personal, club, school and other non-commercial use under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Commercial use needs written permission. See [Feedback and License](Feedback-and-License).
 
 ## Links
 - Website: [lasguide.app](https://lasguide.app)
