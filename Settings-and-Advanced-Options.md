@@ -24,7 +24,7 @@ Projects whose files are gone drop out, and **Clear list** empties the menu.
 **3. Look at an earlier run's results.**
 ![The Finished pop-up reopened from Recent → Show results, with callouts 1-3: the summary line, the elapsed time and estimate, and the list of output files](images/recent-show-results-annotated.png)
 **Show results…** opens the same Finished pop-up you saw at the end of the run, built from the saved list of output files.
-1. The summary line. From v1.3.2 it shows the real tile count from the output folder (for example *3 of 4 tile(s) processed*).
+1. The summary line. It shows the real tile count from the output folder (for example *3 of 4 tile(s) processed*).
 2. The elapsed time and the estimate from the original run, and the output folder.
 3. The output files that are still on disk. **Open selected**, **Open output folder**, **Open map** and **View log** work as usual.
 
@@ -55,10 +55,12 @@ If some files were moved or deleted, the pop-up says how many are missing. If no
 | What | Where |
 |---|---|
 | `settings.json`, `pullauta(.exe)`, `pullauta_base.ini`, `work/` | Next to the app if that folder is writable (portable, installed Windows app). Otherwise, and **always on macOS**, the per-user data folder below. |
-| Per-user data folder (map tile cache `tile_cache/`, `logs/`) | Windows `%LOCALAPPDATA%\KarttapullautinGUI` · macOS `~/Library/Application Support/KarttapullautinGUI` · Linux `~/.local/share/KarttapullautinGUI` (or `$XDG_DATA_HOME`) |
-| `recent_projects.json` | Windows `%APPDATA%\KarttapullautinGUI` · macOS `~/Library/Application Support/KarttapullautinGUI` · Linux `~/.config/KarttapullautinGUI` |
+| Per-user data folder (map tile cache `tile_cache/`, `logs/`) | Windows `%LOCALAPPDATA%\LasGuide` · macOS `~/Library/Application Support/KarttapullautinGUI` · Linux `~/.local/share/KarttapullautinGUI` (or `$XDG_DATA_HOME`) |
+| `recent_projects.json` | Windows `%APPDATA%\LasGuide` · macOS `~/Library/Application Support/KarttapullautinGUI` · Linux `~/.config/KarttapullautinGUI` |
 | `work/input` | Links or copies of the checked files under unique lowercase names (your originals are never changed) |
 | `work/prep` | Reprojected / merged / clipped LAZ |
+
+macOS and Linux are on v1.3.3, which still uses the old folder name `KarttapullautinGUI`.
 
 The log shows *Working folder:* and *Map tile cache:* at startup. `work/` can get big, so clear it from **Work folder** (Map tab, advanced options).
 

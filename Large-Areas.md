@@ -2,6 +2,8 @@
 
 How to handle a typical club project: about **10 × 10 km**, mapped for **1:7 500** or 1:10 000.
 
+> **Known limit:** areas bigger than about 5 × 5 km can be slow or fail. Keep each run to 5 × 5 km or smaller for now. On very large areas the map preview may say *image is too large to preview*; the map files are still made.
+
 ## Where to find it
 There's no separate screen. Large areas use the normal flow: [Simple Mode](Simple-Mode) or [Advanced Mode](Advanced-Mode) with many tiles checked.
 
@@ -27,7 +29,7 @@ There's no separate screen. Large areas use the normal flow: [Simple Mode](Simpl
 ## Notes and tips
 - Measured in testing: 1-1.5 km tiles take about 5-15 s each for pullauta and about 0.5-1.3 GB of RAM. TODO: measure a full 10 × 10 km run (about 100 tiles) on a typical laptop and note the time and disk space.
 - `work/` can get big. Clear it from **Work folder** when you're done.
-- **Scale 1:7 500:** from v1.3.3, Map tab → **Map type** → **Forest 1:7500 (ISOM, 150% enlargement)** sets pullauta's symbol scale to 0.75. The .omap export uses 1:7500 too. → [Map Generation](Map-Generation)
+- **Scale 1:7 500:** Map tab → **Map type** → **Forest 1:7500 (ISOM, 150% enlargement)** sets pullauta's symbol scale to 0.75. The .omap export uses 1:7500 too. → [Map Generation](Map-Generation)
 - **Size warnings:** a run-time estimate shows next to **▶ Start**. When you download with [Finding LiDAR](Finding-LiDAR), an area over 5 × 5 km or a download over 1 GB gets a size and time warning and a **Use a 1 km test area in the middle** button.
 - **Downloading big areas:** a USGS "draw an area and download" start screen is on the main branch but not in a release yet. Document it when it ships.
 

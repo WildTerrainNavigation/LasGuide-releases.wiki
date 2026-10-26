@@ -21,10 +21,10 @@ The **Map** tab and **Map** chip, in both modes. In Simple mode it's the only st
 4. The log shows pullauta's progress (*Identifying dotknolls*, *Vegetation generation*, …).
 
 **4. Check the result.**
-![The v1.3.4 Finished window: "Finished with warnings", the warning line, output files grouped under the tile (map PNG first, OSM to ISOM DXF, Other files folded), and the buttons Open map, Open selected file, Open output folder, View log and Close](images/v134-finished-window.jpg)
-*The v1.3.4 Finished window. Files are grouped by tile, with the map PNG first and the rest under **Other files**. **Open map** is the main button. **Open selected file** turns on once you pick a file. This test run finished with a warning (*no contours*: the tile had no ground points), so check the warning line and **View log** when you see one.*
+![The Finished window: "Finished with warnings", the warning line, output files grouped under the tile (map PNG first, OSM to ISOM DXF, Other files folded), and the buttons Open map, Open selected file, Open output folder, View log and Close](images/v134-finished-window.jpg)
+*The Finished window. Files are grouped by tile, with the map PNG first and the rest under **Other files**. **Open map** is the main button. **Open selected file** turns on once you pick a file. This test run finished with a warning (*no contours*: the tile had no ground points), so check the warning line and **View log** when you see one.*
 
-The older v1.3.1 pop-up below shows the same information as one flat list.
+The screenshot below is from an earlier build and shows the same information as one flat list.
 ![Finished pop-up after an Advanced run, with callout 1 on the elapsed time and estimate, listing map PNGs, DXFs, the hillshade and the prepared LAZ](images/map-finished-annotated.png)
 The Finished pop-up lists every output file. A run with Hillshade on also lists the hillshade PNG.
 1. **Elapsed** is how long the run took. The **estimate** you saw next to **▶ Start** is in brackets after it (here *Elapsed 0:07 (estimated ~14 s)*). Each run teaches the app how fast your PC is, so later estimates get closer.

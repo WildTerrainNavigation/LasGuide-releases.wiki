@@ -2,26 +2,26 @@
 
 > **FYI: Select vs. Crop.** **Select** grabs an area and brings in the 1×1 km tiles that cover it, shown with a cyan outline. **Crop** trims those tiles down to just what you need, shown with a dashed orange line, and anything outside it is left off the map.
 
-![Select vs. Crop in the v1.3.5 test build: the selected tile has a cyan outline, the crop area is the dashed orange line, and the legend under Tile outlines shows Selected, Crop area and Search area](images/select-vs-crop-v135.png)
-*v1.3.5 test build. Cyan = selected tile. Dashed orange = crop area.*
+![Select vs. Crop: the selected tile has a cyan outline, the crop area is the dashed orange line, and the legend under Tile outlines shows Selected, Crop area and Search area](images/select-vs-crop-v135.png)
+*Cyan = selected tile. Dashed orange = crop area.*
 
 ## Crop area
-Map toolbar › **Crop area**, then **Box** (drag) or **Polygon** (click corners; double-click, Enter or click the first corner to finish). You can draw it before adding any files.
+First pick your tiles with **① Select area**. Then map toolbar › **② Crop area** (greyed out until tiles are selected), then **Box** (drag) or **Polygon** (click corners; double-click, Enter or click the first corner to finish). You can draw it before adding any files.
 
 ![Drawing a crop polygon](images/v133-crop-draw.jpg)
 
 - Only points inside are kept. The map and contours are blank outside the crop and outside your data.
 - Your drawn crop always wins over the finder's search area. **Clear crop** clears both.
-- **Clear crop and selection** (v1.3.4) drops everything picked at once: the polygon being drawn, the crop and the selected tiles. It's there in Simple mode too.
+- **Clear crop and selection** drops everything picked at once: the polygon being drawn, the crop and the selected tiles. It's there in Simple mode too.
 - **New project** (toolbar) starts over after asking. Nothing is deleted from disk.
 
 ![New project asks first; Cancel is the default](images/v133-new-project-warning.jpg)
 
 
-### Step by step (v1.3.4)
-![The main window in v1.3.4 with the map toolbar at the top of the map: basemap, Opacity at 70 %, and the Clear crop and selection button with its tooltip](images/v134-start-screen.jpg)
+### Step by step
+![The main window with the map toolbar at the top of the map: basemap, Opacity at 70 %, and the Clear crop and selection button with its tooltip](images/v134-start-screen.jpg)
 
-**1. Press Crop area and pick Box or Polygon.** The map zooms to your files first. A note at the bottom of the map says what to do.
+**1. Select your tiles with ① Select area, then press ② Crop area and pick Box or Polygon.** The map zooms to your files first. A note at the bottom of the map says what to do.
 
 **2. Draw.**
 - **Box:** left-click and drag.

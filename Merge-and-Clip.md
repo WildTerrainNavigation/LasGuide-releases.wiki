@@ -1,9 +1,9 @@
 # Merge and Clip
 
-**Merge** joins all tiles into one file. **Crop** (called *Clip* before v1.3.2) keeps only the points inside (or outside) your crop area, such as your competition area. The area can be a box or a polygon; how to draw it is on [Crop and Map Types](Crop-and-Map-Types).
+**Merge** joins all tiles into one file. **Crop** keeps only the points inside (or outside) your crop area, such as your competition area. The area can be a box or a polygon; how to draw it is on [Crop and Map Types](Crop-and-Map-Types).
 
 ## Where to find it
-**Advanced** mode → **Merge/Crop** tab. To draw the area on the map, use **Crop area** in the map toolbar or click **Draw crop area on map…**. The screenshots below are from v1.3.1 and still say *Clip*.
+**Advanced** mode → **Merge/Crop** tab. To draw the area on the map, use **Crop area** in the map toolbar or click **Draw crop area on map…**. The screenshots below are from an earlier build and say *Clip* where the app says *Crop*.
 
 ## Steps
 
@@ -21,7 +21,7 @@
 ![Clip dialog with callouts 1-8: CRS, size and area estimate, coordinates, keep inside, Full extent, Clear, OK, and the map with the drawn box](images/clip-dialog-annotated.png)
 Drag a rectangle on the dialog's map.
 1. The CRS the numbers are in.
-2. Width × height in that CRS's unit (here *metre* in this v1.3.1 screenshot, because Reproject is on), area in m² and km², an estimate of the points kept, and roughly how long the clip will take.
+2. Width × height in that CRS's unit (here *metre*, because Reproject is on), area in m² and km², an estimate of the points kept, and roughly how long the clip will take.
 3. The same W/S/E/N fields as the tab (under **▸ Show advanced options**).
 4. **Keep inside** / **Keep outside**.
 5. **Full extent** resets to all tiles.

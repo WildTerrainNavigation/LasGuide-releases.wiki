@@ -1,10 +1,8 @@
 # Export to OpenOrienteering Mapper (.omap)
 
-**Save as .omap…** (v1.3.4) writes the finished map as an [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) file with real, editable objects, not a picture. It's at the bottom of the **▾ Layers** panel on the right of the window (open it with **View ▾ → Layers panel**).
+**Save as .omap…** writes the finished map as an [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) file with real, editable objects, not a picture. It's at the bottom of the **▾ Layers** panel on the right of the window (open it with **View ▾ → Layers panel**).
 
-## The Layers panel (v1.3.4)
-In v1.3.4, **Save as .omap…** and **Export checked layers…** are at the bottom of the **▾ Layers** panel on the right of the window.
-
+## The Layers panel
 ![The Layers panel: map symbols with ISOM codes, Templates, the Tile outlines legend, and the Export checked layers and Save as .omap buttons](images/v134-layers-panel.jpg)
 
 **1. Pick what to show.** The checkboxes only change the preview on the map, not your saved files.
@@ -18,7 +16,9 @@ In v1.3.4, **Save as .omap…** and **Export checked layers…** are at the bott
 - Contours, index contours, form lines, small knolls and depressions, cliffs, lakes and ponds, open land, green vegetation and buildings, on ISOM 2017-2 symbols (ISSprOM 2019-2 for Sprint).
 - The scale follows the map type: 1:10000, 1:7500 or 1:4000. See [Map Generation](Map-Generation).
 - Georeferenced in its UTM zone, grid north up. The hillshade and the map image come along as georeferenced templates.
-- Only the crop area is included.
+- Only the crop area and this run's tiles are included.
+- The 0.2 m detail contours are added as a template, in front of the map at 50%.
+- The map notes (OOM: **Map › Map notes**) start with *Created with LasGuide*, the date, the LiDAR source, the scale and the contour interval.
 
 Open the `.omap` file in OpenOrienteering Mapper and start mapping.
 
@@ -35,7 +35,6 @@ Open the `.omap` file in OpenOrienteering Mapper and start mapping.
 - **Vegetation is traced automatically** from pullauta's vegetation image. Check it in the field.
 - **OpenStreetMap layers:** roads, paths, buildings and water from OSM are saved as ISOM / ISSprOM DXF and GeoJSON, cut to your crop area, and listed in the Finished window.
 - **Lakes and ponds** come from LAS class 9 (water) or from flat areas with no returns. The smallest kept is 100 m² (Sprint) or 500 m² (Forest).
-- Magnetic north isn't in the .omap yet (planned for v1.3.5). Rotate the map in OOM if you need it.
 
 ## What goes into the file
 
@@ -45,7 +44,7 @@ Open the `.omap` file in OpenOrienteering Mapper and start mapping.
 | pullauta `_dotknolls.dxf` | small knolls and depressions | points |
 | pullauta `_c2g` / `_c3g` cliff DXFs | cliffs | lines |
 | pullauta `_vege.png` (pullauta has no vegetation DXF) | rough open land, slow running / walk / fight forest | areas, traced and smoothed |
-| pullauta `_undergrowth.png` (v1.3.5) | undergrowth (407 / 409) from the stroke density | areas |
+| pullauta `_undergrowth.png` | undergrowth (407 / 409) from the stroke density | areas |
 | `water/<tile>_water.geojson` | lakes and ponds | areas |
 | OpenStreetMap as ISOM (`<tile>_osm_isom.geojson`) | roads, paths, buildings, water, ditches | lines and areas |
 | hillshade and map images | background templates | linked files (not copied in) |
@@ -58,29 +57,27 @@ The status bar shows each step (Vegetation, Contours/cliffs/knolls, OpenStreetMa
 
 Forest maps use **ISOM 2017-2**. Sprint 1:4000 uses **ISSprOM 2019-2**.
 
-| Object | Before v1.3.5 | ISOM 2017-2 (forest) | ISSprOM 2019-2 (sprint) |
-|---|---|---|---|
-| Contour | 101 | 101 | 101 |
-| Slope line on a depression contour (new) | – | 101.1 | 101.1 |
-| Index contour | 102 | 102 | 102 |
-| Form line | 103 | 103 | 103 |
-| Small knoll | 109 | 109 | 109 |
-| Small depression | 111 | 111 | 111 |
-| Impassable cliff | 201 | 201 | 201 |
-| Cliff | 202 | 202 | 202 |
-| Lake / pond | 301 | 301 | 301 |
-| Marsh, from OSM `natural=wetland` up to 0.5 ha (new, check in the field) | – | 308 | 308 |
-| Rough open land (pullauta's pale yellow) | 401 | **403** | **403** |
-| Vegetation, slow running | 406 | 406 | 406 |
-| Undergrowth, slow running (new) | – | 407 | 407 |
-| Vegetation, walk | 408 | 408 | 408 |
-| Undergrowth, walk (new, density threshold not yet checked on real data) | – | 409 | 409 |
-| Vegetation, fight | 410 | 410 | 410 |
-| Building | 521 | 521 | 521 |
-| Magnetic north lines (optional, new) | – | 601 | 601 |
-| OpenStreetMap roads, paths, ditches… | not exported | ISOM code of each feature (e.g. 505, 306; 306 minor/seasonal channels and ditches are flagged for a field check) | same |
-
-This page briefly listed 112/115 for forest knolls and depressions. That was wrong: ISOM 2017-2 uses 109 and 111, like ISSprOM.
+| Object | ISOM 2017-2 (forest) | ISSprOM 2019-2 (sprint) |
+|---|---|---|
+| Contour | 101 | 101 |
+| Slope line on a depression contour | 101.1 | 101.1 |
+| Index contour | 102 | 102 |
+| Form line | 103 | 103 |
+| Small knoll | 109 | 109 |
+| Small depression | 111 | 111 |
+| Impassable cliff | 201 | 201 |
+| Cliff | 202 | 202 |
+| Lake / pond | 301 | 301 |
+| Marsh, from OSM `natural=wetland` up to 0.5 ha (check in the field) | 308 | 308 |
+| Rough open land (pullauta's pale yellow) | 403 | 403 |
+| Vegetation, slow running | 406 | 406 |
+| Undergrowth, slow running | 407 | 407 |
+| Vegetation, walk | 408 | 408 |
+| Undergrowth, walk (density threshold not yet checked on real data) | 409 | 409 |
+| Vegetation, fight | 410 | 410 |
+| Building | 521 | 521 |
+| Magnetic north lines (optional) | 601 | 601 |
+| OpenStreetMap roads, paths, ditches… | ISOM code of each feature (e.g. 505, 306; 306 minor/seasonal channels and ditches are flagged for a field check) | same |
 
 **Not made**, because pullauta's output has nothing reliable for them: erosion gullies (107/108), slope lines on form lines (103.1), and marsh from the LiDAR itself. Add these by hand.
 

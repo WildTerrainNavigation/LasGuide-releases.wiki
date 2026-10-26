@@ -37,7 +37,7 @@ The window opens at a size that fits most screens. Drag its edges to make it big
 
 ## Notes and tips
 - On high-resolution screens (for example 150 % scaling on Windows), the rows are tall enough for the text, so nothing is cut off.
-- File info reads the file headers in the background, so the window doesn't freeze on big files or network folders (fixed in v1.3.2; v1.3.1 could hang in Advanced mode).
+- File info reads the file headers in the background, so the window doesn't freeze on big files or network folders.
 - The CRS source is shown in brackets: *WKT VLR (LASF_Projection)*, *GeoTIFF keys (EPSG)*, *GeoTIFF keys (EPSG + vertical)*, or *user (override)*.
 - If the details say *[user (override)]*, **Override file CRS** is on. Check that's what you want. A warning bar with **Turn off** also shows under the file list.
 

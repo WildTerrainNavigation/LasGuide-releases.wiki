@@ -35,7 +35,7 @@ These are the same in both modes. Most people never need them.
 9. **Reset ini** goes back to the app's default ini.
 10. **Work folder** opens the app's working folder.
 
-> From v1.3.2 *Using N of M cores* sits on its own line under the CPU cores box, so the value boxes stay visible at the default panel width. This v1.3.1 screenshot was taken with a wider panel.
+> *Using N of M cores* sits on its own line under the CPU cores box, so the value boxes stay visible at the default panel width. This screenshot is from an earlier build with a wider panel.
 
 **3. Add files and press ▶ Start.** See [Getting Started](Getting-Started) for the full walkthrough with screenshots of the run and the Finished pop-up.
 

@@ -1,6 +1,6 @@
 # Finding LiDAR (USGS, NRCan, BC)
 
-**Toolbar › Find LiDAR…** opens the finder beside the map. Draw or type your area, press **Find**, pick a dataset and press **Download** (at the top of the list). **Back** (v1.3.4) returns from the dataset list to the search so you can change the area. After the download, the finder shows *Writing the tiles* while it saves your area to disk; that step uses no network.
+**Toolbar › Find LiDAR…** opens the finder beside the map. Draw or type your area, press **Find**, pick a dataset and press **Download** (at the top of the list). **Back** returns from the dataset list to the search so you can change the area. After the download, the finder shows *Writing the tiles* while it saves your area to disk; that step uses no network.
 
 > **FYI: Select vs. Crop.** **Select** grabs an area and brings in the 1×1 km tiles that cover it, shown with a cyan outline. **Crop** trims those tiles down to just what you need, shown with a dashed orange line, and anything outside it is left off the map.
 
@@ -23,7 +23,7 @@
 
 The finder docks beside the map, so you can still see and draw on the map.
 
-## Steps (v1.3.4)
+## Steps
 **1. Area: draw or search your area.**
 Search for a place (for example a park name), or draw a box or polygon on the map. If the place is a park or reserve with an OpenStreetMap outline, you can pick **Use park outline + 100 m buffer**. The buffer can be changed. A crop area you already drew is used as the search area.
 

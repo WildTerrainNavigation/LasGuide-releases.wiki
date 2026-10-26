@@ -18,16 +18,15 @@ The log is color-coded: green for success, red for errors, gray for details, eac
 
 **2. Find the log file in About.**
 ![About dialog with callouts 1-4: version and build, log file path, Open log folder, Copy diagnostics](images/about-dialog-annotated.png)
-1. **Version** and build. Release builds show the commit and build date, for example *1.3.1 (b636ae8, built 2026-10-18)*. This screenshot was run from source, so it says *(unknown)*. From v1.3.3, About also opens with the app's license (free for personal, club, school and other non-commercial use).
-2. **Log file:** the full path of `karttapullautin-gui.log`. The file is rotated at 1 MB, and 3 old copies are kept.
+1. **Version** and build. Release builds show the version, commit and build date. This screenshot was run from source, so it says *(unknown)*. About also shows the app's license (free for personal, club, school and other non-commercial use) and a link to lasguide.app.
+2. **Log file:** the full path of `lasguide.log`. The file is rotated at 1 MB, and 3 old copies are kept.
 3. **Open log folder** opens that folder.
 4. **Copy diagnostics**, the same as in the log drawer.
 
 ## Where the log file is
-`logs/karttapullautin-gui.log` in the per-user data folder:
-- Windows: `%LOCALAPPDATA%\KarttapullautinGUI\logs\`
-- macOS: `~/Library/Application Support/KarttapullautinGUI/logs/`
-- Linux: `~/.local/share/KarttapullautinGUI/logs/`
+`logs/lasguide.log` in the per-user data folder:
+- Windows: `%LOCALAPPDATA%\LasGuide\logs\`
+- macOS and Linux (v1.3.3, old name): `~/Library/Application Support/KarttapullautinGUI/logs/` or `~/.local/share/KarttapullautinGUI/logs/`, file `karttapullautin-gui.log`
 
 ## Crash logs and session restore
 If the app crashes, it leaves logs behind in the same `logs` folder:
@@ -47,7 +46,7 @@ Your session (files, crop area, settings) is saved as soon as a run ends and res
 | Log ▴ / Log ▾ | Opens or closes the drawer. | Open, closed on short screens |
 
 ## Notes and tips
-- **Unexpected errors** are logged with the full details and shown in a short "Something went wrong" message that points to the log file and Copy diagnostics. They no longer disappear silently.
+- **Unexpected errors** are logged with the full details and shown in a short "Something went wrong" message that points to the log file and Copy diagnostics.
 - **Self-test:** start the app with the environment variable `KP_SELFTEST=1`. It runs headless, writes a small LAZ, reprojects it, writes `selftest.txt` and exits with 0 (pass) or 1. CI uses this.
 - The first log lines at startup list the app version, Python, OS, library versions, PROJ data folder, LAZ backends, working folder and tile cache.
 
