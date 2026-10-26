@@ -2,14 +2,22 @@
 
 What's new in each release, newest first. Each line is **Area: change**, with a link to the page that explains it. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
-## v1.3.5 (in development)
-*Smaller, correctly coded .omap files, and fixes from Will's report.*
+## v1.3.5 (2026-10-26)
+*LasGuide: the new name, cleaner .omap maps, faster lakes, and Select before Crop. Windows only: on macOS and Linux, stay on v1.3.3.* Built from commit `27a3175`.
 
-- **.omap:** knolls and depressions use ISOM 2017-2 codes (112, 115) on forest maps; sprint keeps ISSprOM 2019-2 (109, 111). OpenStreetMap features are included with their ISOM codes. Only the current run's tiles are exported, and shapes are simplified, so files are much smaller. Progress and time left are shown while saving. → [Export to OOM](Export-to-OOM)
-- **Lakes and ponds:** shows progress and time left, and runs about 4× faster.
+- **New name:** Karttapullautin GUI is now **LasGuide**. Your settings, logs, recent projects and tile cache move over on first start, and the installer upgrades the old install in place. A splash screen shows while it starts, and About links to lasguide.app. → [About](About)
+- **Select and Crop:** **① Select area** is the default tool. **② Crop area** stays greyed out until tiles are selected. A *Tiles ready* hint, an FYI line with *Got it*, clearer legend labels and tooltips walk you through it. The crop panel no longer covers Steps. → [Crop and Map Types](Crop-and-Map-Types)
+- **.omap:** knolls and depressions use ISOM 2017-2 codes (112, 115) on forest maps; sprint keeps ISSprOM 2019-2 (109, 111). Index contours (102) and form lines (103) are in every map, at the right spacing for each map type, sprint included. Only the current run's tiles and the templates over your map area or crop are included, so files are much smaller. → [Export to OOM](Export-to-OOM)
+- **Cliffs:** clean, untagged 202 lines that run alongside contours and form lines and never cross them. Some come out shorter or are left out where they would cross, mostly along lake edges.
+- **0.2 m contours** are added to the .omap's templates automatically, in front of the map at 50%.
+- **"Created with LasGuide" stamp:** the .omap's map notes (OOM: **Map › Map notes**) start with *Created with LasGuide v1.3.5 · lasguide.app*, the date, the LiDAR source, the scale and the contour interval.
+- **Rotation popup** fits small laptop screens, and shows *Adjust georeferencing reference point* greyed out, as OOM does.
+- **Lakes and ponds:** much faster on big areas (about 39 minutes down to about 2 on a large test map), with progress the whole way. Lakes that cross a tile edge now come out as one water area instead of being cut off at the edge.
+- **OpenStreetMap:** on big areas, keeps the parts that arrived and retries only the missing ones. If a part still fails, it says so plainly, and **Retry OpenStreetMap layer** is in the Finished window.
 - **Find LiDAR:** after the download, *Writing the tiles* replaces the false *Stalled* message. A second window no longer fails with a TLS certificate error.
-- **Look:** headings keep their large bold font after switching to the dark theme. With the finder docked, the dataset list shows Year and Quality, and the map toolbar uses two rows so the basemap name and the Opacity slider stay visible.
-- **Fixed:** a mouse-wheel error in the log after a panel closed.
+- **Look:** the taskbar icon is the detailed thumbnail map. Headings keep their large bold font after switching to the dark theme. With the finder docked, the dataset list shows Year and Quality, and the map toolbar uses two rows.
+- **Fixed:** pullauta no longer shows *Not installed* when it is there; a mouse-wheel error in the log after a panel closed.
+- **Known limits:** areas bigger than about 5×5 km can be slow or fail, so keep each run to 5×5 km or smaller for now (automatic split and merge is coming in 1.3.6). → [Large Areas](Large-Areas). On very large areas the preview may say *image is too large to preview*; the map files are still made.
 
 ## v1.3.4 (2026-10-22)
 *Save your map straight to OpenOrienteering Mapper, plus a batch of fixes. Windows only: on macOS and Linux, stay on v1.3.3.* Built from commit `5d72e39`.

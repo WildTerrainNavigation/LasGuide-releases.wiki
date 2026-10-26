@@ -8,8 +8,8 @@ LasGuide walks you from raw LiDAR to a finished orienteering map, step by step.
 
 It's for orienteering mappers, course setters and clubs who have LiDAR data and want a usable contour and vegetation base map to finish in OCAD or OpenOrienteering Mapper.
 
-![The v1.3.4 main window: input files and map options on the left, the map with "How do you want to start?" in the middle, the Layers panel on the right](images/v134-start-screen.jpg)
-*The main window (v1.3.4): input files and settings on the left, a live map in the middle, **Layers** on the right, **▶ Start** at the bottom. On an empty window, pick **Use my own LiDAR files** or **Find LiDAR for an area**.*
+![The v1.3.5 main window in Simple mode: input files and map options on the left, the map with "How do you want to start?" and the ① Select area button in the middle, the Layers panel on the right](images/v135-start-screen.jpg)
+*The main window (v1.3.5): input files and settings on the left, a live map in the middle, **Layers** on the right, **▶ Start** at the bottom. On an empty window, pick **Use my own LiDAR files** or **Find LiDAR for an area**. **① Select area** at the top right of the map picks your tiles; when they are ready, press Start.*
 
 ## Find the data. Draw your desired area. Let LasGuide make the map.
 1. **Find the data:** [Finding LiDAR](Finding-LiDAR), or add your own `.laz` / `.las` files.
@@ -41,11 +41,11 @@ Need help with one part of the window? Each step in the step strip and each tab 
 **Info** → [File Info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and Clip](Merge-and-Clip) and [Crop and Map Types](Crop-and-Map-Types) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map Generation](Map-Generation) · **Layers** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **Log ▴** / **About** → [Log and Diagnostics](Log-and-Diagnostics)
 
 ## What's new
-The latest release is **v1.3.4** (Windows): **Save as .omap…** for OpenOrienteering Mapper, OpenStreetMap layers as ISOM, exact polygon crop, and a clearer Finished window. Earlier in v1.3.2–v1.3.3: the LiDAR finder for the US and Canada, polygon crop, map types (Forest 1:10000 / 1:7500, Sprint 1:4000), light and dark themes, lake detection and crash logs. See [Version History](Version-History).
+The latest release is **v1.3.5** (Windows): the new LasGuide name, cleaner .omap maps (cliffs that don't cross contours, index contours and form lines, a *Created with LasGuide* stamp, 0.2 m contours as a template), much faster lake detection, and Select before Crop. In v1.3.4: **Save as .omap…** for OpenOrienteering Mapper. Earlier in v1.3.2–v1.3.3: the LiDAR finder for the US and Canada, polygon crop, map types (Forest 1:10000 / 1:7500, Sprint 1:4000), light and dark themes, lake detection and crash logs. See [Version History](Version-History).
 
 Pages on the newer features: [Finding LiDAR](Finding-LiDAR) · [Crop and Map Types](Crop-and-Map-Types) · [Export to OOM (.omap)](Export-to-OOM) · [Feedback and License](Feedback-and-License) · [About LasGuide](About)
 
 ## Downloads
-Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). v1.3.4 is for Windows only. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3).
+Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). v1.3.5 is for Windows only. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3).
 
-*Screenshots named `v134-…` are from v1.3.4 (commit `5d72e39`): the main window, Find LiDAR, Layers, the Finished window and the Theme menu. Step and tab screenshots are from v1.3.1 (commit `b636ae8`) on Linux in the light theme, unless a caption says otherwise, so some labels there still say *Clip* where the app now says *Crop*. The installer and macOS screenshots are from v1.3.0.*
+*The main-window screenshot above is from v1.3.5 (commit `27a3175`). Screenshots named `v134-…` are from v1.3.4 (commit `5d72e39`): the main window, Find LiDAR, Layers, the Finished window and the Theme menu. Step and tab screenshots are from v1.3.1 (commit `b636ae8`) on Linux in the light theme, unless a caption says otherwise, so some labels there still say *Clip* where the app now says *Crop*. The installer and macOS screenshots are from v1.3.0.*
