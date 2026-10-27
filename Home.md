@@ -43,6 +43,6 @@ Need help with one part of the window? Each step in the step strip and each tab 
 Also: [Feedback and License](Feedback-and-License) · [About LasGuide](About)
 
 ## Downloads
-The current version is **v1.3.6**, for Windows. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3). Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). What changed in each release is in [Version History](Version-History).
+The current version is **v1.3.7**, for Windows. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3). Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). What changed in each release is in [Version History](Version-History).
 
 *Some screenshots come from earlier builds, so a few labels differ: step and tab screenshots may say *Clip* where the app says *Crop*, and the installer screenshots show the old name, Karttapullautin GUI.*

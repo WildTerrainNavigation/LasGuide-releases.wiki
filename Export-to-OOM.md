@@ -16,7 +16,7 @@ From v1.3.6 the .omap is **saved automatically at the end of every run**, with n
 - Contours, index contours, form lines, small knolls and depressions, cliffs, lakes and ponds, open land, green vegetation and buildings, on ISOM 2017-2 symbols (ISSprOM 2019-2 for Sprint).
 - The scale follows the map type: 1:10000, 1:7500 or 1:4000. See [Map Generation](Map-Generation).
 - Georeferenced in its UTM zone, grid north up. The hillshade and the map image come along as georeferenced templates.
-- Only the crop area and this run's tiles are included. For split big areas, the background map is one picture per block (for example 9 for a 6 × 6 km area). → [Large Areas](Large-Areas)
+- Only the crop area and this run's tiles are included. For split big areas, the background map is the one merged picture (v1.3.7 and newer; v1.3.6 used one picture per block). It is copied into the `omap-<time>` folder next to the .omap, with its world file. If there is no usable merged map, you get one picture per block. The hillshade and the 0.2 m detail contours are still one per block. → [Large Areas](Large-Areas)
 - The 0.2 m detail contours are added as a template, in front of the map at 50%.
 - The map notes (OOM: **Map › Map notes**) start with *Created with LasGuide*, the date, the LiDAR source, the scale and the contour interval, plus an origin code. **Help › Check file origin…** uses it to tell whether the file was made by LasGuide and edited since. → [Help menu](Help-Menu#check-file-origin)
 
