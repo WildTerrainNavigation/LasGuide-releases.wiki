@@ -1,6 +1,6 @@
 # Installation
 
-Download a ready-to-run build for Windows, macOS or Linux. You don't need Python.
+Download a ready-to-run build for Windows, macOS or Linux. You don't need Python. Everything runs on your own computer: see [Privacy](Privacy) for what goes online.
 
 ## Where to find it
 All builds are on the public [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). Each release also has a `SHA256SUMS.txt` file for checking downloads.

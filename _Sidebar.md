@@ -23,6 +23,7 @@
 - [Help menu](Help-Menu)
 - [Log and Diagnostics](Log-and-Diagnostics)
 - [Feedback and License](Feedback-and-License)
+- [Privacy](Privacy)
 
 **Workflows**
 - [US State Plane data](US-State-Plane-Data)
