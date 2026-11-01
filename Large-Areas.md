@@ -9,10 +9,10 @@ LasGuide works in tiles of 2×2 km, and you always get one map at the end.
 
 1. **Select.** **① Select area** brings in every 2×2 km tile your box touches. LiDAR from **Find LiDAR…** is saved as 2×2 km tiles on a fixed grid.
 2. **Crop (optional).** If you drew a crop area, the points are trimmed to it *before* mapping, so LasGuide doesn't map what you don't need. A polygon crop maps its surrounding box plus a small margin, and the finished map is then trimmed to the exact shape.
-3. **Split big files.** Your own files that are bigger than 2.5 km on a side are cut into equal blocks of up to 2×2 km. Normal tiles go as they are.
-4. **Map each tile.** pullauta maps one tile at a time. It looks at the neighbouring tiles along each edge, so the edges line up.
+3. **Split big files.** Your own files that are bigger than 2.5 km on a side are cut into equal blocks of up to 2×2 km, with no thin slivers at the edges. Normal tiles go as they are.
+4. **Map each tile.** pullauta maps the tiles side by side, one per CPU core (fewer when memory is short). Each tile looks at its neighbours along each edge, so the joins match.
 5. **Merge into one map.** When there are two or more tiles, LasGuide joins them into one seamless map in `OUT/merged/`: `merged.png`, `merged_vege.png` and the merged DXFs. The separate tile maps are kept too.
-6. **The .omap** uses the one merged picture as its background.
+6. **The .omap** is saved automatically at the end of the run. From v1.3.7 it uses the one merged picture as its background, so Mapper loads a single picture for the whole area. → [Export to OOM (.omap)](Export-to-OOM)
 
 Good to know:
 - Only this run's tiles are merged, never older maps in the same output folder.
@@ -20,20 +20,14 @@ Good to know:
 - LasGuide asks first before areas over 20 × 20 km or runs over about 1 hour.
 - You don't need to merge anything yourself, and you don't need the **Merge** option in the Merge/Crop tab.
 
-## Where to find it
-There's no separate screen. Large areas use the normal flow: [Simple Mode](Simple-Mode) or [Advanced Mode](Advanced-Mode) with many tiles checked, or one big file.
-
-## How it works
-- **Split:** a file bigger than 2.5 km on a side is cut into equal blocks of about 2 × 2 km before mapping, with no thin slivers at the edges. Normal 1-1.5 km tiles go in as they are.
-- **Map:** the blocks are mapped side by side, one per CPU core (fewer when memory is short). Each block looks at its neighbours, so the joins match.
-- **Merge:** every run with two or more tiles or blocks ends with one map in `OUT/merged/`. Only this run's tiles are merged, never older maps in the same output folder. The separate tile maps are kept too.
-- **.omap:** the OpenOrienteering Mapper file is saved automatically at the end of the run. From v1.3.7 it uses the one merged map picture as its background, so Mapper loads a single picture for the whole area instead of one per block. → [Export to OOM (.omap)](Export-to-OOM)
-
 ![Split and merge: one 6 × 6 km file cut into 9 blocks of 2 × 2 km, mapped and merged into one merged.png with no visible seams](images/v136-merged-quicklook.jpg)
 *One 6 × 6 km file, cut into 9 blocks of 2 × 2 km, mapped and merged into one `merged.png`.*
 
 ![Before and after: v1.3.6 gave the .omap four background pictures, one per block; v1.3.7 gives it one, merged.png](images/v137-omap-template-before-after.png)
 *The .omap background for a split area (a 4-block example). Left: v1.3.6, one picture per block. Right: v1.3.7, one picture for the whole area.*
+
+## Where to find it
+There's no separate screen. Large areas use the normal flow: [Simple Mode](Simple-Mode) or [Advanced Mode](Advanced-Mode) with many tiles checked, or one big file.
 
 ## Steps
 1. **Get the data.** Download tiles, or one big file. A 10 × 10 km area is about 100 one-km tiles (Montana), or about 45 tiles of 5 000 ft (North Carolina). [Finding LiDAR](Finding-LiDAR) does this for you.
