@@ -4,6 +4,22 @@ How to handle a typical club project: about **10 × 10 km**, mapped for **1:7 50
 
 From v1.3.6, big areas just work. LasGuide splits big files into blocks, maps the blocks side by side and merges them back into one map. You don't need to keep runs small or merge anything yourself.
 
+## How tiles become one map
+LasGuide works in tiles of 2×2 km, and you always get one map at the end.
+
+1. **Select.** **① Select area** brings in every 2×2 km tile your box touches. LiDAR from **Find LiDAR…** is saved as 2×2 km tiles on a fixed grid.
+2. **Crop (optional).** If you drew a crop area, the points are trimmed to it *before* mapping, so LasGuide doesn't map what you don't need. A polygon crop maps its surrounding box plus a small margin, and the finished map is then trimmed to the exact shape.
+3. **Split big files.** Your own files that are bigger than 2.5 km on a side are cut into equal blocks of up to 2×2 km. Normal tiles go as they are.
+4. **Map each tile.** pullauta maps one tile at a time. It looks at the neighbouring tiles along each edge, so the edges line up.
+5. **Merge into one map.** When there are two or more tiles, LasGuide joins them into one seamless map in `OUT/merged/`: `merged.png`, `merged_vege.png` and the merged DXFs. The separate tile maps are kept too.
+6. **The .omap** uses the one merged picture as its background.
+
+Good to know:
+- Only this run's tiles are merged, never older maps in the same output folder.
+- Very big areas get a smaller `merged.png`, at most 16 000 pixels on the long side (about 6.8 km at 1:10 000), so it still opens in normal image viewers.
+- LasGuide asks first before areas over 20 × 20 km or runs over about 1 hour.
+- You don't need to merge anything yourself, and you don't need the **Merge** option in the Merge/Crop tab.
+
 ## Where to find it
 There's no separate screen. Large areas use the normal flow: [Simple Mode](Simple-Mode) or [Advanced Mode](Advanced-Mode) with many tiles checked, or one big file.
 

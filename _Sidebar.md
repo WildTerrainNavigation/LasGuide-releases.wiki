@@ -30,6 +30,7 @@
 - [Large Areas](Large-Areas)
 
 **Reference**
+- [How LasGuide compares](How-LasGuide-Compares)
 - [FAQ and Troubleshooting](FAQ)
 - [Glossary](Glossary)
 - [Version History](Version-History)

@@ -17,6 +17,7 @@
 | **Hillshade** | A shaded relief image made from the DEM, as if lit by the sun. It's used as a mapping template. |
 | **pullauta / Karttapullautin** | A free program (GPL-3.0) that makes orienteering base maps (contours, vegetation, cliffs) from LiDAR. This app is a front end for it. |
 | **Block** | A piece of about 2 × 2 km that LasGuide cuts a big file into before mapping. The blocks are merged back into one map in `OUT/merged/`. → [Large Areas](Large-Areas) |
+| **Tile** | A 2×2 km square of LiDAR. **Select** brings in the tiles your area touches, LasGuide maps them one by one and merges them into one map in `OUT/merged/`. → [Large Areas](Large-Areas#how-tiles-become-one-map) |
 | **Contour interval** | The height step between contour lines. 5 m is standard for ISOM forest maps. |
 | **Form lines** | Extra dashed contours between the normal ones that show small terrain shapes. They're drawn only where needed. |
 | **Index contour** | A thicker contour, usually every 5th line. |

@@ -43,24 +43,8 @@ Yes. From v1.3.6 every run saves a georeferenced OOM map on ISOM symbols automat
 ### Can I tell whether an .omap was made by LasGuide?
 Yes. **Add LiDAR › Check file origin…** says whether LasGuide made the file and whether it has been edited since. → [Help menu](Help-Menu#check-file-origin)
 
-### How is LasGuide different from OpenOrienteering Mapper (OOM) and OCAD's Map Wizard?
-LasGuide makes the base map. OOM and OCAD are where you draw the finished map.
-
-- **LasGuide** is a free desktop app that turns LiDAR (`.laz` / `.las`) into a first orienteering base map in a few clicks. It can find and download public LiDAR for your area, reprojects it to UTM, and makes the hillshade, contours, form lines and vegetation with pullauta. Big areas are split into blocks and merged back into one map. You get a georeferenced `.omap` on ISOM symbols. LasGuide isn't a map editor.
-- **OpenOrienteering Mapper** is a free map editor. It doesn't process LiDAR itself: height data has to be turned into images in other software first, then loaded as a template. LasGuide does that step, so the two work together. Open LasGuide's `.omap` in OOM and start mapping.
-- **OCAD** is paid map software with a yearly subscription. Its LiDAR tools (the **DEM Import Wizard** and the **LiDAR Point Cloud Manager**) come with the Orienteering and Mapping Solution editions and work inside OCAD. They import `.las` / `.laz` and make contours, hillshade, slope and vegetation maps as background maps in your OCAD map. The **New Map Wizard** sets up a georeferenced map and can bring in OpenStreetMap and other geodata. If you already map in OCAD, its own tools may be all you need.
-
-| | LasGuide | OOM | OCAD (Orienteering edition) |
-|---|---|---|---|
-| Cost | Free | Free | Yearly subscription |
-| Main job | LiDAR → base map | Drawing the map | Drawing the map, plus LiDAR tools |
-| Reads `.laz` / `.las` | Yes | No, it loads finished images or DXF as templates | Yes, DEM Import Wizard |
-| Contours, hillshade, vegetation | Yes, with pullauta | No | Yes |
-| Big areas | Split and merged automatically | – | An XML script processes the tiles and merges them |
-| Draw and edit the map | No, use OOM | Yes | Yes |
-| Saves | `.omap`, plus PNG and DXF | `.omap`, `.ocd` | `.ocd` |
-
-LasGuide doesn't write `.ocd` files. To use its map in OCAD, open the `.omap` in OOM and save it as OCAD 12. → [Export to OOM (.omap)](Export-to-OOM#ocad) · [Large Areas](Large-Areas) · [Finding LiDAR](Finding-LiDAR)
+### How is LasGuide different from OOM, OCAD or LAStools in QGIS?
+LasGuide makes the orienteering base map from LiDAR; OOM and OCAD are where you draw the finished map, and LAStools in QGIS is a general GIS toolkit. → [How LasGuide compares](How-LasGuide-Compares) has a side-by-side table and when to use which.
 
 ### Does LasGuide replace field checking?
 No. LasGuide gets you a base map faster, so you spend less time preparing at your desk and more time in the field. LiDAR shows the shape of the ground and the vegetation height, but it can't tell how runnable a forest is, how visible a feature is, or whether a boulder or pit is prominent enough to map. Use the LasGuide map as a starting point, then walk the area to check each feature's position, its prominence and how well it can be seen, and add or remove features as needed.

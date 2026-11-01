@@ -2,6 +2,8 @@
 
 **Merge** joins all tiles into one file. **Crop** keeps only the points inside (or outside) your crop area, such as your competition area. The area can be a box or a polygon; how to draw it is on [Crop and Map Types](Crop-and-Map-Types).
 
+> **Two kinds of merge.** The **Merge all tiles into one file** option (Advanced, off by default) joins the *LiDAR points* into one big `merged_<id>.laz` before mapping. You rarely need it. The *map* is always merged for you at the end of a run with two or more tiles, in `OUT/merged/`. → [How tiles become one map](Large-Areas#how-tiles-become-one-map)
+
 ## Where to find it
 **Advanced** mode → **Merge/Crop** tab. To draw the area on the map, use **Crop area** in the map toolbar or click **Draw crop area on map…**. The screenshots below are from an earlier build and say *Clip* where the app says *Crop*.
 
