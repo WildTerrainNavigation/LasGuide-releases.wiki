@@ -2,11 +2,16 @@
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
-## v1.3.7 (2026-10-27)
-*A cleaner .omap for big areas, and a safer problem report. Windows only: on macOS and Linux, stay on v1.3.3.*
+## v1.3.8 (2026-11-01)
+*A shorter toolbar and some clean-ups. Windows only: on macOS and Linux, stay on v1.3.3.*
 
-- **One background map for big areas:** after a split run, the automatic .omap uses the single `OUT/merged/merged.png` as its map picture instead of one picture per block, so Mapper loads one picture for the whole area. It is copied next to the .omap with its world file (and projection file when there is one). If there is no usable merged map, you get one picture per block as before. The hillshade and 0.2 m contour pictures are still one per block. → [Large Areas](Large-Areas), [Export to OOM](Export-to-OOM)
-- **Report a problem:** coordinates written in degrees, minutes and seconds, such as `45°31'23"N 122°40'12"W` or `45 31 23 N`, are now taken out whole, with no minutes or seconds left behind. → [Help menu](Help-Menu#report-a-problem)
+- **The toolbar went from 13 controls to 8:** **Project ▾**, **Add LiDAR ▾**, **Find LiDAR…**, **Simple / Advanced**, **Open results**, then **View ▾** and **Help ▾** on the right. Nothing was removed: New project, Open recent and Open output folder are under **Project**; Add files, Add folder and Include subfolders under **Add LiDAR**; the panels, Theme, Text size, New window and Windows under **View**; and Report a problem, Suggest a feature (was Feedback), Copy diagnostics and the checks under **Help**. **Find LiDAR…** shows its name. → [Settings and Advanced Options](Settings-and-Advanced-Options)
+- **Log header:** one **⋯** menu (Copy diagnostics, Save log…, Clear log) instead of three buttons. → [Log and Diagnostics](Log-and-Diagnostics)
+- **Smaller things:** **Open results** says in its tooltip why it is greyed out; the map option reads **Make the map (pullauta)**; the cores line is not shown twice; the Rotate help names OpenOrienteering Mapper, and **Copy** gives the angle as shown (`-10.70`); the Find LiDAR steps mark the current step with a dot.
+- **Known limit:** **Report a problem…** does not take out coordinates in degrees, minutes and seconds written with colons or letters (`45:31:23 N`, `45d31m23sN`). Read the form before you send it. → [Help menu](Help-Menu#report-a-problem)
+
+## v1.3.7 (2026-10-27)
+The automatic .omap of a big area uses the single `OUT/merged/merged.png` as its map picture instead of one per block, and **Report a problem…** takes out degrees-minutes-seconds coordinates whole. Windows only.
 
 ## v1.3.6 (2026-10-26)
 Big areas just work: files bigger than 2.5 km on a side are cut into blocks of about 2 × 2 km, mapped side by side and merged into one map in `OUT/merged/`. The .omap is saved after every run and carries an origin code (**Help › Check file origin…**). Very big map previews work. New **Help** menu: **Report a problem…**, update check and **Check data sources…**. Windows only. In this version a split area's .omap had one background picture per block (fixed in v1.3.7). → [Large Areas](Large-Areas), [Help menu](Help-Menu)

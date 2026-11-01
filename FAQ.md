@@ -32,7 +32,7 @@ Look next to **▶ Start** before you press it: the app shows a rough estimate s
 The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less than your CPU cores, and fewer if memory is short (about 2 GB per pullauta process). To change it, open **▸ Show advanced options** on the Map tab and set **Processes:**. → [Map Generation](Map-Generation#options)
 
 ### How do I see the results of an earlier run again?
-**Recent ▾ → your project → Show results…** reopens the Finished pop-up with the list of output files, without running anything. → [Settings and Advanced Options](Settings-and-Advanced-Options#steps)
+**Project ▾ › Open recent › your project › Show results…** reopens the Finished pop-up with the list of output files, without running anything. → [Settings and Advanced Options](Settings-and-Advanced-Options#steps)
 
 ### I don't have LiDAR. Where do I get it?
 Use **Find LiDAR for an area**. It searches free USGS 3DEP, NOAA Digital Coast, Kentucky, Pennsylvania and New York data (US) and NRCan / LidarBC data (Canada) for your area and downloads only what you need. → [Finding LiDAR](Finding-LiDAR)
@@ -84,7 +84,7 @@ No. It works on links or copies in its `work` folder and writes new files to you
 | A tile was skipped / nothing new happened | The tile already has `NAME.png` | Check **Re-process tiles that already have output** |
 | The log says "already reprojected … – skipped" | The tile was reprojected in an earlier run and hasn't changed | Expected, it saves time. Delete `work/prep/utm/` to force a new reprojection. → [Reproject to UTM](Reproject-to-UTM#run-it-again) |
 | I can't find **Clip** or **Draw clip** | It's called **Crop** | Use **Crop area** on the map toolbar or the **Merge/Crop** tab. → [Crop and Map Types](Crop-and-Map-Types) |
-| There's no v1.3.7 download for my Mac or Linux PC | v1.3.7 is Windows only | Use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3). → [Installation](Installation) |
+| There's no v1.3.8 download for my Mac or Linux PC | v1.3.8 is Windows only | Use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3). → [Installation](Installation) |
 | "The app closed unexpectedly last time." at start | The app crashed or was killed in the last session | Click **Copy diagnostics** and send it with your report. **Open log** shows the crash log. → [Log and Diagnostics](Log-and-Diagnostics#crash-logs-and-session-restore) |
 | The Finished window says *Finished with warnings* and *no contours* | The tile has no ground points, or is flat or water | Check the warning line and **View log**. Try a newer dataset ([Finding LiDAR](Finding-LiDAR)) or a smaller crop area. |
 | Hillshade log says "area too large for 1.0 m – using X m" | The area is over 25 M cells | Expected for big areas: the hillshade grid is made coarser. → [Hillshade](Hillshade) |

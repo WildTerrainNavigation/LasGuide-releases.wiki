@@ -11,10 +11,12 @@ Every run is logged on screen and to a file. **Copy diagnostics** puts everythin
 **1. Open the log drawer.**
 ![Log drawer with callouts 1-4: Log toggle, Clear, Copy diagnostics, Save log](images/log-drawer-annotated.png)
 The log is color-coded: green for success, red for errors, gray for details, each line with a time.
-1. **Log ▾** hides the drawer again (**Log ▴** opens it). It starts closed on small screens.
-2. **Clear** empties the on-screen log (the log file keeps everything).
-3. **Copy diagnostics** copies a report: app version and build, Python, OS, library versions, PROJ data, settings, and the last log lines. Paste it into a bug report.
-4. **Save log…** saves the on-screen log to a file you choose.
+1. **Log ▾** hides the drawer again (**Log ▴** opens it). It starts closed on small screens. Since v1.3.8 the header has one **⋯** menu with the three actions below (the screenshot shows the older three buttons).
+2. **⋯ › Clear log** empties the on-screen log (the log file keeps everything).
+3. **⋯ › Copy diagnostics** copies a report: app version and build, Python, OS, library versions, PROJ data, settings, and the last log lines. Paste it into a bug report.
+4. **⋯ › Save log…** saves the on-screen log to a file you choose.
+
+![The ⋯ menu in the log header: Copy diagnostics, Save log…, Clear log](images/v138-log-menu.jpg)
 
 **2. Find the log file in About.**
 ![About dialog with callouts 1-4: version and build, log file path, Open log folder, Copy diagnostics](images/about-dialog-annotated.png)

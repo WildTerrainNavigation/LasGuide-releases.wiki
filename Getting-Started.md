@@ -12,19 +12,19 @@ Make a first orienteering base map from a LiDAR tile in a few minutes. The examp
 ![Main window on first launch in Simple mode, with numbered callouts 1-10 on the mode switch, Add folder, Add files, Find USGS, Output, Contour interval, the cores line, the start panel, Start and Log](images/gs-01-launch-empty-annotated.png)
 The app opens in **Simple** mode with an empty file list. The map starts where you last left it. On the very first launch it makes a rough guess from your computer's time zone (here Europe).
 1. **✓ Simple** is selected. Leave it.
-2. **Add folder…** adds every `.laz`/`.las` in a folder. Check **subfolders** first to search below it.
-3. **Add files…** picks single files. You can mix files from several folders.
+2. **Add LiDAR ▾ › Add folder…** (toolbar; the screenshot is from before v1.3.8, when these were two buttons) adds every `.laz`/`.las` in a folder. Check **subfolders** first to search below it.
+3. **Add LiDAR ▾ › Add files…** picks single files. You can mix files from several folders.
 4. **Find USGS…** searches for free USGS LiDAR for an area in the United States and downloads it.
 5. **Output:** is where results go. It's filled in when you add files.
 6. **Contour interval (m):** 5 m is the best start for pullauta's form lines.
 7. **Using 7 of 8 cores**: how many tiles pullauta works on at once. The app picks this for your PC.
-8. **How do you want to start?** shows while the file list is empty. **Use my own LiDAR files** is the same as **Add files…**, and **Find LiDAR for an area** is the same as **Find LiDAR…**.
+8. **How do you want to start?** shows while the file list is empty. **Use my own LiDAR files** is the same as **Add LiDAR ▾ › Add files…**, and **Find LiDAR for an area** is the same as **Find LiDAR…**.
 9. **▶ Start** is grayed out until a file is checked.
 10. **Log ▴** opens the log drawer.
 
 **2. Add your tiles.**
 ![One tile loaded: file list row, red tile outline on the map, selection summary, Info / CRS button, the cores line, Start and the run-time estimate, numbered 1-7](images/gs-02-file-loaded-annotated.png)
-Click **Add files…** and pick your tiles. The map moves to your files.
+Open **Add LiDAR ▾** in the toolbar, click **Add files…** and pick your tiles. The map moves to your files.
 1. Each file gets a row. The **Use** box checks it in or out (Space works too), and **Status** says *to process*.
 2. The tile is drawn as a **red outline** on the map. Check it's in the right place. If it lands in the ocean, see [File Info and CRS](File-Info-and-CRS).
 3. The line under the list shows how many files are selected and their total size.
@@ -63,7 +63,7 @@ The status changes to *Pullauta: tile 1 of 1 running…*. The first run also dow
 6. **Open map** opens the main map PNG.
 7. **View log** opens the log.
 
-To see this pop-up again later, use **Recent ▾ → your project → Show results…** ([Settings and Advanced Options](Settings-and-Advanced-Options#steps)).
+To see this pop-up again later, use **Project ▾ › Open recent › your project › Show results…** ([Settings and Advanced Options](Settings-and-Advanced-Options#steps)).
 
 **6. Check the map on the basemap.**
 ![The finished map drawn over OpenStreetMap inside a green (done) tile outline](images/gs-06-map-overlay.png)

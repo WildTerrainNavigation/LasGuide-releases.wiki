@@ -3,7 +3,7 @@
 Runs **Karttapullautin only** on the checked files, with safe defaults. Use it for your first maps.
 
 ## Where to find it
-The **Simple** button at the top left of the window, next to **Advanced**. The selected mode has a ✓ and is filled with the accent color. The app remembers your choice, and the first launch opens in Simple.
+The **Simple** button in the toolbar at the top of the window, next to **Advanced**. The selected mode has a ✓ and is filled with the accent color. The app remembers your choice, and the first launch opens in Simple.
 
 ## Steps
 

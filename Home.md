@@ -9,7 +9,7 @@ LasGuide walks you from raw LiDAR to a finished orienteering map, step by step.
 It's for orienteering mappers, course setters and clubs who have LiDAR data and want a usable contour and vegetation base map to finish in OCAD or OpenOrienteering Mapper.
 
 ![The main window in Simple mode: input files and map options on the left, the map with "How do you want to start?" and the ① Select area button in the middle, the Layers panel on the right](images/v135-start-screen.jpg)
-*The main window: input files and settings on the left, a live map in the middle, **Layers** on the right, **▶ Start** at the bottom. On an empty window, pick **Use my own LiDAR files** or **Find LiDAR for an area**. **① Select area** at the top right of the map picks your tiles; when they are ready, press Start.*
+*The main window (shown from v1.3.5; v1.3.8 has a shorter toolbar, see [Settings and Advanced Options](Settings-and-Advanced-Options)): input files and settings on the left, a live map in the middle, **Layers** on the right, **▶ Start** at the bottom. On an empty window, pick **Use my own LiDAR files** or **Find LiDAR for an area**. **① Select area** at the top right of the map picks your tiles; when they are ready, press Start.*
 
 ## Find the data. Draw your desired area. Let LasGuide make the map.
 1. **Find the data:** [Finding LiDAR](Finding-LiDAR), or add your own `.laz` / `.las` files.
@@ -43,6 +43,6 @@ Need help with one part of the window? Each step in the step strip and each tab 
 Also: [Feedback and License](Feedback-and-License) · [About LasGuide](About)
 
 ## Downloads
-The current version is **v1.3.7**, for Windows. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3). Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). What changed in each release is in [Version History](Version-History).
+The current version is **v1.3.8**, for Windows. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3). Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). What changed in each release is in [Version History](Version-History).
 
 *Some screenshots come from earlier builds, so a few labels differ: step and tab screenshots may say *Clip* where the app says *Crop*, and the installer screenshots show the old name, Karttapullautin GUI.*

@@ -1,11 +1,14 @@
 # Help menu
 
-**Help ▾** at the top right of the toolbar has About, problem reports, diagnostics and two checks that are new in v1.3.6.
+**Help ▾** at the top right of the toolbar has About, problem reports, feature ideas, diagnostics and two checks that are new in v1.3.6. Since v1.3.8 it also holds what the **Feedback ▾** button used to do.
+
+![Help menu: About LasGuide, Report a problem…, Suggest a feature, Copy diagnostics, Open logs folder, Check file origin…, Check data sources…](images/v138-help-menu.jpg)
 
 | Item | What it does |
 |---|---|
 | **About LasGuide** | Version, build, license, log file and **Check for updates**. → [Log and Diagnostics](Log-and-Diagnostics) |
 | **Report a problem…** | Opens a bug form on GitHub with the app version, Windows and the last step and last error filled in. See below. |
+| **Suggest a feature** | Opens the idea form on GitHub. |
 | **Copy diagnostics** | Copies a report for a bug report to the clipboard. → [Log and Diagnostics](Log-and-Diagnostics) |
 | **Open logs folder** | Opens the folder with `lasguide.log` and the crash logs. |
 | **Check file origin…** | Says whether an `.omap` was made by LasGuide and whether it has been edited since. |
@@ -18,7 +21,7 @@ Before it fills in the form, LasGuide takes out file paths and file names, anyth
 
 You see the form before anything is sent. GitHub needs a free account to send it. Read it first: LasGuide can't spot a name written all in lower case or all in capitals, or a coordinate written with a unit (45.52 m).
 
-**Feedback ▾ → Report a bug** opens the same form. → [Feedback and License](Feedback-and-License)
+Before v1.3.8 the same form was under **Feedback ▾ → Report a bug**; that button is gone. → [Feedback and License](Feedback-and-License)
 
 ## Check file origin
 Every .omap LasGuide saves has an origin code in its map notes (OOM: **Map › Map notes**), under the *Created with LasGuide* stamp: the app version, the date and a short code worked out from the map objects.
