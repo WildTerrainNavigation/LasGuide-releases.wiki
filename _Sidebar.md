@@ -1,4 +1,4 @@
-**[Home](Home)** · [About LasGuide](About)
+**[Home](Home)** · [About LasGuide](About) · [Purpose and goal](Home#purpose-and-goal)
 
 **Get started**
 - [Installation](Installation)
