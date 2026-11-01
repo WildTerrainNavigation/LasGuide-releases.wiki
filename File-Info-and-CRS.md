@@ -3,7 +3,7 @@
 A lasinfo-style view of each tile: point count, LAS version, extent, coordinate system (CRS), units, the suggested UTM zone, and whether it's ready for pullauta.
 
 ## Where to find it
-**Info / CRS…** next to the file list, in both modes. It's also the **Info** chip in Advanced mode.
+The **ⓘ** button (**Info / CRS…**) next to the file list, in both modes. It's also the **Info** chip in Advanced mode.
 
 ## Steps
 
@@ -15,9 +15,9 @@ The window opens at a size that fits most screens. Drag its edges to make it big
 3. **Summary** of all located tiles and a one-zone suggestion (here UTM 18N = EPSG:32618).
 4. **Show center in OpenStreetMap** opens the tile center in your browser.
 5. **Count point classes** makes a quick pass over the points and lists class counts, including whether ground (class 2) exists.
-6. **Check alignment on web map** opens a Leaflet page with source and UTM footprints, hillshades and maps over OSM or satellite.
-7. **Use extent for clip** (Advanced) copies the extent to the Clip fields.
-8. **Draw clip area on map…** (Advanced) opens the clip dialog.
+6. **Check alignment on map** makes a quick hillshade and lays it over the basemap with the tile outlines, so you can see whether the files sit in the right place.
+7. **Use extent for crop** (Advanced) copies the extent to the crop fields on the Merge/Crop tab.
+8. **Draw crop area on map…** (Advanced) opens the crop dialog.
 
 **2. Read the pullauta-ready column.** The table shows a short value. The **pullauta-ready:** line in the details says the same in full.
 

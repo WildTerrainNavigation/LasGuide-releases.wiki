@@ -7,7 +7,7 @@ The **Map** tab and **Map** chip, in both modes. In Simple mode it's the only st
 
 ## Steps
 
-**1. Set the map options.** Pick the **Map type:** **Forest 1:10000 (ISOM)**, **Forest 1:7500 (ISOM, 150% enlargement)** or **Sprint 1:4000 (ISSprOM)**. Each one sets the contour interval (5 m / 5 m / 2.5 m), index contours (every 5th) and pullauta's symbol scale. If you type your own interval, the map type becomes *Custom*. See the numbered screenshots in [Simple Mode](Simple-Mode#steps): **Contour interval (m):**, **Form lines:**, and the advanced options. The line **Using N of M cores** tells you how many tiles pullauta will work on at once. The app sets this for your PC: about one less than your CPU cores, and fewer if memory is short (each pullauta process needs about 2 GB). To change it, open **▸ Show advanced options** and set **Processes:**.
+**1. Set the map options.** Pick the **Map type:** **Forest 1:10000 (ISOM)**, **Forest 1:7500 (ISOM, 150% enlargement)** or **Sprint 1:4000 (ISSprOM)**. Each one sets the contour interval (5 m / 5 m / 2.5 m), index contours (every 5th) and pullauta's symbol scale. If you type your own interval, the map type becomes *Custom*. See the numbered screenshots in [Simple Mode](Simple-Mode#steps): **Contour interval (m):**, **Form lines:**, and the advanced options. The line **Using N of M cores** tells you how many tiles pullauta will work on at once. The app sets this for your PC: about one less than your CPU cores, and fewer if memory is short (each pullauta process needs about 2 GB). To change it, open **▸ Show advanced options** and set **CPU cores to use:**.
 
 **2. Choose form lines.**
 ![The same area with Form lines Off (left) and Extra in flat areas (right)](images/formlines-off-vs-extra.png)
@@ -25,12 +25,12 @@ The **Map** tab and **Map** chip, in both modes. In Simple mode it's the only st
 *The Finished window. Files are grouped by tile, with the map PNG first and the rest under **Other files**. **Open map** is the main button. **Open selected file** turns on once you pick a file. This test run finished with a warning (*no contours*: the tile had no ground points), so check the warning line and **View log** when you see one.*
 
 The screenshot below is from an earlier build and shows the same information as one flat list.
-![Finished pop-up after an Advanced run, with callout 1 on the elapsed time and estimate, listing map PNGs, DXFs, the hillshade and the prepared LAZ](images/map-finished-annotated.png)
-The Finished pop-up lists every output file. A run with Hillshade on also lists the hillshade PNG.
+![Finished window after an Advanced run, with callout 1 on the elapsed time and estimate, listing map PNGs, DXFs, the hillshade and the prepared LAZ](images/map-finished-annotated.png)
+The Finished window lists every output file. A run with Hillshade on also lists the hillshade PNG.
 1. **Elapsed** is how long the run took. The **estimate** you saw next to **▶ Start** is in brackets after it (here *Elapsed 0:07 (estimated ~14 s)*). Each run teaches the app how fast your PC is, so later estimates get closer.
 
-![Finished map over OpenStreetMap with callouts 1-4 on Layers, Opacity, Fit and the tile](images/map-overlays-annotated.png)
-1. **Layers ▾** picks what's drawn: footprints, map, hillshade.
+![Finished map over OpenStreetMap with callouts 1-4 on Layers, Opacity, Fit and the tile (earlier build)](images/map-overlays-annotated.png)
+1. **Layers** picks what's drawn: footprints, map, hillshade. In this earlier build it was a menu in the map toolbar. In 1.3.9 it's the **Layers** panel on the right of the map.
 2. **Opacity** fades the overlay to compare with the basemap.
 3. **Fit** zooms to all tiles.
 4. The finished map inside the tile's green (done) outline. Click a tile for its info and outputs.
@@ -40,13 +40,13 @@ The Finished pop-up lists every output file. A run with Hillshade on also lists 
 |---|---|---|
 | Contour interval (m): | Contour interval. "5 m suits pullauta's form lines best." With Form lines Off, contours are drawn at half this interval. | 5 |
 | Form lines: | Off / Normal (pullauta default) / Extra in flat areas. | Normal (pullauta default) |
-| Run pullauta (map step) | (Advanced) Uncheck it to prepare data only. The prepared LAZ files are then copied to `<output>/prepared_laz`. | On |
-| Open alignment map in browser after run | (Advanced) Opens the web alignment check. | Off |
-| Show completion pop-up | Finished window. | On |
-| Re-process tiles that already have output (old files → backup folder) | Runs finished tiles again. | Off |
-| Processes: | Parallel tiles, shown as *Using N of M cores*. Setting it yourself turns off the automatic choice. | About one less than your CPU cores, limited by memory (about 2 GB per process) |
+| Make the map (pullauta) | (Advanced) Uncheck it to prepare data only. The prepared LAZ files are then copied to `<output>/prepared_laz`. | On |
+| Show the Finished window after a run | Finished window. | On |
+| Re-process tiles that already have a map | Runs finished tiles again (old files go to a backup folder). | Off |
+| CPU cores to use: | Parallel tiles, shown as *Using N of M cores*. Setting it yourself turns off the automatic choice. | About one less than your CPU cores, limited by memory (about 2 GB per process) |
 | Detect buildings (experimental pullauta feature) | (Advanced) pullauta's experimental building detection. | Off |
-| Write plain .dxf files (output_dxf=1) | `.dxf` as well as `.dxf.bin`. | On |
+| Also keep DXF files (the .omap has them) | Keeps the `.dxf` files in the output folder. Without it they stay in the work folder. | Off |
+| Keep intermediate files | Keeps the work files after a run. | Off |
 | Only run on UTM in meters (guard) | (Advanced) Blocks feet/lat-lon input when Reproject is off. | On |
 | Elevation offset (m): | Added to every height before contours are made (to match a benchmark). | 0 |
 | Index contours (m, form lines Off): | Index contour interval, used only with Form lines Off. | 12.5 |
@@ -56,7 +56,7 @@ The Finished pop-up lists every output file. A run with Hillshade on also lists 
 | Edit ini… / Reset ini | Edit or reset pullauta's ini file. | – |
 
 ## Output files (per tile)
-`NAME.png` and `NAME_depr.png` with `.pgw` world files, `NAME_vege.png`, `NAME_undergrowth.png`, and DXF vectors `NAME_contours`, `_contours03`, `_c2g`, `_c3g`, `_dotknolls`, `_formlines`, `_detected` as `.dxf` (with *Write plain .dxf*) and `.dxf.bin`.
+`NAME.png` and `NAME_depr.png` with `.pgw` world files, `NAME_vege.png`, `NAME_undergrowth.png`, and DXF vectors `NAME_contours`, `_contours03`, `_c2g`, `_c3g`, `_dotknolls`, `_formlines`, `_detected` as `.dxf` (in the output folder with *Also keep DXF files*, otherwise in the work folder; the `.omap` has them either way).
 
 ![Map crop of the Circle K hog farm in Duplin County, NC: long barns as black building blocks](images/out-nc-hog-farm-map.png)
 *North Carolina, Duplin County: the hog barns appear as crisp black blocks. The waste lagoons have no ground returns, so they show as open land without a water symbol.*
@@ -65,7 +65,7 @@ The Finished pop-up lists every output file. A run with Hillshade on also lists 
 *Wild Horse Island, Montana (EPSG:6514, meters). The lake stays white.*
 
 ## Notes and tips
-- **Lakes and ponds** found in the LiDAR are kept free of contours, form lines and open land, and are saved as `water/<tile>_water.geojson` and `.dxf` (Map tab, advanced: **Detect lakes and ponds**, on by default).
+- **Lakes and ponds** found in the LiDAR are kept free of contours, form lines and open land, and are saved as `water/<tile>_water.geojson` and `.dxf` (Map tab, advanced: **Detect lakes and ponds (blue water)**, on by default).
 - **Old data with no ground points:** the app marks ground itself before pullauta runs, and says so in plain words.
 - **One map for the whole area:** a run with two or more tiles or blocks also writes `OUT/merged/` (`merged.png`, `merged_vege.png` and the merged DXFs). The automatic .omap uses `merged.png` as its one background picture (v1.3.7). → [Large Areas](Large-Areas)
 - To finish the map in OpenOrienteering Mapper, open the `.omap` that every run saves automatically. **Layers › Save as .omap…** has the other options. See [Export to OOM (.omap)](Export-to-OOM).

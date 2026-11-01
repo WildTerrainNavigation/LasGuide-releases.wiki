@@ -7,7 +7,7 @@ Toolbar › **Help ▾** (before v1.3.8 this was a separate **Feedback ▾** but
 - **Report a problem…** opens the same bug form.
 - **Suggest a feature** opens the idea form.
 
-![Help menu with Report a problem… and Suggest a feature](images/v138-help-menu.jpg)
+![The 1.3.9 Help menu: About LasGuide, Report a problem…, Suggest a feature, Copy diagnostics, Open logs folder](images/v139-menu-help.jpg)
 
 The forms are on the [releases page's issues](https://github.com/wdickin/LasGuide-releases/issues/new/choose). You need a free GitHub account, which keeps spam out.
 

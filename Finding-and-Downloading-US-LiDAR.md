@@ -57,7 +57,7 @@ LasGuide reads the public USGS EPT bucket at `s3-us-west-2.amazonaws.com/usgs-li
 2. The octree is walked from `ept-hierarchy/0-0-0-0.json`. A sub-hierarchy page (a node marked `-1`) is fetched **only when its bounds touch the box**. The result is every node with points that touches the box. The point counts give a size estimate (about 13 bytes per point) before anything is downloaded.
 3. The matching `ept-data/<D-X-Y-Z>.laz` nodes are downloaded with **6 parallel threads**, one HTTP session, a 10 s connect and 60 s read timeout, and **4 retries per node** with exponential back-off (2, 4, 8, 16 s, with jitter).
 4. **Resume per node:** each node is written to a `.part` file, renamed when it's complete, and kept in a cache folder for that data set and box. A cancelled or failed download fetches only the missing nodes next time. The cache is deleted once the tiles are written.
-5. Each node is decoded, its points are clipped to the exact box (or to a park outline), and the points are written to **2 × 2 km tiles** as LAS 1.4, point format 6, `.laz`. Classification, returns, intensity, scan angle, GPS time, user data, point source ID, the overlap flag and the scanner channel are kept.
+5. Each node is decoded, its points are cropped to the exact box (or to a park outline), and the points are written to **2 × 2 km tiles** as LAS 1.4, point format 6, `.laz`. Classification, returns, intensity, scan angle, GPS time, user data, point source ID, the overlap flag and the scanner channel are kept.
 
 **Coordinates from EPT:**
 - Inside the US, the tiles are written in **NAD83(2011) / UTM** for the box's zone. Heights are NAVD88 in meters when WESM gives a vertical CRS. EPT heights are already in meters, so they are copied unchanged.

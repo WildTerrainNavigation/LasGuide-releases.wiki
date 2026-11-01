@@ -6,7 +6,7 @@ This page explains what LasGuide checks, in the order it happens, and where you 
 
 ## Where to find it
 There's no separate button. The checks run every time you press **▶ Start**, in [Simple Mode](Simple-Mode) and in [Advanced Mode](Advanced-Mode). The results show up in two places:
-- the **log** (**Log ▴** at the bottom right), see [Log and Diagnostics](Log-and-Diagnostics);
+- the **log** (the **▾ Log** section at the bottom of the window, or **View ▾ › Log**), see [Log and Diagnostics](Log-and-Diagnostics);
 - the file **LasGuide map info.txt** in your output folder, next to your map.
 
 ## A few words first

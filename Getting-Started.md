@@ -8,30 +8,34 @@ Make a first orienteering base map from a LiDAR tile in a few minutes. The examp
 
 ## Steps
 
+The screenshots on this page are from an earlier build, so a few labels in them differ. The text uses the 1.3.9 names.
+
 **1. Start the app.**
 ![Main window on first launch in Simple mode, with numbered callouts 1-10 on the mode switch, Add folder, Add files, Find USGS, Output, Contour interval, the cores line, the start panel, Start and Log](images/gs-01-launch-empty-annotated.png)
 The app opens in **Simple** mode with an empty file list. The map starts where you last left it. On the very first launch it makes a rough guess from your computer's time zone (here Europe).
 1. **✓ Simple** is selected. Leave it.
-2. **Add LiDAR ▾ › Add folder…** (toolbar; the screenshot is from before v1.3.8, when these were two buttons) adds every `.laz`/`.las` in a folder. Check **subfolders** first to search below it.
+2. **Add LiDAR ▾ › Add folder…** (toolbar; the screenshot is from before v1.3.8, when these were two buttons) adds every `.laz`/`.las` in a folder. Tick **Include subfolders** first (in the same menu, or above the file list) to search below it.
 3. **Add LiDAR ▾ › Add files…** picks single files. You can mix files from several folders.
-4. **Find USGS…** searches for free USGS LiDAR for an area in the United States and downloads it.
+4. **Find LiDAR…** searches for free public LiDAR for an area in the United States or Canada and downloads it ([Finding LiDAR](Finding-LiDAR)).
 5. **Output:** is where results go. It's filled in when you add files.
 6. **Contour interval (m):** 5 m is the best start for pullauta's form lines.
-7. **Using 7 of 8 cores**: how many tiles pullauta works on at once. The app picks this for your PC.
+7. **Using 7 of 8 cores**: how many tiles pullauta works on at once. The app picks this for your PC. In 1.3.9 it's shown in the status bar at the bottom right and under the Map tab's advanced options.
 8. **How do you want to start?** shows while the file list is empty. **Use my own LiDAR files** is the same as **Add LiDAR ▾ › Add files…**, and **Find LiDAR for an area** is the same as **Find LiDAR…**.
 9. **▶ Start** is grayed out until a file is checked.
-10. **Log ▴** opens the log drawer.
+10. The log: in 1.3.9 it's the **▾ Log** section at the bottom of the window, or **View ▾ › Log** ([Log and Diagnostics](Log-and-Diagnostics)).
 
 **2. Add your tiles.**
-![One tile loaded: file list row, red tile outline on the map, selection summary, Info / CRS button, the cores line, Start and the run-time estimate, numbered 1-7](images/gs-02-file-loaded-annotated.png)
+![One tile loaded: file list row, tile outline on the map, selection summary, Info / CRS button, the cores line, Start and the run-time estimate, numbered 1-7](images/gs-02-file-loaded-annotated.png)
 Open **Add LiDAR ▾** in the toolbar, click **Add files…** and pick your tiles. The map moves to your files.
 1. Each file gets a row. The **Use** box checks it in or out (Space works too), and **Status** says *to process*.
-2. The tile is drawn as a **red outline** on the map. Check it's in the right place. If it lands in the ocean, see [File Info and CRS](File-Info-and-CRS).
+2. The tile is drawn as an outline on the map: **dark grey** for a tile not run yet. Click it, or use **① Select area** in the map toolbar, and it's selected with a **solid blue** outline ([Crop and map types](Crop-and-Map-Types)). Check it's in the right place. If it lands in the ocean, see [File Info and CRS](File-Info-and-CRS).
 3. The line under the list shows how many files are selected and their total size.
-4. **Info / CRS…** shows each file's coordinate system and units ([File Info and CRS](File-Info-and-CRS)).
-5. **Using N of M cores** is how many tiles run at once. Change it under **▸ Show advanced options** → **Processes:**.
+4. The **ⓘ** button (**Info / CRS…**) above the file list shows each file's coordinate system and units ([File Info and CRS](File-Info-and-CRS)).
+5. **Using N of M cores** is how many tiles run at once. Change it under **▸ Show advanced options** → **CPU cores to use:**.
 6. **▶ Start** is now active.
 7. The **run-time estimate** (here *~2 s*) says roughly how long the run will take.
+
+**① Select area.** With many tiles, drag on the map with **① Select area** (the default map tool) to pick your area. LasGuide brings in every 2×2 km tile the box touches, shown with a solid blue outline. With no files loaded yet, the same drag opens **Find LiDAR…** for that area. To trim the tiles further, use **② Crop area (optional)** ([Crop and map types](Crop-and-Map-Types)).
 
 **3. Check the estimate, then press Start.**
 ![The bottom bar: Start, the run-time estimate next to it, and Cancel, numbered 1-3](images/start-bar-eta-annotated.png)
@@ -39,22 +43,24 @@ Open **Add LiDAR ▾** in the toolbar, click **Add files…** and pick your tile
 2. The **estimate** is worked out from the number of points, the steps that will run and the cores in use. It's shown as *~45 s*, *~10 min* or *~2 h*, and changes when you add files or change settings.
 3. **Cancel** becomes active once the run starts.
 
+The 1.3.9 bottom bar reads **▶ Start** · **Open results** · **Cancel** · **Declination…**. **Open results** shows the last run's finished files again, and **Declination…** shows the map rotation for the `.omap` ([Export to OOM](Export-to-OOM)).
+
 The first estimates on a new PC are rough. In our test the first run was estimated at ~2 s and took 10 s. The app learns from every finished run on your PC, so the estimates get closer.
 
 Feet and lat/lon files are reprojected to UTM in meters first:
 ![Run in progress: Map chip waiting, file status "reprojecting", status bar "Reprojecting tile…", progress 17 %, Cancel, numbered 1-5](images/gs-03-reprojecting-annotated.png)
 1. The **Map** chip shows ◌ (waiting) while the data is prepared.
-2. The file's **Status** changes to *reprojecting*, and its outline turns blue.
+2. The file's **Status** changes to *reprojecting*, and its outline turns **purple** while it runs.
 3. The status bar says what's happening in plain words, with the tile name and points done.
 4. Percent and elapsed time.
 5. **Cancel** stops the run at any point.
 
 **4. pullauta makes the map.**
-![pullauta running: status bar "Pullauta: tile 1 of 1 running…" and a blue tile outline](images/gs-04-pullauta-running.png)
+![pullauta running: status bar "Pullauta: tile 1 of 1 running…" and the running tile's outline (earlier build, blue; purple in 1.3.9)](images/gs-04-pullauta-running.png)
 The status changes to *Pullauta: tile 1 of 1 running…*. The first run also downloads pullauta (about a second). In testing, this 1.5 km tile took 10 seconds from Start to Finished, including the reprojection.
 
-**5. Read the Finished pop-up.**
-![Finished pop-up: tiles processed, elapsed time with the estimate, list of output files, and buttons Open selected, Open output folder, Open map, View log, numbered 1-7](images/gs-05-finished-annotated.png)
+**5. Read the Finished window.**
+![Finished window: tiles processed, elapsed time with the estimate, list of output files, and buttons Open selected, Open output folder, Open map, View log, numbered 1-7](images/gs-05-finished-annotated.png)
 1. How many tiles were processed.
 2. **Elapsed** time (with pullauta's share), then the **estimate** in brackets, so you can compare them, and the output folder. The line below says when files were **reprojected to UTM automatically**.
 3. Every file that was written: map PNGs, DXF vectors, and the prepared LAZ.
@@ -63,11 +69,11 @@ The status changes to *Pullauta: tile 1 of 1 running…*. The first run also dow
 6. **Open map** opens the main map PNG.
 7. **View log** opens the log.
 
-To see this pop-up again later, use **Project ▾ › Open recent › your project › Show results…** ([Settings and Advanced Options](Settings-and-Advanced-Options#steps)).
+To see this window again later, use **Project ▾ › Open recent › your project › Show results…** ([Settings and Advanced Options](Settings-and-Advanced-Options#steps)).
 
 **6. Check the map on the basemap.**
 ![The finished map drawn over OpenStreetMap inside a green (done) tile outline](images/gs-06-map-overlay.png)
-Close the pop-up. The finished map is drawn over the basemap inside a **green** (done) outline, so you can check it lines up with roads and buildings.
+Close the Finished window. The finished map is drawn over the basemap inside a **green** (done) outline, so you can check it lines up with roads and buildings.
 
 ## What you get
 For each tile, in the output folder: `NAME.png` (the map), `NAME_depr.png` (with depressions), `NAME_vege.png`, `NAME_undergrowth.png`, `.pgw` world files, and DXF vectors (`_contours`, `_c2g`, `_c3g`, `_dotknolls`, `_formlines`, …). Load the PNG with its `.pgw` as a georeferenced template in OCAD or OpenOrienteering Mapper.

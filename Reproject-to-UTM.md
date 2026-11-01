@@ -22,7 +22,7 @@ For most data you only need number 1. The rest is for special cases.
 10. **Precision (m):** 0.01 (1 cm, default) or 0.001.
 11. **Use PDAL if on PATH**: uses PDAL if it's installed. Otherwise the built-in engine runs, with the same results.
 12. **PROJ network grids (online)**: downloads datum-shift grids for sub-meter datum changes.
-13. **Next ▸** goes to Merge/Clip.
+13. **Next ▸** goes to Merge/Crop.
 
 **2. Press ▶ Start.** The **Reproject** chip shows a turning circle (◒) while it runs, then ✔ with a count. Each file's status becomes *reprojected*.
 ![Run in progress with the Reproject chip done and the next step running](images/hillshade-running.png)
@@ -60,4 +60,4 @@ Output: `work/prep/utm/<tile>.laz`, LAS 1.4, same point format and attributes, t
 - Before reprojecting, Start checks that each file's CRS fits its location. See [US State Plane data](US-State-Plane-Data#wrong-header-crs).
 
 ## See also
-[File Info and CRS](File-Info-and-CRS) · [US State Plane data](US-State-Plane-Data) · [Merge and Clip](Merge-and-Clip)
+[File Info and CRS](File-Info-and-CRS) · [US State Plane data](US-State-Plane-Data) · [Merge and Crop](Merge-and-Crop)

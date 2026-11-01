@@ -5,7 +5,7 @@ Short answers first, then fixes for common problems. Each answer links to the fu
 ## FAQ
 
 ### My data is in feet (US State Plane). Do I need to convert it?
-No. **Simple mode** reprojects feet and lat/lon files to UTM in meters automatically, and the Finished pop-up says so. In **Advanced**, keep **Reproject to UTM before processing** on (the default). → [US State Plane data](US-State-Plane-Data)
+No. **Simple mode** reprojects feet and lat/lon files to UTM in meters automatically, and the Finished window says so. In **Advanced**, keep **Reproject to UTM before processing** on (the default). → [US State Plane data](US-State-Plane-Data)
 
 ### My tile shows up in the ocean (or the wrong state). What's wrong?
 The file header has the wrong CRS, for example meters where the data is in US feet. Press **Start**: the **CRS check** offers **Use EPSG:xxxx**, so click it. Or set **Source CRS** and check **Override file CRS** on the Reproject tab. → [US State Plane data: wrong header](US-State-Plane-Data#wrong-header-crs)
@@ -26,13 +26,13 @@ Yes. Add all the tiles (or one big file) and press **Start**. From v1.3.6, LasGu
 Pick a **Map type** on the Map tab: Forest 1:10000 or Forest 1:7500 (5 m contours) or Sprint 1:4000 (2.5 m contours). It sets the contour interval and symbol scale, and the .omap uses the same scale. Keep **Form lines: Normal**; pullauta's form lines are tuned for 5 m. → [Map Generation](Map-Generation) · [Glossary](Glossary)
 
 ### How long will a run take?
-Look next to **▶ Start** before you press it: the app shows a rough estimate such as *~10 min*. It's based on the number of points, the steps you've turned on and the cores in use. The first estimates on a new PC can be well off (in our test, ~2 s for a run that took 10 s), but the app learns from every run on your PC. After a run, the Finished pop-up shows the actual time next to the estimate. → [Getting Started](Getting-Started#steps)
+Look next to **▶ Start** before you press it: the app shows a rough estimate such as *~10 min*. It's based on the number of points, the steps you've turned on and the cores in use. The first estimates on a new PC can be well off (in our test, ~2 s for a run that took 10 s), but the app learns from every run on your PC. After a run, the Finished window shows the actual time next to the estimate. → [Getting Started](Getting-Started#steps)
 
 ### How many CPU cores does it use?
-The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less than your CPU cores, and fewer if memory is short (about 2 GB per pullauta process). To change it, open **▸ Show advanced options** on the Map tab and set **Processes:**. → [Map Generation](Map-Generation#options)
+The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less than your CPU cores, and fewer if memory is short (about 2 GB per pullauta process). To change it, open **▸ Show advanced options** on the Map tab and set **CPU cores to use:**. → [Map Generation](Map-Generation#options)
 
 ### How do I see the results of an earlier run again?
-**Project ▾ › Open recent › your project › Show results…** reopens the Finished pop-up with the list of output files, without running anything. → [Settings and Advanced Options](Settings-and-Advanced-Options#steps)
+**Project ▾ › Open recent › your project › Show results…** reopens the Finished window with the list of output files, without running anything. → [Settings and Advanced Options](Settings-and-Advanced-Options#steps)
 
 ### I don't have LiDAR. Where do I get it?
 Use **Find LiDAR for an area**. It searches free USGS 3DEP, NOAA Digital Coast, Kentucky, Pennsylvania and New York data (US) and NRCan / LidarBC data (Canada) for your area and downloads only what you need. → [Finding LiDAR](Finding-LiDAR)

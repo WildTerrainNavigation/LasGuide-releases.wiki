@@ -41,4 +41,4 @@ Ground points (class 2) are gridded into a DEM. If a file has no ground class, t
 - A wrong header CRS makes a far too large, badly stretched hillshade: see [US State Plane data](US-State-Plane-Data).
 
 ## See also
-[Map Generation](Map-Generation) · [Merge and Clip](Merge-and-Clip) · [Large Areas](Large-Areas)
+[Map Generation](Map-Generation) · [Merge and Crop](Merge-and-Crop) · [Large Areas](Large-Areas)

@@ -8,13 +8,13 @@ The **Simple** button in the toolbar at the top of the window, next to **Advance
 ## Steps
 
 **1. Switch to Simple and check the Map tab.**
-![Simple mode Map tab with numbered callouts 1-10 on the mode switch, hint, contour interval, completion pop-up, re-process, cores line, form lines, pullauta box, Download latest and the advanced options toggle](images/simple-map-tab-annotated.png)
-In Simple mode only the **Map** step chip and the **Map** tab are shown.
+![Simple mode Map tab (earlier build) with numbered callouts 1-10 on the mode switch, hint, contour interval, Finished window option, re-process, cores line, form lines, pullauta box, Download latest and the advanced options toggle](images/simple-map-tab-annotated.png)
+In Simple mode only the **Map** step chip and the **Map** tab are shown. The screenshot is from an earlier build, so some labels differ. The 1.3.9 names are below.
 1. **✓ Simple** is the selected mode.
-2. The hint **runs Karttapullautin only** confirms what Start will do.
+2. The hint line in the screenshot is gone in 1.3.9. Hover over **Simple** for the same tip: *from LiDAR files to a map in one click, with safe defaults*.
 3. **Contour interval (m):** 5 by default.
-4. **Show completion pop-up** shows the Finished window at the end.
-5. **Re-process tiles that already have output (old files → backup folder)** runs finished tiles again.
+4. **Show the Finished window after a run**: on by default.
+5. **Re-process tiles that already have a map** runs finished tiles again. Their old files are moved to a backup folder first.
 6. **Using N of M cores** shows how many tiles pullauta works on at once, out of your PC's CPU cores.
 7. **Form lines:** Off / Normal (pullauta default) / Extra in flat areas.
 8. The **pullauta** box shows the installed pullauta version and its path.
@@ -22,13 +22,13 @@ In Simple mode only the **Map** step chip and the **Map** tab are shown.
 10. **▸ Show advanced options** opens the rest of the settings (step 2). Here it's open, so it reads **▾ Hide advanced options**.
 
 **2. (Optional) Open the advanced options.**
-![Map tab advanced options in Simple mode with callouts 1-10: Processes, the cores line, plain DXF, open folder, verbose log, elevation and form line settings, pullauta defaults, Edit ini, Reset ini, Work folder](images/simple-map-advanced-options-annotated.png)
+![Map tab advanced options in Simple mode (earlier build) with callouts 1-10: CPU cores, the cores line, DXF files, open folder, detailed log, elevation and form line settings, pullauta defaults, Edit ini, Reset ini, Work folder](images/simple-map-advanced-options-annotated.png)
 These are the same in both modes. Most people never need them.
-1. **Processes:** how many tiles pullauta works on at once. The app sets it for your PC. Type or pick another number to override it.
-2. **Using N of M cores** updates as you change **Processes:**.
-3. **Write plain .dxf files (output_dxf=1)**: on by default.
+1. **CPU cores to use:** how many tiles pullauta works on at once. The app sets it for your PC. Type or pick another number to override it.
+2. **Using N of M cores** updates as you change **CPU cores to use:**.
+3. **Also keep DXF files (the .omap has them)**: off by default. The `.dxf` files are always made in the work folder; tick this to keep them in the output folder too.
 4. **Open output folder when done**: off by default.
-5. **Verbose (raw) log** shows pullauta's own output in the log.
+5. **Detailed log** shows pullauta's own output in the log.
 6. **Elevation and form lines (pullauta ini)**: fine-tuning. Hover over a field for help.
 7. **pullauta defaults** resets those fields.
 8. **Edit ini…** opens pullauta's settings file for expert edits.
@@ -37,10 +37,12 @@ These are the same in both modes. Most people never need them.
 
 > *Using N of M cores* sits on its own line under the CPU cores box, so the value boxes stay visible at the default panel width. This screenshot is from an earlier build with a wider panel.
 
-**3. Add files and press ▶ Start.** See [Getting Started](Getting-Started) for the full walkthrough with screenshots of the run and the Finished pop-up.
+The 1.3.9 list also has options the screenshot doesn't show: **Keep intermediate files**, **Rotation popup after saving .omap**, **Map scale bar as 1:N too**, **Detect lakes and ponds (blue water)**, **Add OpenStreetMap roads and water (ISOM)** and **0.2 m detail contours (template PNG)**. See the table below.
+
+**3. Add files and press ▶ Start.** See [Getting Started](Getting-Started) for the full walkthrough with screenshots of the run and the Finished window.
 
 ## What Simple does for you
-- **Feet or lat/lon files** are reprojected to UTM in meters automatically before mapping. Each tile gets its own UTM zone, and X/Y and Z go from feet to meters. Simple always uses these built-in defaults, never the hidden Advanced settings. The Finished pop-up says how many files were reprojected.
+- **Feet or lat/lon files** are reprojected to UTM in meters automatically before mapping. Each tile gets its own UTM zone, and X/Y and Z go from feet to meters. Simple always uses these built-in defaults, never the hidden Advanced settings. The Finished window says how many files were reprojected.
 - **Feet data never runs as-is.** Simple mode doesn't offer **Run anyway** for data in US survey feet, international feet, or with a wrong header. It reprojects the data, or it stops and asks.
 - **Wrong header CRS:** if a file's CRS puts it somewhere its coordinates can't be, the **CRS check** dialog stops the run and offers the CRS that fits ([US State Plane data](US-State-Plane-Data#wrong-header-crs)):
 
@@ -56,16 +58,22 @@ These are the same in both modes. Most people never need them.
 |---|---|---|
 | Contour interval (m): | Contour interval in meters. Choose 1, 2, 2.5, 5 or 10, or type a value. "5 m suits pullauta's form lines best." | 5 |
 | Form lines: | **Off** (contours at half the interval, no form lines), **Normal (pullauta default)**, **Extra in flat areas** (more form lines). | Normal (pullauta default) |
-| Show completion pop-up | Shows the Finished window with the output list. | On |
-| Re-process tiles that already have output (old files → backup folder) | Runs finished tiles again and backs up their old files. | Off |
-| Processes: | Tiles processed in parallel. Shown as *Using N of M cores*. | About one less than your CPU cores, limited by memory (about 2 GB per process) |
-| Write plain .dxf files (output_dxf=1) | Writes `.dxf` as well as `.dxf.bin`. | On |
+| Show the Finished window after a run | Shows the Finished window with the output list. | On |
+| Re-process tiles that already have a map | Runs finished tiles again and backs up their old files. | Off |
+| CPU cores to use: | Tiles processed in parallel. Shown as *Using N of M cores*. | About one less than your CPU cores, limited by memory (about 2 GB per process) |
+| Also keep DXF files (the .omap has them) | Keeps the `.dxf` files in the output folder as well as in the `.omap`. | Off |
+| Keep intermediate files | Keeps the work files after a run. When off they're deleted. | Off |
+| Rotation popup after saving .omap | Shows the map rotation (declination) after the `.omap` is saved. | On |
+| Map scale bar as 1:N too | Shows the map preview's scale bar as a 1:N ratio as well. | Off |
+| Detect lakes and ponds (blue water) | Finds water in the LiDAR and shows it in blue. | On |
+| Add OpenStreetMap roads and water (ISOM) | Adds OSM roads, paths, buildings and water as ISOM layers. Needs internet. | On |
+| 0.2 m detail contours (template PNG) | Makes an extra detail-contour template. | Off |
 | Open output folder when done | Opens the folder after a run. | Off |
-| Verbose (raw) log | Shows pullauta's own messages. | Off |
+| Detailed log | Shows pullauta's own messages. | Off |
 
 ## Notes and tips
-- Simple and Advanced are the same program. Switching only hides or shows controls, and no setting is reset. Settings you made in Advanced (reproject, clip, hillshade) are kept but **ignored** in Simple.
-- In Simple, the map preview shows tile outlines and finished maps, with **Layers ▾**, **Opacity** and **Fit**.
+- Simple and Advanced are the same program. Switching only hides or shows controls, and no setting is reset. Settings you made in Advanced (reproject, crop, hillshade) are kept but **ignored** in Simple.
+- In Simple, the map preview shows tile outlines and finished maps. The map toolbar has the basemap list, **Opacity**, **Fit**, **① Select area** and **Clear crop and selection**. Advanced adds **Hillshade overlay**, **Check alignment**, **Box / Polygon**, **② Crop area (optional)** and **Clear crop**. Map layers are switched in the **Layers** panel on the right.
 
 ## See also
 [Advanced Mode](Advanced-Mode) · [Map Generation](Map-Generation) · [Settings and Advanced Options](Settings-and-Advanced-Options)

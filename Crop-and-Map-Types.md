@@ -6,7 +6,7 @@
 *Blue = selected tile. Dashed red-orange = crop area. Both have a thin white edge so they show on aerial photos too.*
 
 ## Crop area
-First pick your tiles with **① Select area**. Then map toolbar › **② Crop area** (greyed out until tiles are selected), then **Box** (drag) or **Polygon** (click corners; double-click, Enter or click the first corner to finish). You can draw it before adding any files.
+First pick your tiles with **① Select area**. Then map toolbar › **② Crop area (optional)** (greyed out until tiles are selected), then **Box** (drag) or **Polygon** (click corners; double-click, Enter or click the first corner to finish).
 
 ![Drawing a crop polygon](images/v133-crop-draw.jpg)
 
@@ -19,9 +19,9 @@ First pick your tiles with **① Select area**. Then map toolbar › **② Crop 
 
 
 ### Step by step
-![The main window with the map toolbar at the top of the map: basemap, Opacity at 70 %, and the Clear crop and selection button with its tooltip](images/v134-start-screen.jpg)
+![The 1.3.9 map toolbar: basemap list, Opacity at 70 %, hillshade toggle, Check alignment, Fit, ① Select area (on), Box, ② Crop area (optional), Clear crop, Clear crop and selection, and the hint line under it](images/v139-map-toolbar.jpg)
 
-**1. Select your tiles with ① Select area, then press ② Crop area and pick Box or Polygon.** The map zooms to your files first. A note at the bottom of the map says what to do.
+**1. Select your tiles with ① Select area, then press ② Crop area (optional) and pick Box or Polygon.** The map zooms to your files first. A note at the bottom of the map says what to do.
 
 **2. Draw.**
 - **Box:** left-click and drag.
@@ -42,7 +42,7 @@ The area shows in m² or ha. A polygon needs at least 3 corners and its edges ca
 | Check alignment (crosshair) | Makes a quick hillshade and lays it over the basemap with the tile outlines, so you can see whether the files sit in the right place | – |
 
 ### Crop notes
-- You can draw a crop area before adding any files, for example to pick the area for [Finding LiDAR](Finding-LiDAR).
+- To pick the search area for [Finding LiDAR](Finding-LiDAR), drag with **① Select area** before adding any files.
 - If the crop area is somewhere else (not over your files), the Merge/Crop tab says *"⚠ Your crop box is somewhere else (about N km from these files). Redraw?"* and Start stops before doing any work.
 - Use the basemap list (OpenStreetMap and others) to see trails and roads while you draw.
 
@@ -61,4 +61,4 @@ Typing your own interval sets the map type to Custom.
 After each run, water found in the LiDAR is shown in blue (**Water (detected)** layer). No contours or open land are drawn on water. Detection is on by default (Map tab, advanced: **Detect lakes and ponds**). See [Export to OOM](Export-to-OOM).
 
 ## See also
-[Merge and Clip](Merge-and-Clip) · [Finding LiDAR](Finding-LiDAR) · [Export to OOM (.omap)](Export-to-OOM)
+[Merge and Crop](Merge-and-Crop) · [Finding LiDAR](Finding-LiDAR) · [Export to OOM (.omap)](Export-to-OOM)

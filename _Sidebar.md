@@ -13,7 +13,7 @@
 - [File Info and CRS](File-Info-and-CRS)
 - [Reproject to UTM](Reproject-to-UTM)
 - [Accuracy checks](Accuracy-Checks)
-- [Merge and Clip](Merge-and-Clip)
+- [Merge and Crop](Merge-and-Crop)
 - [Hillshade](Hillshade)
 - [Map Generation (pullauta)](Map-Generation)
 - [Export to OOM (.omap)](Export-to-OOM)

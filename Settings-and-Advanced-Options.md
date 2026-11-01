@@ -3,7 +3,7 @@
 Where settings are kept, how **▸ Show advanced options** works, recent projects, the theme, and where the app stores its files.
 
 ## Where to find it
-- **▸ Show advanced options** at the bottom of each tab (Map, Reproject, Merge/Clip, Hillshade).
+- **▸ Show advanced options** at the bottom of each tab (Map, Reproject, Merge/Crop, Hillshade).
 - The toolbar has 8 controls since v1.3.8: **Project ▾**, **Add LiDAR ▾**, **Find LiDAR…**, **Simple / Advanced**, **Open results**, then **View ▾** and **Help ▾** on the right. Recent projects, New window and Windows are under **Project ▾**, Theme under **View ▾**, the file and data source checks under **Add LiDAR ▾**, and Report a problem and Suggest a feature under **Help ▾**.
 
 ![The toolbar: Project, Add LiDAR, Find LiDAR…, Simple / Advanced, Open results, View, Help](images/v138-toolbar.jpg)
@@ -24,18 +24,18 @@ See [Simple Mode](Simple-Mode#steps) for what each numbered control does.
 ![Recent menu open with callouts 1-3: the Recent button, a project with its mode, date and result, and its submenu with Open project and Show results](images/recent-menu-annotated.png)
 1. **Project ▾ › Open recent** (the **Recent ▾** clock before v1.3.8) lists your last 10 projects (input files, output folder, mode, CRS choices).
 2. Each project shows its files, mode, date and time, and how the last run ended (*ok*). Point at one to open its submenu.
-3. **Open project** loads its files and settings again. **Show results…** reopens the Finished pop-up of its last run, without running anything.
+3. **Open project** loads its files and settings again. **Show results…** reopens the Finished window of its last run, without running anything.
 
 Projects whose files are gone drop out, and **Clear list** empties the menu.
 
 **3. Look at an earlier run's results.**
-![The Finished pop-up reopened from Open recent → Show results, with callouts 1-3: the summary line, the elapsed time and estimate, and the list of output files](images/recent-show-results-annotated.png)
-**Show results…** opens the same Finished pop-up you saw at the end of the run, built from the saved list of output files.
+![The Finished window reopened from Open recent → Show results, with callouts 1-3: the summary line, the elapsed time and estimate, and the list of output files](images/recent-show-results-annotated.png)
+**Show results…** opens the same Finished window you saw at the end of the run, built from the saved list of output files.
 1. The summary line. It shows the real tile count from the output folder (for example *3 of 4 tiles processed*).
 2. The elapsed time and the estimate from the original run, and the output folder.
 3. The output files that are still on disk. **Open selected**, **Open output folder**, **Open map** and **View log** work as usual.
 
-If some files were moved or deleted, the pop-up says how many are missing. If none are left, or the run's file list wasn't saved, a short message says so instead of opening an empty list.
+If some files were moved or deleted, the window says how many are missing. If none are left, or the run's file list wasn't saved, a short message says so instead of opening an empty list.
 
 **4. Choose light or dark.**
 ![The Theme menu open in the light theme, with Same as system, Light (picked) and Dark](images/v138-theme-menu-light.jpg)
@@ -56,7 +56,7 @@ If some files were moved or deleted, the pop-up says how many are missing. If no
 |---|---|---|
 | Simple / Advanced | Top left | Simple on first launch, then remembered |
 | Show advanced options (per tab) | Bottom of each tab | Collapsed, then remembered |
-| Theme | **View ▾ › Theme**: System, Light or Dark (remembered). The environment variable `KP_THEME=light` or `KP_THEME=dark` still forces one. | System |
+| Theme | **View ▾ › Theme**: Same as system, Light or Dark (remembered). The environment variable `KP_THEME=light` or `KP_THEME=dark` still forces one. | Same as system |
 | Override file CRS | Reproject tab | Off, **never saved** between sessions |
 | Recent projects | Project ▾ › Open recent | Last 10 |
 
@@ -67,7 +67,7 @@ If some files were moved or deleted, the pop-up says how many are missing. If no
 | Per-user data folder (map tile cache `tile_cache/`, `logs/`) | Windows `%LOCALAPPDATA%\LasGuide` · macOS `~/Library/Application Support/KarttapullautinGUI` · Linux `~/.local/share/KarttapullautinGUI` (or `$XDG_DATA_HOME`) |
 | `recent_projects.json` | Windows `%APPDATA%\LasGuide` · macOS `~/Library/Application Support/KarttapullautinGUI` · Linux `~/.config/KarttapullautinGUI` |
 | `work/input` | Links or copies of the checked files under unique lowercase names (your originals are never changed) |
-| `work/prep` | Reprojected / merged / clipped LAZ |
+| `work/prep` | Reprojected / merged / cropped LAZ |
 
 macOS and Linux are on v1.3.3, which still uses the old folder name `KarttapullautinGUI`.
 

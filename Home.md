@@ -36,18 +36,18 @@ New to the app? Start here:
 |---|---|---|---|
 | [Installation](Installation) | [File Info and CRS](File-Info-and-CRS) | [Map Generation (pullauta)](Map-Generation) | [FAQ and Troubleshooting](FAQ) |
 | [Getting Started](Getting-Started) | [Reproject to UTM](Reproject-to-UTM) | [Hillshade](Hillshade) | [Log and Diagnostics](Log-and-Diagnostics) |
-| [Simple Mode](Simple-Mode) | [Merge and Clip](Merge-and-Clip) | [Large Areas](Large-Areas) | [Glossary](Glossary) |
+| [Simple Mode](Simple-Mode) | [Merge and Crop](Merge-and-Crop) | [Large Areas](Large-Areas) | [Glossary](Glossary) |
 | [Advanced Mode](Advanced-Mode) | [US State Plane data](US-State-Plane-Data) | [Settings and Advanced Options](Settings-and-Advanced-Options) | [Version History](Version-History) |
 | [Finding LiDAR](Finding-LiDAR) | [Crop and Map Types](Crop-and-Map-Types) | [Export to OOM (.omap)](Export-to-OOM) | [Help menu](Help-Menu) |
 
 ## Screens and steps
 Need help with one part of the window? Each step in the step strip and each tab has its own page:
 
-**Info** → [File Info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and Clip](Merge-and-Clip) and [Crop and Map Types](Crop-and-Map-Types) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map Generation](Map-Generation) · **Layers** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **Log ▴** → [Log and Diagnostics](Log-and-Diagnostics) · **Help ▾** → [Help menu](Help-Menu)
+**Info** → [File Info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and Crop](Merge-and-Crop) and [Crop and Map Types](Crop-and-Map-Types) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map Generation](Map-Generation) · **Layers** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **▾ Log** → [Log and Diagnostics](Log-and-Diagnostics) · **Help ▾** → [Help menu](Help-Menu)
 
 Also: [Accuracy checks](Accuracy-Checks) · [Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR) · [Feedback and License](Feedback-and-License) · [Privacy](Privacy) · [About LasGuide](About)
 
 ## Downloads
 The current version is **v1.3.9**, for Windows. On macOS and Linux, use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3). Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). What changed in each release is in [Version History](Version-History).
 
-*Some screenshots come from earlier builds, so a few labels differ: step and tab screenshots may say *Clip* where the app says *Crop*, and the installer screenshots show the old name, Karttapullautin GUI.*
+*Some screenshots come from earlier builds, so a few labels differ: step and tab screenshots may say *Clip* where the app says *Crop*.*

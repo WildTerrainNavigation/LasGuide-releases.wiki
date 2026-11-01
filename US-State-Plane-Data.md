@@ -19,7 +19,7 @@ If feet data were mapped as if it were meters, the map would come out **3.28× t
 ## Wrong header CRS
 Some older files store the wrong CRS. The PA statewide 2006-2008 tiles say *NAD83 / Pennsylvania North* in **meters** (EPSG:32128), but the coordinates are really in US feet (EPSG:2271).
 
-**1. The tile shows up in the wrong place.** On the map it lands in the Atlantic. **Info / CRS…** marks it with ⚠ and suggests the CRS that fits:
+**1. The tile shows up in the wrong place.** On the map it lands in the Atlantic. **ⓘ Info / CRS…** marks it with ⚠ and suggests the CRS that fits:
 ![Info / CRS window flagging the Pennsylvania tile's CRS as wrong and suggesting EPSG:2271](images/info-crs-pa-wrong-header-annotated.png)
 1. ⚠ in the CRS column. 2. The **CRS CHECK** line with the suggested EPSG:2271. 3. The summary warning.
 

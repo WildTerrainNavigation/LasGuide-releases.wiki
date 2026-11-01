@@ -80,8 +80,7 @@ From v1.3.6, LasGuide checks for a newer version when it starts and asks once: *
 To update, run the new installer over the old one, or unzip the new portable zip. Your settings, logs, recent projects and tile cache are kept.
 
 ## The app icon
-![The app icon at 256, 48, 32 and 16 pixels: an orange and white orienteering control flag with a punch pin](images/app-icon.png)
-The app's icon is an **orange and white orienteering control flag** with a pin punch. Look for it in the Start menu, in the Dock on macOS, and on the desktop shortcut if you made one. If Windows shows an old icon, it may be a cached copy: unpin and pin the app again, or sign out and back in.
+The app's icon is a **small map thumbnail with a compass**. Look for it in the Start menu, in the Dock on macOS, and on the desktop shortcut if you made one. If Windows shows an old icon, it may be a cached copy: unpin and pin the app again, or sign out and back in.
 
 ## First start: pullauta download
 The release builds don't include `pullauta`. The first time you press **Start**, the app downloads the right pullauta build for your system from the [Karttapullautin releases](https://github.com/karttapullautin/karttapullautin/releases), which needs internet access. After that, the **pullauta** box on the Map tab shows the installed version and has a **Download latest** button.
