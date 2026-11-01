@@ -16,9 +16,9 @@ LasGuide is free for personal, club, school and other non-commercial use under t
 
 pullauta (Karttapullautin) is a separate program under the GPL-3.0 ([source](https://github.com/karttapullautin/karttapullautin)). It is not covered by this license.
 
-![About opens with the license](images/v133-about-license.jpg)
+![About: LasGuide 1.3.9 and the tagline on top, then the version, the license with Report a problem…, and the height check credits](images/v139-about-report-a-problem.jpg)
 
 ## Windows list
-Toolbar › **View ▾ › Windows** lists every open window by project (before v1.3.8 this was a separate **Windows ▾** button). **View ▾ › New window** (Ctrl+N) opens another one. The app asks first when you open a 4th window, because each run uses a lot of memory.
+Toolbar › **Project ▾ › Windows** lists every open window by project (in **View ▾** in v1.3.8; before that a separate **Windows ▾** button). An unsaved project is listed as *Untitled project (window N)*. **Project ▾ › New window** (Ctrl+N) opens another one. The app asks first when you open a 4th window, because each run uses a lot of memory.
 
-![View › Windows list](images/v138-windows-list.jpg)
+![Project › Windows list](images/v139-menu-project-windows.jpg)

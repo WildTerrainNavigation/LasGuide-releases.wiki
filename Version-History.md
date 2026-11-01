@@ -2,13 +2,19 @@
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
-## v1.3.8 (2026-11-01)
-*A shorter toolbar and some clean-ups. Windows only: on macOS and Linux, stay on v1.3.3.*
+## v1.3.9 (2026-11-01)
+*Maps that line up, contours that join across tiles, and tidier menus. Windows only: on macOS and Linux, stay on v1.3.3.*
 
-- **The toolbar went from 13 controls to 8:** **Project ▾**, **Add LiDAR ▾**, **Find LiDAR…**, **Simple / Advanced**, **Open results**, then **View ▾** and **Help ▾** on the right. Nothing was removed: New project, Open recent and Open output folder are under **Project**; Add files, Add folder and Include subfolders under **Add LiDAR**; the panels, Theme, Text size, New window and Windows under **View**; and Report a problem, Suggest a feature (was Feedback), Copy diagnostics and the checks under **Help**. **Find LiDAR…** shows its name. → [Settings and Advanced Options](Settings-and-Advanced-Options)
-- **Log header:** one **⋯** menu (Copy diagnostics, Save log…, Clear log) instead of three buttons. → [Log and Diagnostics](Log-and-Diagnostics)
-- **Smaller things:** **Open results** says in its tooltip why it is greyed out; the map option reads **Make the map (pullauta)**; the cores line is not shown twice; the Rotate help names OpenOrienteering Mapper, and **Copy** gives the angle as shown (`-10.70`); the Find LiDAR steps mark the current step with a dot.
-- **Known limit:** **Report a problem…** does not take out coordinates in degrees, minutes and seconds written with colons or letters (`45:31:23 N`, `45d31m23sN`). Read the form before you send it. → [Help menu](Help-Menu#report-a-problem)
+- **Maps line up:** your data keeps its own datum (a NAD83 file stays in NAD83 UTM). The run stops before it starts when files use different projections, when LasGuide can't tell which one they use, or when a file has no ground points, and gives you plain options. Heights in feet are found and converted. After each run the log and *LasGuide map info.txt* give the alignment check in cm. → [Accuracy checks](Accuracy-Checks)
+- **Contours and big areas:** contours in the .omap join across tile edges (they used to stop up to 3 m short), the merged 0.2 m template has no white line along the joins, and the .omap gets one merged template for the whole area. After a merge, the log says whether any tile join has a gap. → [Large Areas](Large-Areas)
+- **After a run:** **Declination…** has its own button by the run clock, and the declination window opens by itself once the .omap is saved. → [Export to OOM](Export-to-OOM#magnetic-north). New **Keep intermediate files** option (off by default): working files are deleted after a successful run, and kept when the alignment check fails or doesn't run. → [Settings](Settings-and-Advanced-Options#where-files-live)
+- **Find LiDAR:** picks the newest set you can download directly; a newer set that is only on a website gets a plain link. Long names are shortened in the middle. Fast downloads write 2 × 2 km tiles. → [Finding LiDAR](Finding-LiDAR), [Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR)
+- **Map and menus:** the selection is blue and the crop is dashed red-orange; tiles are 2 × 2 km. The **Layers** panel is split into **OSM options and import** and **.omap options**, with a legend toggle and an info icon. **New window** and **Windows** moved to **Project ▾**, **Check file origin…** and **Check data sources…** to **Add LiDAR ▾**, the rotation popup and the 1:N scale to the Map options. **About** has a **Report a problem…** button.
+- **Privacy:** to spot heights in feet, LasGuide sends up to 5 latitude/longitude points per LiDAR file (up to 3 files) to api.open-meteo.com (Copernicus DEM), or up to 3 points to the USGS Elevation Point Query Service if that fails. Nothing else is sent. Set `LASGUIDE_OFFLINE=1` to skip the check. **Report a problem…** now also takes out coordinates written with colons or letters.
+- **Known limits:** **Report a problem…** can't spot a name written all in lower case or all in capitals, or a coordinate with a unit (45.52 m); read the form before you send it. Contour joining closes gaps up to 3 m; form lines that end in the overlap between tiles are left as they are.
+
+## v1.3.8 (2026-11-01)
+A shorter toolbar (13 controls to 8: **Project ▾**, **Add LiDAR ▾**, **Find LiDAR…**, **Simple / Advanced**, **Open results**, **View ▾**, **Help ▾**), one **⋯** menu in the log header, and smaller clean-ups. Windows only.
 
 ## v1.3.7 (2026-10-27)
 The automatic .omap of a big area uses the single `OUT/merged/merged.png` as its map picture instead of one per block, and **Report a problem…** takes out degrees-minutes-seconds coordinates whole. Windows only.

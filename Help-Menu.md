@@ -1,18 +1,25 @@
 # Help menu
 
-**Help ▾** at the top right of the toolbar has About, problem reports, feature ideas, diagnostics and two checks that are new in v1.3.6. Since v1.3.8 it also holds what the **Feedback ▾** button used to do.
+**Help ▾** at the top right of the toolbar has About, problem reports, feature ideas and diagnostics. Since v1.3.8 it also holds what the **Feedback ▾** button used to do. Since v1.3.9 the two checks, **Check file origin…** and **Check data sources…**, are in the **Add LiDAR ▾** menu; they are described below.
 
-![Help menu: About LasGuide, Report a problem…, Suggest a feature, Copy diagnostics, Open logs folder, Check file origin…, Check data sources…](images/v138-help-menu.jpg)
+![Help menu: About LasGuide, Report a problem…, Suggest a feature, Copy diagnostics, Open logs folder](images/v139-menu-help.jpg)
 
 | Item | What it does |
 |---|---|
-| **About LasGuide** | Version, build, license, log file and **Check for updates**. → [Log and Diagnostics](Log-and-Diagnostics) |
+| **About LasGuide** | Version, build, license, the height check and its credits, log file, **Report a problem…** and **Check for updates**. → [Log and Diagnostics](Log-and-Diagnostics) |
 | **Report a problem…** | Opens a bug form on GitHub with the app version, Windows and the last step and last error filled in. See below. |
 | **Suggest a feature** | Opens the idea form on GitHub. |
 | **Copy diagnostics** | Copies a report for a bug report to the clipboard. → [Log and Diagnostics](Log-and-Diagnostics) |
 | **Open logs folder** | Opens the folder with `lasguide.log` and the crash logs. |
+
+In **Add LiDAR ▾** (in **Help** before v1.3.9):
+
+| Item | What it does |
+|---|---|
 | **Check file origin…** | Says whether an `.omap` was made by LasGuide and whether it has been edited since. |
 | **Check data sources…** | Says which LiDAR download services this computer can reach right now. |
+
+![Add LiDAR menu: Add files…, Add folder…, Include subfolders, Check file origin…, Check data sources…](images/v139-menu-add-lidar.jpg)
 
 ## Report a problem
 **Help › Report a problem…** opens the bug form in your browser with the app version, Windows and the last step and last error already filled in. You write what happened.
@@ -26,7 +33,7 @@ Before v1.3.8 the same form was under **Feedback ▾ → Report a bug**; that bu
 ## Check file origin
 Every .omap LasGuide saves has an origin code in its map notes (OOM: **Map › Map notes**), under the *Created with LasGuide* stamp: the app version, the date and a short code worked out from the map objects.
 
-**Help › Check file origin…** opens an .omap and tells you in plain words which of these it is:
+**Add LiDAR › Check file origin…** opens an .omap and tells you in plain words which of these it is:
 - **Made by LasGuide, not edited:** the map objects still match the origin code.
 - **Made by LasGuide, edited since:** objects were moved, added or deleted. That's normal once you work on the map in OpenOrienteering Mapper.
 - **No LasGuide stamp:** it wasn't saved by LasGuide, or its map notes were removed. Files from v1.3.5 say they have the plain stamp only.
@@ -36,7 +43,7 @@ Every .omap LasGuide saves has an origin code in its map notes (OOM: **Map › M
 OpenOrienteering Mapper 0.9.5 keeps the code when it saves the file again, and a re-save without changes still shows *not edited*. The code shows whether a map was edited, but it isn't a tamper-proof signature.
 
 ## Check data sources
-**Help › Check data sources…** checks in a few seconds whether this computer can reach the LiDAR download services LasGuide uses, and says which ones are reachable, slow or down: USGS (National Map, 3DEP project index, 3DEP point clouds on Amazon), NOAA (Digital Coast, coastal LiDAR files on Amazon), NRCan, LidarBC, KyFromAbove (Kentucky), PASDA (Pennsylvania) and NYS GIS (New York).
+**Add LiDAR › Check data sources…** checks in a few seconds whether this computer can reach the LiDAR download services LasGuide uses, and says which ones are reachable, slow or down: USGS (National Map, 3DEP project index, 3DEP point clouds on Amazon), NOAA (Digital Coast, coastal LiDAR files on Amazon), NRCan, LidarBC, KyFromAbove (Kentucky), PASDA (Pennsylvania) and NYS GIS (New York).
 
 ![Check data sources: 9 of 10 LiDAR data sources are reachable, NRCan not answering right now](images/v136-data-sources.jpg)
 

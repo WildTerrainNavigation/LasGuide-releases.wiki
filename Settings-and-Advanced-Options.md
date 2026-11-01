@@ -4,11 +4,13 @@ Where settings are kept, how **▸ Show advanced options** works, recent project
 
 ## Where to find it
 - **▸ Show advanced options** at the bottom of each tab (Map, Reproject, Merge/Clip, Hillshade).
-- The toolbar has 8 controls since v1.3.8: **Project ▾**, **Add LiDAR ▾**, **Find LiDAR…**, **Simple / Advanced**, **Open results**, then **View ▾** and **Help ▾** on the right. Recent projects are under **Project ▾ › Open recent**, Theme and Windows under **View ▾**, and Report a bug and Suggest a feature under **Help ▾**.
+- The toolbar has 8 controls since v1.3.8: **Project ▾**, **Add LiDAR ▾**, **Find LiDAR…**, **Simple / Advanced**, **Open results**, then **View ▾** and **Help ▾** on the right. Recent projects, New window and Windows are under **Project ▾**, Theme under **View ▾**, the file and data source checks under **Add LiDAR ▾**, and Report a problem and Suggest a feature under **Help ▾**.
 
 ![The toolbar: Project, Add LiDAR, Find LiDAR…, Simple / Advanced, Open results, View, Help](images/v138-toolbar.jpg)
 
-![The toolbar menus: Project, Add LiDAR, View and Help](images/v138-toolbar-menus.jpg)
+![The Project menu in v1.3.9: New project…, Open recent, Open output folder, New window and Windows](images/v139-menu-project.jpg)
+
+![The View menu in v1.3.9: Steps panel, Layers panel, Log, Show all panels, Theme, Text size, Collapse and Expand all sections](images/v139-menu-view.jpg)
 
 *Screenshots from before v1.3.8 show the old toolbar (Recent, Theme, Windows and Feedback as separate buttons). The actions are the same; they moved into the menus named here.*
 
@@ -41,10 +43,10 @@ If some files were moved or deleted, the pop-up says how many are missing. If no
 **View ▾ › Theme** → **Same as system** (default), **Light** or **Dark**. It applies right away and is remembered.
 
 **5. Other toolbar menus.**
-- **Project ▾ › New project…** clears the file list, crop area and results. It always asks first. Nothing is deleted from disk. **Project ▾** also has **Open recent** and **Open output folder**.
-- **Add LiDAR ▾** → **Add files…**, **Add folder…** and the **Include subfolders** tick.
-- **View ▾** → the panels (Steps, Layers, Log), **Theme**, **Text size**, **New window** (Ctrl+N) and **Windows**, which lists the open app windows by project and brings the one you pick to the front. A fourth window asks first, because each map run uses a lot of memory.
-- **Help ▾** → About LasGuide, Report a problem…, Suggest a feature, Copy diagnostics, Open logs folder, Check file origin… and Check data sources…. → [Help menu](Help-Menu)
+- **Project ▾ › New project…** clears the file list, crop area and results. It always asks first. Nothing is deleted from disk. **Project ▾** also has **Open recent**, **Open output folder**, **New window** (Ctrl+N) and **Windows**, which lists the open app windows by project and brings the one you pick to the front. A fourth window asks first, because each map run uses a lot of memory. An unsaved project is listed as *Untitled project (window N)*.
+- **Add LiDAR ▾** → **Add files…**, **Add folder…**, the **Include subfolders** tick, **Check file origin…** and **Check data sources…**. → [Help menu](Help-Menu#check-file-origin)
+- **View ▾** → the panels (Steps, Layers, Log), **Show all panels**, **Theme**, **Text size**, and **Collapse / Expand all sections**. The rotation tip after an .omap save and the 1:N scale setting moved to the Map options (v1.3.9).
+- **Help ▾** → About LasGuide, Report a problem…, Suggest a feature, Copy diagnostics and Open logs folder. → [Help menu](Help-Menu)
 - **Open results** is greyed out until a map has been made.
 
 **6. Edit the pullauta ini (experts).** Map tab → advanced options → **Edit ini…** opens pullauta's settings file. **Reset ini** restores the app's own short default ini. **pullauta defaults** resets only the elevation and form line fields.
@@ -70,6 +72,10 @@ If some files were moved or deleted, the pop-up says how many are missing. If no
 macOS and Linux are on v1.3.3, which still uses the old folder name `KarttapullautinGUI`.
 
 The log shows *Working folder:* and *Map tile cache:* at startup. `work/` can get big, so clear it from **Work folder** (Map tab, advanced options).
+
+**Keep intermediate files** (Map tab, advanced options, off by default, v1.3.9). When it is off, LasGuide deletes the run's working files after a successful run. It deletes only files inside the run's own work folders, and never deletes your LiDAR files, the .omap, the merged map, *LasGuide map info.txt*, or the DXF files when **Also keep DXF files** is ticked. When the alignment check after the run fails or doesn't run, the files are kept anyway and the log says so, so you can find out what went wrong. → [Accuracy checks](Accuracy-Checks)
+
+![Map options, advanced: Keep intermediate files, unticked, under Also keep DXF files](images/v139-keep-intermediate-checkbox.jpg)
 
 ## Notes and tips
 - Settings you change in Advanced are kept when you switch to Simple, but not used there.

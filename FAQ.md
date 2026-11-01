@@ -41,7 +41,7 @@ Use **Find LiDAR for an area**. It searches free USGS 3DEP, NOAA Digital Coast, 
 Yes. From v1.3.6 every run saves a georeferenced OOM map on ISOM symbols automatically, in a new `omap-<time>` folder. **Layers › Save as .omap…** is still there for other options. → [Export to OOM (.omap)](Export-to-OOM)
 
 ### Can I tell whether an .omap was made by LasGuide?
-Yes. **Help › Check file origin…** says whether LasGuide made the file and whether it has been edited since. → [Help menu](Help-Menu#check-file-origin)
+Yes. **Add LiDAR › Check file origin…** says whether LasGuide made the file and whether it has been edited since. → [Help menu](Help-Menu#check-file-origin)
 
 ### How is LasGuide different from OpenOrienteering Mapper (OOM) and OCAD's Map Wizard?
 LasGuide makes the base map. OOM and OCAD are where you draw the finished map.
@@ -84,7 +84,7 @@ No. It works on links or copies in its `work` folder and writes new files to you
 | A tile was skipped / nothing new happened | The tile already has `NAME.png` | Check **Re-process tiles that already have output** |
 | The log says "already reprojected … – skipped" | The tile was reprojected in an earlier run and hasn't changed | Expected, it saves time. Delete `work/prep/utm/` to force a new reprojection. → [Reproject to UTM](Reproject-to-UTM#run-it-again) |
 | I can't find **Clip** or **Draw clip** | It's called **Crop** | Use **Crop area** on the map toolbar or the **Merge/Crop** tab. → [Crop and Map Types](Crop-and-Map-Types) |
-| There's no v1.3.8 download for my Mac or Linux PC | v1.3.8 is Windows only | Use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3). → [Installation](Installation) |
+| There's no v1.3.9 download for my Mac or Linux PC | v1.3.9 is Windows only | Use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3). → [Installation](Installation) |
 | "The app closed unexpectedly last time." at start | The app crashed or was killed in the last session | Click **Copy diagnostics** and send it with your report. **Open log** shows the crash log. → [Log and Diagnostics](Log-and-Diagnostics#crash-logs-and-session-restore) |
 | The Finished window says *Finished with warnings* and *no contours* | The tile has no ground points, or is flat or water | Check the warning line and **View log**. Try a newer dataset ([Finding LiDAR](Finding-LiDAR)) or a smaller crop area. |
 | Hillshade log says "area too large for 1.0 m – using X m" | The area is over 25 M cells | Expected for big areas: the hillshade grid is made coarser. → [Hillshade](Hillshade) |
@@ -94,7 +94,7 @@ No. It works on links or copies in its `work` folder and writes new files to you
 | Basemap is blank | No internet | The map switches to *Blank (offline)* and keeps working. Tiles are cached. |
 | pullauta download fails on first Start | No internet or a firewall | Connect and press **Download latest** on the Map tab |
 | "Something went wrong" message | Unexpected error | **Help › Copy diagnostics** and include it in your report |
-| A LiDAR search or download fails or hangs | The download service may be down, or your network blocks it | **Help › Check data sources…** shows which services this computer can reach. → [Help menu](Help-Menu#check-data-sources) |
+| A LiDAR search or download fails or hangs | The download service may be down, or your network blocks it | **Add LiDAR › Check data sources…** shows which services this computer can reach. → [Help menu](Help-Menu#check-data-sources) |
 
 Still stuck? Use **Help › Report a problem…**. It opens a bug form with the app version, Windows and the last step and last error filled in (with file names, names and coordinates taken out), and you add what you did. Paste **Help › Copy diagnostics** into it too. → [Help menu](Help-Menu#report-a-problem)
 

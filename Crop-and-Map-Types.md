@@ -1,9 +1,9 @@
 # Crop and map types
 
-> **FYI: Select vs. Crop.** **Select** grabs an area and brings in the 1×1 km tiles that cover it, shown with a cyan outline. **Crop** trims those tiles down to just what you need, shown with a dashed orange line, and anything outside it is left off the map.
+> **Select vs. Crop.** **Select** grabs an area and brings in the 2×2 km tiles that cover it, shown with a solid blue outline. **Crop** trims those tiles down to just what you need, shown with a dashed red-orange line, and anything outside it is left off the map.
 
-![Select vs. Crop: the selected tile has a cyan outline, the crop area is the dashed orange line, and the legend under Tile outlines shows Selected, Crop area and Search area](images/select-vs-crop-v135.png)
-*Cyan = selected tile. Dashed orange = crop area.*
+![Select vs. Crop on the 2×2 km grid: the selected tile has a solid blue outline, the crop area is the dashed red-orange line; finished tiles are green, a running tile purple, a failed tile magenta and tiles not run yet dark grey](images/v139-tile-colours-2x2-grid.jpg)
+*Blue = selected tile. Dashed red-orange = crop area. Both have a thin white edge so they show on aerial photos too.*
 
 ## Crop area
 First pick your tiles with **① Select area**. Then map toolbar › **② Crop area** (greyed out until tiles are selected), then **Box** (drag) or **Polygon** (click corners; double-click, Enter or click the first corner to finish). You can draw it before adding any files.

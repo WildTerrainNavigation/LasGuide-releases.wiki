@@ -6,11 +6,13 @@
 - [Simple Mode](Simple-Mode)
 - [Advanced Mode](Advanced-Mode)
 - [Finding LiDAR (US and Canada)](Finding-LiDAR)
+- [Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR)
 - [Crop and Map Types](Crop-and-Map-Types)
 
 **Steps (in run order)**
 - [File Info and CRS](File-Info-and-CRS)
 - [Reproject to UTM](Reproject-to-UTM)
+- [Accuracy checks](Accuracy-Checks)
 - [Merge and Clip](Merge-and-Clip)
 - [Hillshade](Hillshade)
 - [Map Generation (pullauta)](Map-Generation)

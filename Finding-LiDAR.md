@@ -4,14 +4,14 @@ The finder searches seven free sources at the same time: **USGS 3DEP** and **NOA
 
 **Toolbar › Find LiDAR…** opens the finder beside the map. Draw or type your area, press **Find**, pick a dataset and press **Download** (at the top of the list). **Back** returns from the dataset list to the search so you can change the area. After the download, the finder shows *Writing the tiles* while it saves your area to disk; that step uses no network.
 
-> **FYI: Select vs. Crop.** **Select** grabs an area and brings in the 1×1 km tiles that cover it, shown with a cyan outline. **Crop** trims those tiles down to just what you need, shown with a dashed orange line, and anything outside it is left off the map.
+> **Select vs. Crop.** **Select** grabs an area and brings in the 2×2 km tiles that cover it, shown with a solid blue outline. **Crop** trims those tiles down to just what you need, shown with a dashed red-orange line, and anything outside it is left off the map.
 
 ![The finder: Download at the top, the dataset list below, more options under ▸ Advanced options](images/v133-finder-download-top.jpg)
 
 | Where | Source | How it downloads |
 |---|---|---|
 | United States | USGS 3DEP | ⚡ Fast: only your area, from Amazon's free copy. Otherwise whole tiles from USGS. |
-| United States (coasts and more) | NOAA Digital Coast | Only your area, from NOAA's free Amazon copy. Missions NOAA only lists (order only) are greyed out and open in the NOAA viewer. |
+| United States (coasts and more) | NOAA Digital Coast | Only your area, from NOAA's free Amazon copy. Sets NOAA only offers on its website are greyed out as *Website only*, with a plain link; there are no order steps. |
 | Kentucky | KyFromAbove | Only your area (cloud-optimized files, phases 2 and 3). |
 | Pennsylvania | PASDA (Penn State) | Whole tiles (about 60 MB each), then only your crop area is kept. Replaces the slower USGS copy of the same data. |
 | New York | NYS GIS | Whole tiles (often 200 to 400 MB each), then only your crop area is kept. |
@@ -39,7 +39,7 @@ Search for a place (for example a park name), or draw a box or polygon on the ma
 1. The steps across the top: **1 Area › 2 Choose your data › 3 Download**.
 2. **Download**, **‹ Back** and **Cancel** are always at the top. **‹ Back** returns to the Area step with your area kept, so you can change it and search again.
 3. The summary says how many tiles and how much data will be downloaded, and to which folder.
-4. The dataset list. **★** marks the recommended one (newest, best density, covers your whole area). **⚡ Fast** marks datasets with a fast copy (see Notes).
+4. The dataset list. **★** marks the recommended one: the newest set you can download directly, with the best density, that covers your whole area. Long names are shortened in the middle; hover for the full name. **⚡ Fast** marks datasets with a fast copy (see Notes).
 5. Details for the picked dataset: when it was collected, quality, point density and its **coordinates** in plain words (for example *State Plane (MT), meters (EPSG:6514)*). Feet and State Plane data are converted to UTM for you.
 6. **Save to:** the folder for the downloaded tiles. Point density, single tiles and fast/full tiles are under **▸ Advanced options**.
 
@@ -55,12 +55,15 @@ Each tile shows its speed and time left, for example *Tile 1 of 2: NAME · 3.1 M
 | Switch to fast download | Shown when a normal USGS download is slower than 500 KB/s and a fast copy exists | – |
 
 ## Notes and tips
-- **Fast download (⚡).** Many USGS projects have a copy on Amazon's public servers. The app reads only the parts that touch your area and writes about 1 km tiles in UTM meters (NAD83(2011) / UTM in the US). It's often much faster: about 5 MB/s against about 0.1 MB/s from the USGS server in one test.
+- **Fast download (⚡).** Many USGS projects have a copy on Amazon's public servers. The app reads only the parts that touch your area and writes 2 × 2 km tiles in UTM meters (NAD83(2011) / UTM in the US). It's often much faster: about 5 MB/s against about 0.1 MB/s from the USGS server in one test.
 - **Big areas.** For an area over 5 × 5 km (25 km²) or a download over 1 GB, the finder gives the size and a rough time, and offers **Use a 1 km test area in the middle**. See [Large Areas](Large-Areas).
 - **Canada.** NRCan downloads only your area (cloud-optimized files). LidarBC tiles are downloaded whole (often several hundred MB each), then cropped. Output is NAD83(CSRS) / UTM with CGVD2013 heights.
 - **US states.** Kentucky and Pennsylvania tiles are in state plane feet; the app converts state data to UTM meters (NAD83(2011) / UTM of your area, NAVD88 heights in meters).
 - **Old US data.** If the newest USGS data is from before 2010, the finder also links to the **NOAA Digital Coast** viewer, which may have newer LiDAR.
-- **Search area vs crop area.** The search area is a blue dotted outline with its own **Clear**. A crop area you draw on the map is also used as the search area. See [Crop and Map Types](Crop-and-Map-Types).
+- **Website-only data (v1.3.9).** When a newer set is only on a website (for example a NOAA set you have to order), the finder still picks the newest set it can download directly, shows the newer one greyed out as *Website only*, and gives a plain link to it above the list.
+  ![Find LiDAR: a newer NOAA set greyed out as Website only, with a plain link above the list; the newest set you can download directly is picked](images/v139-finder-website-only-row.jpg)
+- **Every download is checked** before mapping: the coordinate system, the units, and whether the heights look like feet. → [Accuracy checks](Accuracy-Checks)
+- **Search area vs crop area.** The search area is a thin grey outline with its own **Clear**. A crop area you draw on the map is also used as the search area. See [Crop and Map Types](Crop-and-Map-Types).
 
 ## See also
-[Crop and Map Types](Crop-and-Map-Types) · [Getting Started](Getting-Started) · [US State Plane data](US-State-Plane-Data) · [Large Areas](Large-Areas)
+[Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR) (how it works, for developers) · [Crop and Map Types](Crop-and-Map-Types) · [Getting Started](Getting-Started) · [US State Plane data](US-State-Plane-Data) · [Large Areas](Large-Areas) · [Accuracy checks](Accuracy-Checks)
