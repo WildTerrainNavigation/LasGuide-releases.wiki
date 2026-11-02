@@ -2,6 +2,17 @@
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
+## v1.4.0 (2026-11-02)
+*What's new in 1.4.0: an OpenStreetMap step, one folder per run, templates at the right size in Mapper, and privacy fixes. Windows only: on macOS and Linux, stay on v1.3.3.*
+
+- **OSM layers step:** a new step bar (① Select area › ② OSM layers › ③ Start › ④ .omap) downloads OpenStreetMap data once for the whole area, with Retry if it fails. **Project › Work offline** turns off all online requests.
+- **One folder per run:** each run saves into `LasGuide YYYY-MM-DD HHMM`, with the .omap named `LasGuide YYYY-MM-DD.omap` (never overwritten). The folder keeps only the .omap, its templates and *LasGuide map info.txt*.
+- **Fixed:** templates in the .omap opened at the wrong size in OpenOrienteering Mapper. Each template now carries its position and pixel size.
+- **.omap:** new **Field check notes** option adds a blank see-through template (25 cm pixels) at the top of Mapper's template list. The ④ .omap step saves the .omap again without remaking the map; the Declination window then opens and explains each template.
+- **Map symbols:** Index contours have their own Layers row; Forest is split into Light, Fight and No go.
+- **Texas:** Find LiDAR also checks TxGIO for the newest set.
+- **Privacy:** the .omap no longer contains your folder path. The About box lists what goes online (OpenStreetMap Overpass, map data © OpenStreetMap contributors, ODbL; TxGIO in Texas; the height check).
+
 ## v1.3.9 (2026-11-01)
 *Maps that line up, contours that join across tiles, and tidier menus. Windows only: on macOS and Linux, stay on v1.3.3.*
 
