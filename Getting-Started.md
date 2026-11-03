@@ -43,7 +43,9 @@ Open **Add LiDAR ▾** in the toolbar, click **Add files…** and pick your tile
 2. The **estimate** is worked out from the number of points, the steps that will run and the cores in use. It's shown as *~45 s*, *~10 min* or *~2 h*, and changes when you add files or change settings.
 3. **Cancel** becomes active once the run starts.
 
-The 1.3.9 bottom bar reads **▶ Start** · **Open results** · **Cancel** · **Declination…**. **Open results** shows the last run's finished files again, and **Declination…** shows the map rotation for the `.omap` ([Export to OOM](Export-to-OOM)).
+From v1.4.1 there is one step bar, at the top under the toolbar: **① Select area › ② OSM layers › ③ Start › ④ .omap**, with **Declination…** on the right. The bottom bar keeps only **Cancel**, the run's progress and the status bar. **Open results** (in the toolbar) shows the last run's finished files again, and **Declination…** shows the map rotation for the `.omap` ([Export to OOM](Export-to-OOM)).
+
+![The v1.4.1 step bar at the top of the window, under the toolbar](images/v141-step-bar-top-osm-downloaded.jpg)
 
 The first estimates on a new PC are rough. In our test the first run was estimated at ~2 s and took 10 s. The app learns from every finished run on your PC, so the estimates get closer.
 

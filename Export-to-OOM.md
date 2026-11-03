@@ -96,9 +96,9 @@ Forest maps use **ISOM 2017-2**. Sprint 1:4000 uses **ISSprOM 2019-2**.
 
 The .omap is written with grid north up. After saving, the results dialog and the map notes (**Map → Map notes**) give the magnetic declination at the map center for today (World Magnetic Model 2025) and the angle to rotate by. In OpenOrienteering Mapper 0.9.6: **Map → Rotate map…**, enter the given **Angle (counter-clockwise)**: negative when magnetic north is west of grid north (eastern US), positive when it is east. Choose **Rotate around: Georeferencing reference point**, tick **Adjust georeferencing declination**, and click OK.
 
-**Declination…** (v1.3.9) is a button in the bottom bar, right after **Cancel**. You can use it at any time, also during a run. It shows the rotation steps for the last saved .omap, or, before there is one, for the middle of the map view. The declination window also opens by itself once the .omap is saved, with **Copy angle**, **Open folder** and **Close** (turn that off with *Rotation popup after saving .omap* in the Map options).
+**Declination…** is a button at the right end of the step bar at the top of the window (since v1.4.1; in v1.3.9 and v1.4.0 it was in the bottom bar). You can use it at any time, also during a run. It shows the rotation steps for the last saved .omap, or, before there is one, for the middle of the map view. The declination window also opens by itself once the .omap is saved (titled *How it should look in OOM*, with a line on each template image), with **Copy angle**, **Open folder** and **Close** (turn that off with *Rotation popup after saving .omap* in the Map options).
 
-![The Declination… button in the bottom bar, after Cancel](images/v139-declination-button.jpg)
+![The step bar at the top in v1.4.1: ① Select area, ② OSM layers ✓, the ⓘ help button, ③ Start, ④ .omap, and Declination… on the right](images/v141-step-bar-top-osm-downloaded.jpg)
 
 ![The declination window: the angle to rotate by, the steps in OpenOrienteering Mapper and Copy angle](images/v139-declination-dialog.jpg)
 

@@ -2,6 +2,15 @@
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
+## v1.4.1 (2026-11-03)
+*What's new in 1.4.1: OpenStreetMap you can count on, accuracy checks in the Finished window, Update now installs the update, and one step bar at the top. Windows only: on macOS and Linux, stay on v1.3.3.*
+
+- **OpenStreetMap:** a run no longer goes online for OpenStreetMap. Every map and block uses the file that ② OSM layers downloaded, so a slow or busy server can't stop a run. ② OSM layers and the LiDAR download check the connection for 3 seconds first and offer **Run offline steps only**. A new ⓘ next to ② explains the step. With Work offline on, the Layers panel and status bar say what the run will use.
+- **Accuracy checks:** the Finished window shows *Accuracy checks: PASS* (or FAIL), with **Details** for each check in cm. *LasGuide map info.txt* uses the same words.
+- **Updates:** on Windows, **Update now** downloads the installer, checks it against SHA256SUMS.txt and runs it; if anything goes wrong it opens the download page. Save your work first.
+- **Layout:** one step bar at the top (① Select area › ② OSM layers › ③ Start › ④ .omap, Declination… on the right); one Select area button; the Steps section is now *Run progress*.
+- **Smaller fixes:** the Declination window shows the template explanation again (missing in 1.4.0); Find LiDAR picks the ★ set for you; Field check notes has a mouseover.
+
 ## v1.4.0 (2026-11-02)
 *What's new in 1.4.0: an OpenStreetMap step, one folder per run, templates at the right size in Mapper, and privacy fixes. Windows only: on macOS and Linux, stay on v1.3.3.*
 

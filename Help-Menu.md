@@ -51,11 +51,13 @@ Use it when a download in [Finding LiDAR](Finding-LiDAR) fails or hangs. It show
 
 ## Update check
 LasGuide checks for a newer version when it starts. If there is one, it asks once:
-- **Update now** opens the download page in your browser. Nothing is installed without you.
+- **Update now** (v1.4.1, Windows): downloads the new installer from the releases page, checks it against the published SHA256SUMS.txt, runs it and closes LasGuide. Save your work first. A file that doesn't match is deleted and never run. If anything goes wrong, it opens the download page in your browser instead. Nothing is installed unless you press it.
 - **Remind me later** asks again the next day.
 - **Skip this version** doesn't ask again until the next version after it.
 
-![LasGuide 1.3.7 is available: Update now, Remind me later, Skip this version (a pretend 1.3.7 for the screenshot)](images/v136-update-available.jpg)
+The prompt also has a **What's new in this version** link to the release notes.
+
+![LasGuide 1.4.1 is available. You have 1.4.0. Save your work first, What's new in this version, Update now, Remind me later, Skip this version](images/v141-update-prompt.jpg)
 
 With no internet, it says nothing. **Help › About LasGuide → Check for updates** checks right away and always tells you the answer. The check needs GitHub; on networks that block it, LasGuide simply doesn't ask. To install the update, see [Installation](Installation).
 

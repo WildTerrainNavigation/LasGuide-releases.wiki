@@ -39,7 +39,7 @@ Search for a place (for example a park name), or draw a box or polygon on the ma
 1. The steps across the top: **1 Area › 2 Choose your data › 3 Download**.
 2. **Download**, **‹ Back** and **Cancel** are always at the top. **‹ Back** returns to the Area step with your area kept, so you can change it and search again.
 3. The summary says how many tiles and how much data will be downloaded, and to which folder.
-4. The dataset list. **★** marks the recommended one: the newest set you can download directly, with the best density, that covers your whole area. Long names are shortened in the middle; hover for the full name. **⚡ Fast** marks datasets with a fast copy (see Notes).
+4. The dataset list. **★** marks the recommended one: the newest set you can download directly, with the best density, that covers your whole area. From v1.4.1 it is picked already, so **Download** is ready straight away; size and coverage are on each row's second line. Long names are shortened in the middle; hover for the full name. **⚡ Fast** marks datasets with a fast copy (see Notes).
 5. Details for the picked dataset: when it was collected, quality, point density and its **coordinates** in plain words (for example *State Plane (MT), meters (EPSG:6514)*). Feet and State Plane data are converted to UTM for you.
 6. **Save to:** the folder for the downloaded tiles. Point density, single tiles and fast/full tiles are under **▸ Advanced options**.
 
