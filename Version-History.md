@@ -2,6 +2,14 @@
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
+## v1.4.3 (2026-11-04)
+*What's new in 1.4.3: menus that follow Simple and Advanced, and a park finder. Windows only: on macOS and Linux, stay on v1.3.3.*
+
+- **Menus:** in Simple, the Project, Add LiDAR and Help menus show only the everyday entries. Advanced adds New window and Windows (Project), Check file origin… and Check data sources… (Add LiDAR), and Copy diagnostics and Open logs folder (Help). Ctrl+N still opens a new window. Project menu order: New project…, Open project…, Open recent, Save project….
+- **Park finder:** **Add LiDAR › Find a park…** searches about 21,000 US state parks, state forests, recreation areas and local parks by name (add a state, e.g. "umstead nc"). The park outline becomes the Find LiDAR search area. Works offline (PAD-US 4.1, USGS).
+- **Area labels:** the finder shows the park area; Find LiDAR shows the box area (North/South/East/West) around it.
+- **Find LiDAR layout:** the box corners sit in two rows and Clear sits under Draw the box, so everything fits a 1024 px wide window.
+
 ## v1.4.2 (2026-11-04)
 *What's new in 1.4.2: save and open projects, new map colours, and symbols on the steps. Windows only: on macOS and Linux, stay on v1.3.3.*
 

@@ -46,6 +46,16 @@ Search for a place (for example a park name), or draw a box or polygon on the ma
 **3. Download.**
 Each tile shows its speed and time left, for example *Tile 1 of 2: NAME · 3.1 MB of 189.9 MB · 2.4 MB/s · about 1 min 20 s left*. Cancel keeps the finished tiles, and **Retry** downloads only the rest. When it's done, the tiles are added to the file list, cropped to your area. Then press **▶ Start**.
 
+## Find a park (US)
+
+**Add LiDAR › Find a park…** (Simple and Advanced) opens a small window. Type a park's name, and a state if you like (e.g. "umstead nc"). Each row shows the name, state, type and park area. Big parks are split into pieces of up to 5×5 km, marked "(part)". Pick one and click **Use as LiDAR area**: its outline becomes the Find LiDAR search area. The park lists come with the app (PAD-US 4.1, USGS), so this works offline.
+
+![Find a park: searching "umstead" lists William B. Umstead State Park, NC with its park area](images/v143-park-finder.jpg)
+
+Find LiDAR then shows the **box area** (North/South/East/West) around the park, which is larger than the park area itself.
+
+![Find LiDAR with the Umstead outline on the map; the box corners in two rows and the box area below](images/v143-park-area-in-find-lidar.jpg)
+
 ## Options
 | Label | What it does | Default |
 |---|---|---|

@@ -71,6 +71,12 @@ The 1.3.9 list also has options the screenshot doesn't show: **Keep intermediate
 | Open output folder when done | Opens the folder after a run. | Off |
 | Detailed log | Shows pullauta's own messages. | Off |
 
+## Menus in Simple
+
+From v1.4.3 the Project, Add LiDAR and Help menus show only the everyday entries in Simple. Advanced adds New window and Windows (Project), Check file origin… and Check data sources… (Add LiDAR), and Copy diagnostics and Open logs folder (Help).
+
+![The Add LiDAR menu in Simple: Add files…, Add folder…, Find a park…, Include subfolders](images/v143-simple-add-lidar-menu.jpg)
+
 ## Notes and tips
 - Simple and Advanced are the same program. Switching only hides or shows controls, and no setting is reset. Settings you made in Advanced (reproject, crop, hillshade) are kept but **ignored** in Simple.
 - In Simple, the map preview shows tile outlines and finished maps. The map toolbar has the basemap list, **Opacity**, **Fit**, **① Select area** and **Clear crop and selection**. Advanced adds **Hillshade overlay**, **Check alignment**, **Box / Polygon**, **② Crop area (optional)** and **Clear crop**. Map layers are switched in the **Layers** panel on the right.
