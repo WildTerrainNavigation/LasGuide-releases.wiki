@@ -2,6 +2,14 @@
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
+## v1.4.2 (2026-11-04)
+*What's new in 1.4.2: save and open projects, new map colours, and symbols on the steps. Windows only: on macOS and Linux, stay on v1.3.3.*
+
+- **Projects:** **Project › Save project…** (Ctrl+S) saves your setup as a small .lgd file: input files and folders, the crop, the OpenStreetMap choice, the output folder, Simple/Advanced and the map settings. **Project › Open project…** (Ctrl+O) brings it back. If a file or folder has moved, LasGuide names it and opens the rest. A project file never holds passwords or keys.
+- **Map colours:** the selected area is red and the crop outline is dashed blue. A crop shape that crosses itself shows the crossing edges as a thick black line with a yellow edge.
+- **Step bar:** small symbols on ② OSM layers, ③ Start and ④ .omap.
+- **Behind the scenes:** build-server tests that sometimes failed for timing reasons now give the same result every time.
+
 ## v1.4.1 (2026-11-03)
 *What's new in 1.4.1: OpenStreetMap you can count on, accuracy checks in the Finished window, Update now installs the update, and one step bar at the top. Windows only: on macOS and Linux, stay on v1.3.3.*
 
