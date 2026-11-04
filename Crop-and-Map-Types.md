@@ -26,6 +26,10 @@ First pick your tiles with **① Select area**. Then map toolbar › **② Crop 
 **2. Draw.**
 - **Box:** left-click and drag.
 - **Polygon:** click to add corners. A dashed line follows the pointer. Finish with a double-click, **Enter**, or a click on the first corner. **Backspace** removes the last corner. **Esc** or right-click cancels.
+- **A polygon that crosses itself** keeps its corners: the crossing edges are drawn black with a yellow edge and the label reads "area: – (crosses itself)". Fix the corners and double-click to finish.
+
+  ![A self-crossing crop polygon: the crossing edges black with a yellow edge, and "area: – (crosses itself)"](images/v144-bowtie-area-label.jpg)
+
 
 The area shows in m² or ha. A polygon needs at least 3 corners and its edges can't cross.
 

@@ -2,6 +2,14 @@
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
+## v1.4.4 (2026-11-04)
+*What's new in 1.4.4: Livelox events and national forests in the park finder, a close button on the start card, and clearer crop drawing. Windows only: on macOS and Linux, stay on v1.3.3.*
+
+- **Start card:** **How to start?** has a × button (Esc works too), so you can start selecting on the map right away. In a 1024 px window its buttons stack so the whole card fits.
+- **National forests:** the park finder also lists 149 US national forests near cities, in pieces of up to 5×5 km (PAD-US 4.1).
+- **Livelox events:** pick a park and the finder lists [Livelox](https://www.livelox.com/) orienteering events in or near it, newest first, with past events greyed. Double-click one to open it on livelox.com. The list is updated daily. Orienteering events: Livelox (livelox.com).
+- **Drawing a crop:** the yellow how-to box moves to the top of the map when it would cover the crop, and a click hides it. A polygon that crosses itself shows "area: – (crosses itself)".
+
 ## v1.4.3 (2026-11-04)
 *What's new in 1.4.3: menus that follow Simple and Advanced, and a park finder. Windows only: on macOS and Linux, stay on v1.3.3.*
 

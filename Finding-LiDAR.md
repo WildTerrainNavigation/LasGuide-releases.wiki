@@ -25,7 +25,7 @@ The finder searches seven free sources at the same time: **USGS 3DEP** and **NOA
 - **Search a park:** a park or reserve with an OpenStreetMap outline offers **Use park outline + 100 m buffer** as the crop area. → [Crop and Map Types](Crop-and-Map-Types)
 
 ## Where to find it
-- On an empty window: **How do you want to start?** → **Find LiDAR for an area (United States and Canada, free)**.
+- On an empty window: **How to start?** → **Find LiDAR for an area (United States and Canada, free)**.
 - Any time: the toolbar's **Find LiDAR…** button (the magnifier).
 
 The finder docks beside the map, so you can still see and draw on the map.
@@ -51,6 +51,12 @@ Each tile shows its speed and time left, for example *Tile 1 of 2: NAME · 3.1 M
 **Add LiDAR › Find a park…** (Simple and Advanced) opens a small window. Type a park's name, and a state if you like (e.g. "umstead nc"). Each row shows the name, state, type and park area. Big parks are split into pieces of up to 5×5 km, marked "(part)". Pick one and click **Use as LiDAR area**: its outline becomes the Find LiDAR search area. The park lists come with the app (PAD-US 4.1, USGS), so this works offline.
 
 ![Find a park: searching "umstead" lists William B. Umstead State Park, NC with its park area](images/v143-park-finder.jpg)
+
+The finder also lists US **national forests** near cities (149 forests, in pieces of up to 5×5 km).
+
+**Livelox events:** when you pick a park, the bottom of the window lists [Livelox](https://www.livelox.com/) orienteering events in or near it, newest first. Past events are greyed and marked "(past)". Double-click an event to open it on livelox.com. The list is refreshed daily and a copy comes with the app, so it also works offline. Orienteering events: Livelox (livelox.com).
+
+![Find a park with Livelox events near William B. Umstead State Park listed below the park, and the Livelox credit](images/v144-park-finder-livelox.jpg)
 
 Find LiDAR then shows the **box area** (North/South/East/West) around the park, which is larger than the park area itself.
 

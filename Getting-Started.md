@@ -20,7 +20,10 @@ The app opens in **Simple** mode with an empty file list. The map starts where y
 5. **Output:** is where results go. It's filled in when you add files.
 6. **Contour interval (m):** 5 m is the best start for pullauta's form lines.
 7. **Using 7 of 8 cores**: how many tiles pullauta works on at once. The app picks this for your PC. In 1.3.9 it's shown in the status bar at the bottom right and under the Map tab's advanced options.
-8. **How do you want to start?** shows while the file list is empty. **Use my own LiDAR files** is the same as **Add LiDAR ▾ › Add files…**, and **Find LiDAR for an area** is the same as **Find LiDAR…**.
+8. **How to start?** shows while the file list is empty. Click **×** (or press Esc) to close it and select on the map right away. **Use my own LiDAR files** is the same as **Add LiDAR ▾ › Add files…**, and **Find LiDAR for an area** is the same as **Find LiDAR…**.
+
+   ![The "How to start?" card with its × close button, in a 1024 px window](images/v144-start-card-close.jpg)
+
 9. **▶ Start** is grayed out until a file is checked.
 10. The log: in 1.3.9 it's the **▾ Log** section at the bottom of the window, or **View ▾ › Log** ([Log and Diagnostics](Log-and-Diagnostics)).
 
