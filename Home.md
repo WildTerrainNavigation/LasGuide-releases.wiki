@@ -4,7 +4,7 @@
 
 LasGuide walks you from raw LiDAR to a finished orienteering map, step by step.
 
-**LasGuide** is a free desktop app for Windows. Mac and Linux downloads are an older build for now; see [Version History](Version-History). It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map using [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`). You don't need LAStools or the command line. The app can also reproject, merge, crop and hillshade your data first, and it shows every tile on a live map.
+**LasGuide** is a free desktop app. Windows is on **1.4.7**; Mac and Linux downloads are on **1.4.5** — see [Version History](Version-History). It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map using [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`). You don't need LAStools or the command line. The app can also reproject, merge, crop and hillshade your data first, and it shows every tile on a live map.
 
 It's for orienteering mappers, course setters and clubs who have LiDAR data and want a usable contour and vegetation base map to finish in OCAD or OpenOrienteering Mapper.
 
@@ -48,6 +48,6 @@ Need help with one part of the window? Each step in the step strip and each tab 
 Also: [Accuracy checks](Accuracy-Checks) · [Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR) · [Feedback and License](Feedback-and-License) · [Privacy](Privacy) · [About LasGuide](About)
 
 ## Downloads
-Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). Windows has the current release; Mac and Linux downloads are an older build for now — see [Version History](Version-History). What changed in each release is in [Version History](Version-History). What is planned next is on [Proposed releases](Proposed-releases).
+Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). Windows has **1.4.7**; Mac and Linux are on **1.4.5** — see [Version History](Version-History). What changed in each release is in [Version History](Version-History). What is planned next is on [Proposed releases](Proposed-releases).
 
 *Some older screenshots remain on step pages; labels may say *Clip* where the app says *Crop*, or show an earlier **Project / Add LiDAR** toolbar. The hero shot and [Menus](Menus) page show the current menus.*

@@ -7,13 +7,13 @@ All builds are on the public [releases page](https://github.com/wdickin/LasGuide
 
 | System | File | Notes |
 |---|---|---|
-| Windows 10/11 64-bit, **installer (recommended)** | `LasGuide-Setup-x64.exe` | Installs for your user only. No admin rights needed. Always the latest Windows release. |
-| Windows 10/11 64-bit, portable | `LasGuide-windows-x64.zip` | One file inside: `LasGuide.exe`. No install. Always the latest Windows release. |
-| macOS, Apple Silicon (M1 and later) | macOS arm64 `.dmg` (or `.zip`) | Older build for now; see [Version History](Version-History). Unsigned: see below. |
-| macOS, Intel | macOS Intel `.dmg` (or `.zip`) | Older build for now; see [Version History](Version-History). Unsigned: see below. |
-| Linux x86_64 (Ubuntu 22.04+ / Debian 12+) | Linux x86_64 `.tar.gz` | Older build for now; see [Version History](Version-History). One file inside: `KarttapullautinGUI`. |
+| Windows 10/11 64-bit, **installer (recommended)** | `LasGuide-Setup-x64.exe` | Installs for your user only. No admin rights needed. Always the latest Windows release (**1.4.7**). |
+| Windows 10/11 64-bit, portable | `LasGuide-windows-x64.zip` | One file inside: `LasGuide.exe`. No install. Always the latest Windows release (**1.4.7**). |
+| macOS, Apple Silicon (M1 and later) | `LasGuide-macos-arm64.dmg` (or `.zip`) | **1.4.5** on the [v1.4.5 release](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5). Unsigned: see below. |
+| macOS, Intel | `LasGuide-macos-x86_64.dmg` (or `.zip`) | **1.4.5** on the [v1.4.5 release](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5). Unsigned: see below. |
+| Linux x86_64 (Ubuntu 22.04+ / Debian 12+) | `LasGuide-v1.4.5-linux-x86_64` | **1.4.5** binary on the [v1.4.5 release](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5). Mark executable and run. |
 
-> **Windows has the current release.** Mac and Linux downloads are an older build for now (old name Karttapullautin GUI); see [Version History](Version-History). Screenshots on [Menus](Menus) and below show the newer UI. When those packages are published, the table here will name them.
+> **Windows has the current release (1.4.7).** Mac and Linux public packages are **1.4.5**. Screenshots on [Menus](Menus) and below show the current UI.
 
 > The installer screenshots below are from an earlier Windows installer. They were taken under Wine on Linux, so the fonts and window frame look a little different from Windows.
 
@@ -58,9 +58,9 @@ To uninstall, use **Settings → Apps → Installed apps**. The uninstaller also
 The portable app keeps its settings and `work` folder next to the `.exe` if that folder is writable (see [Settings and Advanced Options](Settings-and-Advanced-Options#where-files-live)).
 
 ### macOS
-1. Download the `.dmg` that matches your Mac: **arm64** for Apple Silicon, **intel** for Intel. To check, open → About This Mac. Public packages today still use the older **KarttapullautinGUI** name; see [Version History](Version-History). Newer LasGuide Mac builds use the same steps.
-2. Open the `.dmg` and drag the app onto **Applications**.
-3. **The first time only:** in Applications, **right-click (or Ctrl-click) the app → Open**, then click **Open** again. The builds aren't signed or notarized by Apple (ad-hoc / unsigned), so a normal double-click shows "unidentified developer" or "can't be opened". If there's no Open button (newer macOS), go to **System Settings → Privacy & Security** and click **Open Anyway**. Or run this in Terminal (adjust the app name if needed): `xattr -dr com.apple.quarantine /Applications/KarttapullautinGUI.app`
+1. Download the `.dmg` that matches your Mac from the [v1.4.5 release](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5): **LasGuide-macos-arm64.dmg** for Apple Silicon, **LasGuide-macos-x86_64.dmg** for Intel. To check, open → About This Mac.
+2. Open the `.dmg` and drag `LasGuide.app` onto **Applications**.
+3. **The first time only:** in Applications, **right-click (or Ctrl-click) LasGuide → Open**, then click **Open** again. The builds aren't signed or notarized by Apple (ad-hoc / unsigned), so a normal double-click shows "unidentified developer" or "can't be opened". If there's no Open button (newer macOS), go to **System Settings → Privacy & Security** and click **Open Anyway**. Or run this in Terminal: `xattr -dr com.apple.quarantine /Applications/LasGuide.app`
 4. The app opens. The window has the same **Files / View / Help** menus as on Windows; macOS also shows its own menu bar at the top of the screen.
    ![LasGuide on macOS Apple Silicon: Advanced mode On, Faster Advanced runs tip](images/v145-macos-arm64-main.jpg)
    *On Apple Silicon (CI smoke run). Menus match Windows; see [Menus](Menus).*
@@ -68,10 +68,10 @@ The portable app keeps its settings and `work` folder next to the `.exe` if that
 
 ### Linux
 ```sh
-tar xzf KarttapullautinGUI-*-linux-x86_64.tar.gz
-./KarttapullautinGUI
+chmod +x LasGuide-v1.4.5-linux-x86_64
+./LasGuide-v1.4.5-linux-x86_64
 ```
-You need a desktop session (X11 or Wayland). Tk is bundled, and the binary needs glibc 2.35 or newer (Ubuntu 22.04 or later). The window looks like the screenshots in [Getting Started](Getting-Started), which were taken on Linux. Public packages are an older build for now; see [Version History](Version-History).
+Download `LasGuide-v1.4.5-linux-x86_64` from the [v1.4.5 release](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5). You need a desktop session (X11 or Wayland). Tk is bundled, and the binary needs glibc 2.35 or newer (Ubuntu 22.04 or later). The window looks like the screenshots in [Getting Started](Getting-Started), which were taken on Linux.
 
 ## Updating
 LasGuide checks for a newer version when it starts and asks once: **Update now**, **Remind me later** or **Skip this version**. Nothing is installed without you. On Windows, **Update now** downloads the new installer, checks it against the published SHA256SUMS.txt, runs it and closes LasGuide, so save your work first. If anything goes wrong, it opens the download page instead. **Help › About LasGuide → Check for updates** checks right away. → [Help menu](Help-Menu#update-check)

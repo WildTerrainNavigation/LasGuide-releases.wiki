@@ -2,11 +2,11 @@
 
 Roadmap as of 9 November 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, and the [releases page](https://github.com/wdickin/LasGuide-releases/releases) for downloads.
 
-LasGuide is free for personal, club, school and other non-commercial use. Current public builds are for Windows; macOS and Linux are planned (see below).
+LasGuide is free for personal, club, school and other non-commercial use. Current public Windows build is **1.4.7**. Mac and Linux builds are on **1.4.5**.
 
 ## Shipped
 
-### 1.4.5 (Windows)
+### 1.4.5 (Windows, Mac and Linux)
 
 [Download v1.4.5](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5)
 
@@ -17,6 +17,7 @@ LasGuide is free for personal, club, school and other non-commercial use. Curren
 - Declination stays grey until a `.omap` is ready.
 - New Advanced **Raster DEM** tab for elevation-grid GeoTIFF files, kept separate from LiDAR (optional WhiteboxTools path).
 - **Check file origin…** in Files, with a "How this check works" explanation.
+- Unsigned Mac (Apple Silicon and Intel) and Linux x86_64 packages on the same release.
 
 ### 1.4.6 (Windows, 9 November 2026)
 
@@ -31,24 +32,18 @@ LasGuide is free for personal, club, school and other non-commercial use. Curren
 - **View › Language** (English catalog ready for later translation packs).
 - Fixes for DEM heights in feet, title-block wording, and the slope key.
 
-## In progress
+### 1.4.7 (Windows, 9 November 2026)
 
-### 1.4.7
+[Download v1.4.7](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.7)
 
-Work in progress. Planned for Windows. Items may move if something takes longer than expected.
-
-- **Work offline** fixes: online checks that were skipped can be run later; map tiles are not downloaded while offline; the window stays responsive during long runs.
-- Adding a folder always includes its subfolders (the separate option goes away).
-- About fits on smaller screens; **Check for updates** in About, plus a quiet check at startup (at most once a day).
+- **Work offline** fixes: height check and OpenStreetMap layer become skipped steps you can retry later; basemap tiles are not downloaded while offline; the window stays responsive during long runs; run-time estimates show a range and grow with point count.
+- **Add folder…** always includes subfolders.
 - **SUPPORT LASGUIDE** button (top right) with an optional "Buy me a $5 coffee" PayPal link. Donations are optional; LasGuide stays free.
+- About fits small screens and says what this version covers (US, Canada, Finland, Sweden, plus your own `.laz`/`.las`). Startup update check at most once a day.
 - **Map options** renamed **Process options**, with **Optimize for speed…** any time you want it.
-- Cleaner top bar (no grey boxes).
-- Find LiDAR and Find park merged under **View**, with a Find park tick box.
-- A menu item to rerun Extract map data when needed.
-- LiDAR downloads for **Sweden** and **Finland**.
-- DEM: generate from your LiDAR, or use your own DEM. An optional plugin download may follow if time allows.
-
-When 1.4.7 is published, the [releases page](https://github.com/wdickin/LasGuide-releases/releases) and this wiki will be updated.
+- Cleaner top bar; Find LiDAR under **View** with a Find park tick box; rerun Extract map data from Files when needed.
+- **Files › Download European LiDAR…** for **Finland** (no account) and **Sweden** (free Geotorget account for downloads). Denmark, Netherlands, Switzerland, France and Norway are not yet included.
+- Raster DEM tab shows Generate DEM (later plugin) and Use my own DEM (analysis).
 
 ## Planned
 
@@ -60,14 +55,15 @@ Plans for after 1.4.7. Order and contents can change.
 - Opt-in anonymous usage stats (off until you say yes; no personal data; privacy note first).
 - International LiDAR availability as a map layer (same kind of dropdown as OpenStreetMap), with a colour-blind-safe quality grade.
 - Design polish (text clipping on small screens, dark-mode contrast, missing-files dialog, and similar).
-- More languages (Spanish, French, and other easy packs).
+- More languages (Spanish, French, and Scandinavian / Nordic packs).
 - LiDAR downloads for Denmark, Netherlands, Switzerland, France, and Norway.
 - Rotate the map so magnetic north is up.
 - Real OCAD `.ocd` export (only after it is tested; `.omap` stays the safe default).
 - Hillshade and contour settings panels.
 - A Karttapullautin accuracy check (difference map and table).
 - Faster multi-core DEM work.
-- Mac and Linux public builds on the releases page (v1.4.5 Mac was checked and cleared to ship; packages still need publishing alongside Windows).
+- Park colours and routes; feedback form; Simple/Basic mode polish.
+- Newer Mac and Linux public builds on the releases page (1.4.5 packages already ship).
 
 ### 1.4.9
 
