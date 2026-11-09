@@ -34,5 +34,6 @@
 - [FAQ and Troubleshooting](FAQ)
 - [Glossary](Glossary)
 - [Version History](Version-History)
+- [Proposed releases](Proposed-releases)
 
 [Download the latest release](https://github.com/wdickin/LasGuide-releases/releases/latest)

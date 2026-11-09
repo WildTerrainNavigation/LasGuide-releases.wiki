@@ -2,6 +2,29 @@
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
+## v1.4.6 (2026-11-09)
+*What's new in 1.4.6: DEM contours, slope map, legend and title block, park outlines on the main map, and a language menu. Windows only: on macOS and Linux, stay on v1.3.3.*
+
+- **DEM contours:** when WhiteboxTools is set up and a GeoTIFF DEM is listed, **Make contours from DEM…** writes a shapefile next to the DEM. DEM files stay separate from LiDAR.
+- **Support (optional):** quiet **Support LasGuide…** in Help and About opens paypal.me/wildterrainnav. Donations are optional; LasGuide stays free.
+- **Slope map:** Hillshade tab option **Also make slope map** writes a steepness PNG with a degrees colour key (purple at/above the cliff threshold).
+- **Legend and title block:** **Files → Save legend & title block…** writes a margin card (title, scale, bar, contour interval, magnetic north, symbols, credits).
+- **Crop undo:** **Undo crop** on the map toolbar; shorter **Crop** / **Clear all** / **Align** labels.
+- **Park outlines:** Find a park draws real park polygons on the main map; **Use as LiDAR area** keeps that outline. Nearby Livelox events stay linked.
+- **Language:** **View › Language** (English catalog). More languages are planned later.
+- **Fixes:** DEM heights in feet convert to metres before contours; title-block wording and scale bar; slope key matches the cliff threshold; About and Find LiDAR say **View › Work offline**.
+
+## v1.4.5 (2026-11-09)
+*What's new in 1.4.5: clearer steps, one Files menu, Advanced mode switch, DEM tab, and Check file help. Windows only: on macOS and Linux, stay on v1.3.3.*
+
+- **Step names:** ① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file. View › **Advanced processing panel** shows or hides the left panel.
+- **Files menu:** one menu for new/open/save project, Add files, Add folder, Find LiDAR, Find a park, output folder and file checks. Work offline, New window and Windows are under **View**.
+- **Advanced mode:** one On/Off switch (remembered) instead of separate Simple and Advanced buttons.
+- **Advice:** switching to Advanced can tip you if slower options are already on; Keep them, or Turn these off.
+- **Declination:** stays grey until a `.omap` is in the output folder.
+- **Raster DEM:** new Advanced tab for elevation-grid GeoTIFF files, separate from LiDAR. Optional WhiteboxTools path. Contour export from a DEM arrived in 1.4.6.
+- **Check file origin…:** in the Files menu, with a **How this check works** explanation.
+
 ## v1.4.4 (2026-11-04)
 *What's new in 1.4.4: Livelox events and national forests in the park finder, a close button on the start card, and clearer crop drawing. Windows only: on macOS and Linux, stay on v1.3.3.*
 
@@ -88,4 +111,4 @@ Windows installer and macOS disk images. Simple mode reprojects US feet and lat/
 First public ready-to-run builds for Windows, macOS and Linux, with the Info → Reproject → Merge → Clip → Hillshade → Map workflow, Simple and Advanced modes and the live map.
 
 ## Coming next
-New builds appear on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
+Plans for 1.4.7, 1.4.8 and later are on [Proposed releases](Proposed-releases). New builds appear on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
