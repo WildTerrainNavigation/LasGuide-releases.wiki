@@ -1,1 +1,1 @@
-LasGuide **v1.4.4** · Wiki last updated **2026-11-04** · [About](About) · [Version History](Version-History) · [Download](https://github.com/wdickin/LasGuide-releases/releases/latest)
+LasGuide **v1.4.6** · Wiki last updated **2026-11-09** · [About](About) · [Version History](Version-History) · [Proposed releases](Proposed-releases) · [Download](https://github.com/wdickin/LasGuide-releases/releases/latest)
