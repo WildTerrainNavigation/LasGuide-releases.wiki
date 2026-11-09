@@ -30,7 +30,7 @@ The Finished window lists every output file. A run with Hillshade on also lists 
 1. **Elapsed** is how long the run took. The **estimate** you saw next to **▶ Start** is in brackets after it (here *Elapsed 0:07 (estimated ~14 s)*). Each run teaches the app how fast your PC is, so later estimates get closer.
 
 ![Finished map over OpenStreetMap with callouts 1-4 on Layers, Opacity, Fit and the tile (earlier build)](images/map-overlays-annotated.png)
-1. **Layers** picks what's drawn: footprints, map, hillshade. In this earlier build it was a menu in the map toolbar. In 1.3.9 it's the **Layers** panel on the right of the map.
+1. **Layers** picks what's drawn: footprints, map, hillshade. In this earlier build it was a menu in the map toolbar. Now it's the **Layers** panel on the right of the map.
 2. **Opacity** fades the overlay to compare with the basemap.
 3. **Fit** zooms to all tiles.
 4. The finished map inside the tile's green (done) outline. Click a tile for its info and outputs.
@@ -67,7 +67,7 @@ The Finished window lists every output file. A run with Hillshade on also lists 
 ## Notes and tips
 - **Lakes and ponds** found in the LiDAR are kept free of contours, form lines and open land, and are saved as `water/<tile>_water.geojson` and `.dxf` (Map tab, advanced: **Detect lakes and ponds (blue water)**, on by default).
 - **Old data with no ground points:** the app marks ground itself before pullauta runs, and says so in plain words.
-- **One map for the whole area:** a run with two or more tiles or blocks also writes `OUT/merged/` (`merged.png`, `merged_vege.png` and the merged DXFs). The automatic .omap uses `merged.png` as its one background picture (v1.3.7). → [Large Areas](Large-Areas)
+- **One map for the whole area:** a run with two or more tiles or blocks also writes `OUT/merged/` (`merged.png`, `merged_vege.png` and the merged DXFs). The automatic .omap uses `merged.png` as its one background picture. → [Large Areas](Large-Areas)
 - To finish the map in OpenOrienteering Mapper, open the `.omap` that every run saves automatically. **Layers › Save as .omap…** has the other options. See [Export to OOM (.omap)](Export-to-OOM).
 - **How long will it take?** Look at the estimate next to **▶ Start** before you press it. See [Getting Started](Getting-Started#steps) and the [FAQ](FAQ#how-long-will-a-run-take).
 - pullauta skips a tile when `NAME.png` already exists. Use the Re-process option to run it again.

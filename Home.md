@@ -4,7 +4,7 @@
 
 LasGuide walks you from raw LiDAR to a finished orienteering map, step by step.
 
-**LasGuide** is a free desktop app for Windows. Ready Mac and Linux builds of the current line are on the way; public downloads for those systems are still [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3) for now. It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map using [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`). You don't need LAStools or the command line. The app can also reproject, merge, crop and hillshade your data first, and it shows every tile on a live map.
+**LasGuide** is a free desktop app for Windows. Mac and Linux downloads are an older build for now; see [Version History](Version-History). It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map using [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`). You don't need LAStools or the command line. The app can also reproject, merge, crop and hillshade your data first, and it shows every tile on a live map.
 
 It's for orienteering mappers, course setters and clubs who have LiDAR data and want a usable contour and vegetation base map to finish in OCAD or OpenOrienteering Mapper.
 
@@ -13,8 +13,8 @@ Will Dickinson created LasGuide because he saw a need for it in the orienteering
 
 LasGuide is free. It is not for sale and has no subscription. It uses the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), so commercial use needs Will's written permission (see [Feedback and License](Feedback-and-License)). Will also runs [Wild Terrain Navigation](https://wildterrainnav.com).
 
-![The main window in Simple mode (v1.4.5): Files, View and Help menus, Advanced mode Off, How to start card on the map, Layers on the right](images/v145-linux-main.jpg)
-*The main window in **v1.4.5**: **Files / View / Help** at the top, **Advanced mode** On/Off, the step bar (**Select area → Extract map data → LiDAR analysis → Build map file**), input files and settings on the left, a live map in the middle, **Layers** on the right. On an empty window, pick **Use my own LiDAR files** or **Find LiDAR for an area**. Full menu list: [Menus](Menus).*
+![The main window in Simple mode: Files, View and Help menus, Advanced mode Off, How to start card on the map, Layers on the right](images/v145-linux-main.jpg)
+*The main window: **Files / View / Help** at the top, **Advanced mode** On/Off, the step bar (**Select area → Extract map data → LiDAR analysis → Build map file**), input files and settings on the left, a live map in the middle, **Layers** on the right. On an empty window, pick **Use my own LiDAR files** or **Find LiDAR for an area**. Full menu list: [Menus](Menus).*
 
 ## Find the data. Draw your desired area. Let LasGuide make the map.
 1. **Find the data:** [Finding LiDAR](Finding-LiDAR), or add your own `.laz` / `.las` files.
@@ -48,6 +48,6 @@ Need help with one part of the window? Each step in the step strip and each tab 
 Also: [Accuracy checks](Accuracy-Checks) · [Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR) · [Feedback and License](Feedback-and-License) · [Privacy](Privacy) · [About LasGuide](About)
 
 ## Downloads
-The current version is **v1.4.6**, for Windows ([v1.4.5](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5) and [v1.4.6](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.6)). On macOS and Linux, the public download is still [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3); v1.4.5 Mac and Linux builds have been checked and the screenshots on this wiki show that UI. Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). What changed in each release is in [Version History](Version-History). What is planned next is on [Proposed releases](Proposed-releases).
+Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). Windows has the current release; Mac and Linux downloads are an older build for now — see [Version History](Version-History). What changed in each release is in [Version History](Version-History). What is planned next is on [Proposed releases](Proposed-releases).
 
-*Some older screenshots remain on step pages; labels may say *Clip* where the app says *Crop*, or show the pre-1.4.5 **Project / Add LiDAR** toolbar. The hero shot and [Menus](Menus) page use v1.4.5.*
+*Some older screenshots remain on step pages; labels may say *Clip* where the app says *Crop*, or show an earlier **Project / Add LiDAR** toolbar. The hero shot and [Menus](Menus) page show the current menus.*

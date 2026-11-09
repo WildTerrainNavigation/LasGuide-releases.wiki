@@ -1,6 +1,6 @@
 # Accuracy Checks
 
-From v1.3.9, LasGuide checks every run to make sure your map lands in the right place and has the right heights. **You don't have to do anything.** All the checks run by themselves, as part of the normal run. You only see a question when something looks wrong, and a short report in the log at the end.
+LasGuide checks every run to make sure your map lands in the right place and has the right heights. **You don't have to do anything.** All the checks run by themselves, as part of the normal run. You only see a question when something looks wrong, and a short report in the log at the end.
 
 This page explains what LasGuide checks, in the order it happens, and where you can read the results.
 
@@ -73,9 +73,9 @@ LasGuide converts your data to UTM in meters with PROJ.
 - **Heights become meters** too, with the factor from step 1 or from your choice in step 2.
 
 ### 4. The report after the run
-From v1.4.1 the **Finished** window shows one line: **Accuracy checks: PASS** (or **FAIL**) *(limit 0.5 m per step, goal a few cm)*. Press **Details ▸** to see each check with PASS or FAIL and its figure in cm (mm when under 1 cm). *LasGuide map info.txt* has the same lines in the same words.
+The **Finished** window shows one line: **Accuracy checks: PASS** (or **FAIL**) *(limit 0.5 m per step, goal a few cm)*. Press **Details ▸** to see each check with PASS or FAIL and its figure in cm (mm when under 1 cm). *LasGuide map info.txt* has the same lines in the same words.
 
-![The Finished window in v1.4.1: Accuracy checks: PASS (limit 0.5 m per step, goal a few cm) with Details ▸](images/v141-finished-accuracy-checks.jpg)
+![The Finished window: Accuracy checks: PASS (limit 0.5 m per step, goal a few cm) with Details ▸](images/v141-finished-accuracy-checks.jpg)
 
 When the .omap is saved, LasGuide writes a short report in the log. It starts like this:
 

@@ -2,7 +2,7 @@
 
 How to handle a typical club project: about **10 × 10 km**, mapped for **1:7 500** or 1:10 000.
 
-From v1.3.6, big areas just work. LasGuide splits big files into blocks, maps the blocks side by side and merges them back into one map. You don't need to keep runs small or merge anything yourself.
+Big areas just work. LasGuide splits big files into blocks, maps the blocks side by side and merges them back into one map. You don't need to keep runs small or merge anything yourself.
 
 ## How tiles become one map
 LasGuide works in tiles of 2×2 km, and you always get one map at the end.
@@ -12,7 +12,7 @@ LasGuide works in tiles of 2×2 km, and you always get one map at the end.
 3. **Split big files.** Your own files that are bigger than 2.5 km on a side are cut into equal blocks of up to 2×2 km, with no thin slivers at the edges. Normal tiles go as they are.
 4. **Map each tile.** pullauta maps the tiles side by side, one per CPU core (fewer when memory is short). Each tile looks at its neighbours along each edge, so the joins match.
 5. **Merge into one map.** When there are two or more tiles, LasGuide joins them into one seamless map in `OUT/merged/`: `merged.png`, `merged_vege.png` and the merged DXFs. The separate tile maps are kept too.
-6. **The .omap** is saved automatically at the end of the run. From v1.3.7 it uses the one merged picture as its background, so Mapper loads a single picture for the whole area. → [Export to OOM (.omap)](Export-to-OOM)
+6. **The .omap** is saved automatically at the end of the run. It uses the one merged picture as its background, so Mapper loads a single picture for the whole area. → [Export to OOM (.omap)](Export-to-OOM)
 
 Good to know:
 - Only this run's tiles are merged, never older maps in the same output folder.
@@ -23,8 +23,8 @@ Good to know:
 ![Split and merge: one 6 × 6 km file cut into 9 blocks of 2 × 2 km, mapped and merged into one merged.png with no visible seams](images/v136-merged-quicklook.jpg)
 *One 6 × 6 km file, cut into 9 blocks of 2 × 2 km, mapped and merged into one `merged.png`.*
 
-![Before and after: v1.3.6 gave the .omap four background pictures, one per block; v1.3.7 gives it one, merged.png](images/v137-omap-template-before-after.png)
-*The .omap background for a split area (a 4-block example). Left: v1.3.6, one picture per block. Right: v1.3.7, one picture for the whole area.*
+![Before and after: older builds gave the .omap four background pictures, one per block; current builds give it one, merged.png](images/v137-omap-template-before-after.png)
+*The .omap background for a split area (a 4-block example). Left: one picture per block (older). Right: one picture for the whole area (current).*
 
 ## Where to find it
 There's no separate screen. Large areas use the normal flow: [Simple Mode](Simple-Mode) or [Advanced Mode](Advanced-Mode) with many tiles checked, or one big file.
@@ -57,11 +57,11 @@ There's no separate screen. Large areas use the normal flow: [Simple Mode](Simpl
 ## Notes and tips
 - **How long?** On our 8-core test computer, mapping a 10 × 10 km area (1.2 billion points) took about 8 minutes in 2 × 2 km blocks, and a 6 × 6 km area went from **Start** to a finished .omap in about 7 minutes. Your time depends on your cores and memory; the estimate next to **▶ Start** is worked out for your computer.
 - **Preview:** the map preview shows very big maps too (a 24 000 × 24 000 pixel map takes about 15 s). The sharper zoomed-in preview is made for map pictures up to about 150 million pixels; bigger maps keep the normal preview when you zoom in.
-- **.omap backgrounds:** after a split run, the .omap (v1.3.7 and newer) uses the single `merged.png` as its map picture. LasGuide copies it into the `omap-<time>` folder next to the .omap, with its world file (and its projection file when there is one). The log says *One map image for the whole area*. The hillshade and the 0.2 m detail contours are still one picture per block. If there is no usable merged map (for example only one block, or `merged.png` is older than the blocks or doesn't cover them), the .omap keeps one picture per block, as in v1.3.6.
-- **Tile joins (v1.3.9):** contours in the .omap are joined across tile edges (gaps up to 3 m), and the merged 0.2 m template has no white line along the joins. After a merge, the log says whether any join has a gap. → [Accuracy checks](Accuracy-Checks)
+- **.omap backgrounds:** after a split run, the .omap uses the single `merged.png` as its map picture. LasGuide copies it into the `omap-<time>` folder next to the .omap, with its world file (and its projection file when there is one). The log says *One map image for the whole area*. The hillshade and the 0.2 m detail contours are still one picture per block. If there is no usable merged map (for example only one block, or `merged.png` is older than the blocks or doesn't cover them), the .omap keeps one picture per block.
+- **Tile joins:** contours in the .omap are joined across tile edges (gaps up to 3 m), and the merged 0.2 m template has no white line along the joins. After a merge, the log says whether any join has a gap. → [Accuracy checks](Accuracy-Checks)
   ![Contours at a tile edge in the .omap: stopped short before, joined after](images/v139-contour-join-before-after.jpg)
 - **Over 20 × 20 km** works, but takes a long time.
-- `work/` can get big. Clear it from **Work folder** when you're done. From v1.3.9 the run's working files are deleted after a successful run unless **Keep intermediate files** is ticked. → [Settings and Advanced Options](Settings-and-Advanced-Options#where-files-live)
+- `work/` can get big. Clear it from **Work folder** when you're done. The run's working files are deleted after a successful run unless **Keep intermediate files** is ticked. → [Settings and Advanced Options](Settings-and-Advanced-Options#where-files-live)
 - **Scale 1:7 500:** Map tab → **Map type** → **Forest 1:7500 (ISOM, 150% enlargement)** sets pullauta's symbol scale to 0.75. The .omap uses 1:7500 too. → [Map Generation](Map-Generation)
 - **Downloading big areas:** when you download with [Finding LiDAR](Finding-LiDAR), an area over 5 × 5 km or a download over 1 GB gets a size and time warning and a **Use a 1 km test area in the middle** button.
 

@@ -39,7 +39,7 @@ Search for a place (for example a park name), or draw a box or polygon on the ma
 1. The steps across the top: **1 Area › 2 Choose your data › 3 Download**.
 2. **Download**, **‹ Back** and **Cancel** are always at the top. **‹ Back** returns to the Area step with your area kept, so you can change it and search again.
 3. The summary says how many tiles and how much data will be downloaded, and to which folder.
-4. The dataset list. **★** marks the recommended one: the newest set you can download directly, with the best density, that covers your whole area. From v1.4.1 it is picked already, so **Download** is ready straight away; size and coverage are on each row's second line. Long names are shortened in the middle; hover for the full name. **⚡ Fast** marks datasets with a fast copy (see Notes).
+4. The dataset list. **★** marks the recommended one: the newest set you can download directly, with the best density, that covers your whole area. It is picked already, so **Download** is ready straight away; size and coverage are on each row's second line. Long names are shortened in the middle; hover for the full name. **⚡ Fast** marks datasets with a fast copy (see Notes).
 5. Details for the picked dataset: when it was collected, quality, point density and its **coordinates** in plain words (for example *State Plane (MT), meters (EPSG:6514)*). Feet and State Plane data are converted to UTM for you.
 6. **Save to:** the folder for the downloaded tiles. Point density, single tiles and fast/full tiles are under **▸ Advanced options**.
 
@@ -76,7 +76,7 @@ Find LiDAR then shows the **box area** (North/South/East/West) around the park, 
 - **Canada.** NRCan downloads only your area (cloud-optimized files). LidarBC tiles are downloaded whole (often several hundred MB each), then cropped. Output is NAD83(CSRS) / UTM with CGVD2013 heights.
 - **US states.** Kentucky and Pennsylvania tiles are in state plane feet; the app converts state data to UTM meters (NAD83(2011) / UTM of your area, NAVD88 heights in meters).
 - **Old US data.** If the newest USGS data is from before 2010, the finder also links to the **NOAA Digital Coast** viewer, which may have newer LiDAR.
-- **Website-only data (v1.3.9).** When a newer set is only on a website (for example a NOAA set you have to order), the finder still picks the newest set it can download directly, shows the newer one greyed out as *Website only*, and gives a plain link to it above the list.
+- **Website-only data.** When a newer set is only on a website (for example a NOAA set you have to order), the finder still picks the newest set it can download directly, shows the newer one greyed out as *Website only*, and gives a plain link to it above the list.
   ![Find LiDAR: a newer NOAA set greyed out as Website only, with a plain link above the list; the newest set you can download directly is picked](images/v139-finder-website-only-row.jpg)
 - **Every download is checked** before mapping: the coordinate system, the units, and whether the heights look like feet. → [Accuracy checks](Accuracy-Checks)
 - **Search area vs crop area.** The search area is a thin grey outline with its own **Clear**. A crop area you draw on the map is also used as the search area. See [Crop and Map Types](Crop-and-Map-Types).

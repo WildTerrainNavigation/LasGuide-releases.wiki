@@ -2,12 +2,12 @@
 
 LasGuide writes the finished map as an [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) file with real, editable objects, not a picture.
 
-From v1.3.6 the .omap is **saved automatically at the end of every run**, with no extra dialogs, in a new `omap-<time>` folder in the output folder. The log shows its path. **Save as .omap…** in the **.omap options** section at the bottom of the **▾ Layers** panel (open it with **View ▾ → Layers panel**) is still there for other options, such as **Add magnetic north lines**. Before the first run it is greyed out, and its tooltip says *Run the map first.*
+The .omap is **saved automatically at the end of every run**, with no extra dialogs, in a new `omap-<time>` folder in the output folder. The log shows its path. **Save as .omap…** in the **.omap options** section at the bottom of the **▾ Layers** panel (open it with **View ▾ → Layers panel**) is still there for other options, such as **Add magnetic north lines**. Before the first run it is greyed out, and its tooltip says *Run the map first.*
 
 ## The Layers panel
-![The Layers panel in v1.3.9: OSM options and import at the top, Map symbols (ISOM) with the preview-only note, Templates, the ▾ Legend, and .omap options with Save as .omap… at the bottom](images/v139-layers-simple-light.jpg)
+![The Layers panel: OSM options and import at the top, Map symbols (ISOM) with the preview-only note, Templates, the ▾ Legend, and .omap options with Save as .omap… at the bottom](images/v139-layers-simple-light.jpg)
 
-From v1.3.9 the panel has these sections, top to bottom:
+The panel has these sections, top to bottom:
 
 **1. OSM options and import.** **Add OSM layers** adds the OpenStreetMap layers for your area (© OpenStreetMap contributors), and the section lists what the last import brought in, group by group.
 
@@ -25,7 +25,7 @@ From v1.3.9 the panel has these sections, top to bottom:
 - Contours, index contours, form lines, small knolls and depressions, cliffs, lakes and ponds, open land, green vegetation and buildings, on ISOM 2017-2 symbols (ISSprOM 2019-2 for Sprint).
 - The scale follows the map type: 1:10000, 1:7500 or 1:4000. See [Map Generation](Map-Generation).
 - Georeferenced in its UTM zone, grid north up. The hillshade and the map image come along as georeferenced templates.
-- Only the crop area and this run's tiles are included. For split big areas, the background map is the one merged picture (v1.3.7 and newer; v1.3.6 used one picture per block). It is copied into the `omap-<time>` folder next to the .omap, with its world file. If there is no usable merged map, you get one picture per block. The hillshade and the 0.2 m detail contours are still one per block. → [Large Areas](Large-Areas)
+- Only the crop area and this run's tiles are included. For split big areas, the background map is the one merged picture. It is copied into the `omap-<time>` folder next to the .omap, with its world file. If there is no usable merged map, you get one picture per block. The hillshade and the 0.2 m detail contours are still one per block. → [Large Areas](Large-Areas)
 - The 0.2 m detail contours are added as a template, in front of the map at 50%.
 - The map notes (OOM: **Map › Map notes**) start with *Created with LasGuide*, the date, the LiDAR source, the scale and the contour interval, plus an origin code. **Files › Check file origin…** uses it to tell whether the file was made by LasGuide and edited since. → [Help menu](Help-Menu#check-file-origin)
 
@@ -96,9 +96,9 @@ Forest maps use **ISOM 2017-2**. Sprint 1:4000 uses **ISSprOM 2019-2**.
 
 The .omap is written with grid north up. After saving, the results dialog and the map notes (**Map → Map notes**) give the magnetic declination at the map center for today (World Magnetic Model 2025) and the angle to rotate by. In OpenOrienteering Mapper 0.9.6: **Map → Rotate map…**, enter the given **Angle (counter-clockwise)**: negative when magnetic north is west of grid north (eastern US), positive when it is east. Choose **Rotate around: Georeferencing reference point**, tick **Adjust georeferencing declination**, and click OK.
 
-**Declination…** is a button at the right end of the step bar at the top of the window (since v1.4.1; in v1.3.9 and v1.4.0 it was in the bottom bar). You can use it at any time, also during a run. It shows the rotation steps for the last saved .omap, or, before there is one, for the middle of the map view. The declination window also opens by itself once the .omap is saved (titled *How it should look in OOM*, with a line on each template image), with **Copy angle**, **Open folder** and **Close** (turn that off with *Rotation popup after saving .omap* in the Map options).
+**Declination…** is a button at the right end of the step bar at the top of the window. You can use it at any time, also during a run. It shows the rotation steps for the last saved .omap, or, before there is one, for the middle of the map view. The declination window also opens by itself once the .omap is saved (titled *How it should look in OOM*, with a line on each template image), with **Copy angle**, **Open folder** and **Close** (turn that off with *Rotation popup after saving .omap* in the Map options).
 
-![The step bar (v1.4.1 labels shown; v1.4.5 renames the middle steps to Extract map data / LiDAR analysis / Build map file)](images/v141-step-bar-top-osm-downloaded.jpg)
+![The step bar (earlier labels shown; current names are Extract map data / LiDAR analysis / Build map file)](images/v141-step-bar-top-osm-downloaded.jpg)
 
 ![The declination window: the angle to rotate by, the steps in OpenOrienteering Mapper and Copy angle](images/v139-declination-dialog.jpg)
 

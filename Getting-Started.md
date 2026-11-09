@@ -8,24 +8,24 @@ Make a first orienteering base map from a LiDAR tile in a few minutes. The examp
 
 ## Steps
 
-The screenshots on this page are from an earlier build, so a few labels in them differ. The text uses the 1.3.9 names.
+The screenshots on this page are from an earlier build, so a few labels in them differ. The text uses the current names.
 
 **1. Start the app.**
 ![Main window on first launch in Simple mode, with numbered callouts 1-10 on the mode switch, Add folder, Add files, Find USGS, Output, Contour interval, the cores line, the start panel, Start and Log](images/gs-01-launch-empty-annotated.png)
 The app opens in **Simple** mode with an empty file list. The map starts where you last left it. On the very first launch it makes a rough guess from your computer's time zone (here Europe).
 1. **✓ Simple** is selected. Leave it.
-2. **Files › Add folder…** (was **Add LiDAR ▾** before v1.4.5; the screenshot may be older) adds every `.laz`/`.las` in a folder. Tick **Include subfolders** first (in the same menu, or above the file list) to search below it.
+2. **Files › Add folder…** adds every `.laz`/`.las` in a folder (the screenshot may still show the older **Add LiDAR** button). Tick **Include subfolders** first (in the same menu, or above the file list) to search below it.
 3. **Files › Add files…** picks single files. You can mix files from several folders.
 4. **Find LiDAR…** searches for free public LiDAR for an area in the United States or Canada and downloads it ([Finding LiDAR](Finding-LiDAR)).
 5. **Output:** is where results go. It's filled in when you add files.
 6. **Contour interval (m):** 5 m is the best start for pullauta's form lines.
-7. **Using 7 of 8 cores**: how many tiles pullauta works on at once. The app picks this for your PC. In 1.3.9 it's shown in the status bar at the bottom right and under the Map tab's advanced options.
+7. **Using 7 of 8 cores**: how many tiles pullauta works on at once. The app picks this for your PC. It's shown in the status bar at the bottom right and under the Map tab's advanced options.
 8. **How to start?** shows while the file list is empty. Click **×** (or press Esc) to close it and select on the map right away. **Use my own LiDAR files** is the same as **Files › Add files…**, and **Find LiDAR for an area** is the same as **Find LiDAR…**.
 
    ![The "How to start?" card with its × close button, in a 1024 px window](images/v144-start-card-close.jpg)
 
 9. **▶ Start** is grayed out until a file is checked.
-10. The log: in 1.3.9 it's the **▾ Log** section at the bottom of the window, or **View ▾ › Log** ([Log and Diagnostics](Log-and-Diagnostics)).
+10. The log: the **▾ Log** section at the bottom of the window, or **View ▾ › Log** ([Log and Diagnostics](Log-and-Diagnostics)).
 
 **2. Add your tiles.**
 ![One tile loaded: file list row, tile outline on the map, selection summary, Info / CRS button, the cores line, Start and the run-time estimate, numbered 1-7](images/gs-02-file-loaded-annotated.png)
@@ -46,9 +46,9 @@ Open **Files › Add files…** and pick your tiles. The map moves to your files
 2. The **estimate** is worked out from the number of points, the steps that will run and the cores in use. It's shown as *~45 s*, *~10 min* or *~2 h*, and changes when you add files or change settings.
 3. **Cancel** becomes active once the run starts.
 
-From v1.4.1 there is one step bar at the top under the toolbar. In **v1.4.5** it reads **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file** (the same buttons as the older OSM layers / Start / .omap names), with **Declination…** on the right. The bottom bar keeps only **Cancel**, the run's progress and the status bar. **Open results** shows the last run's finished files again, and **Declination…** shows the map rotation for the `.omap` ([Export to OOM](Export-to-OOM)). Menu list: [Menus](Menus).
+There is one step bar at the top under the toolbar. It reads **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**, with **Declination…** on the right. The bottom bar keeps only **Cancel**, the run's progress and the status bar. **Open results** shows the last run's finished files again, and **Declination…** shows the map rotation for the `.omap` ([Export to OOM](Export-to-OOM)). Menu list: [Menus](Menus).
 
-![The step bar (earlier v1.4.1 labels; v1.4.5 renames the middle steps)](images/v141-step-bar-top-osm-downloaded.jpg)
+![The step bar (earlier labels shown; current names are Extract map data / LiDAR analysis / Build map file)](images/v141-step-bar-top-osm-downloaded.jpg)
 
 The first estimates on a new PC are rough. In our test the first run was estimated at ~2 s and took 10 s. The app learns from every finished run on your PC, so the estimates get closer.
 
@@ -61,7 +61,7 @@ Feet and lat/lon files are reprojected to UTM in meters first:
 5. **Cancel** stops the run at any point.
 
 **4. pullauta makes the map.**
-![pullauta running: status bar "Pullauta: tile 1 of 1 running…" and the running tile's outline (earlier build, blue; purple in 1.3.9)](images/gs-04-pullauta-running.png)
+![pullauta running: status bar "Pullauta: tile 1 of 1 running…" and the running tile's outline](images/gs-04-pullauta-running.png)
 The status changes to *Pullauta: tile 1 of 1 running…*. The first run also downloads pullauta (about a second). In testing, this 1.5 km tile took 10 seconds from Start to Finished, including the reprojection.
 
 **5. Read the Finished window.**

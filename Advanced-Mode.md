@@ -3,7 +3,7 @@
 Shows the full LiDAR preparation workflow: **Info → Reproject → Merge → Crop → Hillshade → Map**. You can turn each step on or off.
 
 ## Where to find it
-Set **Advanced mode** to **On** in the top bar (v1.4.5+). Earlier builds used a separate **Advanced** button.
+Set **Advanced mode** to **On** in the top bar.
 
 ## Steps
 
@@ -21,7 +21,7 @@ Set **Advanced mode** to **On** in the top bar (v1.4.5+). Earlier builds used a 
 ![Map tab in Advanced mode with callouts 1-5 on the map step, the alignment map option, Detect buildings, the UTM guard and Copy prepared LAZ (earlier build)](images/advanced-map-advanced-options-annotated.png)
 These only show in Advanced:
 1. **Make the map (pullauta)**: uncheck it to prepare data only (reproject, crop, hillshade) without making a map.
-2. The alignment map option in the screenshot is gone in 1.3.9. Use **Check alignment** in the map toolbar instead.
+2. The alignment map option in the screenshot is gone. Use **Check alignment** in the map toolbar instead.
 3. **Detect buildings (experimental pullauta feature)**: off by default.
 4. **Only run on UTM in meters (guard)**: blocks feet and lat/lon files when Reproject is off.
 5. **Copy prepared LAZ to output folder**: keeps the reprojected/cropped LAZ next to the maps.
@@ -59,10 +59,10 @@ In both modes, the Map tab's **▸ Show advanced options** also has **Keep inter
 
 ![Advanced mode in the dark theme, with a finished tile over OpenStreetMap](images/dark-theme-advanced.png)
 
-## Raster DEM (v1.4.5+)
-In Advanced, the left panel also has a **Raster DEM** tab for elevation-grid GeoTIFF files. DEM files stay separate from LiDAR and are never sent to pullauta. Contour export from a DEM needs WhiteboxTools and arrived in **v1.4.6**; in v1.4.5 the tab is setup only.
+## Raster DEM
+In Advanced, the left panel also has a **Raster DEM** tab for elevation-grid GeoTIFF files. DEM files stay separate from LiDAR and are never sent to pullauta. Contour export from a DEM needs WhiteboxTools.
 
-![Raster DEM tab in v1.4.5: Add DEM file, optional WhiteboxTools, contour export not available yet](images/v145-dem-tab.jpg)
+![Raster DEM tab: Add DEM file, optional WhiteboxTools, contour export](images/v145-dem-tab.jpg)
 
 Turning Advanced on can show a **Faster Advanced runs** tip if slower options (hillshade, fine contours, merge, and similar) are already on. You can Keep them, or Turn these off.
 

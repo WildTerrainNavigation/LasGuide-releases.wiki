@@ -19,7 +19,7 @@ First pick your tiles with **① Select area**. Then map toolbar › **② Crop 
 
 
 ### Step by step
-![The 1.3.9 map toolbar: basemap list, Opacity at 70 %, hillshade toggle, Check alignment, Fit, ① Select area (on), Box, ② Crop area (optional), Clear crop, Clear crop and selection, and the hint line under it](images/v139-map-toolbar.jpg)
+![The map toolbar: basemap list, Opacity at 70 %, hillshade toggle, Check alignment, Fit, ① Select area (on), Box, ② Crop area (optional), Clear crop, Clear crop and selection, and the hint line under it](images/v139-map-toolbar.jpg)
 
 **1. Select your tiles with ① Select area, then press ② Crop area (optional) and pick Box or Polygon.** The map zooms to your files first. A note at the bottom of the map says what to do.
 

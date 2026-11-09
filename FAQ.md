@@ -20,7 +20,7 @@ The app isn't code-signed yet. Click **More info → Run anyway**. → [Installa
 **Help › Open logs folder** opens it. **Help › About LasGuide** shows the log file path and has **Copy diagnostics**. The file is `logs/lasguide.log` in your per-user data folder (Windows `%LOCALAPPDATA%\LasGuide`). → [Log and Diagnostics](Log-and-Diagnostics)
 
 ### Can it do a 10 × 10 km area?
-Yes. Add all the tiles (or one big file) and press **Start**. From v1.3.6, LasGuide splits big files into blocks of about 2 × 2 km, maps them side by side and merges them into one map in `OUT/merged/`, and the .omap is saved automatically, with the merged map as its single background picture (v1.3.7; before that it had one picture per block). On our 8-core test computer the mapping of a 10 × 10 km area took about 8 minutes. LasGuide asks first before areas over 20 × 20 km or runs over about 1 hour. Finished tiles are skipped if you restart, and **Cancel** works at any time. → [Large Areas](Large-Areas)
+Yes. Add all the tiles (or one big file) and press **Start**. LasGuide splits big files into blocks of about 2 × 2 km, maps them side by side and merges them into one map in `OUT/merged/`, and the .omap is saved automatically, with the merged map as its single background picture. On our 8-core test computer the mapping of a 10 × 10 km area took about 8 minutes. LasGuide asks first before areas over 20 × 20 km or runs over about 1 hour. Finished tiles are skipped if you restart, and **Cancel** works at any time. → [Large Areas](Large-Areas)
 
 ### Which scale and contour interval should I use for orienteering?
 Pick a **Map type** on the Map tab: Forest 1:10000 or Forest 1:7500 (5 m contours) or Sprint 1:4000 (2.5 m contours). It sets the contour interval and symbol scale, and the .omap uses the same scale. Keep **Form lines: Normal**; pullauta's form lines are tuned for 5 m. → [Map Generation](Map-Generation) · [Glossary](Glossary)
@@ -38,7 +38,7 @@ The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less
 Use **Find LiDAR for an area**. It searches free USGS 3DEP, NOAA Digital Coast, Kentucky, Pennsylvania and New York data (US) and NRCan / LidarBC data (Canada) for your area and downloads only what you need. → [Finding LiDAR](Finding-LiDAR)
 
 ### Can I open the result in OpenOrienteering Mapper?
-Yes. From v1.3.6 every run saves a georeferenced OOM map on ISOM symbols automatically, in a new `omap-<time>` folder. **Layers › Save as .omap…** is still there for other options. → [Export to OOM (.omap)](Export-to-OOM)
+Yes. Every run saves a georeferenced OOM map on ISOM symbols automatically, in a new `omap-<time>` folder. **Layers › Save as .omap…** is still there for other options. → [Export to OOM (.omap)](Export-to-OOM)
 
 ### Can I tell whether an .omap was made by LasGuide?
 Yes. **Files › Check file origin…** says whether LasGuide made the file and whether it has been edited since. → [Help menu](Help-Menu#check-file-origin)
@@ -68,7 +68,7 @@ No. It works on links or copies in its `work` folder and writes new files to you
 | A tile was skipped / nothing new happened | The tile already has `NAME.png` | Check **Re-process tiles that already have output** |
 | The log says "already reprojected … – skipped" | The tile was reprojected in an earlier run and hasn't changed | Expected, it saves time. Delete `work/prep/utm/` to force a new reprojection. → [Reproject to UTM](Reproject-to-UTM#run-it-again) |
 | I can't find **Clip** or **Draw clip** | It's called **Crop** | Use **Crop area** on the map toolbar or the **Merge/Crop** tab. → [Crop and Map Types](Crop-and-Map-Types) |
-| There's no current Mac or Linux download matching Windows | Public Mac/Linux packages are still v1.3.3 | Use [v1.3.3](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.3.3) until newer packages are published. → [Installation](Installation) |
+| There's no current Mac or Linux download matching Windows | Mac and Linux downloads are an older build for now | See [Version History](Version-History) and [Installation](Installation) until newer packages are published. |
 | "The app closed unexpectedly last time." at start | The app crashed or was killed in the last session | Click **Copy diagnostics** and send it with your report. **Open log** shows the crash log. → [Log and Diagnostics](Log-and-Diagnostics#crash-logs-and-session-restore) |
 | The Finished window says *Finished with warnings* and *no contours* | The tile has no ground points, or is flat or water | Check the warning line and **View log**. Try a newer dataset ([Finding LiDAR](Finding-LiDAR)) or a smaller crop area. |
 | Hillshade log says "area too large for 1.0 m – using X m" | The area is over 25 M cells | Expected for big areas: the hillshade grid is made coarser. → [Hillshade](Hillshade) |

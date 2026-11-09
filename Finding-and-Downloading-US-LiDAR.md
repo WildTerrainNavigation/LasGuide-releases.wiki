@@ -1,6 +1,6 @@
 # Finding and Downloading US LiDAR
 
-How LasGuide finds LiDAR for an area in the United States, and how it downloads it reliably. This page is for anyone who wants to know how it works, including teams building their own LiDAR pipelines. LasGuide is a free desktop app. This page describes how LasGuide 1.3.9 works. It doesn't include the app's source code.
+How LasGuide finds LiDAR for an area in the United States, and how it downloads it reliably. This page is for anyone who wants to know how it works, including teams building their own LiDAR pipelines. LasGuide is a free desktop app. This page describes how LasGuide works. It doesn't include the app's source code.
 
 For the step-by-step use of the finder in the app, see [Finding LiDAR](Finding-LiDAR).
 
@@ -82,7 +82,7 @@ On our test machine, rockyweb sent about 120 KB/s (October 2026). It often drops
 - **Optional thinning** to 8, 4 or 2 points/m² after download, to save disk space.
 
 ### 5. NOAA and the state sources
-- **NOAA Digital Coast and Kentucky:** the files are cloud-optimized (`.copc.laz`). LasGuide reads only the parts inside the box with HTTP range requests (laspy's COPC reader), retrying 2 times per file. Heights are converted to meters by the same rule as a file opened from disk: a vertical CRS in feet, GeoTIFF vertical units, or, with no vertical CRS, the XY unit when that is feet. Before 1.3.9 the NOAA path copied heights unchanged, so a State Plane mission in feet came out 3.28 times too tall.
+- **NOAA Digital Coast and Kentucky:** the files are cloud-optimized (`.copc.laz`). LasGuide reads only the parts inside the box with HTTP range requests (laspy's COPC reader), retrying 2 times per file. Heights are converted to meters by the same rule as a file opened from disk: a vertical CRS in feet, GeoTIFF vertical units, or, with no vertical CRS, the XY unit when that is feet. Earlier builds copied NOAA heights unchanged, so a State Plane mission in feet came out 3.28 times too tall.
 - **Pennsylvania (PASDA) and New York:** whole tiles are downloaded one at a time (2 retries each), then cropped to the box. Each whole tile is deleted once it has been read. PASDA replaces the USGS duplicate of the same collection because it's much faster. PASDA files need the LASzip backend to decode.
 - Every source writes the same output: **2 × 2 km tiles in NAD83(2011) / UTM, heights NAVD88 in meters.**
 

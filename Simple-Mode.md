@@ -3,15 +3,15 @@
 Runs **Karttapullautin only** on the checked files, with safe defaults. Use it for your first maps.
 
 ## Where to find it
-Set **Advanced mode** to **Off** in the top bar (v1.4.5+). Earlier builds used separate **Simple** / **Advanced** buttons. The app remembers your choice, and the first launch opens with Advanced off.
+Set **Advanced mode** to **Off** in the top bar. The app remembers your choice, and the first launch opens with Advanced off.
 
 ## Steps
 
 **1. Switch to Simple and check the Map tab.**
 ![Simple mode Map tab (earlier build) with numbered callouts 1-10 on the mode switch, hint, contour interval, Finished window option, re-process, cores line, form lines, pullauta box, Download latest and the advanced options toggle](images/simple-map-tab-annotated.png)
-In Simple mode only the **Map** step chip and the **Map** tab are shown. The screenshot is from an earlier build, so some labels differ. The 1.3.9 names are below.
+In Simple mode only the **Map** step chip and the **Map** tab are shown. The screenshot is from an earlier build, so some labels differ. The current names are below.
 1. **Advanced mode: Off** (Simple) is the selected mode.
-2. The hint line in the screenshot is gone in 1.3.9. Hover over the mode control for the same tip: *from LiDAR files to a map in one click, with safe defaults*.
+2. The hint line in the screenshot is gone. Hover over the mode control for the same tip: *from LiDAR files to a map in one click, with safe defaults*.
 3. **Contour interval (m):** 5 by default.
 4. **Show the Finished window after a run**: on by default.
 5. **Re-process tiles that already have a map** runs finished tiles again. Their old files are moved to a backup folder first.
@@ -37,7 +37,7 @@ These are the same in both modes. Most people never need them.
 
 > *Using N of M cores* sits on its own line under the CPU cores box, so the value boxes stay visible at the default panel width. This screenshot is from an earlier build with a wider panel.
 
-The 1.3.9 list also has options the screenshot doesn't show: **Keep intermediate files**, **Rotation popup after saving .omap**, **Map scale bar as 1:N too**, **Detect lakes and ponds (blue water)**, **Add OpenStreetMap roads and water (ISOM)** and **0.2 m detail contours (template PNG)**. See the table below.
+The current list also has options the screenshot doesn't show: **Keep intermediate files**, **Rotation popup after saving .omap**, **Map scale bar as 1:N too**, **Detect lakes and ponds (blue water)**, **Add OpenStreetMap roads and water (ISOM)** and **0.2 m detail contours (template PNG)**. See the table below.
 
 **3. Add files and press ▶ Start.** See [Getting Started](Getting-Started) for the full walkthrough with screenshots of the run and the Finished window.
 
@@ -73,9 +73,9 @@ The 1.3.9 list also has options the screenshot doesn't show: **Keep intermediate
 
 ## Menus in Simple
 
-From v1.4.5 the top menus are **Files / View / Help**. In Simple they show only the everyday entries; Advanced adds Check file origin… and Check data sources… (Files), New window and Windows (View), and Copy diagnostics and Open logs folder (Help). Full list: [Menus](Menus).
+The top menus are **Files / View / Help**. In Simple they show only the everyday entries; Advanced adds Check file origin… and Check data sources… (Files), New window and Windows (View), and Copy diagnostics and Open logs folder (Help). Full list: [Menus](Menus).
 
-![Files menu in Simple mode (v1.4.5)](images/v145-menu-files-simple.jpg)
+![Files menu in Simple mode](images/v145-menu-files-simple.jpg)
 
 ## Notes and tips
 - Simple and Advanced are the same program. Switching only hides or shows controls, and no setting is reset. Settings you made in Advanced (reproject, crop, hillshade) are kept but **ignored** in Simple.

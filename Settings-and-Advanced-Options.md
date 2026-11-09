@@ -4,11 +4,11 @@ Where settings are kept, how **▸ Show advanced options** works, recent project
 
 ## Where to find it
 - **▸ Show advanced options** at the bottom of each tab (Map, Reproject, Merge/Crop, Hillshade, and Raster DEM in Advanced).
-- From **v1.4.5** the top bar is **Files ▾**, **View ▾**, **Help ▾**, the **Advanced mode** On/Off switch, and **Open results**. Full item list: [Menus](Menus).
+- The top bar is **Files ▾**, **View ▾**, **Help ▾**, the **Advanced mode** On/Off switch, and **Open results**. Full item list: [Menus](Menus).
 
-![Files menu in Advanced mode (v1.4.5)](images/v145-menu-files-advanced.jpg)
+![Files menu in Advanced mode](images/v145-menu-files-advanced.jpg)
 
-![View menu in Advanced mode (v1.4.5): Advanced processing panel, Layers, Log, Theme, Work offline, New window, Windows](images/v145-menu-view-advanced.jpg)
+![View menu in Advanced mode: Advanced processing panel, Layers, Log, Theme, Work offline, New window, Windows](images/v145-menu-view-advanced.jpg)
 
 *Older screenshots on this wiki may still show **Project / Add LiDAR** or separate Simple / Advanced buttons. The actions are the same; they moved into **Files** and the Advanced mode switch.*
 
@@ -20,7 +20,7 @@ See [Simple Mode](Simple-Mode#steps) for what each numbered control does.
 
 **2. Reopen a recent project, or its results.**
 ![Recent menu open with callouts 1-3: the Recent button, a project with its mode, date and result, and its submenu with Open project and Show results](images/recent-menu-annotated.png)
-1. **Files › Open recent** (was **Project ▾ › Open recent**; before v1.3.8 a **Recent ▾** clock) lists your last 10 projects (input files, output folder, mode, CRS choices).
+1. **Files › Open recent** lists your last 10 projects (input files, output folder, mode, CRS choices).
 2. Each project shows its files, mode, date and time, and how the last run ended (*ok*). Point at one to open its submenu.
 3. **Open project** loads its files and settings again. **Show results…** reopens the Finished window of its last run, without running anything.
 
@@ -67,11 +67,11 @@ If some files were moved or deleted, the window says how many are missing. If no
 | `work/input` | Links or copies of the checked files under unique lowercase names (your originals are never changed) |
 | `work/prep` | Reprojected / merged / cropped LAZ |
 
-macOS and Linux are on v1.3.3, which still uses the old folder name `KarttapullautinGUI`.
+Mac and Linux downloads are an older build for now and still use the folder name `KarttapullautinGUI`; see [Version History](Version-History).
 
 The log shows *Working folder:* and *Map tile cache:* at startup. `work/` can get big, so clear it from **Work folder** (Map tab, advanced options).
 
-**Keep intermediate files** (Map tab, advanced options, off by default, v1.3.9). When it is off, LasGuide deletes the run's working files after a successful run. It deletes only files inside the run's own work folders, and never deletes your LiDAR files, the .omap, the merged map, *LasGuide map info.txt*, or the DXF files when **Also keep DXF files** is ticked. When the alignment check after the run fails or doesn't run, the files are kept anyway and the log says so, so you can find out what went wrong. → [Accuracy checks](Accuracy-Checks)
+**Keep intermediate files** (Map tab, advanced options, off by default). When it is off, LasGuide deletes the run's working files after a successful run. It deletes only files inside the run's own work folders, and never deletes your LiDAR files, the .omap, the merged map, *LasGuide map info.txt*, or the DXF files when **Also keep DXF files** is ticked. When the alignment check after the run fails or doesn't run, the files are kept anyway and the log says so, so you can find out what went wrong. → [Accuracy checks](Accuracy-Checks)
 
 ![Map options, advanced: Keep intermediate files, unticked, under Also keep DXF files](images/v139-keep-intermediate-checkbox.jpg)
 
