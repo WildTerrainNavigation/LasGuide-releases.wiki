@@ -69,6 +69,12 @@ Plans for after 1.4.7. Order and contents can change.
 - Faster multi-core DEM work.
 - Mac and Linux public builds (after they have been tested on those machines).
 
+### 1.4.9
+
+Plans for after 1.4.8. Order and contents can change.
+
+- A basic Android companion app you can sideload: open a LasGuide map on your phone, see your GPS position, and add field notes.
+
 ## Later (not scheduled)
 
 Ideas that are not lined up for a release yet. These are plans, not promises.
@@ -80,7 +86,7 @@ Ideas that are not lined up for a release yet. These are plans, not promises.
 - Park finder colours and runner routes (beyond the outlines already shipped).
 - More countries and regions (Eastern Europe, England, Spain, NZ/Australia, Japan, Latin America, more US states and Canadian provinces).
 - Feedback form; coverage map; how-to video; wiki comparison page.
-- Android companion; live Livelox routes (only after rights checks).
+- Live Livelox routes (only after rights checks).
 - Colour / height ramps (cut from an earlier release).
 
 ## Not planned
