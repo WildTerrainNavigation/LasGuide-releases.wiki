@@ -13,7 +13,7 @@ First pick your tiles with **① Select area**. Then map toolbar › **② Crop 
 - Only points inside are kept. The map and contours are blank outside the crop and outside your data.
 - Your drawn crop always wins over the finder's search area. **Clear crop** clears both.
 - **Clear crop and selection** drops everything picked at once: the polygon being drawn, the crop and the selected tiles. It's there in Simple mode too.
-- **Project ▾ › New project…** (toolbar) starts over after asking. Nothing is deleted from disk.
+- **Files › New project…** starts over after asking. Nothing is deleted from disk.
 
 ![New project asks first; Cancel is the default](images/v133-new-project-warning.jpg)
 

@@ -67,7 +67,7 @@ Plans for after 1.4.7. Order and contents can change.
 - Hillshade and contour settings panels.
 - A Karttapullautin accuracy check (difference map and table).
 - Faster multi-core DEM work.
-- Mac and Linux public builds (after they have been tested on those machines).
+- Mac and Linux public builds on the releases page (v1.4.5 Mac was checked and cleared to ship; packages still need publishing alongside Windows).
 
 ### 1.4.9
 

@@ -3,14 +3,14 @@
 Shows the full LiDAR preparation workflow: **Info → Reproject → Merge → Crop → Hillshade → Map**. You can turn each step on or off.
 
 ## Where to find it
-The **Advanced** button at the top left.
+Set **Advanced mode** to **On** in the top bar (v1.4.5+). Earlier builds used a separate **Advanced** button.
 
 ## Steps
 
 **1. Switch to Advanced.**
 ![Advanced mode with callouts 1-6: Advanced button, step strip, the four tabs, the crop tool, the alignment check, Start (earlier build)](images/advanced-overview-annotated.png)
 *Screenshot from an earlier build: the toolbar buttons have new names, given below.*
-1. **✓ Advanced** is selected.
+1. **Advanced mode: On** is selected.
 2. The **step strip** has one chip per step: ○ off, ● on and waiting, a turning circle (◐ ◓ ◑ ◒) running, ✔ done, with a count. Click a chip to jump to its tab.
 3. Four tabs: **Map**, **Reproject**, **Merge/Crop**, **Hillshade**.
 4. **② Crop area (optional)** in the map toolbar lets you draw a crop box or polygon on the map, once tiles are selected with **① Select area** ([Crop and map types](Crop-and-Map-Types), [Merge and Crop](Merge-and-Crop)).
@@ -58,6 +58,15 @@ In both modes, the Map tab's **▸ Show advanced options** also has **Keep inter
 - **View ▾ › Theme** picks **Same as system**, **Light** or **Dark**.
 
 ![Advanced mode in the dark theme, with a finished tile over OpenStreetMap](images/dark-theme-advanced.png)
+
+## Raster DEM (v1.4.5+)
+In Advanced, the left panel also has a **Raster DEM** tab for elevation-grid GeoTIFF files. DEM files stay separate from LiDAR and are never sent to pullauta. Contour export from a DEM needs WhiteboxTools and arrived in **v1.4.6**; in v1.4.5 the tab is setup only.
+
+![Raster DEM tab in v1.4.5: Add DEM file, optional WhiteboxTools, contour export not available yet](images/v145-dem-tab.jpg)
+
+Turning Advanced on can show a **Faster Advanced runs** tip if slower options (hillshade, fine contours, merge, and similar) are already on. You can Keep them, or Turn these off.
+
+![Faster Advanced runs tip when switching to Advanced](images/v145-advanced-advice.jpg)
 
 ## See also
 [Simple Mode](Simple-Mode) · [Settings and Advanced Options](Settings-and-Advanced-Options) · [Large Areas](Large-Areas)

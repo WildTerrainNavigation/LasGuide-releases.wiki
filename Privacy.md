@@ -6,7 +6,7 @@
 **What goes online, and why:**
 - **LiDAR downloads:** the public LiDAR tiles you pick, and the free pullauta map engine on the first run.
 - **LiDAR search:** **Find LiDAR…** sends the search area to the public LiDAR services: USGS, NOAA, NRCan, LidarBC and the state portals.
-- **Check data sources…** (in **Add LiDAR ▾**) contacts each of those services to see whether it can be reached.
+- **Check data sources…** (in **Files ▾**, Advanced) contacts each of those services to see whether it can be reached.
 - **Place search:** a place or park name you type (in **Find LiDAR…** or the CRS picker) goes to OpenStreetMap Nominatim.
 - **Map background tiles** (OpenStreetMap, OpenTopoMap, Esri) while you browse the map.
 - **OpenStreetMap layers:** **Add OpenStreetMap roads and water (ISOM)** is on by default. It sends the map area to the public OpenStreetMap Overpass servers to get the roads, paths, buildings and water. Untick it in the Map tab's advanced options to turn it off.

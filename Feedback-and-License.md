@@ -19,6 +19,6 @@ pullauta (Karttapullautin) is a separate program under the GPL-3.0 ([source](htt
 ![About: LasGuide 1.3.9 and the tagline on top, then the version, the license with Report a problem…, and the height check credits](images/v139-about-report-a-problem.jpg)
 
 ## Windows list
-Toolbar › **Project ▾ › Windows** lists every open window by project (in **View ▾** in v1.3.8; before that a separate **Windows ▾** button). An unsaved project is listed as *Untitled project (window N)*. **Project ▾ › New window** (Ctrl+N) opens another one. The app asks first when you open a 4th window, because each run uses a lot of memory.
+**View › Windows** (Advanced; was under **Project ▾** before v1.4.5) lists every open window by project. An unsaved project is listed as *Untitled project (window N)*. **View › New window** (Ctrl+N) opens another one. The app asks first when you open a 4th window, because each run uses a lot of memory. → [Menus](Menus)
 
-![Project › Windows list](images/v139-menu-project-windows.jpg)
+![Windows list (earlier Project menu screenshot)](images/v139-menu-project-windows.jpg)

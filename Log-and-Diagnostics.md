@@ -54,7 +54,7 @@ Your session (files, crop area, settings) is saved as soon as a run ends and res
 - **Self-test:** start the app with the environment variable `KP_SELFTEST=1`. It runs headless, writes a small LAZ, reprojects it, writes `selftest.txt` and exits with 0 (pass) or 1. CI uses this.
 - The first log lines at startup list the app version, Python, OS, library versions, PROJ data folder, LAZ backends, working folder and tile cache.
 
-**3. Reopen the results of an earlier run.** You don't need the log to find an old run's files. Use **Project ▾ › Open recent › your project › Show results…** to reopen its Finished window, with **View log** and **Open output folder**. See [Settings and Advanced Options](Settings-and-Advanced-Options#steps).
+**3. Reopen the results of an earlier run.** You don't need the log to find an old run's files. Use **Files › Open recent › your project › Show results…** to reopen its Finished window, with **View log** and **Open output folder**. See [Settings and Advanced Options](Settings-and-Advanced-Options#steps).
 
 ## See also
 [FAQ and Troubleshooting](FAQ) · [Settings and Advanced Options](Settings-and-Advanced-Options)

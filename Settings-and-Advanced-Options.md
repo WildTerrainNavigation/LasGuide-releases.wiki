@@ -3,16 +3,14 @@
 Where settings are kept, how **▸ Show advanced options** works, recent projects, the theme, and where the app stores its files.
 
 ## Where to find it
-- **▸ Show advanced options** at the bottom of each tab (Map, Reproject, Merge/Crop, Hillshade).
-- The toolbar has 8 controls since v1.3.8: **Project ▾**, **Add LiDAR ▾**, **Find LiDAR…**, **Simple / Advanced**, **Open results**, then **View ▾** and **Help ▾** on the right. Recent projects, New window and Windows are under **Project ▾**, Theme under **View ▾**, the file and data source checks under **Add LiDAR ▾**, and Report a problem and Suggest a feature under **Help ▾**.
+- **▸ Show advanced options** at the bottom of each tab (Map, Reproject, Merge/Crop, Hillshade, and Raster DEM in Advanced).
+- From **v1.4.5** the top bar is **Files ▾**, **View ▾**, **Help ▾**, the **Advanced mode** On/Off switch, and **Open results**. Full item list: [Menus](Menus).
 
-![The toolbar: Project, Add LiDAR, Find LiDAR…, Simple / Advanced, Open results, View, Help](images/v138-toolbar.jpg)
+![Files menu in Advanced mode (v1.4.5)](images/v145-menu-files-advanced.jpg)
 
-![The Project menu in v1.3.9: New project…, Open recent, Open output folder, New window and Windows](images/v139-menu-project.jpg)
+![View menu in Advanced mode (v1.4.5): Advanced processing panel, Layers, Log, Theme, Work offline, New window, Windows](images/v145-menu-view-advanced.jpg)
 
-![The View menu in v1.3.9: Steps panel, Layers panel, Log, Show all panels, Theme, Text size, Collapse and Expand all sections](images/v139-menu-view.jpg)
-
-*Screenshots from before v1.3.8 show the old toolbar (Recent, Theme, Windows and Feedback as separate buttons). The actions are the same; they moved into the menus named here.*
+*Older screenshots on this wiki may still show **Project / Add LiDAR** or separate Simple / Advanced buttons. The actions are the same; they moved into **Files** and the Advanced mode switch.*
 
 ## Steps
 
@@ -22,7 +20,7 @@ See [Simple Mode](Simple-Mode#steps) for what each numbered control does.
 
 **2. Reopen a recent project, or its results.**
 ![Recent menu open with callouts 1-3: the Recent button, a project with its mode, date and result, and its submenu with Open project and Show results](images/recent-menu-annotated.png)
-1. **Project ▾ › Open recent** (the **Recent ▾** clock before v1.3.8) lists your last 10 projects (input files, output folder, mode, CRS choices).
+1. **Files › Open recent** (was **Project ▾ › Open recent**; before v1.3.8 a **Recent ▾** clock) lists your last 10 projects (input files, output folder, mode, CRS choices).
 2. Each project shows its files, mode, date and time, and how the last run ended (*ok*). Point at one to open its submenu.
 3. **Open project** loads its files and settings again. **Show results…** reopens the Finished window of its last run, without running anything.
 
@@ -42,23 +40,23 @@ If some files were moved or deleted, the window says how many are missing. If no
 ![The same Theme menu in the dark theme, with Dark picked](images/v138-theme-menu-dark.jpg)
 **View ▾ › Theme** → **Same as system** (default), **Light** or **Dark**. It applies right away and is remembered.
 
-**5. Other toolbar menus.**
-- **Project ▾ › New project…** clears the file list, crop area and results. It always asks first. Nothing is deleted from disk. **Project ▾** also has **Open recent**, **Open output folder**, **New window** (Ctrl+N) and **Windows**, which lists the open app windows by project and brings the one you pick to the front. A fourth window asks first, because each map run uses a lot of memory. An unsaved project is listed as *Untitled project (window N)*.
-- **Add LiDAR ▾** → **Add files…**, **Add folder…**, the **Include subfolders** tick, **Check file origin…** and **Check data sources…**. → [Help menu](Help-Menu#check-file-origin)
-- **View ▾** → the panels (Steps, Layers, Log), **Show all panels**, **Theme**, **Text size**, and **Collapse / Expand all sections**. The rotation tip after an .omap save and the 1:N scale setting moved to the Map options (v1.3.9).
-- **Help ▾** → About LasGuide, Report a problem…, Suggest a feature, Copy diagnostics and Open logs folder. → [Help menu](Help-Menu)
+**5. Other toolbar menus.** Full tables: [Menus](Menus).
+- **Files › New project…** clears the file list, crop area and results. It always asks first. Nothing is deleted from disk. **Files** also has **Open recent**, **Open output folder**, and in Advanced **Check file origin…** / **Check data sources…**. → [Help menu](Help-Menu#check-file-origin)
+- **View ▾** → the panels (**Advanced processing panel**, Layers, Log), **Show all panels**, **Theme**, **Text size**, **Collapse / Expand all sections**, and **Work offline**. In Advanced: **New window** (Ctrl+N) and **Windows**, which lists open windows by project. A fourth window asks first, because each map run uses a lot of memory. An unsaved project is listed as *Untitled project (window N)*.
+- **Help ▾** → About LasGuide, Report a problem…, Suggest a feature; in Advanced also Copy diagnostics and Open logs folder. → [Help menu](Help-Menu)
 - **Open results** is greyed out until a map has been made.
+- **Advanced mode** On/Off replaces the old Simple / Advanced buttons. Switching to Advanced can show a tip if slower options are already on.
 
 **6. Edit the pullauta ini (experts).** Map tab → advanced options → **Edit ini…** opens pullauta's settings file. **Reset ini** restores the app's own short default ini. **pullauta defaults** resets only the elevation and form line fields.
 
 ## Options
 | Setting | Where | Default |
 |---|---|---|
-| Simple / Advanced | Top left | Simple on first launch, then remembered |
+| Advanced mode On/Off | Top bar | Off (Simple) on first launch, then remembered |
 | Show advanced options (per tab) | Bottom of each tab | Collapsed, then remembered |
 | Theme | **View ▾ › Theme**: Same as system, Light or Dark (remembered). The environment variable `KP_THEME=light` or `KP_THEME=dark` still forces one. | Same as system |
 | Override file CRS | Reproject tab | Off, **never saved** between sessions |
-| Recent projects | Project ▾ › Open recent | Last 10 |
+| Recent projects | Files › Open recent | Last 10 |
 
 ## Where files live
 | What | Where |

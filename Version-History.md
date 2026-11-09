@@ -3,7 +3,7 @@
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
 ## v1.4.6 (2026-11-09)
-*What's new in 1.4.6: DEM contours, slope map, legend and title block, park outlines on the main map, and a language menu. Windows only: on macOS and Linux, stay on v1.3.3.*
+*What's new in 1.4.6: DEM contours, slope map, legend and title block, park outlines on the main map, and a language menu. Windows download; public macOS/Linux packages on the releases page are still v1.3.3.*
 
 - **DEM contours:** when WhiteboxTools is set up and a GeoTIFF DEM is listed, **Make contours from DEM…** writes a shapefile next to the DEM. DEM files stay separate from LiDAR.
 - **Support (optional):** quiet **Support LasGuide…** in Help and About opens paypal.me/wildterrainnav. Donations are optional; LasGuide stays free.
@@ -15,7 +15,7 @@ What changed in each release, newest first: the current release in full, older o
 - **Fixes:** DEM heights in feet convert to metres before contours; title-block wording and scale bar; slope key matches the cliff threshold; About and Find LiDAR say **View › Work offline**.
 
 ## v1.4.5 (2026-11-09)
-*What's new in 1.4.5: clearer steps, one Files menu, Advanced mode switch, DEM tab, and Check file help. Windows only: on macOS and Linux, stay on v1.3.3.*
+*What's new in 1.4.5: clearer steps, one Files menu, Advanced mode switch, DEM tab, and Check file help. Windows download; Mac/Linux v1.4.5 builds were checked (Mac cleared to ship) — public packages on the releases page are still v1.3.3 until published.*
 
 - **Step names:** ① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file. View › **Advanced processing panel** shows or hides the left panel.
 - **Files menu:** one menu for new/open/save project, Add files, Add folder, Find LiDAR, Find a park, output folder and file checks. Work offline, New window and Windows are under **View**.

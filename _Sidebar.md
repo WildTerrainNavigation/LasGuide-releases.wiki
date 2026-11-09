@@ -19,6 +19,7 @@
 - [Export to OOM (.omap)](Export-to-OOM)
 
 **Settings and support**
+- [Menus and toolbar](Menus)
 - [Settings and Advanced Options](Settings-and-Advanced-Options)
 - [Help menu](Help-Menu)
 - [Log and Diagnostics](Log-and-Diagnostics)

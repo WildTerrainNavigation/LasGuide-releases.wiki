@@ -12,7 +12,7 @@ For the step-by-step use of the finder in the app, see [Finding LiDAR](Finding-L
 - **Every downloaded file is checked:** that it opens, that it sits where it should, and that its heights are in meters, not feet. → [Accuracy Checks](Accuracy-Checks)
 
 ## Where to find it
-**Find LiDAR…** in the toolbar, or **Find LiDAR for an area** on an empty window. **Add LiDAR › Check data sources…** tests whether your computer can reach every source.
+**Files › Find LiDAR…**, or **Find LiDAR for an area** on an empty window. **Files › Check data sources…** (Advanced) tests whether your computer can reach every source.
 
 ---
 
@@ -100,7 +100,7 @@ The downloaded tiles go into the normal run. Before mapping, LasGuide checks the
 
 For Canada, LasGuide also uses NRCan CanElevation and LidarBC. → [Finding LiDAR](Finding-LiDAR)
 
-**Checking the sources:** **Add LiDAR › Check data sources…** sends one short request to each service, all at the same time, with a 4 s connect and 6 s read timeout. It reports in plain words which services are up, slow (over 3 s) or down. LasGuide's tests fail if this table and the app's list of sources disagree.
+**Checking the sources:** **Files › Check data sources…** sends one short request to each service, all at the same time, with a 4 s connect and 6 s read timeout. It reports in plain words which services are up, slow (over 3 s) or down. LasGuide's tests fail if this table and the app's list of sources disagree.
 
 ### Tips for a nationwide (Mapant-style) pipeline
 These come from what LasGuide learned the hard way:

@@ -31,7 +31,7 @@ There's no separate screen. Large areas use the normal flow: [Simple Mode](Simpl
 
 ## Steps
 1. **Get the data.** Download tiles, or one big file. A 10 × 10 km area is about 100 one-km tiles (Montana), or about 45 tiles of 5 000 ft (North Carolina). [Finding LiDAR](Finding-LiDAR) does this for you.
-2. **Add them all with Add LiDAR ▾ › Add folder…** (tick **Include subfolders** first if needed). Check the outlines on the map form one block with no gaps.
+2. **Add them all with Files › Add folder…** (tick **Include subfolders** first if needed). Check the outlines on the map form one block with no gaps.
    ![Tile outlines on the map](images/gs-02-file-loaded.png)
    Each tile is drawn as an outline. Look for missing tiles before you start.
 3. **Crop only to the competition area**, with a margin, if you don't need the whole block ([Merge and Crop](Merge-and-Crop)). You don't need **Merge**: the tiles are combined into one map at the end anyway.
