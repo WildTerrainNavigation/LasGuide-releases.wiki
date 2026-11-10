@@ -37,7 +37,7 @@
 - [Version History](Version-History)
 - [Proposed releases](Proposed-releases)
 - [Build history](Build-history)
-- [Download history](Download-history)
+- [Stats](Stats)
 - [Android companion (preview)](Android-companion)
 - [Vegetation analysis (planned for 1.4.9)](Vegetation-analysis)
 - [DEMs and Karttapullautin](DEMs-and-Karttapullautin)

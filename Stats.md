@@ -1,4 +1,4 @@
-# Download history
+# Stats
 
 LasGuide is a free desktop app. This page records GitHub download counts as they stood on 10 November 2026 (Europe/Athens), before the release pages were re-created that day. After the pages were re-created, GitHub's counters started again at zero.
 
