@@ -1,0 +1,105 @@
+# Android companion
+
+**Preview available.** The LasGuide 1.4.9 Android companion is a free sideload preview. It puts a LasGuide map on your phone, shows your GPS position, and lets you drop field notes. The full 1.4.9 release comes after 1.4.8 ships.
+
+This preview is not in the Play Store. Nothing syncs to a server, and you do not need an account.
+
+## Download
+
+Get it from the [android-v1.4.9-preview](https://github.com/wdickin/LasGuide-releases/releases/tag/android-v1.4.9-preview) release, or download the [APK](https://github.com/wdickin/LasGuide-releases/releases/download/android-v1.4.9-preview/LasGuide-v1.4.9-debug.apk) directly.
+
+- Android 7 or newer
+- SHA-256: `165f6d44eb2bce3c8e9434a02233bc4b729e65afe07d24898c2d26ebf903adff`
+
+**Install on your phone**
+
+1. Open the APK on the phone.
+2. Allow **Install unknown apps** for the app you used to open it (Files, Chrome, or similar).
+3. Tap **Install**.
+4. If Play Protect warns you, open **More details** and tap **Install anyway**.
+
+## What it does
+
+- Opens a LasGuide map export: the PNG or JPG plus its world file (for example `.pgw`). An optional `.prj` file sets the coordinate system; if it is missing, you can type the UTM zone.
+- Shows your live GPS position on the map.
+- Lets you long-press to drop field notes, then export them as GPX or CSV.
+- Can draw an optional OpenStreetMap base layer under the LasGuide map, with a slider for how strongly the map shows through. Tiles you have already viewed are kept on the phone, so that layer still works without a signal.
+- Opens your current position, or any note, in [Organic Maps](https://organicmaps.app/).
+
+It works offline. Once the map — and any OpenStreetMap tiles you have already viewed — are on the phone, you do not need a signal.
+
+Map data © OpenStreetMap contributors.
+
+## The screens
+
+These shots are from the preview, on a test phone, with a sample Autzen Stadium map. The numbered labels match the list under each picture.
+
+### Open a map
+
+![The opening screen, with numbered callouts: 1 the hint to open a map folder, 2 Open a LasGuide map to begin, 3 Open map, 4 My location, 5 Export notes](images/android/01-open-annotated.jpg)
+
+1. The hint at the top: open a LasGuide map folder (the PNG plus its `.pgw` world file).
+2. The empty map area, until you open a file.
+3. **Open map** — pick the folder that holds your export.
+4. **My location** — turn on the GPS position.
+5. **Export notes** — save your field notes as GPX or CSV.
+
+### A LasGuide map on the phone
+
+![A LasGuide map loaded, with callouts: 1 map file and CRS, 2 long-press to drop a field note, 3 the map export, 4 Open map, 5 My location, 6 Export notes](images/android/02-map-loaded-annotated.jpg)
+
+1. The file you opened, and its coordinate system (here NAD83 / UTM zone 10N).
+2. A reminder: long-press the map to drop a field note.
+3. The LasGuide map export itself.
+4. **Open map**
+5. **My location**
+6. **Export notes**
+
+### Your GPS and a field note
+
+![The map with a blue GPS dot west of the stadium and a red field-note pin inside the stadium oval, plus the file and accuracy line and the three bottom buttons](images/android/03-gps-and-note-annotated.jpg)
+
+1. The map file and coordinate system, plus your GPS accuracy (5 m in this test).
+2. **Your GPS** — the blue dot, here just west of the stadium.
+3. **Field note** — the red pin. In this test it sits inside the stadium oval (a note titled "West stadium entrance").
+4. **Open map**
+5. **My location**
+6. **Export notes**
+
+### OpenStreetMap under the map
+
+![The LasGuide map drawn over an OpenStreetMap base layer, with callouts on the file and CRS line, the GPS dot, the field-note pin inside the stadium, the OpenStreetMap credit, the OSM Map toggle, the opacity slider, Open in Organic Maps, and the Open map, My location and Export notes buttons](images/android/04-osm-base-annotated.jpg)
+
+This is the same Autzen map with the OpenStreetMap layer turned on. The stadium oval and the roads around it line up.
+
+1. **Map file and CRS** — the export you opened, and its coordinate system.
+2. **Your GPS** — the blue dot, west of the stadium.
+3. **Field note** — the red pin, inside the stadium oval.
+4. **© OpenStreetMap contributors** — credit for the base map.
+5. **OSM Map** — turn the OpenStreetMap layer on or off.
+6. The **opacity** slider — how strongly the LasGuide map shows over the base layer.
+7. **Open in Organic Maps** — send your current position to Organic Maps (or to another maps app, if Organic Maps is not installed).
+8. **Open map**
+9. **My location**
+10. **Export notes**
+
+Tiles you have already viewed are stored on the phone, so this layer still appears when you have no signal. The rest of the app works offline with the layer turned off, or with only those cached tiles.
+
+### Open a note in Organic Maps
+
+![The field-note dialog for West stadium entrance, with callouts: 1 Field note, 2 the note text, 3 Open in Organic Maps, 4 Delete, Cancel and Save](images/android/05-organic-maps-action-annotated.jpg)
+
+1. The **Field note** dialog.
+2. The note text — here "West stadium entrance".
+3. **Open in Organic Maps** — open this note's position in Organic Maps.
+4. **Delete**, **Cancel** and **Save**.
+
+The same **Open in Organic Maps** action is also in the bar under the map, for your current GPS position.
+
+## What this preview does not include
+
+- It is not in the Play Store. You sideload the APK yourself.
+- There is no account and no sync between the phone and the desktop app. Copy the map folder to the phone, and export notes when you want them on the computer.
+- The full 1.4.9 desktop and Android release is still to come, after 1.4.8 ships.
+
+See also [Proposed releases](Proposed-releases) and the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
