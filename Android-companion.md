@@ -18,6 +18,22 @@ Get it from the [android-v1.4.9-preview](https://github.com/wdickin/LasGuide-rel
 3. Tap **Install**.
 4. If Play Protect warns you, open **More details** and tap **Install anyway**.
 
+## Install troubleshooting
+
+If the download hangs, disappears, or the install is blocked, try the matching step below.
+
+**Brave browser.** Brave may block the APK download. Turn **Shields** off for github.com, or tap **Download anyway**. You can also open the download link in Chrome or Samsung Internet instead.
+
+After the file has downloaded, Brave may show an **Install and create shortcut** sheet that says "This app cannot be installed." That is Brave's web-app shortcut, not the real installer. Close it, then open the APK from **My Files › Downloads**.
+
+**Samsung phones.** Auto Blocker can stop apps that do not come from an app store. Go to **Settings › Security and privacy › Auto Blocker**, turn it off to install, then turn it back on afterwards.
+
+**Install unknown apps.** Allow **Install unknown apps** for the app you open the APK from (My Files, or the browser you used). Then go back and tap **Install**.
+
+**Play Protect.** If Play Protect warns you, tap **More details**, then **Install anyway**. This is a test build, so it is not in the Play Store.
+
+**"This file type can't be previewed."** Some chat or file apps cannot preview an APK. Tap **Open in another app**, then pick **Package installer**.
+
 ## What it does
 
 - Opens a LasGuide map export: the PNG or JPG plus its world file (for example `.pgw`). An optional `.prj` file sets the coordinate system; if it is missing, you can type the UTM zone.
