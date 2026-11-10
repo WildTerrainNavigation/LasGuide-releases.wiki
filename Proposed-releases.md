@@ -70,6 +70,7 @@ Plans for after 1.4.7. Order and contents can change.
 Plans for after 1.4.8. Order and contents can change.
 
 - A basic Android companion app you can sideload: open a LasGuide map on your phone, see your GPS position, and add field notes.
+- Vegetation analysis for the three runner-blocking greens (ISOM 406 slow run, 408 walk and 410 fight), from the density of LiDAR returns between 0.3 and 3 m. See [Vegetation analysis](Vegetation-analysis).
 
 ## Later (not scheduled)
 

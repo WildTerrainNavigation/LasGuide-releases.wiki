@@ -37,5 +37,6 @@
 - [Version History](Version-History)
 - [Proposed releases](Proposed-releases)
 - [Build history](Build-history)
+- [Vegetation analysis (planned for 1.4.9)](Vegetation-analysis)
 
 [Download the latest release](https://github.com/wdickin/LasGuide-releases/releases/latest)

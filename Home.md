@@ -48,6 +48,6 @@ Need help with one part of the window? Each step in the step strip and each tab 
 Also: [Accuracy checks](Accuracy-Checks) · [Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR) · [Feedback and License](Feedback-and-License) · [Privacy](Privacy) · [About LasGuide](About)
 
 ## Downloads
-Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). Windows has **1.4.7**; Mac and Linux are on **1.4.5** — see [Version History](Version-History). What changed in each release is in [Version History](Version-History). What is planned next is on [Proposed releases](Proposed-releases). Published commits, build run numbers and recorded budgets are on [Build history](Build-history).
+Ready-to-run builds are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). Windows has **1.4.7**; Mac and Linux are on **1.4.5** — see [Version History](Version-History). What changed in each release is in [Version History](Version-History). What is planned next is on [Proposed releases](Proposed-releases). Published commits, build run numbers and recorded budgets are on [Build history](Build-history). How LasGuide will detect runner-blocking vegetation in 1.4.9 is explained on [Vegetation analysis](Vegetation-analysis).
 
 *Some older screenshots remain on step pages; labels may say *Clip* where the app says *Crop*, or show an earlier **Project / Add LiDAR** toolbar. The hero shot and [Menus](Menus) page show the current menus.*
