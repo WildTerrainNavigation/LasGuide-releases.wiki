@@ -1,0 +1,71 @@
+# Build history
+
+Public releases of LasGuide, the commits they were built from, and the recorded budgets. LasGuide is free for personal, club, school and other non-commercial use.
+
+This page lists the builds that were published. The source repository is private, so GitHub Actions run numbers are given as plain text (a link would not open for everyone). See [Version history](Version-History) for what changed in each release, [Proposed releases](Proposed-releases) for what is planned, and the [releases page](https://github.com/wdickin/LasGuide-releases/releases) for downloads.
+
+Figures on this page were last checked on 10 November 2026 (Europe/Athens).
+
+## Budgets
+
+The dollar amounts in the table below are **caps** (spending limits for that release), not bills. Actual development spend is **not recorded**.
+
+| Release | Development cap | Status |
+|---|---|---|
+| 1.4.5 | $70 | Published (Windows, Mac and Linux) |
+| 1.4.6 | $40 | Published (Windows) |
+| 1.4.7 | $10 (was $20) | Published (Windows); current latest |
+| 1.4.8 | $160 (raised from $120) | In progress; not yet published |
+| 1.4.9 | $110 (raised from $20) | In progress; not yet published |
+
+GitHub Actions has a separate account-wide monthly budget of **$6**, with usage stopped when that limit is reached. It is not $6 per release.
+
+Recorded Actions billed spend (metered charges after included minutes, November 2026):
+
+- 9 November 2026, 06:39 (Europe/Athens): **$0.06** billed for 1–30 November ($3.93 gross before included minutes).
+- 9 November 2026, 20:03 (Europe/Athens): **$0.10** billed for 1–30 November.
+
+The billing page could not be re-read on 10 November 2026, so a later total is **not recorded**. Charges for individual build runs are also **not recorded**.
+
+## Published builds
+
+Times are in Europe/Athens (UTC+2).
+
+### 1.4.7 (Windows) — current latest
+
+[Download v1.4.7](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.7)
+
+- Released 9 November 2026, 21:36
+- Commit `ac1af7891b927bbbc61aaae4b75d0e619764cab4` (`ac1af78`)
+- Platforms: Windows
+- Build run 42679454187, 9 November 2026, 21:02–21:28, success
+
+### 1.4.6 (Windows)
+
+[Download v1.4.6](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.6)
+
+- Released 9 November 2026, 18:36
+- Commit `6f709aa4481b4434de5d9dd7bb418ff7124d63f2` (`6f709aa`)
+- Platforms: Windows
+- Build run 42583055641, 9 November 2026, 10:01–10:26, success
+
+### 1.4.5 (Windows, Mac and Linux)
+
+[Download v1.4.5](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5)
+
+- Windows released 9 November 2026, 07:10; Mac and Linux added the same day, 21:16
+- Windows commit `299a419bdde1c9eaebea4c19e2a51559d2fdf2a9` (`299a419`)
+- Mac and Linux were built in run 42573810160 from commit `9c8ad6255e753b643af59bf4f7bf47b26aa40749` (`9c8ad62`). The release notes name commit `913d97b600932031e4f7b8af37e56b3fc0e08cf0` (`913d97b`), which is documentation on top of that build.
+- Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
+- Windows build run 42563076371, 9 November 2026, 06:40–07:06, success
+- Mac and Linux build run 42573810160, 9 November 2026, 08:33–08:58, success
+
+## In progress
+
+### 1.4.8
+
+Work is under way. No public release yet, and no published GitHub Actions build run is recorded for this version. Development cap: $160.
+
+### 1.4.9
+
+Work is under way on a basic Android companion you can sideload. No public release yet, and no GitHub Actions build run is recorded for this version. Development cap: $110.

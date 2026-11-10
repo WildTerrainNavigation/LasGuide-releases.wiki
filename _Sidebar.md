@@ -36,5 +36,6 @@
 - [Glossary](Glossary)
 - [Version History](Version-History)
 - [Proposed releases](Proposed-releases)
+- [Build history](Build-history)
 
 [Download the latest release](https://github.com/wdickin/LasGuide-releases/releases/latest)

@@ -1,6 +1,6 @@
 # Proposed releases
 
-Roadmap as of 9 November 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, and the [releases page](https://github.com/wdickin/LasGuide-releases/releases) for downloads.
+Roadmap as of 9 November 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits, build run numbers and recorded budgets, and the [releases page](https://github.com/wdickin/LasGuide-releases/releases) for downloads.
 
 LasGuide is free for personal, club, school and other non-commercial use. Current public Windows build is **1.4.7**. Mac and Linux builds are on **1.4.5**.
 
