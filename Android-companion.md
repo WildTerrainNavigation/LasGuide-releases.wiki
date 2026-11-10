@@ -117,5 +117,6 @@ The same **Open in Organic Maps** action is also in the bar under the map, for y
 - It is not in the Play Store. You sideload the APK yourself.
 - There is no account and no sync between the phone and the desktop app. Copy the map folder to the phone, and export notes when you want them on the computer.
 - The full 1.4.9 desktop and Android release is still to come, after 1.4.8 ships.
+- Elevation, slope or a height profile from a DEM is not in this preview. That idea is described on [DEMs and Karttapullautin](DEMs-and-Karttapullautin#lighter-analysis-on-the-android-app).
 
-See also [Proposed releases](Proposed-releases) and the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
+See also [Proposed releases](Proposed-releases), the [releases page](https://github.com/wdickin/LasGuide-releases/releases), and [DEMs and Karttapullautin](DEMs-and-Karttapullautin).

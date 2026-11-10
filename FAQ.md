@@ -46,6 +46,9 @@ Yes. **Files › Check file origin…** says whether LasGuide made the file and 
 ### How is LasGuide different from OOM, OCAD or LAStools in QGIS?
 LasGuide makes the orienteering base map from LiDAR; OOM and OCAD are where you draw the finished map, and LAStools in QGIS is a general GIS toolkit. → [How LasGuide compares](How-LasGuide-Compares) has a side-by-side table and when to use which.
 
+### What's the difference between a DEM and Karttapullautin?
+A DEM is a grid of heights, good for contours, hillshade and slope. Karttapullautin works from the raw LiDAR points and also estimates vegetation. → [DEMs and Karttapullautin](DEMs-and-Karttapullautin#faq-dem-vs-karttapullautin)
+
 ### Does LasGuide replace field checking?
 No. LasGuide gets you a base map faster, so you spend less time preparing at your desk and more time in the field. LiDAR shows the shape of the ground and the vegetation height, but it can't tell how runnable a forest is, how visible a feature is, or whether a boulder or pit is prominent enough to map. Use the LasGuide map as a starting point, then walk the area to check each feature's position, its prominence and how well it can be seen, and add or remove features as needed.
 
