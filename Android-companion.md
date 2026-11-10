@@ -119,4 +119,38 @@ The same **Open in Organic Maps** action is also in the bar under the map, for y
 - The full 1.4.9 desktop and Android release is still to come, after 1.4.8 ships.
 - Elevation, slope or a height profile from a DEM is not in this preview. That idea is described on [DEMs and Karttapullautin](DEMs-and-Karttapullautin#lighter-analysis-on-the-android-app).
 
+Planned work for later builds is listed under [What's coming](#whats-coming-planned-not-in-the-current-preview) below.
+
+## What's coming (planned, not in the current preview)
+
+These are plans for later Android builds. They are not in the preview you can download today, and nothing here is a promised date.
+
+**The next build starts on the map.** The app will open straight on the OpenStreetMap view. You can start a new project without a map file. Projects save automatically as you work, and the last one reopens when you start the app.
+
+**Field tools in the next build**
+
+- GPS track recording, saved as GPX
+- Compass with true and magnetic bearing to a note
+- Distance and area measuring
+- Photo notes with direction
+- Vegetation check notes for the three runner-blocking greens (ISOM 406 slow run, 408 walk and 410 fight), marked as map correct or map wrong
+- Export all of the above as a ZIP
+
+**Basic mode** (the default) is a simple three-step flow, plus your location, notes, track recording and the compass:
+
+1. **Capture area** — mark an area on the map.
+2. **Convert to orienteering** — OpenStreetMap roads, paths, water, buildings and open land are drawn as ISOM orienteering symbols, sized for the map scale you choose (1:10,000 or 1:15,000). The converted map is saved in the project and works offline. Tap Convert again to update the area you are looking at.
+3. **Save for desktop** — a small area file that the LasGuide desktop app will open so you can pick LiDAR for that area.
+
+**Expert mode** adds more control:
+
+- Multiple template layers (a LasGuide map, a DEM, a GeoTIFF, OpenStreetMap, and the converted orienteering layer). Each layer has show/hide, a transparency slider, and reorder, and those settings are saved with the project.
+- DEM height, slope and a height profile. See [DEMs and Karttapullautin](DEMs-and-Karttapullautin#lighter-analysis-on-the-android-app).
+- Measuring.
+- Later: drawing and editing orienteering symbols, in a similar way to OpenOrienteering Mapper's Android app.
+
+**On the desktop.** LasGuide is planned to get an **Open area from phone** option, so you can load the area file and pick LiDAR for that area.
+
+OpenStreetMap data © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/copyright)). Contours are not part of the OSM conversion; they come from LiDAR in the desktop app.
+
 See also [Proposed releases](Proposed-releases), the [releases page](https://github.com/wdickin/LasGuide-releases/releases), and [DEMs and Karttapullautin](DEMs-and-Karttapullautin).
