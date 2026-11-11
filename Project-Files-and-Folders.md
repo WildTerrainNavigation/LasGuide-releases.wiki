@@ -53,8 +53,8 @@ A normal run uses three places: **your output folder**, the app's hidden **work 
 
 ```
 Your output folder/                          (the path in Output:)
-  dem/                                       Generate DEM: <file>_dtm.tif or merged_dtm.tif
-  hillshade/                                 Generate DEM: one hillshade for the whole area
+  dem/                                       Generate DEM, only when no map has been made yet in this session
+  hillshade/                                 same case: one hillshade for the whole area
   LasGuide 2026-11-11 0845/                  one new folder per run (time is local)
     LasGuide 2026-11-11.omap                 the map file (`.omap`), with the OCAD `.ocd` next to it
     LasGuide map info.txt
@@ -95,7 +95,8 @@ App data folder
     tile_cache/                              map background tiles
     osm/                                     OpenStreetMap download cache (7 days)
     footprints/                              data-outline cache
-    runs/LasGuide 2026-11-11 0845/           working files moved here after a run
+    runs/LasGuide 2026-11-11 0845/           working files moved here after a run;
+                                             Generate DEM after a tidied map also writes dem/ and hillshade/ here
     cache/                                   some Find LiDAR caches (for example NOAA)
 ```
 
@@ -118,7 +119,7 @@ This is already close to how the downloader works: tiles go into a shared folder
 | Project file (`.lgd`) | Wherever you saved it. It stores full paths, not paths relative to itself |
 | Temporary work (reproject, crop, pullauta temps) | The app's work folder: next to the app on Windows, or in app data on a Mac |
 | Templates and pictures (vegetation, hillshade from a map run, water) | Mixed into a new dated folder inside your output folder, for example `LasGuide 2026-11-11 0845` |
-| Generate DEM (one grid and one hillshade for the whole area) | The Output folder itself: `dem/<file>_dtm.tif` or `dem/merged_dtm.tif`, and `hillshade/` — not the dated run folder, and not one file per tile |
+| Generate DEM (one grid and one hillshade for the whole area) | Before a map in this session: the Output folder itself (`dem/<file>_dtm.tif` or `dem/merged_dtm.tif`, and `hillshade/`). After a map run: that run’s folder. After the usual tidy, that is the app data `runs/` folder, not next to the `.omap`. Use the **Open folder** link to find them. See [DEM generation](DEM-Generation) |
 | `.omap` and map info | The same dated run folder |
 | OCAD (`.ocd`) | Saved next to the `.omap`, in that same run folder |
 | OpenStreetMap data | A shared 7-day cache in app data `osm/`, plus `osm_selection.json` in the work folder — not in the project |
@@ -237,7 +238,7 @@ Your original LiDAR, in whatever folder you added or downloaded it to, is never 
 | pullauta's `temp1/` folder and `temp1.xyz.bin` (unpacked points, often the largest files) | **Not deleted at the end of the run.** They stay in the work folder until you close the app (the next start clears a finished window's work folder) or start another run in the same window | Same — these are pullauta's own temps, not removed by the tick box |
 | Download folders (`USGS-LiDAR\…`, `lidar/`, and so on) | Never cleaned by a map run. Hidden `.ept-*`, `.state-tiles` and `.lidarbc-tiles` folders are only used during a download and are removed when that download finishes | — |
 
-Generate DEM writes `dem/` and `hillshade/` into the Output folder, not into the dated run folder, so a map-run cleanup does not move or remove those files.
+Generate DEM writes `dem/` and `hillshade/` into the Output folder only if you have not yet made a map in this session. If you have, they go into that run’s folder. After the usual tidy, that folder is the app data `runs/` folder, so the DEM is not next to the `.omap` in Output. LasGuide does not delete these files; you can remove an old dated folder under `runs/` yourself (that does not delete a `.omap` already saved in Output). Leave a run’s `runs` folder alone if you still want to Retry OpenStreetMap or save the `.omap` again from that run. How to find the files: [DEM generation](DEM-Generation).
 
 Two important differences from “keep only the source LiDAR and the final map”:
 
@@ -277,4 +278,4 @@ Find LiDAR also warns if the download folder's disk has less than about 1.2 time
 
 ## See also
 
-[Settings and options](Settings-and-Advanced-Options) · [Log and diagnostics](Log-and-Diagnostics) · [Map generation](Map-Generation) · [Export to OOM](Export-to-OOM) · [Merge and crop](Merge-and-Crop) · [Accuracy checks](Accuracy-Checks) · [Finding LiDAR](Finding-LiDAR)
+[DEM generation](DEM-Generation) · [Settings and options](Settings-and-Advanced-Options) · [Log and diagnostics](Log-and-Diagnostics) · [Map generation](Map-Generation) · [Export to OOM](Export-to-OOM) · [Merge and crop](Merge-and-Crop) · [Accuracy checks](Accuracy-Checks) · [Finding LiDAR](Finding-LiDAR)

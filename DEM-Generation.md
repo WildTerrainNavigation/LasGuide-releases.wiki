@@ -6,40 +6,70 @@ For what a DEM is, and how this differs from Karttapullautin, see [DEMs and Kart
 
 ## What it makes
 
-On the **Raster DEM** tab (Expert mode), **Generate DEM** writes two main files into the folder you set as **Output:**
+On the **Raster DEM** tab (Expert mode), **Generate DEM** writes these files:
 
 | File | What it is |
 | --- | --- |
-| `dem/<name>_dtm.tif` | A GeoTIFF of bare-earth heights (a DTM). If you ticked one LiDAR file, `<name>` is that file’s name. If you ticked several, the file is called `dem/merged_dtm.tif`. |
+| `dem/<name>_dtm.tif` | A GeoTIFF of bare-earth heights (a DTM). The heights are already georeferenced inside the file. If the LiDAR has a coordinate system, a matching `.prj` is written next to it. If you ticked one LiDAR file, `<name>` is that file’s name. If you ticked several, the file is called `dem/merged_dtm.tif`. |
 | `hillshade/<name>_hillshade.png` | One shaded-relief picture for the same area, plus a world file (`.pgw`) and a `.prj` so it lines up in OCAD, OpenOrienteering Mapper or QGIS. |
 
-If **Also make slope map** is on (Hillshade tab), a slope picture is written next to the hillshade as well.
+If **Also make slope map** is on (Hillshade tab), a slope picture is written next to the hillshade as well (`<name>_slope.png`, with its own `.pgw` and `.prj`).
 
-The cell size is the **Resolution** on the Hillshade tab: **1 m** by default (you can pick 0.5, 1, 2 or 3 m). Large areas **stay at that size**. The work is split into chunks, run using your **Processor cores** setting, then joined into the one grid and the one hillshade, so you do not get a coarser picture and the finished files have no tile seams.
+The cell size is the **Resolution** on the Hillshade tab: **1 m** by default (you can pick 0.5, 1, 2 or 3 m). Large areas **stay at that size**. The work is split into chunks, run using your **Processor cores** setting, then joined into the one grid and the one hillshade, so you do not get a coarser picture and the finished files have no tile seams. **Multidirectional (softer shadows)** is also read from the Hillshade tab (on by default).
 
 This is not sent to Karttapullautin.
 
 ## Where the files go
 
-The files go into the **Output:** folder itself:
+**If you have not yet made a map in this session,** the files go into the **Output:** folder itself:
 
 ```
 <your Output folder>/
   dem/<name>_dtm.tif
+  dem/<name>_dtm.prj
   hillshade/<name>_hillshade.png
   hillshade/<name>_hillshade.pgw
   hillshade/<name>_hillshade.prj
 ```
 
-They are **not** written into the dated run folder that a map run creates (for example `LasGuide 2026-11-11 0845`). So if **Output:** is your Downloads folder, you will find `Downloads/dem/` and `Downloads/hillshade/` — not a folder inside that day’s map run.
+**If you have already made a map in this session,** they go into that run’s folder (`dem/` and `hillshade/` there).
 
-After it finishes, the status line names the two files, and an **Open folder** link appears. That opens the Output folder in your file manager, so you can open the hillshade or copy the files from there.
+After a normal map run, LasGuide tidies the dated folder in Output and keeps only the `.omap`, its templates and the map info. The other run files are **moved** (not deleted) to the app data folder:
+
+- Windows: `%LOCALAPPDATA%\LasGuide\runs\<run folder name>\`
+- macOS: `~/Library/Application Support/LasGuide/runs/<run folder name>/`
+- Linux: `~/.local/share/LasGuide/runs/<run folder name>/`
+
+So if you click Generate DEM after a map has finished and been tidied, the DEM and hillshade usually land in that `runs` folder, not next to the `.omap` you see in Output. That is easy to miss.
+
+**How to find them.** When Generate DEM finishes, the status line names the two files and an **Open folder** link appears. That opens the folder that actually contains `dem/` and `hillshade/`. The log also prints the full path. You can also paste the `runs` path above into your file manager, or use **Open logs folder** and go up one folder, then into `runs`.
+
+If **Keep working files** was ticked, the tidy does not run, and the DEM stays in the dated folder in Output, next to the `.omap`. If you start a new project (or clear the file list), Generate DEM goes back to the Output folder.
 
 ![Generate DEM running: the button is gray and the status says Making the DEM and hillshade…](images/generate-dem-running.jpg)
 
 ![Generate DEM finished: the status names the two files, with the Open folder link](images/generate-dem-done.jpg)
 
-If you later save a `.omap` / `.ocd` from a map run, LasGuide will use this **one** hillshade as the background only when that `dem/` and `hillshade/` pair sits in the **same** folder as the map run. Today that means the dated run folder, not the parent Output folder. A later change will save the DEM into the project folder (see [Coming next](#coming-next)).
+## What the crop does
+
+A crop box on the map does **not** limit Generate DEM. The grid covers the full extent of the LiDAR files you have ticked, as they are — not a cropped or reprojected copy from a map run. If those files are still in feet, the cell size follows the file’s units.
+
+## Reusing a DEM, or loading your own
+
+Generate DEM always builds a new grid from the LiDAR files you have ticked. It does not reuse a DEM that is already on disk, and it overwrites the same file names if you run it again with the same files and the same destination.
+
+To use a DEM you already have (a national elevation grid, or a `_dtm.tif` from an earlier Generate DEM), go to **Use my own DEM** on the same Raster DEM tab and click **Add DEM file…**. That list is only for making contours (when WhiteboxTools is set up). It is not saved in the project file (`.lgd`), and those files are never sent to Karttapullautin.
+
+When you later save a `.omap` / `.ocd`, LasGuide uses this **one** hillshade as the background only if the `dem/` and `hillshade/` pair sits in the same folder it is reading the run from. After a tidied map run, that is the `runs` folder above. It then copies the hillshade next to the `.omap`. You can also load the hillshade PNG yourself in OpenOrienteering Mapper or OCAD (it has a world file), or import the GeoTIFF into OCAD as a DEM, or open it in QGIS.
+
+## Disk space, and deleting old DEMs
+
+Unlike a map run, Generate DEM does not check free space first. The elevation grid is an uncompressed GeoTIFF: about 100 MB for 5 × 5 km at 1 m, and more for a larger area or a finer cell size, plus the hillshade picture. If the disk fills up, the job fails and a message says it could not generate the DEM; the log has the details. Free some space and try again.
+
+LasGuide does not delete these files for you. They stay until you remove them:
+
+- If they were written into the Output folder, you can delete that `dem/` folder, and the matching Generate DEM files in `hillshade/` (`*_dtm`’s companion `*_hillshade` and, if you made one, `*_slope`).
+- After a tidied map run they usually sit under the `runs` folder paths above. You can delete a dated folder in `runs/` that you no longer need. That does not delete the `.omap` already saved in Output. Leave a run’s `runs` folder alone if you still want to **Retry OpenStreetMap** or save the `.omap` again from that run.
 
 ## What tools are needed
 
@@ -72,7 +102,7 @@ LasGuide does not make a DSM. The map does not need one, because Karttapullautin
 
 These are planned, and are not in the app yet:
 
-- The DEM saved into the project folder, so it lives with the map instead of in the Output folder
+- The DEM saved into the project folder, so it lives with the map
 - The hillshade shown on the map, with a one-click **Make contours from this** button
 - Intensity and classification maps, with a slider for the color ramp
 - A vegetation-height view (top surface minus ground)
@@ -86,11 +116,11 @@ These are planned, and are not in the app yet:
 **“(4 tiles merged)” in the status.**  
 That is not the number of LiDAR files you added. For a large area (more than about 5 × 5 km at 1 m), LasGuide splits the work into chunks so it can keep the 1 m cell size, then joins those chunks into the one GeoTIFF and the one hillshade. “(4 tiles merged)” means four of those work chunks were joined. A few small files over a modest area will not show that line, even if you added four files. The name `merged_dtm.tif` is a different thing: that only means more than one LiDAR file was used.
 
-**Disk space.**  
-Unlike a map run, Generate DEM does not check free space first. The elevation grid is an uncompressed GeoTIFF: about 100 MB for 5 × 5 km at 1 m, and more for a larger area, plus the hillshade picture. If the disk fills up, the job fails and a message says it could not generate the DEM; the log has the details. Free some space and try again.
+**I can’t find the files.**  
+Use the **Open folder** link under the status line after it finishes. After a map run they often sit in the app data `runs` folder, not next to the `.omap`. See [Where the files go](#where-the-files-go).
 
-**The DEM doesn’t match a crop or a reprojected copy.**  
-Generate DEM reads the LiDAR files you have ticked, as they are — not a crop, and not a reprojected copy from a map run. If those files are still in feet, the “1 m” cell size follows the file’s units.
+**The DEM is larger than my crop.**  
+That’s expected. See [What the crop does](#what-the-crop-does).
 
 **This didn’t change my map.**  
 That’s expected. Generate DEM only writes the grid and the hillshade. Run the Map step for contours, vegetation and cliffs.

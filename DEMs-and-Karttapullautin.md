@@ -68,7 +68,7 @@ You can also start without a point cloud at all. Many countries publish a nation
 
 - The usual map — contours, vegetation, cliffs, PNG and DXF — still comes from **Karttapullautin**. That is the main path. See [Map generation](Map-Generation).
 - A **built-in ground DEM** is made from class-2 points (or the lowest point per cell, if there is no ground class) and used for **hillshade**. See [Hillshade](Hillshade). The built-in path can use more than one core. An optional **PDAL** engine is used if PDAL is installed; you do not need it, and the built-in engine remains the default.
-- **Generate DEM** (Raster DEM tab) writes one bare-earth GeoTIFF and one merged hillshade for the whole area. How to use it: [DEM generation](DEM-Generation). See also the section below.
+- **Generate DEM** (Raster DEM tab) writes one bare-earth GeoTIFF and one merged hillshade for the whole area. Where those files go, how to find them, and how to reuse or delete a DEM: [DEM generation](DEM-Generation). See also the section below.
 - An optional **slope** map can be made next to the hillshade, and **contours can be written from a GeoTIFF DEM** when WhiteboxTools is set up. The Raster DEM tab keeps those elevation-grid files separate from your LiDAR.
 
 **Planned**
@@ -110,7 +110,7 @@ Very large single tiles are automatically made coarser so the grid stays within 
 
 For a short how-to — what the button writes, which tools you need, and where the files go — see [DEM generation](DEM-Generation).
 
-**Generate DEM** (Raster DEM tab, Expert mode) writes one GeoTIFF of bare-earth heights and one hillshade for the whole area. It is not sent to Karttapullautin: your contours, vegetation and cliffs still come from the Map step. Where the files go, and when the `.omap` / `.ocd` pick up that one hillshade: [DEM generation](DEM-Generation).
+**Generate DEM** (Raster DEM tab, Expert mode) writes one GeoTIFF of bare-earth heights and one hillshade for the whole area. It is not sent to Karttapullautin: your contours, vegetation and cliffs still come from the Map step. A crop box does not limit the grid — it uses the full extent of the ticked LiDAR files. After a map run the files often land in the app data `runs` folder; use the **Open folder** link to find them. Where the files go, how to reuse or load your own DEM, and when the `.omap` / `.ocd` pick up that one hillshade: [DEM generation](DEM-Generation).
 
 ### How this differs from Karttapullautin’s own ground model
 
@@ -122,7 +122,7 @@ So: Karttapullautin makes the orienteering map. LasGuide’s Hillshade tab makes
 
 - **To check that tiles sit in the right place:** Align, and accept the quick **2 m** hillshade if you are asked. That is enough for a position check.
 - **For a shaded template under the map, tile by tile:** turn on the **Hillshade** tab (default **1 m**) and run the map as usual.
-- **For one elevation file and one hillshade for the whole area, or for OCAD’s DEM tools:** use **Generate DEM**. The `.omap` / `.ocd` pick up that single hillshade only if `dem/` and `hillshade/` are in the same folder as the map run. See [DEM generation](DEM-Generation).
+- **For one elevation file and one hillshade for the whole area, or for OCAD’s DEM tools:** use **Generate DEM**. The `.omap` / `.ocd` pick up that single hillshade only if `dem/` and `hillshade/` are in the same folder LasGuide is reading the run from (after a tidied map run, that is the app data `runs` folder). See [DEM generation](DEM-Generation).
 - **For the orienteering map itself (contours, greens, cliffs):** always run the **Map** step (Karttapullautin). A DEM or a hillshade does not replace it.
 
 ## Pros and cons
