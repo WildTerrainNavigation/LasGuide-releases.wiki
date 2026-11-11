@@ -174,7 +174,7 @@ The steps are the same today and in the planned layout. The folders they read an
 flowchart TD
   local[Local .las or .laz files]
   find[Find LiDAR or Select area]
-  lib[Shared source library (LiDAR-library)]
+  lib["Shared source library (LiDAR-library)"]
   list[File list in the app]
   lgd[Project file .lgd]
   stage[Stage copies or links]
