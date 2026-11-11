@@ -53,6 +53,17 @@ If you later save a `.omap` / `.ocd` from a map run, LasGuide will use this **on
 
 To just *see* the result, you only need step 1. Loading the `.tif` into the Raster DEM tab is only for making contours from it.
 
+## How this compares with PDAL, LAStools and OCAD
+
+| | How the ground model is made |
+| --- | --- |
+| **LasGuide (built-in)** | Ground points (class 2). In each square at the chosen resolution (1 m by default) it keeps the lowest ground height, then fills empty squares from their neighbours. If a file has no ground class, it uses the lowest point in each square. It makes the ground model (DTM) only, plus a hillshade. Free, and nothing extra to install. |
+| **PDAL** | Free and optional, not included with LasGuide. If it is installed, the Expert mode Hillshade tab **DEM engine** can use it. It also uses ground points, and by default takes a distance-weighted average (IDW) in each square, which is a bit smoother. It is slower to set up. |
+| **LAStools** | `blast2dem` builds a triangle mesh (TIN) from ground points and turns that into a grid. `lasground` can reclassify ground. Full use is a paid licence. |
+| **OCAD** | The DEM Import Wizard makes a DTM and a DSM, and from them hill shading, slope, vegetation height, intensity, classification and feature maps. It is part of the paid OCAD program. |
+
+LasGuide does not make a DSM. The map does not need one, because Karttapullautin reads vegetation from the LiDAR points directly. Optional extra views are on the [Coming next](#coming-next) list.
+
 ## Coming next
 
 These are planned, and are not in the app yet:
@@ -60,6 +71,7 @@ These are planned, and are not in the app yet:
 - The DEM saved into the project folder, so it lives with the map instead of in the Output folder
 - The hillshade shown on the map, with a one-click **Make contours from this** button
 - Intensity and classification maps, with a slider for the colour ramp
+- A vegetation-height view (top surface minus ground)
 - A feature map that counts every LiDAR point in a height band you choose above the ground, so boulders, stone walls, fences and tree trunks show up as bumps
 
 ## Troubleshooting
