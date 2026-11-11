@@ -65,6 +65,7 @@ The Finished window lists every output file. A run with Hillshade on also lists 
 *Wild Horse Island, Montana (EPSG:6514, meters). The lake stays white.*
 
 ## Notes and tips
+- **Where the LiDAR stays.** Mapping does not move your downloaded files. Tiles from **Find LiDAR…** stay in their download folder (by default `USGS-LiDAR\<project>` in your home folder, the same layout for USGS, NOAA, state and Canada sources). European downloads stay in the `lidar` folder they were saved to. The maps themselves are written to your **Output** folder. → [Finding LiDAR](Finding-LiDAR#where-downloads-are-saved)
 - **Lakes and ponds** found in the LiDAR are kept free of contours, form lines and open land, and are saved as `water/<tile>_water.geojson` and `.dxf` (Map tab, advanced: **Detect lakes and ponds (blue water)**, on by default).
 - **Old data with no ground points:** the app marks ground itself before pullauta runs, and says so in plain words.
 - **One map for the whole area:** a run with two or more tiles or blocks also writes `OUT/merged/` (`merged.png`, `merged_vege.png` and the merged DXFs). The automatic .omap uses `merged.png` as its one background picture. → [Large Areas](Large-Areas)

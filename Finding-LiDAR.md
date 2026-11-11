@@ -1,6 +1,6 @@
 # Finding LiDAR (USGS, NOAA, Kentucky, Pennsylvania, New York, NRCan, BC)
 
-The finder searches seven free sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada. Only the sources that cover your area are asked. Outside the United States and Canada, use your own LiDAR files. For a worldwide picture of where free national LiDAR is easier to get, and how those ratings are checked, see [LiDAR availability](LiDAR-availability).
+The finder searches seven free sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada. Only the sources that cover your area are asked. Outside the United States and Canada, use **Files › Download European LiDAR…** for Finland, Sweden and Denmark, or add your own LiDAR files. For a worldwide picture of where free national LiDAR is easier to get, and how those ratings are checked, see [LiDAR availability](LiDAR-availability).
 
 **Toolbar › Find LiDAR…** opens the finder beside the map. Draw or type your area, press **Find**, pick a dataset and press **Download** (at the top of the list). **Back** returns from the dataset list to the search so you can change the area. After the download, the finder shows *Writing the tiles* while it saves your area to disk; that step uses no network.
 
@@ -41,10 +41,32 @@ Search for a place (for example a park name), or draw a box or polygon on the ma
 3. The summary says how many tiles and how much data will be downloaded, and to which folder.
 4. The dataset list. **★** marks the recommended one: the newest set you can download directly, with the best density, that covers your whole area. It is picked already, so **Download** is ready straight away; size and coverage are on each row's second line. Long names are shortened in the middle; hover for the full name. **⚡ Fast** marks datasets with a fast copy (see Notes).
 5. Details for the picked dataset: when it was collected, quality, point density and its **coordinates** in plain words (for example *State Plane (MT), meters (EPSG:6514)*). Feet and State Plane data are converted to UTM for you.
-6. **Save to:** the folder for the downloaded tiles. Point density, single tiles and fast/full tiles are under **▸ Advanced options**.
+6. **Save to:** the folder for the downloaded tiles. Each dataset goes in its own subfolder inside it. The default is `USGS-LiDAR` in your home folder, and NOAA, state and Canada downloads use that same layout. Point density, single tiles and fast/full tiles are under **▸ Advanced options**. See [Where downloads are saved](#where-downloads-are-saved).
 
 **3. Download.**
-Each tile shows its speed and time left, for example *Tile 1 of 2: NAME · 3.1 MB of 189.9 MB · 2.4 MB/s · about 1 min 20 s left*. Cancel keeps the finished tiles, and **Retry** downloads only the rest. When it's done, the tiles are added to the file list, cropped to your area. Then press **▶ Start**.
+Each tile shows its speed and time left, for example *Tile 1 of 2: NAME · 3.1 MB of 189.9 MB · 2.4 MB/s · about 1 min 20 s left*. Cancel keeps the finished tiles, and **Retry** downloads only the rest. When it's done, the tiles are added to the file list, cropped to your area, and left in the **Save to** folder. Then press **▶ Start**.
+
+## Where downloads are saved
+
+**Find LiDAR…** (United States and Canada) uses the same folder layout for every source: USGS, NOAA Digital Coast, Kentucky, Pennsylvania, New York, NRCan and LidarBC.
+
+The default **Save to** folder is `USGS-LiDAR` in your home folder, for example `C:\Users\YourName\USGS-LiDAR` on Windows. You can change this before you download. Each dataset is saved in its own subfolder, named after the project:
+
+- USGS: the project name, for example `WI_Brown_2_2020`
+- NOAA: a name starting with `NOAA_`
+- Kentucky, Pennsylvania and New York: a name starting with `KY_`, `PA_` or `NY_`
+- Canada: the NRCan project name, or a name starting with `BC_` for LidarBC
+
+The `.laz` tiles you map with are written in that subfolder, usually as 2×2 km tiles on a fixed grid. After the download, LasGuide adds those files to the file list. The originals stay in that folder; they are not moved into the Output folder.
+
+If you download the same USGS tiles again, a file that is already there and the right size is skipped. A download that was cut off picks up where it stopped. The fast Amazon copy, and NOAA, Kentucky and NRCan, fetch only the points in your area and write fresh 2×2 km tiles (they do not reuse an earlier crop of a different area). For Pennsylvania, New York and LidarBC, whole tiles are downloaded first, then cropped; a leftover partial file is resumed.
+
+A small `lasguide_source.json` note is saved next to the tiles so the map info can credit the source. USGS whole-tile downloads may also get a small `.usgs-crs.json` helper file when the tile itself has no coordinate system in its header.
+
+Hidden folders whose names start with a dot (for example `.ept-…`, `.state-tiles`, `.lidarbc-tiles`) may appear while a download runs. They hold unfinished pieces so a retry can continue. Those pieces are deleted once the 2×2 km tiles are written. NOAA also keeps a tile index for 30 days in the app data folder (on Windows, under `%LOCALAPPDATA%\LasGuide\noaa`). You can ignore these.
+
+**European LiDAR** is different. **Files › Download European LiDAR…** does not use `USGS-LiDAR`. The default folder is a `lidar` folder inside your Output folder, or `lidar` in your home folder if Output is empty, for example `C:\Users\YourName\lidar`. The files go straight into that folder (not a project subfolder), and a short `LiDAR-credit.txt` is written next to them. A finished file of the right size is skipped; a cancelled download resumes where it stopped. In v1.4.8 you can download Finland, Sweden and Denmark this way. The Netherlands, Switzerland, France and Norway open the official website instead. Finland's tile index is kept for 30 days in the app data `cache` folder, or in a `.lasguide-cache` folder in your home folder if that isn't set.
+
 
 ## Find a park (US)
 

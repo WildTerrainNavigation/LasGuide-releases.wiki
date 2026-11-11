@@ -5,6 +5,10 @@
 ![Select vs. Crop on the 2×2 km grid: the selected tile has a solid blue outline, the crop area is the dashed red-orange line; finished tiles are green, a running tile purple, a failed tile magenta and tiles not run yet dark grey](images/v139-tile-colours-2x2-grid.jpg)
 *Blue = selected tile. Dashed red-orange = crop area. Both have a thin white edge so they show on aerial photos too.*
 
+## Where downloads are saved
+
+LiDAR from **Find LiDAR…** (USGS, NOAA, Kentucky, Pennsylvania, New York, NRCan and LidarBC) is saved in the same layout: a `USGS-LiDAR` folder in your home folder by default, then a subfolder for that project, as 2×2 km tiles. Those files stay there after they are added to the file list; **① Select area** picks which of them to map. European downloads use a separate `lidar` folder, not `USGS-LiDAR`. You can change the folder with **Save to** in the finder. Full details: [Finding LiDAR](Finding-LiDAR#where-downloads-are-saved).
+
 ## Crop area
 First pick your tiles with **① Select area**. Then map toolbar › **② Crop area (optional)** (greyed out until tiles are selected), then **Box** (drag) or **Polygon** (click corners; double-click, Enter or click the first corner to finish).
 

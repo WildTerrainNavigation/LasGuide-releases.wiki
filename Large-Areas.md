@@ -7,7 +7,7 @@ Big areas just work. LasGuide splits big files into blocks, maps the blocks side
 ## How tiles become one map
 LasGuide works in tiles of 2×2 km, and you always get one map at the end.
 
-1. **Select.** **① Select area** brings in every 2×2 km tile your box touches. LiDAR from **Find LiDAR…** is saved as 2×2 km tiles on a fixed grid.
+1. **Select.** **① Select area** brings in every 2×2 km tile your box touches. LiDAR from **Find LiDAR…** is saved as 2×2 km tiles on a fixed grid, in a project subfolder of `USGS-LiDAR` in your home folder by default (the same layout for USGS, NOAA, state and Canada sources). European downloads use a `lidar` folder instead. Those files stay there; the maps go to the Output folder. → [Finding LiDAR](Finding-LiDAR#where-downloads-are-saved)
 2. **Crop (optional).** If you drew a crop area, the points are trimmed to it *before* mapping, so LasGuide doesn't map what you don't need. A polygon crop maps its surrounding box plus a small margin, and the finished map is then trimmed to the exact shape.
 3. **Split big files.** Your own files that are bigger than 2.5 km on a side are cut into equal blocks of up to 2×2 km, with no thin slivers at the edges. Normal tiles go as they are.
 4. **Map each tile.** pullauta maps the tiles side by side, one per CPU core (fewer when memory is short). Each tile looks at its neighbours along each edge, so the joins match.
