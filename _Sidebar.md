@@ -7,6 +7,7 @@
 - [Advanced Mode](Advanced-Mode)
 - [Finding LiDAR (US and Canada)](Finding-LiDAR)
 - [Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR)
+- [LiDAR availability (worldwide)](LiDAR-availability)
 - [Crop and Map Types](Crop-and-Map-Types)
 
 **Steps (in run order)**

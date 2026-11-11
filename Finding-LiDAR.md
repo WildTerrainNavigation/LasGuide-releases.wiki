@@ -1,6 +1,6 @@
 # Finding LiDAR (USGS, NOAA, Kentucky, Pennsylvania, New York, NRCan, BC)
 
-The finder searches seven free sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada. Only the sources that cover your area are asked. Outside the United States and Canada, use your own LiDAR files.
+The finder searches seven free sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada. Only the sources that cover your area are asked. Outside the United States and Canada, use your own LiDAR files. For a worldwide picture of where free national LiDAR is easier to get, and how those ratings are checked, see [LiDAR availability](LiDAR-availability).
 
 **Toolbar › Find LiDAR…** opens the finder beside the map. Draw or type your area, press **Find**, pick a dataset and press **Download** (at the top of the list). **Back** returns from the dataset list to the search so you can change the area. After the download, the finder shows *Writing the tiles* while it saves your area to disk; that step uses no network.
 
@@ -82,4 +82,4 @@ Find LiDAR then shows the **box area** (North/South/East/West) around the park, 
 - **Search area vs crop area.** The search area is a thin grey outline with its own **Clear**. A crop area you draw on the map is also used as the search area. See [Crop and Map Types](Crop-and-Map-Types).
 
 ## See also
-[Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR) (how it works, for developers) · [Crop and Map Types](Crop-and-Map-Types) · [Getting Started](Getting-Started) · [US State Plane data](US-State-Plane-Data) · [Large Areas](Large-Areas) · [Accuracy checks](Accuracy-Checks)
+[LiDAR availability](LiDAR-availability) (worldwide ratings and sources) · [Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR) (how it works, for developers) · [Crop and Map Types](Crop-and-Map-Types) · [Getting Started](Getting-Started) · [US State Plane data](US-State-Plane-Data) · [Large Areas](Large-Areas) · [Accuracy checks](Accuracy-Checks)

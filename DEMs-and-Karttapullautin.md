@@ -77,7 +77,61 @@ You can also start without a point cloud at all. Many countries publish a nation
 - **1.4.8:** a faster, multi-core built-in DEM, and an optional **PDAL** engine if PDAL is installed on your computer. You will not need PDAL; the built-in engine remains the default.
 - A later **in-app DEM plugin**, for richer DEM products (the Raster DEM tab already has a “Generate DEM (later plugin)” placeholder).
 - **1.4.9:** [vegetation analysis](Vegetation-analysis) for the three runner-blocking greens, from point density between 0.3 and 3 m, with sliders you can tune. This uses the point cloud, not a DEM alone.
+- **1.4.9:** **Generate DEM** — one bare-earth GeoTIFF and one merged hillshade for the whole area. See the section below. This is not in the current public release.
 - **Lighter DEM analysis on the Android app** — elevation at your position, slope, and a height profile. This is an idea, not in the [current preview](Android-companion).
+
+## Hillshade on the map, the Hillshade tab, and Generate DEM (coming in 1.4.9)
+
+Three different things in LasGuide can look like a “hillshade.” They are not the same product, and **Karttapullautin (`pullauta` v2.15.1) does not write a hillshade image.** It builds an internal ground-height grid only to draw contours, knolls and cliffs, then discards that grid with its temp files. The shaded-relief pictures you see come from LasGuide itself.
+
+| | Quick hillshade on the map | Hillshade tab | Generate DEM (coming in 1.4.9) |
+| --- | --- | --- | --- |
+| **Where** | **Align** (and then **Hillshade overlay** on the map) | Expert mode → **Hillshade** tab, or the Hillshade chip | **Raster DEM** tab → **Generate DEM** |
+| **What it is for** | A fast check that your LiDAR tiles sit in the right place on the basemap | A shaded-relief template, one picture per tile, to load in OpenOrienteering Mapper or OCAD | One elevation grid and one hillshade for the whole area, for OCAD/OOM and for later DEM work |
+| **Input** | Ground points (class 2); if a file has none, the lowest point in each cell | Same | Same |
+| **Cell size** | **2 m** (fixed for this quick path) | **1 m** by default (you can pick 0.5, 1, 2 or 3 m) | Same setting as the Hillshade tab, **1 m** by default. Large areas **stay at that size** and are tiled, then merged — they are not made coarser |
+| **What is kept** | A per-tile PNG in the work folder (`work/align_hillshade/`), for the map view. No GeoTIFF | One PNG per tile, plus a world file (`.pgw`) and `.prj`, in `hillshade/`. The height grid used to draw it is **not** saved as a DEM file | One GeoTIFF (`dem/<name>_dtm.tif`) **and** one hillshade PNG (`hillshade/<name>_hillshade.png` + `.pgw` + `.prj`) |
+| **Tiles and joins** | One picture per file. Neighbouring tiles are separate | One picture per file. Loaded side by side they can show a join | Tiles are built with an overlap, then merged into **one** grid and **one** hillshade, so the finished files have no tile seams |
+| **Sent to Karttapullautin?** | No | No | No |
+
+### 1. The quick hillshade on the map (2 m)
+
+If you use **Align** and there is no hillshade yet, LasGuide offers to “Make quick 2 m hillshades for the map (a few seconds per tile).” That is a real 2-metre ground grid, not a guess: it is the size written in that message, and the size the app uses when it builds the picture. (If the file is still in US feet, the app converts so the grid is still 2 metres on the ground.)
+
+This is only for checking position on the built-in map. It is coarser than the default Hillshade tab and Generate DEM products (1 m). It is not the file you should take into OCAD or OpenOrienteering Mapper as a finished template.
+
+**Hillshade overlay** on the map shows whatever hillshade already exists — the 2 m Align preview, or a 1 m Hillshade / Generate DEM picture if you have already made one. The map first draws a small preview (at most 1024 pixels on a side). After you pause a zoom, it redraws from the full picture, so a soft first look is often the preview, not a second, even coarser grid.
+
+### 2. The Hillshade tab (per-tile PNG, 1 m by default)
+
+This is the step described on the [Hillshade](Hillshade) page. LasGuide builds a bare-earth grid from class-2 ground points (or the lowest point per cell if there is no ground class), fills small gaps, and draws a grey shaded-relief PNG with a world file. Multidirectional lighting (softer shadows) is on by default.
+
+You get one PNG per LiDAR file, in the `hillshade` folder. That is what you load as a georeferenced template in OpenOrienteering Mapper or OCAD when you have not used Generate DEM. The height grid itself is not written out as a GeoTIFF.
+
+Very large single tiles are automatically made coarser so the grid stays within 25 million cells (about 5 × 5 km at 1 m). The log then says the area was too large for the chosen size.
+
+### 3. Generate DEM (coming in 1.4.9)
+
+**Generate DEM** (on the Raster DEM tab) is coming in 1.4.9. It is the path to use when you want a proper elevation file, or one hillshade for the whole map. It uses the same ground points and the same shading as the Hillshade tab, but:
+
+- it writes **one GeoTIFF** of the bare-earth heights (`dem/<name>_dtm.tif`) and **one hillshade** for the whole area
+- it splits a large area into overlapping tiles, runs them on more than one core, and merges them, so a big area can stay at 1 m instead of being coarsened
+- it is **not** sent to the map engine (Karttapullautin). Your contours, vegetation and cliffs still come from the Map step
+
+When a merged Generate DEM hillshade is in the results folder, the automatic **`.omap` and `.ocd`** will use that **one** hillshade as the background, instead of one image per tile. You can also import the GeoTIFF into OCAD as a DEM (for OCAD’s own hillshade, slope or contours) or into OpenOrienteering Mapper as a raster.
+
+### How this differs from Karttapullautin’s own ground model
+
+Karttapullautin still needs the point cloud. Internally it averages ground (and default water-class) points onto its own height grid, then uses that grid for contours, knolls and cliffs. At the usual forest 1:10,000 setting that grid is **2 m** cells (the cell size is 2 × the map-type scale factor: 2 m at 1:10,000, 1.5 m at 1:7,500, 0.8 m at sprint 1:4,000). That grid is a temporary working file, not a GeoTIFF you can open later, and it is not a hillshade.
+
+So: Karttapullautin makes the orienteering map. LasGuide’s Hillshade tab makes the shaded-relief picture. Generate DEM, coming in 1.4.9, adds the GeoTIFF and one hillshade for the whole area. The 2 m Align picture is only a quick look on the map.
+
+### Which should I use?
+
+- **To check that tiles sit in the right place:** Align, and accept the quick **2 m** hillshade if you are asked. That is enough for a position check.
+- **For a shaded template under the map, tile by tile:** turn on the **Hillshade** tab (default **1 m**) and run the map as usual.
+- **For one elevation file and one hillshade for the whole area, or for OCAD’s DEM tools:** use **Generate DEM** (coming in 1.4.9). Then save the `.omap` / `.ocd` so they pick up that single hillshade.
+- **For the orienteering map itself (contours, greens, cliffs):** always run the **Map** step (Karttapullautin). A DEM or a hillshade does not replace it.
 
 ## Pros and cons
 
