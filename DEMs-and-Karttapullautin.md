@@ -68,7 +68,7 @@ You can also start without a point cloud at all. Many countries publish a nation
 
 - The usual map — contours, vegetation, cliffs, PNG and DXF — still comes from **Karttapullautin**. That is the main path. See [Map Generation](Map-Generation).
 - A **built-in ground DEM** is made from class-2 points (or the lowest point per cell, if there is no ground class) and used for **hillshade**. See [Hillshade](Hillshade). The built-in path can use more than one core. An optional **PDAL** engine is used if PDAL is installed; you do not need it, and the built-in engine remains the default.
-- **Generate DEM** (Raster DEM tab) writes one bare-earth GeoTIFF and one merged hillshade for the whole area. See the section below.
+- **Generate DEM** (Raster DEM tab) writes one bare-earth GeoTIFF and one merged hillshade for the whole area. How to use it: [DEM Generation](DEM-Generation). See also the section below.
 - An optional **slope** map can be made next to the hillshade, and **contours can be written from a GeoTIFF DEM** when WhiteboxTools is set up. The Raster DEM tab keeps those elevation-grid files separate from your LiDAR.
 
 **Planned**
@@ -108,13 +108,15 @@ Very large single tiles are automatically made coarser so the grid stays within 
 
 ### 3. Generate DEM
 
+For a short how-to — what the button writes, which tools you need, and where the files go — see [DEM Generation](DEM-Generation).
+
 **Generate DEM** (on the Raster DEM tab, Expert mode) is the path to use when you want a proper elevation file, or one hillshade for the whole map. It uses the same ground points and the same shading as the Hillshade tab, but:
 
 - it writes **one GeoTIFF** of the bare-earth heights (`dem/<name>_dtm.tif`) and **one hillshade** for the whole area
 - it splits a large area into overlapping tiles, runs them on more than one core, and merges them, so a big area can stay at 1 m instead of being coarsened
 - it is **not** sent to the map engine (Karttapullautin). Your contours, vegetation and cliffs still come from the Map step
 
-When a merged Generate DEM hillshade is in the results folder, the automatic **`.omap` and `.ocd`** will use that **one** hillshade as the background, instead of one image per tile. You can also import the GeoTIFF into OCAD as a DEM (for OCAD’s own hillshade, slope or contours) or into OpenOrienteering Mapper as a raster.
+The automatic **`.omap` and `.ocd`** will use that **one** hillshade as the background, instead of one image per tile, only when `dem/` and `hillshade/` sit in the **same folder as the map run** (the dated run folder). Generate DEM writes those folders into the **Output:** folder itself, not into that dated folder, so a later map save will not pick them up automatically if Output is, for example, your Downloads folder. You can also import the GeoTIFF into OCAD as a DEM (for OCAD’s own hillshade, slope or contours) or into OpenOrienteering Mapper as a raster.
 
 ### How this differs from Karttapullautin’s own ground model
 
@@ -126,7 +128,7 @@ So: Karttapullautin makes the orienteering map. LasGuide’s Hillshade tab makes
 
 - **To check that tiles sit in the right place:** Align, and accept the quick **2 m** hillshade if you are asked. That is enough for a position check.
 - **For a shaded template under the map, tile by tile:** turn on the **Hillshade** tab (default **1 m**) and run the map as usual.
-- **For one elevation file and one hillshade for the whole area, or for OCAD’s DEM tools:** use **Generate DEM**. Then save the `.omap` / `.ocd` so they pick up that single hillshade.
+- **For one elevation file and one hillshade for the whole area, or for OCAD’s DEM tools:** use **Generate DEM**. The `.omap` / `.ocd` pick up that single hillshade only if `dem/` and `hillshade/` are in the same folder as the map run. See [DEM Generation](DEM-Generation).
 - **For the orienteering map itself (contours, greens, cliffs):** always run the **Map** step (Karttapullautin). A DEM or a hillshade does not replace it.
 
 ## Pros and cons

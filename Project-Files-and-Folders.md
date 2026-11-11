@@ -53,6 +53,8 @@ A normal run uses three places: **your output folder**, the app's hidden **work 
 
 ```
 Your output folder/                          (the path in Output:)
+  dem/                                       Generate DEM: <file>_dtm.tif or merged_dtm.tif
+  hillshade/                                 Generate DEM: one hillshade for the whole area
   LasGuide 2026-11-11 0845/                  one new folder per run (time is local)
     LasGuide 2026-11-11.omap                 the map file (and .ocd if you export one)
     LasGuide map info.txt
@@ -61,8 +63,7 @@ Your output folder/                          (the path in Output:)
     <tile>_depr.png                          pictures the .omap uses as templates
     <tile>_osm_isom.dxf / .geojson           OpenStreetMap layer for this tile
     <tile>_contours_0p2m.png                 only if 0.2 m detail contours is on
-    hillshade/                               <tile>_hillshade.png + world file
-    dem/                                     <tile>_dtm.tif, from Raster DEM
+    hillshade/                               <tile>_hillshade.png + world file (Hillshade tab)
     water/                                   <tile>_water.png, .geojson, .dxf, …
     merged/                                  the joined map, when several tiles were merged
     _work/                                   pullauta's vector DXFs (unless you tick Also keep DXF files)
@@ -116,7 +117,8 @@ This is already close to how the downloader works: tiles go into a shared folder
 | Original LiDAR | The folder you added, or the download folder: `USGS-LiDAR/<dataset>` for the US/Canada finder (default under your home folder), or `lidar/` for other countries |
 | Project file (`.lgd`) | Wherever you saved it. It stores full paths, not paths relative to itself |
 | Temporary work (reproject, crop, pullauta temps) | The app's work folder: next to the app on Windows, or in app data on a Mac |
-| Templates and pictures (vegetation, hillshade, water, DEM) | Mixed into a new dated folder inside your output folder, for example `LasGuide 2026-11-11 0845` |
+| Templates and pictures (vegetation, hillshade from a map run, water) | Mixed into a new dated folder inside your output folder, for example `LasGuide 2026-11-11 0845` |
+| Generate DEM (one grid and one hillshade for the whole area) | The Output folder itself: `dem/<file>_dtm.tif` or `dem/merged_dtm.tif`, and `hillshade/` — not the dated run folder, and not one file per tile |
 | `.omap` and map info | The same dated run folder |
 | OCAD (`.ocd`) | Saved next to the `.omap`, in that same run folder |
 | OpenStreetMap data | A shared 7-day cache in app data `osm/`, plus `osm_selection.json` in the work folder — not in the project |
@@ -228,12 +230,14 @@ Your original LiDAR, in whatever folder you added or downloaded it to, is never 
 | The merged map (`merged/`) | Kept (moved to the app's `runs/` folder with the other extras; never deleted) | Stays in the run folder |
 | Per-tile map pictures, world files, and OSM `.dxf` / `.geojson` at the top of the run folder | **Several tiles that were merged:** deleted from the run folder after the map file is saved. **One tile:** kept — those pictures *are* the map | Kept |
 | DXF vectors (`_contours`, `_formlines`, and so on) | Moved into `_work/`, then the `_work` folder is moved to the app's `runs/` folder. Tick **Also keep DXF files** to leave them in the run folder first; they are still moved out unless **Keep working files** is on | Stay in the run folder |
-| `hillshade/`, `dem/`, `water/`, `prepared_laz/` | Moved to the app's `runs/` folder, not deleted | Stay in the run folder |
+| `hillshade/`, `water/`, `prepared_laz/` in the run folder | Moved to the app's `runs/` folder, not deleted | Stay in the run folder |
 | Work folder `prep/` (reprojected / cropped LAZ) and `blockmerge/` | Deleted after a successful, checked run | Kept |
 | Work folder `input/` (staged links or copies) | Copies can be deleted; a link to your original is left (the original is never removed) | Kept |
 | `osm_selection.json` and the shared `osm/` cache | Left in place (reused, up to 7 days) | Left in place |
 | pullauta's `temp1/` folder and `temp1.xyz.bin` (unpacked points, often the largest files) | **Not deleted at the end of the run.** They stay in the work folder until you close the app (the next start clears a finished window's work folder) or start another run in the same window | Same — these are pullauta's own temps, not removed by the tick box |
 | Download folders (`USGS-LiDAR\…`, `lidar/`, and so on) | Never cleaned by a map run. Hidden `.ept-*`, `.state-tiles` and `.lidarbc-tiles` folders are only used during a download and are removed when that download finishes | — |
+
+Generate DEM writes `dem/` and `hillshade/` into the Output folder, not into the dated run folder, so a map-run cleanup does not move or remove those files.
 
 Two important differences from “keep only the source LiDAR and the final map”:
 

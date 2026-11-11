@@ -17,6 +17,7 @@
 - [Accuracy checks](Accuracy-Checks)
 - [Merge and Crop](Merge-and-Crop)
 - [Hillshade](Hillshade)
+- [DEM Generation](DEM-Generation)
 - [Map Generation (pullauta)](Map-Generation)
 - [Export to OOM (.omap)](Export-to-OOM)
 
