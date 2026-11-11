@@ -1,8 +1,8 @@
 # Proposed releases
 
-Roadmap as of 9 November 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits, build run numbers and recorded budgets, and the [releases page](https://github.com/wdickin/LasGuide-releases/releases) for downloads.
+Roadmap as of 11 November 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits, build run numbers and recorded budgets, and the [releases page](https://github.com/wdickin/LasGuide-releases/releases) for downloads.
 
-LasGuide is free for personal, club, school and other non-commercial use. Current public Windows build is **1.4.7**. Mac and Linux builds are on **1.4.5**.
+LasGuide is free for personal, club, school and other non-commercial use. Current public Windows build is **1.4.8**. Mac and Linux builds are on **1.4.7**.
 
 ## Shipped
 
@@ -32,7 +32,7 @@ LasGuide is free for personal, club, school and other non-commercial use. Curren
 - **View › Language** (English catalog ready for later translation packs).
 - Fixes for DEM heights in feet, title-block wording, and the slope key.
 
-### 1.4.7 (Windows, 9 November 2026)
+### 1.4.7 (Windows, Mac and Linux, 9 November 2026)
 
 [Download v1.4.7](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.7)
 
@@ -45,32 +45,53 @@ LasGuide is free for personal, club, school and other non-commercial use. Curren
 - **Files › Download European LiDAR…** for **Finland** (no account) and **Sweden** (free Geotorget account for downloads). Denmark, Netherlands, Switzerland, France and Norway are not yet included.
 - Raster DEM tab shows Generate DEM (later plugin) and Use my own DEM (analysis).
 
+### 1.4.8 (Windows, 10 November 2026)
+
+[Download v1.4.8](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.8)
+
+- **Basic** and **Expert** modes (was Simple and Advanced); Basic shows a short progress readout instead of the log.
+- Faster elevation grids on several cores, with optional PDAL if it is already installed.
+- **Denmark** LiDAR download with your own free Datafordeler key; Netherlands, Switzerland, France and Norway open the official download page.
+- Language packs (Spanish, French, Swedish, Norwegian, Danish, Finnish, Icelandic) downloaded when you pick them.
+- Title block written as real map objects in the `.omap`; vegetation labelled **Slow run 406**, **Walk 408**, **Fight 410**.
+- **Show parks** in Find LiDAR, with that park's Livelox events; a **LiDAR availability** basemap.
+- Disk-space checks before a run and before saving; working files cleaned up after the map is saved.
+
 ## Planned
 
-### 1.4.8
+### 1.4.9 (Windows, in testing)
 
-Plans for after 1.4.7. Order and contents can change.
+Being tested now. Contents can still change before release.
 
-- A vector title box inside the `.omap` (scale, scale bar, legend, credit as real map objects; `.ocad` too if practical).
-- Opt-in anonymous usage stats (off until you say yes; no personal data; privacy note first).
-- International LiDAR availability as a map layer (same kind of dropdown as OpenStreetMap), with a colour-blind-safe quality grade.
-- Design polish (text clipping on small screens, dark-mode contrast, missing-files dialog, and similar).
-- More languages (Spanish, French, and Scandinavian / Nordic packs).
-- LiDAR downloads for Denmark, Netherlands, Switzerland, France, and Norway.
-- Rotate the map so magnetic north is up.
-- Real OCAD `.ocd` export (only after it is tested; `.omap` stays the safe default).
-- Hillshade and contour settings panels.
-- A Karttapullautin accuracy check (difference map and table).
-- Faster multi-core DEM work.
-- Park colours and routes; feedback form; Simple/Basic mode polish.
-- Newer Mac and Linux public builds on the releases page (1.4.5 packages already ship).
+- **Generate DEM** from your LiDAR: one GeoTIFF elevation grid and one hillshade, built in tiles on several cores and joined into one file.
+- **Build map file** also writes an OCAD 12 **.ocd** next to the `.omap`, with the title block and legend as real objects.
+- Update check every time LasGuide starts (Skip this version and Remind me later still work).
+- **Open logs folder** button next to Open results.
+- **Support LasGuide** opens a PayPal page with one-time, monthly and yearly options, plus a small prompt once per new version that you can turn off.
+- **Android preview:** [android-v1.4.9-preview](https://github.com/wdickin/LasGuide-releases/releases/tag/android-v1.4.9-preview). A free sideload app to open a LasGuide map on your phone, see your GPS position and add field notes. See [Android companion](Android-companion).
 
-### 1.4.9
+### 1.5.0
 
-Plans for after 1.4.8. Order and contents can change.
+Plans for after 1.4.9. Order and contents can change.
 
-- **Android preview available:** [android-v1.4.9-preview](https://github.com/wdickin/LasGuide-releases/releases/tag/android-v1.4.9-preview). A free sideload app: open a LasGuide map on your phone, see your GPS position, add field notes, and turn on an optional OpenStreetMap layer. See [Android companion](Android-companion) for what the preview does and what is planned next (field tools, Basic and Expert modes, and opening a phone area file on the desktop). The full 1.4.9 release is expected after 1.4.8.
-- Vegetation analysis for the three runner-blocking greens (ISOM 406 slow run, 408 walk and 410 fight), from the density of LiDAR returns between 0.3 and 3 m. See [Vegetation analysis](Vegetation-analysis).
+- Fix thin gaps that can appear where tiles join in the merged map image.
+- Warn before a run if there will not be room to save the map file.
+- `.omap` gets OpenStreetMap hiking paths as ISOM paths, using the path width from OpenStreetMap when it is given (505 wide, 506 normal, 507 small).
+- **Work offline**: a clear note on the map when only saved tiles are shown, and the map fills in as soon as you go back online.
+- Find LiDAR: a clearer **Search** button, park outlines shown on the map when **Show parks** is on, and a **More info** button for each Livelox event.
+- A tooltip on the download folder explaining where files go and that tiles already downloaded are reused.
+- One colour for "running" everywhere, and a small colour key next to Run progress.
+- LiDAR availability map: a link explaining how ratings are checked, click a region to see its sources, "Checks coming soon" for regions not yet checked, and South America added.
+- A short **What's new** note the first time a new version opens.
+- Opt-in anonymous launch count (off until you say yes).
+
+### After 1.5.0
+
+- Vegetation analysis for the runner-blocking greens (ISOM 406 slow run, 408 walk, 410 fight). See [Vegetation analysis](Vegetation-analysis).
+- European LiDAR inside Find LiDAR, with direct downloads for more countries.
+- Livelox events grouped by year, with a link to each event's routes on Livelox.
+- Feedback form.
+- Newer Mac and Linux builds.
 
 ## Later (not scheduled)
 
