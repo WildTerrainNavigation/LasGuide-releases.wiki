@@ -11,7 +11,7 @@ Set **Advanced mode** to **On** in the top bar.
 ![Advanced mode with callouts 1-6: Advanced button, step strip, the four tabs, the crop tool, the alignment check, Start (earlier build)](images/advanced-overview-annotated.png)
 *Screenshot from an earlier build: the toolbar buttons have new names, given below.*
 1. **Advanced mode: On** is selected.
-2. The **step strip** has one chip per step: ○ off, ● on and waiting, a turning circle (◐ ◓ ◑ ◒) running, ✔ done, with a count. Click a chip to jump to its tab.
+2. The **Run progress** chips (the step strip in the left panel) show each step's state: ○ off, ● on and waiting, ◌ queued, a turning circle (◐ ◓ ◑ ◒) running, ✔ done, ✖ failed, – skipped. Click a chip to jump to its tab. What each color means, including the top step bar, is in [Getting Started](Getting-Started#what-the-colors-mean).
 3. Four tabs: **Map**, **Reproject**, **Merge/Crop**, **Hillshade**.
 4. **② Crop area (optional)** in the map toolbar lets you draw a crop box or polygon on the map, once tiles are selected with **① Select area** ([Crop and map types](Crop-and-Map-Types), [Merge and Crop](Merge-and-Crop)).
 5. **Check alignment** in the map toolbar makes a quick hillshade and lays it over the basemap with the tile outlines.

@@ -16,7 +16,7 @@ The **Map** tab and **Map** chip, in both modes. In Simple mode it's the only st
 **3. Press ▶ Start and follow pullauta.**
 ![pullauta running: Hillshade chip done, Map chip running 0/1, status "Pullauta: tile 1 of 1 running…", log lines from pullauta](images/map-pullauta-running-annotated.png)
 1. The previous step (here **Hillshade**) is ✔ done.
-2. The **Map** chip shows a turning circle (◒) and *0/1* tiles done.
+2. The **Map** chip shows a turning circle (◒) and *0/1* tiles done. The chip colors and the top step bar colors are explained in [Getting Started](Getting-Started#what-the-colors-mean).
 3. The status bar shows *Pullauta: tile N of M running…*.
 4. The log shows pullauta's progress (*Identifying dotknolls*, *Vegetation generation*, …).
 

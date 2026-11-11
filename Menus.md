@@ -19,7 +19,7 @@ In **Simple** mode (Advanced mode: Off) some Advanced-only items are hidden. The
 | **Help ▾** | About, problem reports, feature ideas, Support LasGuide, and (in Advanced) diagnostics. |
 | **Advanced mode** On/Off | Switches Simple ↔ Advanced. LasGuide remembers your choice. Turning Advanced on can show a short tip if slower options are already set. |
 | **Open results** | Reopens the last run's Finished window. Grey until a map has been made. |
-| Step bar **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file** | The four steps of a run. |
+| Step bar **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file** | The four steps of a run. Green means that step is running now; gray means it is not available yet. Full color key: [Getting Started](Getting-Started#what-the-colors-mean). |
 | **Declination…** | Shows the map rotation for the `.omap`. Grey until a `.omap` is in the output folder. |
 
 ## Files

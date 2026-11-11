@@ -50,6 +50,32 @@ There is one step bar at the top under the toolbar. It reads **① Select area �
 
 ![The step bar (earlier labels shown; current names are Extract map data / LiDAR analysis / Build map file)](images/v141-step-bar-top-osm-downloaded.jpg)
 
+### What the colors mean
+
+The top step bar and the **Run progress** chips use color differently: a green button and a green chip do not mean the same thing.
+
+**The step bar** (**① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**):
+
+- **Green** means that step is running now. Only one of ②, ③ or ④ is green at a time: ② while OpenStreetMap downloads, ③ during the LiDAR analysis, and ④ while the map file is being saved. In light mode the button is a dark green with white text; in dark mode it is a light green with black text.
+- **Plain** (the usual button look) means the step is not running. You can click it if it isn't grayed out. After OpenStreetMap data for the area is already downloaded, ② also shows a check mark.
+- **Gray** means the step is not available right now, not that it is finished. ② is gray and says *(off)* when **Work offline** is on, or when no area is selected. ③ is gray when no files are ticked, and while another step is running. ④ and **Open results** stay gray until a map has been made.
+- **① Select area** is a map tool, not a progress light. When nothing else is running and the tool is on, it can look highlighted. During a run it is drawn plain, even if the tool is still on.
+
+**The Run progress chips** (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map**). These sit in the left-hand **Run progress** section (Advanced mode). In Simple mode you only see the **Map** chip. Click a chip to open its tab. The mark and the color go together:
+
+| Mark | Color | Meaning |
+|---|---|---|
+| ○ | Gray | Off — this step is turned off, or there is nothing to do yet (for **Info**, no files are ticked). The chip also says *– off*. |
+| ● | Quiet green-gray in light mode, blue-gray in dark mode | On and waiting, before a run starts. |
+| ◌ | Amber / cream | Queued — this step will run, and is waiting its turn. |
+| ◐ (a turning circle) | Pale green in light mode, dark blue in dark mode | Running now. A count such as *0/1* is the tiles done so far. |
+| ✔ | Green | Done. |
+| ✖ | Red | Failed. |
+| – | Gray | Skipped — it was queued, but the run ended before it ran. The chip also says *– skipped*. |
+
+In dark mode a running chip is blue, not green. Green on a chip means done. Green on the top step bar means that step is running now.
+
+
 The first estimates on a new PC are rough. In our test the first run was estimated at ~2 s and took 10 s. The app learns from every finished run on your PC, so the estimates get closer.
 
 Feet and lat/lon files are reprojected to UTM in meters first:
