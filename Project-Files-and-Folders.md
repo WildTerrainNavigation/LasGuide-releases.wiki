@@ -103,11 +103,11 @@ App data folder
 
 ## Recommended folder layout
 
-Yes: keep a **shared source library** of original LiDAR (for example `USGS-LiDAR/<dataset>`), and put **all of this map's project files in one folder**, with clearly named subfolders for working files, templates, the `.omap` and the OCAD file.
+Yes: keep a **shared source library** of original LiDAR called `LiDAR-library`, with one subfolder per dataset (for example `LiDAR-library/NOAA-NC-2015/` and `LiDAR-library/USGS-MT-statewide/`), and put **all of this map's project files in one folder**, with clearly named subfolders for working files, templates, the `.omap` and the OCAD file.
 
 That matches common practice. QGIS projects sit in a project folder and can use a shared data library (relative paths for files that travel with the project, full paths for the library). Orienteering mapping guides (OCAD and OpenOrienteering Mapper) use one folder per map, with separate places for LiDAR, templates and the finished map. LiDAR tools such as PDAL keep large point-cloud libraries in one stable place and only write project outputs beside the project — they do not copy the source tiles into every job.
 
-This is already close to how the US/Canada downloader works: tiles go into `USGS-LiDAR/<dataset>` and are reused. The gap today is that the project file, temporary work, templates, `.omap` and `.ocd` do not live together in one easy-to-browse folder.
+This is already close to how the downloader works: tiles go into a shared folder with one subfolder per dataset, and are reused. Today's default name is still `USGS-LiDAR` for US and Canada (NOAA, state and Canada downloads use that same folder), and a separate `lidar/` folder for other countries. The recommended name is `LiDAR-library`, because the files are not always from USGS — North Carolina often comes from NOAA, and European data comes from national agencies. The gap today is that the project file, temporary work, templates, `.omap` and `.ocd` do not live together in one easy-to-browse folder.
 
 ### What works today
 
@@ -126,14 +126,13 @@ Your original `.las` / `.laz` files are never copied into the run folder and are
 
 ### Planned: one project folder per map
 
-A later version would keep the shared LiDAR library as it is, and gather everything that belongs to one map into one folder:
+A later version would use a shared library named `LiDAR-library` (one subfolder per dataset, including NOAA, USGS and national European sets), and gather everything that belongs to one map into one folder:
 
 ```
-USGS-LiDAR/                         shared source library (already the default)
-  <dataset>/
+LiDAR-library/                      shared source library
+  NOAA-NC-2015/                     one subfolder per dataset
     tile.laz                        original tiles, reused across maps, never duplicated
-
-lidar/                              downloads for other countries (already the default name)
+  USGS-MT-statewide/
 
 <Map name>/                         one folder per map
   <Map name>.lgd                    the project file
@@ -147,14 +146,17 @@ lidar/                              downloads for other countries (already the d
   ocad/                             the OCAD .ocd
 ```
 
+Already keep your LiDAR in a folder like USGS-LiDAR? Keep it. You don't need to rename or move anything; projects that point there keep working. LiDAR-library is just a suggested name for new setups.
+
 What would change in the app (planned, not built yet):
 
 - **Save project** would offer to use this folder layout (and could create the subfolders). The output location would be this project folder, not a separate dated dump of mixed files.
+- The default download folder would be `LiDAR-library/<dataset>/`, instead of `USGS-LiDAR` and a separate `lidar/` folder. Existing `USGS-LiDAR` or `lidar` folders would still work.
 - The `.lgd` would store paths **relative to itself** for anything inside the project folder, and the **full path** for the shared LiDAR library. It would also save the Select-area shape, the tiles you picked and the download folder, then reload them and zoom to the project when you open it.
 - OpenStreetMap data for the map would be kept in `source/`, so a project still has its streets after the 7-day shared cache expires.
 - Temporary work would go in `working/`, and cleanup would tidy that folder (instead of moving leftovers into the hidden app-data `runs/` folder).
 - Map pictures would go in `templates/`. The `.omap` would go in `omap/`, and the `.ocd` in `ocad/`, so the two finished maps are easy to find.
-- **If folders have moved.** On open, LasGuide would first try paths relative to the `.lgd` (so moving the whole project folder just works). If a source or project folder is missing, a **Relink folder** prompt would ask for the new location and remap every saved path that sat under the old folder, in one go. Today's per-file **Find file…** / **Pick folder…** would remain as a fallback.
+- **If folders have moved.** On open, LasGuide would first try paths relative to the `.lgd` (so moving the whole project folder just works). If a source or project folder is missing, a **Relink folder** prompt would ask for the new location and remap every saved path that sat under the old folder, in one go. Relink will look in your old folder (for example USGS-LiDAR) as well as LiDAR-library, matching files by name. Today's per-file **Find file…** / **Pick folder…** would remain as a fallback.
 - **Old `.lgd` files** would still open with their full paths. The next save could rewrite paths in the new style. Existing files on disk would not be rearranged until you save or choose the new layout.
 
 A self-contained copy (for example zipping the project with only the tiles this map used) can come later; the default should not duplicate a whole USGS dataset into every map folder.
@@ -169,7 +171,7 @@ The steps are the same today and in the planned layout. The folders they read an
 flowchart TD
   local[Local .las or .laz files]
   find[Find LiDAR or Select area]
-  lib[Shared source library]
+  lib[Shared source library (LiDAR-library)]
   list[File list in the app]
   lgd[Project file .lgd]
   stage[Stage copies or links]
@@ -201,7 +203,7 @@ flowchart TD
 
 | Step | Reads | Writes today | Writes planned |
 |---|---|---|---|
-| Local files, or Find LiDAR / Select area | Your LiDAR, or the national service | Shared library: `USGS-LiDAR/<dataset>` or `lidar/` | Same shared library. The `.lgd` also remembers the folder, the area and the tiles you picked |
+| Local files, or Find LiDAR / Select area | Your LiDAR, or the national service | Shared library: `USGS-LiDAR/<dataset>` or `lidar/` | `LiDAR-library/<dataset>/` (for example `LiDAR-library/NOAA-NC-2015/` or `LiDAR-library/USGS-MT-statewide/`). The `.lgd` also remembers the folder, the area and the tiles you picked |
 | Save / open project | The `.lgd` file | The `.lgd` with full paths | Relative paths inside the project folder; full paths for the shared library. Relink folder if a root has moved |
 | Stage for a run | Your original LiDAR (never changed) | App work folder `input/` | `project/working/input/` |
 | Reproject, crop, merge, split | The staged files | App work folder `prep/` | `project/working/prep/` |
@@ -264,7 +266,7 @@ Find LiDAR also warns if the download folder's disk has less than about 1.2 time
 ## Notes and tips
 
 - Pick an output folder with plenty of free space on a fast disk. A run can briefly use several times the size of your LiDAR.
-- Keep the download folder (`USGS-LiDAR/<dataset>`, or `lidar/` for other countries) as a shared source library. Existing tiles are reused, and the files are large. See [Recommended folder layout](#recommended-folder-layout).
+- Keep a shared source library named `LiDAR-library`, with one subfolder per dataset (for example `LiDAR-library/NOAA-NC-2015/` or `LiDAR-library/USGS-MT-statewide/`). Existing tiles are reused, and the files are large. Today's Find LiDAR default is still `USGS-LiDAR/<dataset>` (or `lidar/` for other countries); you can point **Save to** at a `LiDAR-library` folder, and you can keep an existing `USGS-LiDAR` folder as it is. See [Recommended folder layout](#recommended-folder-layout).
 - To look at pullauta's temporary files after a run, use **Work folder**. Close the app (or start another run) if you want that folder cleared.
 - To keep every working file in the run folder, tick **Keep working files** before you start.
 - **Files › New project…** clears the file list, crop and results in the window. It does not delete anything on disk.
