@@ -8,6 +8,13 @@ LasGuide walks you from raw LiDAR to a finished orienteering map, step by step.
 
 Formerly called Karttapullautin GUI.
 
+## Project history
+- **2020–2022:** Started working on project outlines in wild-terrain navigation.
+- **2024:** First large forest map, in South Carolina.
+- **2025–2026:** Mapping in North Carolina.
+
+The orienteering community needed two things: an easy way to run Karttapullautin (the program that turns LiDAR into an orienteering map), and an easy way to search for LiDAR data. I had the technical background to understand those needs, so I built LasGuide, a free app that does both.
+
 ## The name
 LAS is the standard LiDAR file format, and `.laz` is compressed LAS. Hence the name: a guide for your LAS files.
 
