@@ -1,10 +1,34 @@
 # Merge and Crop
 
-**Merge** joins all tiles into one file. **Crop** keeps only the points inside (or outside) your crop area, such as your competition area. The area can be a box or a polygon; how to draw it is on [Crop and Map Types](Crop-and-Map-Types).
+**Crop** keeps only the points inside (or outside) your crop area, such as your competition area. The area can be a box or a polygon; how to draw it is on [Crop and Map Types](Crop-and-Map-Types).
 
-> **Two kinds of merge.** The **Merge all tiles into one file** option (Advanced, off by default) joins the *LiDAR points* into one big `merged_<id>.laz` before mapping. You rarely need it. The *map* is always merged for you at the end of a run with two or more tiles, in `OUT/merged/`. → [How tiles become one map](Large-Areas#how-tiles-become-one-map)
+## What Merge does
 
-For whether ticking Merge runs an extra unneeded step, how it relates to the 2×2 km Select tiles, and whether overlapping tiles can leave blank areas, see [What Merge does](Project-Files-and-Folders#what-merge-does).
+Two different steps both use the word **Merge**. They are easy to mix up.
+
+**1. The run-progress step, “Merging the tiles”** (automatic). After the map engine has made a map for each tile, including the 2 km auto-tiles, LasGuide stitches those finished pictures and DXF lines into one map. It writes `merged.png`, `merged_vege.png` and the merged DXFs into a `merged/` folder inside the run folder. It does **not** join your original `.las` / `.laz` files. It runs on its own whenever two or more tiles were mapped, in Basic and Expert mode, whether or not the checkbox below is ticked. It is skipped if only one tile was mapped, or if you cancel (the separate tile maps are kept).
+
+**2. The Expert checkbox, “Merge all tiles into one file”** (optional, off by default, Merge/Crop tab). This is a different, earlier step. It joins the source LiDAR files into one `.laz` file before mapping (`work/prep/merged/`). It is meant for a small area, so the engine can map the tiles as one piece. It is not used in Basic mode.
+
+The 2 km auto-tiling is separate again: if a file is wider or taller than about 2.5 km, LasGuide splits it into about 2 km blocks, maps each block, then always does step 1 to join the finished maps. So the progress-bar Merge is for those auto-tiles (and any other multi-tile run). It is not a merge of “unloaded” or leftover source files.
+
+If you tick the Expert checkbox on a **large** area (about 2.5 km or more on a side), work happens twice, and the first pass is mostly wasted: the source files are joined into one `.laz`, then auto-tiling splits that file back into 2 km blocks, then step 1 still joins the tile maps at the end. On a **small** area (under about 2.5 km) the checkbox only does the source-file join, and step 1 is skipped because there is only one map.
+
+### Do missing-data areas go blank?
+
+No. Joining overlapping tiles does not punch holes in the overlap. In the overlap, both tiles' points are kept, so you get more data, not less.
+
+Where LiDAR is actually missing (a gap between tiles, or an empty corner of the combined rectangle), neither kind of Merge fills the hole, and the Expert checkbox can make that hole more awkward:
+
+- Pullauta builds a ground model over the whole bounding box of the file it is mapping. Across a no-data gap it may **invent contours** rather than leave the area blank. LasGuide only blanks the map to the crop shape and the data outline when **Crop** is on and **Blank the map outside the crop area and the data** is ticked (that box is on by default for cropped runs). The Merge checkbox alone does not turn that mask on.
+- If a gap or an irregular shape (for example an L of tiles) leaves a whole edge of the ground model empty, pullauta can stop with "part of the ground model is empty".
+- So on a messy footprint, ticking Merge can hurt: made-up contours in the gaps, or a failed run — not useful blank patches.
+
+With Merge off (the usual path, including Basic):
+
+- The 2 km auto-tiles do not overlap in the files (each point is in exactly one block). Pullauta reads the neighbouring block as an edge buffer, so the joins should match, not show a blank strip. A leftover 0.5–3 m contour gap at the tile edge is closed later when the `.omap` is saved.
+- The automatic "Merging the tiles" step only stitches the finished pictures. It does not fill missing LiDAR.
+- A real hole in the data can still get invented terrain unless Crop and the blank-to-data option are on (water detection can also treat a void as water).
 
 ## Where to find it
 **Expert mode** → **Merge/Crop** tab. To draw the area on the map, use **Crop** in the map toolbar or click **Draw crop area on map…**. You can also click the **Merge** or **Crop** chip in **Run progress** to turn that step on or off. Some screenshots say *Clip* where the app says *Crop*.
@@ -55,7 +79,7 @@ The numbers are always in the CRS the crop runs in, and the size line names its 
 ## Notes and tips
 - The merged or cropped file name includes a short ID of the inputs and the extent, so a new extent is processed again instead of reusing old output.
 - In testing, two King County tiles were merged and cropped to 1 981 × 849 m (about 3.9 M of 9.0 M points kept) in 12 seconds.
-- For big areas you usually *don't* want to merge. See [Large Areas](Large-Areas).
+- For tiling a large job, see [Large Areas](Large-Areas).
 
 ## See also
 [Reproject to UTM](Reproject-to-UTM) · [Hillshade](Hillshade) · [Large Areas](Large-Areas)

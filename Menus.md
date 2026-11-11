@@ -177,7 +177,7 @@ The **Run progress** section in the left panel shows chips for **Info**, **Repro
 
 What each color and mark means: [Getting Started](Getting-Started#what-the-colors-mean).
 
-**Merge** joins LiDAR tiles into one file before mapping. That is separate from the 2×2 km tiles the Select step brings in, and from the map merge at the end of a multi-tile run. Full explanation: [Project files and folders — What Merge does](Project-Files-and-Folders#what-merge-does). The Merge/Crop tab: [Merge and Crop](Merge-and-Crop).
+**Merge** joins LiDAR tiles into one file before mapping. That is separate from the 2×2 km tiles the Select step brings in, and from the map merge at the end of a multi-tile run. Full explanation: [What Merge does](Merge-and-Crop#what-merge-does).
 
 ## Process options
 

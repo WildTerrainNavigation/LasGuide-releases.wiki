@@ -61,7 +61,7 @@ The top step bar and the **Run progress** chips use color differently: a green b
 - **Gray** means the step is not available right now, not that it is finished. ② is gray and says *(off)* when **Work offline** is on, or when no area is selected. ③ is gray when no files are ticked, and while another step is running. ④ and **Open results** stay gray until a map has been made.
 - **① Select area** is a map tool, not a progress light. When nothing else is running and the tool is on, it can look highlighted. During a run it is drawn plain, even if the tool is still on.
 
-**The Run progress chips** (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map**). These sit in the left-hand **Run progress** section (Expert mode). In Simple mode you only see the **Map** chip. Click a chip to open its tab. In Expert mode, click **Merge** or **Crop** to turn that step on or off. What **Merge** does: [Project files and folders](Project-Files-and-Folders#what-merge-does). The mark and the color go together:
+**The Run progress chips** (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map**). These sit in the left-hand **Run progress** section (Expert mode). In Simple mode you only see the **Map** chip. Click a chip to open its tab. In Expert mode, click **Merge** or **Crop** to turn that step on or off. What **Merge** does: [What Merge does](Merge-and-Crop#what-merge-does). The mark and the color go together:
 
 | Mark | Color | Meaning |
 |---|---|---|
