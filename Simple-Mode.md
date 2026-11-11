@@ -3,14 +3,14 @@
 Runs **Karttapullautin only** on the checked files, with safe defaults. Use it for your first maps.
 
 ## Where to find it
-Set **Advanced mode** to **Off** in the top bar. The app remembers your choice, and the first launch opens with Advanced off.
+Set **Expert mode** to **Off** in the top bar (Simple). The app remembers your choice, and the first launch opens with Expert mode off.
 
 ## Steps
 
 **1. Switch to Simple and check the Map tab.**
-![Simple mode Map tab (earlier build) with numbered callouts 1-10 on the mode switch, hint, contour interval, Finished window option, re-process, cores line, form lines, pullauta box, Download latest and the advanced options toggle](images/simple-map-tab-annotated.png)
-In Simple mode only the **Map** step chip and the **Map** tab are shown. The screenshot is from an earlier build, so some labels differ. The current names are below.
-1. **Advanced mode: Off** (Simple) is the selected mode.
+![Simple mode Map tab with numbered callouts 1-10 on the mode switch, hint, contour interval, Finished window option, re-process, cores line, form lines, pullauta box, Download latest and the advanced options toggle](images/simple-map-tab-annotated.png)
+In Simple mode only the **Map** step chip and the **Map** tab are shown. A few labels in the screenshot may differ; the names below are the ones in the app.
+1. **Expert mode: Off** (Simple) is the selected mode.
 2. The hint line in the screenshot is gone. Hover over the mode control for the same tip: *from LiDAR files to a map in one click, with safe defaults*.
 3. **Contour interval (m):** 5 by default.
 4. **Show the Finished window after a run**: on by default.
@@ -22,7 +22,7 @@ In Simple mode only the **Map** step chip and the **Map** tab are shown. The scr
 10. **▸ Show advanced options** opens the rest of the settings (step 2). Here it's open, so it reads **▾ Hide advanced options**.
 
 **2. (Optional) Open the advanced options.**
-![Map tab advanced options in Simple mode (earlier build) with callouts 1-10: CPU cores, the cores line, DXF files, open folder, detailed log, elevation and form line settings, pullauta defaults, Edit ini, Reset ini, Work folder](images/simple-map-advanced-options-annotated.png)
+![Map tab advanced options in Simple mode with callouts 1-10: CPU cores, the cores line, DXF files, open folder, detailed log, elevation and form line settings, pullauta defaults, Edit ini, Reset ini, Work folder](images/simple-map-advanced-options-annotated.png)
 These are the same in both modes. Most people never need them.
 1. **CPU cores to use:** how many tiles pullauta works on at once. The app sets it for your PC. Type or pick another number to override it.
 2. **Using N of M cores** updates as you change **CPU cores to use:**.
@@ -35,11 +35,11 @@ These are the same in both modes. Most people never need them.
 9. **Reset ini** goes back to the app's default ini.
 10. **Work folder** opens the app's working folder.
 
-> *Using N of M cores* sits on its own line under the CPU cores box, so the value boxes stay visible at the default panel width. This screenshot is from an earlier build with a wider panel.
+> *Using N of M cores* sits on its own line under the CPU cores box, so the value boxes stay visible at the default panel width.
 
-The current list also has options the screenshot doesn't show: **Keep intermediate files**, **Rotation popup after saving .omap**, **Map scale bar as 1:N too**, **Detect lakes and ponds (blue water)**, **Add OpenStreetMap roads and water (ISOM)** and **0.2 m detail contours (template PNG)**. See the table below.
+The current list also has options the screenshot doesn't show: **Keep working files**, **Rotation popup after saving .omap**, **Map scale bar as 1:N too**, **Detect lakes and ponds (blue water)**, **Add OpenStreetMap roads and water (ISOM)** and **0.2 m detail contours (template PNG)**. See the table below.
 
-**3. Add files and press ▶ Start.** See [Getting Started](Getting-Started) for the full walkthrough with screenshots of the run and the Finished window.
+**3. Add files and press ③ LiDAR analysis.** See [Getting Started](Getting-Started) for the full walkthrough with screenshots of the run and the Finished window.
 
 ## What Simple does for you
 - **Feet or lat/lon files** are reprojected to UTM in meters automatically before mapping. Each tile gets its own UTM zone, and X/Y and Z go from feet to meters. Simple always uses these built-in defaults, never the hidden Advanced settings. The Finished window says how many files were reprojected.
@@ -62,7 +62,7 @@ The current list also has options the screenshot doesn't show: **Keep intermedia
 | Re-process tiles that already have a map | Runs finished tiles again and backs up their old files. | Off |
 | CPU cores to use: | Tiles processed in parallel. Shown as *Using N of M cores*. | About one less than your CPU cores, limited by memory (about 2 GB per process) |
 | Also keep DXF files (the .omap has them) | Keeps the `.dxf` files in the output folder as well as in the `.omap`. | Off |
-| Keep intermediate files | Keeps the work files after a run. When off they're deleted. | Off |
+| Keep working files | Keeps the work files after a run. When off they're deleted. | Off |
 | Rotation popup after saving .omap | Shows the map rotation (declination) after the `.omap` is saved. | On |
 | Map scale bar as 1:N too | Shows the map preview's scale bar as a 1:N ratio as well. | Off |
 | Detect lakes and ponds (blue water) | Finds water in the LiDAR and shows it in blue. | On |
@@ -73,13 +73,13 @@ The current list also has options the screenshot doesn't show: **Keep intermedia
 
 ## Menus in Simple
 
-The top menus are **Files / View / Help**. In Simple they show only the everyday entries; Advanced adds Check file origin… and Check data sources… (Files), New window and Windows (View), and Copy diagnostics and Open logs folder (Help). Full list: [Menus](Menus).
+The top menus are **Files / View / Help**. In Simple they show the everyday entries, including **Files › Work offline**, **View › Find LiDAR…**, **Help › User guide**, **Help › Support LasGuide** and the usage-count items. Expert mode adds **Check file origin…** and **Check data sources…** (Files), **New window** and **Windows** (View), and **Copy diagnostics** and **Open logs folder** (Help). **Open logs folder** also sits on the step bar in both modes. Full list: [Menus](Menus).
 
 ![Files menu in Simple mode](images/v145-menu-files-simple.jpg)
 
 ## Notes and tips
 - Simple and Advanced are the same program. Switching only hides or shows controls, and no setting is reset. Settings you made in Advanced (reproject, crop, hillshade) are kept but **ignored** in Simple.
-- In Simple, the map preview shows tile outlines and finished maps. The map toolbar has the basemap list, **Opacity**, **Fit**, **① Select area** and **Clear crop and selection**. Advanced adds **Hillshade overlay**, **Check alignment**, **Box / Polygon**, **② Crop area (optional)** and **Clear crop**. Map layers are switched in the **Layers** panel on the right.
+- In Simple, the map preview shows tile outlines and finished maps. The map toolbar has the basemap list, **Layers**, **Opacity**, **Fit** and **Clear all**. **① Select area** sits on the step bar. Expert mode adds **Hillshade overlay**, **Align**, **Box / Polygon**, **Crop**, **Clear crop** and **Undo crop**. Map layers are switched in the **Layers** panel on the right. Full list: [Menus](Menus#map-toolbar).
 
 ## See also
 [Advanced Mode](Advanced-Mode) · [Map Generation](Map-Generation) · [Settings and Advanced Options](Settings-and-Advanced-Options)

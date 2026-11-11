@@ -3,7 +3,7 @@
 A lasinfo-style view of each tile: point count, LAS version, extent, coordinate system (CRS), units, the suggested UTM zone, and whether it's ready for pullauta.
 
 ## Where to find it
-The **ⓘ** button (**Info / CRS…**) next to the file list, in both modes. It's also the **Info** chip in Advanced mode.
+The **Info / CRS…** button next to the file list, in both modes. You can also right-click a file and choose **Info / CRS…**. It's also the **Info** chip in Expert mode. If a file has no coordinate system, right-click it and choose **Choose location…**, or use **Choose location…** on the Reproject tab.
 
 ## Steps
 

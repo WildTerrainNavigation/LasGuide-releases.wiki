@@ -1,8 +1,8 @@
 # DEMs and Karttapullautin
 
-LasGuide is a free desktop app. For a normal orienteering base map it runs [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`) on your LiDAR points, which gives you contours, vegetation, cliffs and a map image together. It can also work from a **DEM**: a grid of heights, used today for hillshade and (on Windows 1.4.6 and 1.4.7) for slope and optional DEM contours.
+LasGuide is a free desktop app. For a normal orienteering base map it runs [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`) on your LiDAR points, which gives you contours, vegetation, cliffs and a map image together. It can also work from a **DEM**: a grid of heights, used for hillshade, **Generate DEM** (one GeoTIFF and one hillshade for the whole area), and optional slope or DEM contours.
 
-This page explains what a DEM is, how Karttapullautin builds contours and vegetation from the raw points, how that differs from a DEM-based workflow, and the pros and cons of each. Items that are **planned** and not in the current public release are marked as such. Windows is on **1.4.7**; Mac and Linux downloads are on **1.4.5**. See [Version History](Version-History).
+This page explains what a DEM is, how Karttapullautin builds contours and vegetation from the raw points, how that differs from a DEM-based workflow, and the pros and cons of each. A few ideas that are not in the app yet are marked as planned. Version-by-version history is on [Version History](Version-History).
 
 Both paths work **offline**, from files already on your computer.
 
@@ -23,7 +23,7 @@ A LiDAR **point cloud** is different. It is not a grid. It is millions of indivi
 
 ![Cross-section of a hillside: a teal DSM line follows treetops and a shed roof, a brown DTM line follows the bare ground, and the gap between them is the canopy-height model](images/dsm-dtm-chm.png)
 
-A CHM is useful if you want to know how tall the forest is. It is **not** the same as orienteering greens. A 20 m pine stand with clean trunks can be white forest; a 2 m thicket can be fight. Height alone cannot tell those apart. The greens depend on how *dense* the vegetation is in the first few metres, which you get from the point cloud, not from a CHM. [4][5][6][7] See [Vegetation analysis](Vegetation-analysis) for how LasGuide plans to classify those greens in 1.4.9.
+A CHM is useful if you want to know how tall the forest is. It is **not** the same as orienteering greens. A 20 m pine stand with clean trunks can be white forest; a 2 m thicket can be fight. Height alone cannot tell those apart. The greens depend on how *dense* the vegetation is in the first few metres, which you get from the point cloud, not from a CHM. [4][5][6][7] See [Vegetation analysis](Vegetation-analysis) for how LasGuide plans to classify those greens.
 
 ## How Karttapullautin works
 
@@ -64,27 +64,23 @@ What you do **not** get from a DTM alone is vegetation that a runner would recog
 
 You can also start without a point cloud at all. Many countries publish a national DTM (and sometimes a DSM) as a downloadable grid. That is smaller than a LAS file, often already tiled, and enough for contours, hillshade and slope. It is not enough for Karttapullautin, which needs the points.
 
-### What LasGuide does today, and what is planned
-
-**In the current public release**
+### What LasGuide does
 
 - The usual map — contours, vegetation, cliffs, PNG and DXF — still comes from **Karttapullautin**. That is the main path. See [Map Generation](Map-Generation).
-- A **built-in ground DEM** is made from class-2 points (or the lowest point per cell, if there is no ground class) and used for **hillshade**. See [Hillshade](Hillshade).
-- On **Windows 1.4.6 and 1.4.7**, an optional **slope** map can be made next to the hillshade, and **contours can be written from a GeoTIFF DEM** when WhiteboxTools is set up. The Raster DEM tab keeps those elevation-grid files separate from your LiDAR. Mac and Linux public builds are still on **1.4.5**, which has the Raster DEM tab but not the later DEM-contour and slope tools.
+- A **built-in ground DEM** is made from class-2 points (or the lowest point per cell, if there is no ground class) and used for **hillshade**. See [Hillshade](Hillshade). The built-in path can use more than one core. An optional **PDAL** engine is used if PDAL is installed; you do not need it, and the built-in engine remains the default.
+- **Generate DEM** (Raster DEM tab) writes one bare-earth GeoTIFF and one merged hillshade for the whole area. See the section below.
+- An optional **slope** map can be made next to the hillshade, and **contours can be written from a GeoTIFF DEM** when WhiteboxTools is set up. The Raster DEM tab keeps those elevation-grid files separate from your LiDAR.
 
-**Planned — not in the current public release**
+**Planned**
 
-- **1.4.8:** a faster, multi-core built-in DEM, and an optional **PDAL** engine if PDAL is installed on your computer. You will not need PDAL; the built-in engine remains the default.
-- A later **in-app DEM plugin**, for richer DEM products (the Raster DEM tab already has a “Generate DEM (later plugin)” placeholder).
-- **1.4.9:** [vegetation analysis](Vegetation-analysis) for the three runner-blocking greens, from point density between 0.3 and 3 m, with sliders you can tune. This uses the point cloud, not a DEM alone.
-- **1.4.9:** **Generate DEM** — one bare-earth GeoTIFF and one merged hillshade for the whole area. See the section below. This is not in the current public release.
+- [Vegetation analysis](Vegetation-analysis) for the three runner-blocking greens, from point density between 0.3 and 3 m, with sliders you can tune. This uses the point cloud, not a DEM alone, and is not in the app yet.
 - **Lighter DEM analysis on the Android app** — elevation at your position, slope, and a height profile. This is an idea, not in the [current preview](Android-companion).
 
-## Hillshade on the map, the Hillshade tab, and Generate DEM (coming in 1.4.9)
+## Hillshade on the map, the Hillshade tab, and Generate DEM
 
 Three different things in LasGuide can look like a “hillshade.” They are not the same product, and **Karttapullautin (`pullauta` v2.15.1) does not write a hillshade image.** It builds an internal ground-height grid only to draw contours, knolls and cliffs, then discards that grid with its temp files. The shaded-relief pictures you see come from LasGuide itself.
 
-| | Quick hillshade on the map | Hillshade tab | Generate DEM (coming in 1.4.9) |
+| | Quick hillshade on the map | Hillshade tab | Generate DEM |
 | --- | --- | --- | --- |
 | **Where** | **Align** (and then **Hillshade overlay** on the map) | Expert mode → **Hillshade** tab, or the Hillshade chip | **Raster DEM** tab → **Generate DEM** |
 | **What it is for** | A fast check that your LiDAR tiles sit in the right place on the basemap | A shaded-relief template, one picture per tile, to load in OpenOrienteering Mapper or OCAD | One elevation grid and one hillshade for the whole area, for OCAD/OOM and for later DEM work |
@@ -110,9 +106,9 @@ You get one PNG per LiDAR file, in the `hillshade` folder. That is what you load
 
 Very large single tiles are automatically made coarser so the grid stays within 25 million cells (about 5 × 5 km at 1 m). The log then says the area was too large for the chosen size.
 
-### 3. Generate DEM (coming in 1.4.9)
+### 3. Generate DEM
 
-**Generate DEM** (on the Raster DEM tab) is coming in 1.4.9. It is the path to use when you want a proper elevation file, or one hillshade for the whole map. It uses the same ground points and the same shading as the Hillshade tab, but:
+**Generate DEM** (on the Raster DEM tab, Expert mode) is the path to use when you want a proper elevation file, or one hillshade for the whole map. It uses the same ground points and the same shading as the Hillshade tab, but:
 
 - it writes **one GeoTIFF** of the bare-earth heights (`dem/<name>_dtm.tif`) and **one hillshade** for the whole area
 - it splits a large area into overlapping tiles, runs them on more than one core, and merges them, so a big area can stay at 1 m instead of being coarsened
@@ -124,13 +120,13 @@ When a merged Generate DEM hillshade is in the results folder, the automatic **`
 
 Karttapullautin still needs the point cloud. Internally it averages ground (and default water-class) points onto its own height grid, then uses that grid for contours, knolls and cliffs. At the usual forest 1:10,000 setting that grid is **2 m** cells (the cell size is 2 × the map-type scale factor: 2 m at 1:10,000, 1.5 m at 1:7,500, 0.8 m at sprint 1:4,000). That grid is a temporary working file, not a GeoTIFF you can open later, and it is not a hillshade.
 
-So: Karttapullautin makes the orienteering map. LasGuide’s Hillshade tab makes the shaded-relief picture. Generate DEM, coming in 1.4.9, adds the GeoTIFF and one hillshade for the whole area. The 2 m Align picture is only a quick look on the map.
+So: Karttapullautin makes the orienteering map. LasGuide’s Hillshade tab makes the shaded-relief picture. Generate DEM adds the GeoTIFF and one hillshade for the whole area. The 2 m Align picture is only a quick look on the map.
 
 ### Which should I use?
 
 - **To check that tiles sit in the right place:** Align, and accept the quick **2 m** hillshade if you are asked. That is enough for a position check.
 - **For a shaded template under the map, tile by tile:** turn on the **Hillshade** tab (default **1 m**) and run the map as usual.
-- **For one elevation file and one hillshade for the whole area, or for OCAD’s DEM tools:** use **Generate DEM** (coming in 1.4.9). Then save the `.omap` / `.ocd` so they pick up that single hillshade.
+- **For one elevation file and one hillshade for the whole area, or for OCAD’s DEM tools:** use **Generate DEM**. Then save the `.omap` / `.ocd` so they pick up that single hillshade.
 - **For the orienteering map itself (contours, greens, cliffs):** always run the **Map** step (Karttapullautin). A DEM or a hillshade does not replace it.
 
 ## Pros and cons
@@ -138,7 +134,7 @@ So: Karttapullautin makes the orienteering map. LasGuide’s Hillshade tab makes
 | | Karttapullautin, from the point cloud | DEM-based |
 | --- | --- | --- |
 | **Detail** | Uses every return, so small knolls, mid-height vegetation and sharp drops can be kept and then generalised for an orienteering map. | Limited by the cell size (often 1 m). Small features can be lost or rounded off. |
-| **Speed** | Slower. It reads the whole point cloud and builds vegetation and cliffs as well as contours. | Faster once you have a grid. Hillshade, slope and simple contours are cheap. (A faster built-in DEM path is planned for 1.4.8.) |
+| **Speed** | Slower. It reads the whole point cloud and builds vegetation and cliffs as well as contours. | Faster once you have a grid. Hillshade, slope and simple contours are cheap. The built-in DEM path can use more than one core. |
 | **File size** | LAS and LAZ files are large — often hundreds of megabytes or more per tile. | A DEM of a few kilometres at 1 m is a small raster, typically a few megabytes. |
 | **Tweakability** | Many settings: green shades, height zones, cliffs, smoothing, curviness, knolls, form lines. You can re-run vegetation or cliffs on their own. | Fewer orienteering-specific knobs. You mainly choose interval, smoothing and (for hillshade) the light. |
 | **What you need** | The point cloud. A DTM plus a DSM is not a substitute, because the mid-height returns are missing. [7] | Works with a downloaded national DEM even when the LAS is unpublished or too large to keep. |
@@ -175,15 +171,15 @@ Yes, for contours, hillshade, slope and elevation. No, for Karttapullautin itsel
 
 ### Which is faster?
 
-A ready-made DEM is faster for hillshade and simple contours. Karttapullautin is slower because it reads every point and also builds vegetation and cliffs. LasGuide 1.4.8 is planned to make the built-in DEM path faster, with more than one core and an optional PDAL engine. That is not in the current public release.
+A ready-made DEM is faster for hillshade and simple contours. Karttapullautin is slower because it reads every point and also builds vegetation and cliffs. The built-in DEM path can use more than one core, and an optional PDAL engine is used if PDAL is installed.
 
 ### Which gives vegetation?
 
-Karttapullautin does: greens, yellow open land and undergrowth stripes, from mid-height point density. A DTM gives none. A CHM gives height, not density. The [vegetation analysis](Vegetation-analysis) planned for 1.4.9 also uses the point cloud.
+Karttapullautin does: greens, yellow open land and undergrowth stripes, from mid-height point density. A DTM gives none. A CHM gives height, not density. The planned [vegetation analysis](Vegetation-analysis) also uses the point cloud.
 
 ### Does it work offline?
 
-Yes. Both paths run from files already on your computer. In LasGuide, **View › Work offline** (or **Files › Work offline** in earlier builds) stops the app from reaching the network. Cached maps and files you already have still work.
+Yes. Both paths run from files already on your computer. In LasGuide, **Files › Work offline** stops the app from reaching the network. Cached maps and files you already have still work.
 
 ### Can the phone app use DEMs?
 
@@ -195,7 +191,7 @@ A CHM (canopy height model) is DSM minus DTM: how tall the surface is above the 
 
 ### Do I need WhiteboxTools or PDAL?
 
-No, not for the usual map or for hillshade. Those are built in. WhiteboxTools is optional today, and only for writing contours from a GeoTIFF DEM on Windows 1.4.6 and 1.4.7. An optional PDAL engine is planned for 1.4.8; you will not have to install it.
+No, not for the usual map or for hillshade. Those are built in. WhiteboxTools is optional, and only for writing contours from a GeoTIFF DEM. An optional PDAL engine is used if PDAL is installed; you will not have to install it.
 
 ## Sources
 

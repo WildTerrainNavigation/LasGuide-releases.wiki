@@ -8,23 +8,23 @@ Make a first orienteering base map from a LiDAR tile in a few minutes. The examp
 
 ## Steps
 
-The screenshots on this page are from an earlier build, so a few labels in them differ. The text uses the current names.
+A few labels in the screenshots may differ from the app; the text uses the names you see in the app.
 
 **1. Start the app.**
 ![Main window on first launch in Simple mode, with numbered callouts 1-10 on the mode switch, Add folder, Add files, Find USGS, Output, Contour interval, the cores line, the start panel, Start and Log](images/gs-01-launch-empty-annotated.png)
 The app opens in **Simple** mode with an empty file list. The map starts where you last left it. On the very first launch it makes a rough guess from your computer's time zone (here Europe).
-1. **✓ Simple** is selected. Leave it.
-2. **Files › Add folder…** adds every `.laz`/`.las` in a folder (the screenshot may still show the older **Add LiDAR** button). Tick **Include subfolders** first (in the same menu, or above the file list) to search below it.
+1. **Expert mode: Off** (Simple) is selected. Leave it.
+2. **Files › Add folder…** adds every `.laz`/`.las` in a folder and in folders inside it. This is only on the Files menu, not on the Input files panel.
 3. **Files › Add files…** picks single files. You can mix files from several folders.
-4. **Find LiDAR…** searches for free public LiDAR for an area in the United States or Canada and downloads it ([Finding LiDAR](Finding-LiDAR)).
+4. **View › Find LiDAR…** searches for free public LiDAR for an area in the United States or Canada and downloads it ([Finding LiDAR](Finding-LiDAR)). For European national portals, use **Files › Download European LiDAR…**.
 5. **Output:** is where results go. It's filled in when you add files.
 6. **Contour interval (m):** 5 m is the best start for pullauta's form lines.
 7. **Using 7 of 8 cores**: how many tiles pullauta works on at once. The app picks this for your PC. It's shown in the status bar at the bottom right and under the Map tab's advanced options.
-8. **How to start?** shows while the file list is empty. Click **×** (or press Esc) to close it and select on the map right away. **Use my own LiDAR files** is the same as **Files › Add files…**, and **Find LiDAR for an area** is the same as **Find LiDAR…**.
+8. **How to start?** shows while the file list is empty. Click **×** (or press Esc) to close it and select on the map right away. **Use my own LiDAR files** is the same as **Files › Add files…**, and **Find LiDAR for an area** is the same as **View › Find LiDAR…**.
 
    ![The "How to start?" card with its × close button, in a 1024 px window](images/v144-start-card-close.jpg)
 
-9. **▶ Start** is grayed out until a file is checked.
+9. **③ LiDAR analysis** (and **▶ Start** on the Map tab) is grayed out until a file is checked.
 10. The log: the **▾ Log** section at the bottom of the window, or **View ▾ › Log** ([Log and Diagnostics](Log-and-Diagnostics)).
 
 **2. Add your tiles.**
@@ -35,20 +35,20 @@ Open **Files › Add files…** and pick your tiles. The map moves to your files
 3. The line under the list shows how many files are selected and their total size.
 4. The **ⓘ** button (**Info / CRS…**) above the file list shows each file's coordinate system and units ([File Info and CRS](File-Info-and-CRS)).
 5. **Using N of M cores** is how many tiles run at once. Change it under **▸ Show advanced options** → **CPU cores to use:**.
-6. **▶ Start** is now active.
+6. **③ LiDAR analysis** is now active.
 7. The **run-time estimate** (here *~2 s*) says roughly how long the run will take.
 
-**① Select area.** With many tiles, drag on the map with **① Select area** (the default map tool) to pick your area. LasGuide brings in every 2×2 km tile the box touches, shown with a solid blue outline. With no files loaded yet, the same drag opens **Find LiDAR…** for that area. To trim the tiles further, use **② Crop area (optional)** ([Crop and map types](Crop-and-Map-Types)).
+**① Select area.** With many tiles, drag on the map with **① Select area** (the default map tool) to pick your area. LasGuide brings in every 2×2 km tile the box touches, shown with a solid blue outline. With no files loaded yet, the same drag opens **Find LiDAR…** for that area. To trim the tiles further, turn on Expert mode and use **Crop** on the map toolbar ([Crop and map types](Crop-and-Map-Types)).
 
 **3. Check the estimate, then press Start.**
 ![The bottom bar: Start, the run-time estimate next to it, and Cancel, numbered 1-3](images/start-bar-eta-annotated.png)
-1. **▶ Start** (or Ctrl+Enter) runs every checked file.
+1. **③ LiDAR analysis** (or Ctrl+Enter, or **▶ Start** on the Map tab) runs every checked file.
 2. The **estimate** is worked out from the number of points, the steps that will run and the cores in use. It's shown as *~45 s*, *~10 min* or *~2 h*, and changes when you add files or change settings.
 3. **Cancel** becomes active once the run starts.
 
-There is one step bar at the top under the toolbar. It reads **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**, with **Declination…** on the right. The bottom bar keeps only **Cancel**, the run's progress and the status bar. **Open results** shows the last run's finished files again, and **Declination…** shows the map rotation for the `.omap` ([Export to OOM](Export-to-OOM)). Menu list: [Menus](Menus).
+There is one step bar at the top under the toolbar. It reads **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**, then **Declination…**, **Open results** and **Open logs folder**. The bottom bar keeps only **Cancel**, the run's progress and the status bar. **Open results** shows the last run's finished files again, and **Declination…** shows the map rotation for the `.omap` ([Export to OOM](Export-to-OOM)). Full list: [Menus](Menus#step-bar).
 
-![The step bar (earlier labels shown; current names are Extract map data / LiDAR analysis / Build map file)](images/v141-step-bar-top-osm-downloaded.jpg)
+![The step bar](images/v141-step-bar-top-osm-downloaded.jpg)
 
 ### What the colors mean
 
@@ -61,7 +61,7 @@ The top step bar and the **Run progress** chips use color differently: a green b
 - **Gray** means the step is not available right now, not that it is finished. ② is gray and says *(off)* when **Work offline** is on, or when no area is selected. ③ is gray when no files are ticked, and while another step is running. ④ and **Open results** stay gray until a map has been made.
 - **① Select area** is a map tool, not a progress light. When nothing else is running and the tool is on, it can look highlighted. During a run it is drawn plain, even if the tool is still on.
 
-**The Run progress chips** (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map**). These sit in the left-hand **Run progress** section (Advanced mode). In Simple mode you only see the **Map** chip. Click a chip to open its tab. The mark and the color go together:
+**The Run progress chips** (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map**). These sit in the left-hand **Run progress** section (Expert mode). In Simple mode you only see the **Map** chip. Click a chip to open its tab. In Expert mode, click **Merge** or **Crop** to turn that step on or off. What **Merge** does: [Project files and folders](Project-Files-and-Folders#what-merge-does). The mark and the color go together:
 
 | Mark | Color | Meaning |
 |---|---|---|

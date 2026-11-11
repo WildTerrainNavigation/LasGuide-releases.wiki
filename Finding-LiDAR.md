@@ -2,7 +2,7 @@
 
 The finder searches seven free sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada. Only the sources that cover your area are asked. Outside the United States and Canada, use **Files › Download European LiDAR…** for Finland, Sweden and Denmark, or add your own LiDAR files. For a worldwide picture of where free national LiDAR is easier to get, and how those ratings are checked, see [LiDAR availability](LiDAR-availability).
 
-**Toolbar › Find LiDAR…** opens the finder beside the map. Draw or type your area, press **Find**, pick a dataset and press **Download** (at the top of the list). **Back** returns from the dataset list to the search so you can change the area. After the download, the finder shows *Writing the tiles* while it saves your area to disk; that step uses no network.
+**View › Find LiDAR…** opens the finder beside the map. Draw or type your area, press **Find**, pick a dataset and press **Download** (at the top of the list). **Back** returns from the dataset list to the search so you can change the area. After the download, the finder shows *Writing the tiles* while it saves your area to disk; that step uses no network.
 
 > **Select vs. Crop.** **Select** grabs an area and brings in the 2×2 km tiles that cover it, shown with a solid blue outline. **Crop** trims those tiles down to just what you need, shown with a dashed red-orange line, and anything outside it is left off the map.
 
@@ -25,8 +25,8 @@ The finder searches seven free sources at the same time: **USGS 3DEP** and **NOA
 - **Search a park:** a park or reserve with an OpenStreetMap outline offers **Use park outline + 100 m buffer** as the crop area. → [Crop and Map Types](Crop-and-Map-Types)
 
 ## Where to find it
-- On an empty window: **How to start?** → **Find LiDAR for an area (United States and Canada, free)**.
-- Any time: the toolbar's **Find LiDAR…** button (the magnifier).
+- On an empty window: **How to start?** → **Find LiDAR for an area (US, Canada and parts of Europe, free)**. That button opens the US and Canada finder. For European national portals, use **Files › Download European LiDAR…**.
+- Any time: **View › Find LiDAR…**.
 
 The finder docks beside the map, so you can still see and draw on the map.
 
@@ -44,7 +44,7 @@ Search for a place (for example a park name), or draw a box or polygon on the ma
 6. **Save to:** the folder for the downloaded tiles. Each dataset goes in its own subfolder inside it. The default is `USGS-LiDAR` in your home folder, and NOAA, state and Canada downloads use that same layout. Point density, single tiles and fast/full tiles are under **▸ Advanced options**. See [Where downloads are saved](#where-downloads-are-saved).
 
 **3. Download.**
-Each tile shows its speed and time left, for example *Tile 1 of 2: NAME · 3.1 MB of 189.9 MB · 2.4 MB/s · about 1 min 20 s left*. Cancel keeps the finished tiles, and **Retry** downloads only the rest. When it's done, the tiles are added to the file list, cropped to your area, and left in the **Save to** folder. Then press **▶ Start**.
+Each tile shows its speed and time left, for example *Tile 1 of 2: NAME · 3.1 MB of 189.9 MB · 2.4 MB/s · about 1 min 20 s left*. Cancel keeps the finished tiles, and **Retry** downloads only the rest. When it's done, the tiles are added to the file list, cropped to your area, and left in the **Save to** folder. Then press **③ LiDAR analysis**.
 
 ## Where downloads are saved
 
@@ -65,12 +65,16 @@ A small `lasguide_source.json` note is saved next to the tiles so the map info c
 
 Hidden folders whose names start with a dot (for example `.ept-…`, `.state-tiles`, `.lidarbc-tiles`) may appear while a download runs. They hold unfinished pieces so a retry can continue. Those pieces are deleted once the 2×2 km tiles are written. NOAA also keeps a tile index for 30 days in the app data folder (on Windows, under `%LOCALAPPDATA%\LasGuide\noaa`). You can ignore these.
 
-**European LiDAR** is different. **Files › Download European LiDAR…** does not use `USGS-LiDAR`. The default folder is a `lidar` folder inside your Output folder, or `lidar` in your home folder if Output is empty, for example `C:\Users\YourName\lidar`. The files go straight into that folder (not a project subfolder), and a short `LiDAR-credit.txt` is written next to them. A finished file of the right size is skipped; a cancelled download resumes where it stopped. In v1.4.8 you can download Finland, Sweden and Denmark this way. The Netherlands, Switzerland, France and Norway open the official website instead. Finland's tile index is kept for 30 days in the app data `cache` folder, or in a `.lasguide-cache` folder in your home folder if that isn't set.
+**European LiDAR** is different. **Files › Download European LiDAR…** does not use `USGS-LiDAR`. The default folder is a `lidar` folder inside your Output folder, or `lidar` in your home folder if Output is empty, for example `C:\Users\YourName\lidar`. The files go straight into that folder (not a project subfolder), and a short `LiDAR-credit.txt` is written next to them. A finished file of the right size is skipped; a cancelled download resumes where it stopped. You can download Finland, Sweden and Denmark this way. The Netherlands, Switzerland, France and Norway open the official website instead. Finland's tile index is kept for 30 days in the app data `cache` folder, or in a `.lasguide-cache` folder in your home folder if that isn't set.
 
 
-## Find a park (US)
+## Download European LiDAR
 
-**Files › Find a park…** (Simple and Advanced) opens a small window. Type a park's name, and a state if you like (e.g. "umstead nc"). Each row shows the name, state, type and park area. Big parks are split into pieces of up to 5×5 km, marked "(part)". Pick one and click **Use as LiDAR area**: its outline becomes the Find LiDAR search area. The park lists come with the app (PAD-US 4.1, USGS), so this works offline.
+**Files › Download European LiDAR…** is the European counterpart to **View › Find LiDAR…**. Pick a country, set or reuse a crop area (**Use crop area**), press **List tiles**, then **Download**. **Close** leaves the window; **Cancel download** stops a download in progress (finished files are kept). For some countries you may need a free login, or the official order page (**Open the official order page**). See [Where downloads are saved](#where-downloads-are-saved) for the folder it uses.
+
+## Show parks (US)
+
+**Show parks** is a tick box inside **View › Find LiDAR…**, not a separate menu item. When it is on, the search finds US parks and draws their outlines on the map. Type a park's name, and a state if you like (e.g. "umstead nc"). Each row shows the name, state, type and park area. Big parks are split into pieces of up to 5×5 km, marked "(part)". Pick one and click **Use park outline +** with a buffer in metres: that outline becomes the Find LiDAR search area. The park lists come with the app (PAD-US 4.1, USGS), so this works offline.
 
 ![Find a park: searching "umstead" lists William B. Umstead State Park, NC with its park area](images/v143-park-finder.jpg)
 
@@ -87,7 +91,11 @@ Find LiDAR then shows the **box area** (North/South/East/West) around the park, 
 ## Options
 | Label | What it does | Default |
 |---|---|---|
-| Use park outline + 100 m buffer | Uses the park's OpenStreetMap outline, plus a buffer, as the crop area | 100 m |
+| Show parks | When on, the place search finds US parks and draws their outlines on the map | Off |
+| Use park outline + 100 m buffer | Uses the park's outline, plus a buffer, as the crop area | 100 m |
+| Draw the box on the map | Draw the search area on the main map | – |
+| Clear (area) | Clears the search area (not the crop) | – |
+| Find LiDAR | Searches the catalogues for the drawn or typed area | – |
 | Fast download (Amazon copy, only your crop area) | Downloads only the parts of the files inside your area | On when a ⚡ copy exists |
 | Use a 1 km test area in the middle | For big areas: try a small piece first | – |
 | Switch to fast download | Shown when a normal USGS download is slower than 500 KB/s and a fast copy exists | – |

@@ -2,7 +2,7 @@
 
 LasGuide writes the finished map as an [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) file with real, editable objects, not a picture.
 
-The .omap is **saved automatically at the end of every run**, with no extra dialogs, in a new `omap-<time>` folder in the output folder. The log shows its path. **Save as .omap…** in the **.omap options** section at the bottom of the **▾ Layers** panel (open it with **View ▾ → Layers panel**) is still there for other options, such as **Add magnetic north lines**. Before the first run it is greyed out, and its tooltip says *Run the map first.*
+The .omap is **saved automatically at the end of every run**, with no extra dialogs, in a new `omap-<time>` folder in the output folder. The log shows its path. **Save as .omap…** in the **.omap options** section at the bottom of the **▾ Layers** panel (open it with **View ▾ → Layers panel**) is still there for other options, such as **Add magnetic north lines**. Before the first run it is greyed out, and its tooltip says *Run the map first.* **④ Build map file** on the step bar does the same thing from the last run's files, without running pullauta again.
 
 ## The Layers panel
 ![The Layers panel: OSM options and import at the top, Map symbols (ISOM) with the preview-only note, Templates, the ▾ Legend, and .omap options with Save as .omap… at the bottom](images/v139-layers-simple-light.jpg)
@@ -17,7 +17,7 @@ The panel has these sections, top to bottom:
 - **▾ Legend** opens a small legend that lists only the tile states on the map right now, for example ◐ Running, ✓ Done, **Selected tiles (2×2 km)** in blue and **Crop (map edge)** in dashed red-orange.
 - In **Advanced** mode the panel also has **Hillshade** and **Original-CRS outlines**.
 
-**3. .omap options** (the settings for the saved file): **Save as .omap…**, **Add magnetic north lines**, **Keep small vegetation**, **Include cliffs** and **Smooth to curves**.
+**3. .omap options** (the settings for the saved file): **Save as .omap…**, **Add magnetic north lines**, **Keep small vegetation**, **Include cliffs**, **Smooth to curves** and **Field check notes**.
 
 ![The same panel in Advanced mode, dark theme, with Hillshade and Original-CRS outlines](images/v139-layers-advanced-dark.jpg)
 
@@ -38,12 +38,24 @@ Open the `.omap` file in OpenOrienteering Mapper and start mapping.
 | Finished map image | Shows pullauta's map image on the map | On |
 | Tile outlines | Shows each tile's outline and status | On |
 | Water (detected) | Shows lakes and ponds the app found in the LiDAR | On |
+| Save as .omap… | Writes the `.omap` from the finished map (same as **④ Build map file**) | – |
+| Add magnetic north lines | Adds magnetic north lines to the `.omap` | Off |
+| Keep small vegetation | Keeps small vegetation symbols | On |
+| Include cliffs | Includes cliff symbols | On |
+| Smooth to curves | Converts contour lines to curves | On |
+| Field check notes | Adds a field-check notes layer | Off |
 
 ### Layers notes
 - Contours and form lines share one brown in the map image, so they hide together there. The DXF and .omap files keep them apart.
 - **Vegetation is traced automatically** from pullauta's vegetation image. Check it in the field.
 - **OpenStreetMap layers:** roads, paths, buildings and water from OSM are saved as ISOM / ISSprOM DXF and GeoJSON, cut to your crop area, and listed in the Finished window.
 - **Lakes and ponds** come from LAS class 9 (water) or from flat areas with no returns. The smallest kept is 100 m² (Sprint) or 500 m² (Forest).
+
+## Build map file and Save as .omap…
+
+**④ Build map file** on the step bar, and **Save as .omap…** at the bottom of the Layers panel, write the map again from the finished run. Set the .omap options (magnetic north, small vegetation, cliffs, smooth curves, field check notes) before you click either one.
+
+The saved `.omap` includes a title block (title, scale, contour interval, magnetic north, legend and credits) as map objects you can move or hide in OpenOrienteering Mapper. There is no separate **Save legend & title block…** menu item.
 
 ## What goes into the file
 
