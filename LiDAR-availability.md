@@ -37,7 +37,7 @@ If a grade looks wrong, the source page is the authority — check it before rel
 
 ## Ratings in the current app (as of November 2026)
 
-Programme links here are the ones bundled with the app. They were not all re-opened for this draft.
+Programme links here are the ones bundled with the app. Not every link is re-checked for each release.
 
 | Country | Grade | Programme (as cited in the app) | Source |
 |---|---|---|---|
