@@ -72,6 +72,27 @@ Hidden folders whose names start with a dot (for example `.ept-…`, `.state-til
 
 **Files › Download European LiDAR…** is the European counterpart to **View › Find LiDAR…**. Pick a country, set or reuse a crop area (**Use crop area**), press **List tiles**, then **Download**. **Close** leaves the window; **Cancel download** stops a download in progress (finished files are kept). For some countries you may need a free login, or the official order page (**Open the official order page**). See [Where downloads are saved](#where-downloads-are-saved) for the folder it uses.
 
+### Finland
+No account needed. The National Land Survey of Finland (NLS) laser scanning data is open.
+
+### Sweden
+Downloading needs a free [Geotorget](https://geotorget.lantmateriet.se/geodataprodukter/laserdata-nedladdning-skog-api) account with access to "Laserdata Nedladdning, skog". Listing tiles works without it. The password is used only for that download and is not saved.
+
+### Denmark
+Listing and downloading need a free Datafordeler API key. Create a free account and an IT system on [Datafordeler Administration](https://portal.datafordeler.dk), then create an API key there. The key is used only for that download and is not saved.
+
+### Netherlands
+LasGuide opens the official [AHN](https://www.ahn.nl/) site so you can download tiles there. The data is free. There is no in-app login.
+
+### Switzerland
+LasGuide opens the official [swisstopo swissSURFACE3D](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo.swisssurface3d) page so you can download tiles there. The data is free open government data. There is no in-app login.
+
+### France
+LasGuide opens the official [IGN LiDAR HD](https://geoservices.ign.fr/lidarhd) page so you can download tiles there. The data is free under the Etalab 2.0 Open License. There is no in-app login.
+
+### Norway
+LasGuide opens the official [hoydedata.no](https://hoydedata.no/LaserInnsyn2/) page. Norwegian LiDAR is free, but some datasets on that site need a login (Norge digitalt partners) or can be ordered through a Kartverket distributor.
+
 ## Show parks (US)
 
 **Show parks** is a tick box inside **View › Find LiDAR…**, not a separate menu item. When it is on, the search finds US parks and draws their outlines on the map. Type a park's name, and a state if you like (e.g. "umstead nc"). Each row shows the name, state, type and park area. Big parks are split into pieces of up to 5×5 km, marked "(part)". Pick one and click **Use park outline +** with a buffer in meters: that outline becomes the Find LiDAR search area. The park lists come with the app (PAD-US 4.1, USGS), so this works offline.
