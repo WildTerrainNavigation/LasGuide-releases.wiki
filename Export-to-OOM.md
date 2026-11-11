@@ -2,7 +2,7 @@
 
 LasGuide writes the finished map as an [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) file with real, editable objects, not a picture.
 
-The .omap is **saved automatically at the end of every run**, with no extra dialogs, in a new `omap-<time>` folder in the output folder. The log shows its path. **Save as .omap…** in the **.omap options** section at the bottom of the **▾ Layers** panel (open it with **View ▾ → Layers panel**) is still there for other options, such as **Add magnetic north lines**. Before the first run it is greyed out, and its tooltip says *Run the map first.* **④ Build map file** on the step bar does the same thing from the last run's files, without running pullauta again.
+The .omap is **saved automatically at the end of every run**, with no extra dialogs, in a new `omap-<time>` folder in the output folder. The log shows its path. **Save as .omap…** in the **.omap options** section at the bottom of the **▾ Layers** panel (open it with **View ▾ → Layers panel**) is still there for other options, such as **Add magnetic north lines**. Before the first run it is grayed out, and its tooltip says *Run the map first.* **④ Build map file** on the step bar does the same thing from the last run's files, without running pullauta again.
 
 ## The Layers panel
 ![The Layers panel: OSM options and import at the top, Map symbols (ISOM) with the preview-only note, Templates, the ▾ Legend, and .omap options with Save as .omap… at the bottom](images/v139-layers-simple-light.jpg)
@@ -15,17 +15,17 @@ The panel has these sections, top to bottom:
 - **Map symbols (ISOM):** contours, form lines, vegetation, open land, cliffs and rocks, water, buildings. The number is the ISOM symbol code (for example 401 = open land). The ⓘ next to the heading explains why contours and form lines hide together in the preview.
 - **Templates:** the finished map image, the tile outlines and **Water (detected)**.
 - **▾ Legend** opens a small legend that lists only the tile states on the map right now, for example ◐ Running, ✓ Done, **Selected tiles (2×2 km)** in blue and **Crop (map edge)** in dashed red-orange.
-- In **Advanced** mode the panel also has **Hillshade** and **Original-CRS outlines**.
+- In **Expert** mode the panel also has **Hillshade** and **Original-CRS outlines**.
 
 **3. .omap options** (the settings for the saved file): **Save as .omap…**, **Add magnetic north lines**, **Keep small vegetation**, **Include cliffs**, **Smooth to curves** and **Field check notes**.
 
-![The same panel in Advanced mode, dark theme, with Hillshade and Original-CRS outlines](images/v139-layers-advanced-dark.jpg)
+![The same panel in Expert mode, dark theme, with Hillshade and Original-CRS outlines](images/v139-layers-advanced-dark.jpg)
 
 **4. The .omap** (saved after every run, or with **Save as .omap…**) is a ready-to-open OOM map in a new `omap-<time>` folder:
 - Contours, index contours, form lines, small knolls and depressions, cliffs, lakes and ponds, open land, green vegetation and buildings, on ISOM 2017-2 symbols (ISSprOM 2019-2 for Sprint).
-- The scale follows the map type: 1:10000, 1:7500 or 1:4000. See [Map Generation](Map-Generation).
+- The scale follows the map type: 1:10000, 1:7500 or 1:4000. See [Map generation](Map-Generation).
 - Georeferenced in its UTM zone, grid north up. The hillshade and the map image come along as georeferenced templates.
-- Only the crop area and this run's tiles are included. For split big areas, the background map is the one merged picture. It is copied into the `omap-<time>` folder next to the .omap, with its world file. If there is no usable merged map, you get one picture per block. The hillshade and the 0.2 m detail contours are still one per block. → [Large Areas](Large-Areas)
+- Only the crop area and this run's tiles are included. For split big areas, the background map is the one merged picture. It is copied into the `omap-<time>` folder next to the .omap, with its world file. If there is no usable merged map, you get one picture per block. The hillshade and the 0.2 m detail contours are still one per block. → [Large areas](Large-Areas)
 - The 0.2 m detail contours are added as a template, in front of the map at 50%.
 - The map notes (OOM: **Map › Map notes**) start with *Created with LasGuide*, the date, the LiDAR source, the scale and the contour interval, plus an origin code. **Files › Check file origin…** uses it to tell whether the file was made by LasGuide and edited since. → [Help menu](Help-Menu#check-file-origin)
 
@@ -108,20 +108,20 @@ Forest maps use **ISOM 2017-2**. Sprint 1:4000 uses **ISSprOM 2019-2**.
 
 The .omap is written with grid north up. After saving, the results dialog and the map notes (**Map → Map notes**) give the magnetic declination at the map center for today (World Magnetic Model 2025) and the angle to rotate by. In OpenOrienteering Mapper 0.9.6: **Map → Rotate map…**, enter the given **Angle (counter-clockwise)**: negative when magnetic north is west of grid north (eastern US), positive when it is east. Choose **Rotate around: Georeferencing reference point**, tick **Adjust georeferencing declination**, and click OK.
 
-**Declination…** is a button at the right end of the step bar at the top of the window. You can use it at any time, also during a run. It shows the rotation steps for the last saved .omap, or, before there is one, for the middle of the map view. The declination window also opens by itself once the .omap is saved (titled *How it should look in OOM*, with a line on each template image), with **Copy angle**, **Open folder** and **Close** (turn that off with *Rotation popup after saving .omap* in the Map options).
+**Declination…** is a button at the right end of the step bar at the top of the window. You can use it at any time, also during a run. It shows the rotation steps for the last saved .omap, or, before there is one, for the middle of the map view. The declination window also opens by itself once the .omap is saved (titled *How it should look in OOM*, with a line on each template image), with **Copy angle**, **Open folder** and **Close** (turn that off with *Rotation popup after saving .omap* in **Process options**).
 
-![The step bar (earlier labels shown; current names are Extract map data / LiDAR analysis / Build map file)](images/v141-step-bar-top-osm-downloaded.jpg)
+![The step bar: Declination… sits after ④ Build map file](images/step-bar.jpg)
 
-![The declination window: the angle to rotate by, the steps in OpenOrienteering Mapper and Copy angle](images/v139-declination-dialog.jpg)
+![The declination window: the angle to rotate by, the steps in OpenOrienteering Mapper and Copy angle](images/declination-dialog.jpg)
 
 Tick **Add magnetic north lines** under **.omap options** on the Layers panel before saving to get 601 lines (450 m apart for ISOM, 120 m for ISSprOM). They are drawn along magnetic north, so they are upright after the rotation.
 
 ## OCAD
 
-The app doesn't write OCAD files. To get an OCAD 12 `.ocd`, open the `.omap` in OpenOrienteering Mapper (free) and use **File → Save as…**, then choose *OCAD version 12*.
+**Build map file** also writes an OCAD 12 `.ocd` next to the `.omap`. It has the same symbols, colors, objects and georeferencing, including the title block and legend. Open it directly in OCAD.
 
 ## See also
-[Map Generation](Map-Generation) · [Crop and Map Types](Crop-and-Map-Types) · [Glossary](Glossary)
+[Map generation](Map-Generation) · [Crop and map types](Crop-and-Map-Types) · [Glossary](Glossary)
 
 ## Symbol set
 

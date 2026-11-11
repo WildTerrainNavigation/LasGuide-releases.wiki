@@ -8,7 +8,7 @@ This is LasGuide's own rough guide to *free* LiDAR, at country level. Coverage i
 
 - [How the ratings are checked](#how-the-ratings-are-checked)
 - [How often this is updated](#how-often-this-is-updated)
-- [What the colours mean](#what-the-colours-mean)
+- [What the colors mean](#what-the-colors-mean)
 - [Ratings by region (as of November 2026)](#ratings-by-region-as-of-november-2026)
   - [Europe](#europe)
   - [North America](#north-america)
@@ -22,15 +22,15 @@ This is LasGuide's own rough guide to *free* LiDAR, at country level. Coverage i
 
 ## How the ratings are checked
 
-The colours come from a table shipped with the app (`grades.json`, dated November 2026), not from a live internet check.
+The colors come from a table shipped with the app (`grades.json`, dated November 2026), not from a live internet check.
 
-- Countries LasGuide already downloads from, or had on its 1.4.8 download list, are graded from those official programmes: the United States (USGS 3DEP), Canada (NRCan and LidarBC), Sweden, Finland, Denmark, the Netherlands, Switzerland, France and Norway.
-- A few other well-known open national programmes are graded from their public pages: Great Britain, Spain, Estonia, Poland, New Zealand, plus Germany and Australia as **Fair** (regional only).
+- Countries LasGuide already downloads from, or had on its 1.4.8 download list, are graded from those official programs: the United States (USGS 3DEP), Canada (NRCan and LidarBC), Sweden, Finland, Denmark, the Netherlands, Switzerland, France and Norway.
+- A few other well-known open national programs are graded from their public pages: Great Britain, Spain, Estonia, Poland, New Zealand, plus Germany and Australia as **Fair** (regional only).
 - Where LiDAR is known to exist but access and coverage have not been checked enough, the grade is **Unknown**, not a guess.
 - No country is graded **Poor** yet.
 - Every other country is **Not assessed**.
 
-Each graded country in the app can store a programme name and a source link. Those links are in the tables below. In the current app they are not shown when you click the map; this page is the place to read them.
+Each graded country in the app can store a program name and a source link. Those links are in the tables below. In the current app they are not shown when you click the map; this page is the place to read them.
 
 ## How often this is updated
 
@@ -38,9 +38,9 @@ The map does **not** refresh itself. Opening the app does not re-download or re-
 
 The November 2026 table's links were not all re-checked when that build was made. The South America sources in the section below were opened and confirmed on 11 November 2026. The plan from here is: at each desktop release, re-check the existing source links (a simple check that the page still responds); do a deeper look when a grade is reported wrong, or when a new country is added. The table will keep an "as of" month.
 
-If a grade looks wrong, the source page is the authority — check it before relying on the colour.
+If a grade looks wrong, the source page is the authority — check it before relying on the color.
 
-## What the colours mean
+## What the colors mean
 
 | Grade | Meaning |
 |---|---|
@@ -88,7 +88,7 @@ Programme links here are the ones bundled with the app, unless a note says they 
 | Denmark | Excellent | Danmarks Højdemodel (DHM) point cloud, Datafordeler ([dataforsyningen.dk](https://dataforsyningen.dk/)) |
 | Estonia | Good | Estonian Land Board (Maa- ja Ruumiamet) ALS point clouds ([geoportaal.maaamet.ee](https://geoportaal.maaamet.ee/)) |
 | Finland | Excellent | National Land Survey of Finland laser scanning data ([maanmittauslaitos.fi](https://www.maanmittauslaitos.fi/en)) |
-| France | Good | IGN LiDAR HD (national programme, still filling in) ([geoservices.ign.fr/lidarhd](https://geoservices.ign.fr/lidarhd)) |
+| France | Good | IGN LiDAR HD (national program, still filling in) ([geoservices.ign.fr/lidarhd](https://geoservices.ign.fr/lidarhd)) |
 | Germany | Fair | Per state (Länder); several publish open point clouds, others do not ([adv-online.de](https://www.adv-online.de/)) |
 | Greece | Not assessed | Checks coming soon |
 | Hungary | Not assessed | Checks coming soon |
@@ -117,7 +117,7 @@ Programme links here are the ones bundled with the app, unless a note says they 
 | Ukraine | Not assessed | Checks coming soon |
 | United Kingdom | Good | Environment Agency National LiDAR Programme (England); Scotland and Wales have their own portals ([environment.data.gov.uk/survey](https://environment.data.gov.uk/survey)) |
 
-**French Guiana** is drawn as part of France on this map, so it currently appears **Good**. That follows the country outlines, not a separate check of Guiana LiDAR. IGN LiDAR HD is a metropolitan France programme.
+**French Guiana** is drawn as part of France on this map, so it currently appears **Good**. That follows the country outlines, not a separate check of Guiana LiDAR. IGN LiDAR HD is a metropolitan France program.
 
 ### North America
 
@@ -148,11 +148,11 @@ Programme links here are the ones bundled with the app, unless a note says they 
 
 13 countries and territories. The app still paints the whole of South America as **Not assessed** (except French Guiana, which is drawn as part of France — see the note under Europe). Brazil and several of its neighbours do have free public LiDAR in places. The sources below were confirmed on 11 November 2026. They are for you to download yourself and open in LasGuide; the Find LiDAR button does not fetch them yet.
 
-A future app update may grade Brazil and Uruguay **Fair** (patchy or city-level, not a national programme). That change is not in the current app.
+A future app update may grade Brazil and Uruguay **Fair** (patchy or city-level, not a national program). That change is not in the current app.
 
 | Country | Grade | Source |
 |---|---|---|
-| Argentina | Not assessed | Not assessed in the app. Argentina's Instituto Geográfico Nacional publishes free 5 m elevation models, but they are photogrammetric DEMs, not LiDAR point clouds: [IGN — Modelos digitales de elevación](https://www.ign.gob.ar/NuestrasActividades/Geodesia/ModeloDigitalElevaciones/Busqueda). A nationwide free LiDAR point-cloud programme was not confirmed. Checks coming soon for a proper grade. |
+| Argentina | Not assessed | Not assessed in the app. Argentina's Instituto Geográfico Nacional publishes free 5 m elevation models, but they are photogrammetric DEMs, not LiDAR point clouds: [IGN — Modelos digitales de elevación](https://www.ign.gob.ar/NuestrasActividades/Geodesia/ModeloDigitalElevaciones/Busqueda). A nationwide free LiDAR point-cloud program was not confirmed. Checks coming soon for a proper grade. |
 | Bolivia | Not assessed | Checks coming soon |
 | Brazil | Not assessed | Not assessed in the app. Regional sources confirmed 11 November 2026 — see the Brazil notes below: [zenodo.org/records/7689909](https://zenodo.org/records/7689909) · [AWS Open Data: PMSP LiDAR](https://registry.opendata.aws/pmsp-lidar/) · [OpenTopography: São Paulo 2017](https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.062020.31983.1) · [cartografia.salvador.ba.gov.br](https://cartografia.salvador.ba.gov.br/orientacoes/) · [urbanismo.niteroi.rj.gov.br/biblioteca](https://urbanismo.niteroi.rj.gov.br/biblioteca) |
 | Chile | Not assessed | Not assessed in the app. Research-site source confirmed 11 November 2026 — see the Chile notes below: [doi.org/10.5880/fidgeo.2022.002](https://doi.org/10.5880/fidgeo.2022.002) |
@@ -168,21 +168,21 @@ A future app update may grade Brazil and Uruguay **Fair** (patchy or city-level,
 
 #### Brazil
 
-There is no national open LiDAR programme covering the whole country. What exists is regional: city surveys and research strips.
+There is no national open LiDAR program covering the whole country. What exists is regional: city surveys and research strips.
 
 | Area | What it is | Link (confirmed 11 Nov 2026) |
 |---|---|---|
 | Brazilian Amazon (research strips) | INPE EBA airborne LiDAR transects, 2016–2018, about 12.5 km by 300 m strips (about 5,900 km² in total, not a national map). Classified point clouds on Zenodo, CC BY 4.0. | [zenodo.org/records/7689909](https://zenodo.org/records/7689909) |
-| São Paulo (city) | Prefeitura de São Paulo / GeoSampa M3DC 2017 LiDAR. Full-density LAZ and Entwine tiles on the AWS Open Data Registry, and the same survey on OpenTopography. The AWS registry lists the licence as GPL-3.0; read the licence before you reuse it. | [AWS Open Data: PMSP LiDAR](https://registry.opendata.aws/pmsp-lidar/) · [OpenTopography: São Paulo 2017](https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.062020.31983.1) |
-| Salvador, Bahia | Municipal cartography site describes classified LAS point-cloud downloads by map sheet, plus terrain and surface models. Confirm the licence on the site. | [cartografia.salvador.ba.gov.br](https://cartografia.salvador.ba.gov.br/orientacoes/) |
-| Niterói, Rio de Janeiro | The municipal SIGeo page states that the city's air survey and laser-scanning data are free to download. Confirm the file format and licence on the site. | [urbanismo.niteroi.rj.gov.br/biblioteca](https://urbanismo.niteroi.rj.gov.br/biblioteca) |
+| São Paulo (city) | Prefeitura de São Paulo / GeoSampa M3DC 2017 LiDAR. Full-density LAZ and Entwine tiles on the AWS Open Data Registry, and the same survey on OpenTopography. The AWS registry lists the license as GPL-3.0; read the license before you reuse it. | [AWS Open Data: PMSP LiDAR](https://registry.opendata.aws/pmsp-lidar/) · [OpenTopography: São Paulo 2017](https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.062020.31983.1) |
+| Salvador, Bahia | Municipal cartography site describes classified LAS point-cloud downloads by map sheet, plus terrain and surface models. Confirm the license on the site. | [cartografia.salvador.ba.gov.br](https://cartografia.salvador.ba.gov.br/orientacoes/) |
+| Niterói, Rio de Janeiro | The municipal SIGeo page states that the city's air survey and laser-scanning data are free to download. Confirm the file format and license on the site. | [urbanismo.niteroi.rj.gov.br/biblioteca](https://urbanismo.niteroi.rj.gov.br/biblioteca) |
 
 #### Uruguay
 
 | Area | What it is | Link (confirmed 11 Nov 2026) |
 |---|---|---|
 | Department of Montevideo | Intendencia de Montevideo LiDAR 2024, published as open data. Classified LAZ in 871 grid sheets (ground, vegetation, buildings, water). | [sig.montevideo.gub.uy/lidar-2024.html](https://sig.montevideo.gub.uy/lidar-2024.html) |
-| Vergara, Treinta y Tres | Ministry of Transport and Public Works 2017 survey, 1 point per m², 1 km tiles. Uruguayan open-data licence. | [catalogodatos.gub.uy — LiDAR Vergara](https://catalogodatos.gub.uy/dataset/ministerio-de-transporte-y-obras-publicas-lidar-vergara) |
+| Vergara, Treinta y Tres | Ministry of Transport and Public Works 2017 survey, 1 point per m², 1 km tiles. Uruguayan open-data license. | [catalogodatos.gub.uy — LiDAR Vergara](https://catalogodatos.gub.uy/dataset/ministerio-de-transporte-y-obras-publicas-lidar-vergara) |
 
 Uruguay also publishes a nationwide 2.5 m digital terrain model, but that product is photogrammetric, not a LiDAR point cloud.
 
@@ -196,11 +196,11 @@ No national open point-cloud download was confirmed in this check.
 
 #### Argentina
 
-Argentina's Instituto Geográfico Nacional publishes free 5 m elevation models, but they are photogrammetric DEMs, not LiDAR point clouds: [IGN — Modelos digitales de elevación](https://www.ign.gob.ar/NuestrasActividades/Geodesia/ModeloDigitalElevaciones/Busqueda). A nationwide free LiDAR point-cloud programme was not confirmed. **Checks coming soon** for a proper grade.
+Argentina's Instituto Geográfico Nacional publishes free 5 m elevation models, but they are photogrammetric DEMs, not LiDAR point clouds: [IGN — Modelos digitales de elevación](https://www.ign.gob.ar/NuestrasActividades/Geodesia/ModeloDigitalElevaciones/Busqueda). A nationwide free LiDAR point-cloud program was not confirmed. **Checks coming soon** for a proper grade.
 
 #### Other South American countries
 
-Bolivia, Colombia, Ecuador, Guyana, Paraguay, Peru, Suriname, Venezuela and the Falkland Islands remain **checks coming soon**. No national open airborne LiDAR programme for these was confirmed in this check. City or research sets may exist; they will be added here only after a source page and a usable download have been confirmed.
+Bolivia, Colombia, Ecuador, Guyana, Paraguay, Peru, Suriname, Venezuela and the Falkland Islands remain **checks coming soon**. No national open airborne LiDAR program for these was confirmed in this check. City or research sets may exist; they will be added here only after a source page and a usable download have been confirmed.
 
 ### Asia
 
@@ -245,7 +245,7 @@ Bolivia, Colombia, Ecuador, Guyana, Paraguay, Peru, Suriname, Venezuela and the 
 | Country | Grade | Source |
 |---|---|---|
 | Australia | Fair | Geoscience Australia ELVIS (mostly towns and coasts) ([elevation.fsdf.org.au](https://elevation.fsdf.org.au/)) |
-| New Zealand | Good | LINZ New Zealand elevation programme ([linz.govt.nz](https://www.linz.govt.nz/)) |
+| New Zealand | Good | LINZ New Zealand elevation program ([linz.govt.nz](https://www.linz.govt.nz/)) |
 
 ### Pacific
 
@@ -346,4 +346,4 @@ Bolivia, Colombia, Ecuador, Guyana, Paraguay, Peru, Suriname, Venezuela and the 
 
 ## See also
 
-[Finding LiDAR](Finding-LiDAR) · [Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR) · [Getting Started](Getting-Started)
+[Finding LiDAR](Finding-LiDAR) · [How US LiDAR download works](Finding-and-Downloading-US-LiDAR) · [Getting started](Getting-Started)

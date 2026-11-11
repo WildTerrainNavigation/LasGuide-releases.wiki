@@ -1,15 +1,15 @@
 # Android companion
 
-**Preview available.** The LasGuide 1.4.9 Android companion is a free sideload preview. It puts a LasGuide map on your phone, shows your GPS position, and lets you drop field notes. The full 1.4.9 release comes after 1.4.8 ships.
+**Preview available.** The LasGuide 1.4.9 Android companion is a free sideload preview. It puts a LasGuide map on your phone, shows your GPS position, and lets you drop field notes. Desktop 1.4.9 is out. The Android app is still a preview.
 
 This preview is not in the Play Store. Nothing syncs to a server, and you do not need an account.
 
 ## Download
 
-Get it from the [android-v1.4.9-preview](https://github.com/wdickin/LasGuide-releases/releases/tag/android-v1.4.9-preview) release, or download the [APK](https://github.com/wdickin/LasGuide-releases/releases/download/android-v1.4.9-preview/LasGuide-v1.4.9-debug.apk) directly.
+Get it from the [android-v1.4.9-preview2](https://github.com/wdickin/LasGuide-releases/releases/tag/android-v1.4.9-preview2) release, or download the [APK](https://github.com/wdickin/LasGuide-releases/releases/download/android-v1.4.9-preview2/LasGuide-v1.4.9-preview2.apk) directly.
 
 - Android 7 or newer
-- SHA-256: `165f6d44eb2bce3c8e9434a02233bc4b729e65afe07d24898c2d26ebf903adff`
+- SHA-256: `40598cc968e4c577ebe7bb9523c92d9d96507d284accbd5978f9eccbd6016a89`
 
 **Install on your phone**
 
@@ -116,7 +116,7 @@ The same **Open in Organic Maps** action is also in the bar under the map, for y
 
 - It is not in the Play Store. You sideload the APK yourself.
 - There is no account and no sync between the phone and the desktop app. Copy the map folder to the phone, and export notes when you want them on the computer.
-- The full 1.4.9 desktop and Android release is still to come, after 1.4.8 ships.
+- The Android app is still a preview. A full release is planned; see [Proposed releases](Proposed-releases).
 - Elevation, slope or a height profile from a DEM is not in this preview. That idea is described on [DEMs and Karttapullautin](DEMs-and-Karttapullautin#lighter-analysis-on-the-android-app).
 
 Planned work for later builds is listed under [What's coming](#whats-coming-planned-not-in-the-current-preview) below.

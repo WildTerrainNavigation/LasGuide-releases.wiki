@@ -19,7 +19,7 @@ It stores:
 | The crop | Whether crop is on, the box, its coordinate system, an optional polygon, mask-to-crop, and keep-inside | `crop.clip`, `clip_w`, `clip_s`, `clip_e`, `clip_n`, `clip_crs`, `clip_polygon`, `clip_mask`, `clip_inside` |
 | OpenStreetMap | Only the on/off choice, not the downloaded streets themselves | `osm` (true or false) |
 | Output folder | The folder you chose (the run then creates a dated folder inside it) | `output_dir` |
-| Mode | Simple or Advanced | `mode` |
+| Mode | Basic or Expert | `mode` |
 | Map settings | Contour interval, map type, buildings, DXF, hillshade, water detection, reprojection and merge choices, and the elevation / form-line numbers | `settings` (keys below) |
 
 **Settings keys** stored under `settings`: `contour_interval`, `map_type`, `detectbuildings`, `keep_dxf`, `run_pullauta`, `utm_guard`, `save_prepared`, `reproject`, `source_crs`, `target_datum`, `zone_mode`, `force_zone`, `force_hemisphere`, `xy_scale`, `z_uses_xy_unit`, `proj_network`, `merge`, `show_done_popup`, `hillshade`, `detect_water`, `detail_contours`, `hs_res`, `hs_multi`, `slope`, `cliff_deg`, `dem_engine`, and the pullauta form-line fields as `kp_zoffset`, `kp_indexcontours`, `kp_formline`, `kp_formlinesteepness`, `kp_formlineaddition`, `kp_minimumgap`, `kp_dashlength`, `kp_gaplength`.
@@ -56,7 +56,7 @@ Your output folder/                          (the path in Output:)
   dem/                                       Generate DEM: <file>_dtm.tif or merged_dtm.tif
   hillshade/                                 Generate DEM: one hillshade for the whole area
   LasGuide 2026-11-11 0845/                  one new folder per run (time is local)
-    LasGuide 2026-11-11.omap                 the map file (and .ocd if you export one)
+    LasGuide 2026-11-11.omap                 the map file (`.omap`), with the OCAD `.ocd` next to it
     LasGuide map info.txt
     <tile>.png  + .pgw  + .prj               the map picture and its world file
     <tile>_vege.png, <tile>_undergrowth.png,
@@ -67,7 +67,7 @@ Your output folder/                          (the path in Output:)
     water/                                   <tile>_water.png, .geojson, .dxf, …
     merged/                                  the joined map, when several tiles were merged
     _work/                                   pullauta's vector DXFs (unless you tick Also keep DXF files)
-    prepared_laz/                            only if Copy prepared LAZ is on (Advanced)
+    prepared_laz/                            only if Copy prepared LAZ is on (Expert)
 
 App work folder/                             next to the app on Windows; always in app data on macOS
   work/1/                                    this window (work/2/ is a second window, and so on)
@@ -277,4 +277,4 @@ Find LiDAR also warns if the download folder's disk has less than about 1.2 time
 
 ## See also
 
-[Settings and Advanced Options](Settings-and-Advanced-Options) · [Log and Diagnostics](Log-and-Diagnostics) · [Map Generation](Map-Generation) · [Export to OOM](Export-to-OOM) · [Merge and Crop](Merge-and-Crop) · [Accuracy checks](Accuracy-Checks) · [Finding LiDAR](Finding-LiDAR)
+[Settings and options](Settings-and-Advanced-Options) · [Log and diagnostics](Log-and-Diagnostics) · [Map generation](Map-Generation) · [Export to OOM](Export-to-OOM) · [Merge and crop](Merge-and-Crop) · [Accuracy checks](Accuracy-Checks) · [Finding LiDAR](Finding-LiDAR)

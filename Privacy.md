@@ -6,15 +6,16 @@
 **What goes online, and why:**
 - **LiDAR downloads:** the public LiDAR tiles you pick, and the free pullauta map engine on the first run.
 - **LiDAR search:** **Find LiDAR…** sends the search area to the public LiDAR services: USGS, NOAA, NRCan, LidarBC and the state portals.
-- **Check data sources…** (in **Files ▾**, Advanced) contacts each of those services to see whether it can be reached.
+- **Support prompt:** the first time you open a new version, a small window asks if you'd like to support LasGuide. It sends nothing. **Donate** opens the PayPal page in your browser, and **Don't show this again** hides the prompt for good.
+- **Check data sources…** (in **Files ▾**, Expert) contacts each of those services to see whether it can be reached.
 - **Place search:** a place or park name you type (in **Find LiDAR…** or the CRS picker) goes to OpenStreetMap Nominatim.
 - **Map background tiles** (OpenStreetMap, OpenTopoMap, Esri) while you browse the map.
 - **OpenStreetMap layers:** **Add OpenStreetMap roads and water (ISOM)** is on by default. It sends the map area to the public OpenStreetMap Overpass servers to get the roads, paths, buildings and water. Untick it in the Map tab's advanced options to turn it off.
 - **Height check:** before a run, a few map coordinates go to an elevation service (Open-Meteo, with USGS as backup) to tell feet from meters. Nothing else is sent. Setting `LASGUIDE_OFFLINE=1` skips only this check. Everything else above still goes online.
-- **Update check:** a few seconds after each launch, the app sends one request to GitHub to see whether there's a newer version. Only the app version is sent. There's no setting to turn it off.
-- **Bug reports:** the app doesn't send anything itself. **Help ▾ › Report a problem…** opens a public GitHub issue in your browser, filled in with the app version, Windows, and the last step and error. You read it and decide whether to post it.
+- **Update check:** a few seconds after each launch, the app sends one request to GitHub to see whether there's a newer version. Only the app version is sent. Untick **Check for updates when LasGuide starts** in About, or turn on **Files › Work offline**, to stop it.
+- **Bug reports:** the app doesn't send anything itself. **Help ▾ › Report a problem…** opens a public GitHub issue in your browser, filled in with the app version, your operating system, and the last step and error. You read it and decide whether to post it.
 
 No personal data is collected, and there's no analytics or tracking. Like any website, the services you reach see your IP address.
 
 ## See also
-[Accuracy checks](Accuracy-Checks) · [Help menu](Help-Menu) · [Feedback and License](Feedback-and-License) · [Installation](Installation)
+[Accuracy checks](Accuracy-Checks) · [Help menu](Help-Menu) · [Feedback and license](Feedback-and-License) · [Installation](Installation)

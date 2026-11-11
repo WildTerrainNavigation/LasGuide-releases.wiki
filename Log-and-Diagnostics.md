@@ -1,4 +1,4 @@
-# Log and Diagnostics
+# Log and diagnostics
 
 Every run is logged on screen and to a file. **Copy diagnostics** puts everything a bug report needs on the clipboard.
 
@@ -19,7 +19,7 @@ The log is color-coded: green for success, red for errors, gray for details, eac
 ![The ⋯ menu in the log header: Copy diagnostics, Save log…, Clear log](images/v138-log-menu.jpg)
 
 **2. Find the log file in About.**
-![The About dialog: LasGuide, the tagline, version and build, the license text with links (PolyForm Noncommercial License 1.0.0, Commercial use request, Report a problem…, Suggest a feature, lasguide.app), third-party software and map tiles, the Height check (online) section, libraries, the log file path, and the buttons Check for updates, Open logs folder, Copy diagnostics and Close](images/v139-about-report-a-problem.jpg)
+![The About dialog: LasGuide, the tagline, version and build, the license text with links, credits, the update and usage-count options, the log file path, and the buttons Check for updates, Support LasGuide, Open logs folder, Copy diagnostics and Close](images/about.jpg)
 **Help ▾ › About LasGuide** shows:
 1. The name, the tagline *Point cloud in. Orienteering map out.* and the **version** with its build.
 2. The license (free for personal, club, school and other non-commercial use) with links: **PolyForm Noncommercial License 1.0.0**, **Commercial use request**, **Report a problem…**, **Suggest a feature** and **lasguide.app**.
@@ -57,7 +57,7 @@ Your session (files, crop area, settings) is saved as soon as a run ends and res
 - **Self-test:** start the app with the environment variable `KP_SELFTEST=1`. It runs headless, writes a small LAZ, reprojects it, writes `selftest.txt` and exits with 0 (pass) or 1. CI uses this.
 - The first log lines at startup list the app version, Python, OS, library versions, PROJ data folder, LAZ backends, working folder and tile cache.
 
-**3. Reopen the results of an earlier run.** You don't need the log to find an old run's files. Use **Files › Open recent › your project › Show results…** to reopen its Finished window, with **View log** and **Open output folder**. See [Settings and Advanced Options](Settings-and-Advanced-Options#steps).
+**3. Reopen the results of an earlier run.** You don't need the log to find an old run's files. Use **Files › Open recent › your project › Show results…** to reopen its Finished window, with **View log** and **Open output folder**. See [Settings and options](Settings-and-Advanced-Options#steps).
 
 ## See also
-[FAQ and Troubleshooting](FAQ) · [Settings and Advanced Options](Settings-and-Advanced-Options)
+[FAQ and troubleshooting](FAQ) · [Settings and options](Settings-and-Advanced-Options)

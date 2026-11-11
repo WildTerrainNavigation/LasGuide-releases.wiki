@@ -1,6 +1,6 @@
-# Merge and Crop
+# Merge and crop
 
-**Crop** keeps only the points inside (or outside) your crop area, such as your competition area. The area can be a box or a polygon; how to draw it is on [Crop and Map Types](Crop-and-Map-Types).
+**Crop** keeps only the points inside (or outside) your crop area, such as your competition area. The area can be a box or a polygon; how to draw it is on [Crop and map types](Crop-and-Map-Types).
 
 ## What Merge does
 
@@ -79,7 +79,7 @@ The numbers are always in the CRS the crop runs in, and the size line names its 
 ## Notes and tips
 - The merged or cropped file name includes a short ID of the inputs and the extent, so a new extent is processed again instead of reusing old output.
 - In testing, two King County tiles were merged and cropped to 1 981 × 849 m (about 3.9 M of 9.0 M points kept) in 12 seconds.
-- For tiling a large job, see [Large Areas](Large-Areas).
+- For tiling a large job, see [Large areas](Large-Areas).
 
 ## See also
-[Reproject to UTM](Reproject-to-UTM) · [Hillshade](Hillshade) · [Large Areas](Large-Areas)
+[Reproject to UTM](Reproject-to-UTM) · [Hillshade](Hillshade) · [Large areas](Large-Areas)

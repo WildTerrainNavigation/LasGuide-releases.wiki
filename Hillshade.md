@@ -3,7 +3,7 @@
 Makes a shaded relief image from the ground points, with a world file, for use as a georeferenced template in OCAD or OpenOrienteering Mapper.
 
 ## Where to find it
-**Advanced** mode → **Hillshade** tab, or the **Hillshade** chip.
+**Expert** mode → **Hillshade** tab, or the **Hillshade** chip.
 
 ## Steps
 
@@ -37,8 +37,8 @@ Ground points (class 2) are gridded into a DEM. If a file has no ground class, t
 - **Water:** lakes and lagoons usually have no ground returns. They come out flat in the hillshade.
   ![Hillshade over Flathead Lake near Wild Horse Island, Montana: the lake is a flat area](images/out-montana-lake-hillshade.png)
   *Wild Horse Island, Montana: Flathead Lake has almost no returns and is shown flat.*
-- The grid holds at most 25 million cells (about 5 × 5 km at 1 m). Bigger areas are coarsened. Process them tile by tile ([Large Areas](Large-Areas)).
+- The grid holds at most 25 million cells (about 5 × 5 km at 1 m). Bigger areas are coarsened. Process them tile by tile ([Large areas](Large-Areas)).
 - A wrong header CRS makes a far too large, badly stretched hillshade: see [US State Plane data](US-State-Plane-Data).
 
 ## See also
-[Map Generation](Map-Generation) · [Merge and Crop](Merge-and-Crop) · [Large Areas](Large-Areas)
+[Map generation](Map-Generation) · [Merge and crop](Merge-and-Crop) · [Large areas](Large-Areas)

@@ -1,12 +1,12 @@
-# Accuracy Checks
+# Accuracy checks
 
 LasGuide checks every run to make sure your map lands in the right place and has the right heights. **You don't have to do anything.** All the checks run by themselves, as part of the normal run. You only see a question when something looks wrong, and a short report in the log at the end.
 
 This page explains what LasGuide checks, in the order it happens, and where you can read the results.
 
 ## Where to find it
-There's no separate button. The checks run every time you press **▶ Start**, in [Simple Mode](Simple-Mode) and in [Advanced Mode](Advanced-Mode). The results show up in two places:
-- the **log** (the **▾ Log** section at the bottom of the window, or **View ▾ › Log**), see [Log and Diagnostics](Log-and-Diagnostics);
+There's no separate button. The checks run every time you press **▶ Start**, in [Basic mode](Simple-Mode) and in [Expert mode](Advanced-Mode). The results show up in two places:
+- the **log** (the **▾ Log** section at the bottom of the window, or **View ▾ › Log**), see [Log and diagnostics](Log-and-Diagnostics);
 - the file **LasGuide map info.txt** in your output folder, next to your map.
 
 ## A few words first
@@ -41,7 +41,7 @@ Before any mapping starts, LasGuide runs these checks. They take a few seconds f
 | **Height check (feet or meters?)** | Compares the file's ground heights with a world height model. See below. | A question, *The heights look like feet*. |
 
 #### The height check, step by step
-Some US files store heights in feet but don't say so. Without a fix, every contour comes out 3.28 times too close together, and the 0.2 m contours turn into a grey sheet. This check catches that.
+Some US files store heights in feet but don't say so. Without a fix, every contour comes out 3.28 times too close together, and the 0.2 m contours turn into a gray sheet. This check catches that.
 1. LasGuide picks **up to 5 spots** inside each file and finds the middle ground height at each spot. It checks at most 3 files, so **at most 15 spots** per run.
 2. It sends the latitude and longitude of those spots to **Open-Meteo** (api.open-meteo.com). Open-Meteo looks them up in the **Copernicus height model**, a free height map of the whole world. If Open-Meteo doesn't answer, LasGuide sends up to 3 of the spots for each file to the **USGS elevation service** (epqs.nationalmap.gov) instead.
 3. **Only the latitude and longitude of those spots is sent.** No files, no names, nothing else. Open-Meteo says it keeps its web server logs, which can hold these coordinates, for 90 days.
@@ -61,7 +61,7 @@ The world model is rough, often several meters off. That's fine here: the check 
 The run pauses before anything is mapped and shows the question with plain buttons. Each question offers some of these:
 - **Cancel the run.** This is the default button. The run stops and nothing is mapped.
 - **Continue anyway.** The run goes on as it is.
-- **Choose the coordinate system myself** (or **Choose the datum myself**). The run stops, and the log tells you where to set it: **Advanced → Reproject**.
+- **Choose the coordinate system myself** (or **Choose the datum myself**). The run stops, and the log tells you where to set it: **Expert → Reproject**.
 - **Convert heights from feet to meters**, **Mark ground automatically**, or **Allow PROJ to download the grid (internet)**. LasGuide applies your choice and starts again.
 
 If a check itself runs into an error, it never stops your run. The log says *Pre-run check skipped* and the run goes on.
@@ -92,14 +92,14 @@ The report has two kinds of figure:
 
 **Pass or fail:** every figure must be under **0.5 m**. One figure over 0.5 m, or one that can't be worked out, gives **FAIL**. In practice these figures are in centimeters or millimeters.
 
-**What a FAIL does:** it doesn't delete or redo anything. Your .omap is already saved. The report line is red, and the status bar says *Alignment check failed – see the log*. The run is only stopped **before** it starts, by the questions in step 2. LasGuide also keeps the run's working files when the check fails or doesn't run, even if *Keep intermediate files* is off, so you can find out what went wrong. The log says: *Intermediate files kept because the alignment check failed.*
+**What a FAIL does:** it doesn't delete or redo anything. Your .omap is already saved. The report line is red, and the status bar says *Alignment check failed – see the log*. The run is only stopped **before** it starts, by the questions in step 2. LasGuide also keeps the run's working files when the check fails or doesn't run, even if *Keep working files* is off, so you can find out what went wrong. The log says: *Intermediate files kept because the alignment check failed.*
 
 ### 5. The merge seam check
 When a run has two or more tiles, LasGuide joins them into one map. Then it looks along every join for a gap, which would show up as a thin white line with no map lines in it. It checks the merged map and the merged 0.2 m contour picture. The log says, for example:
 
 > Merge check, map image: 4 tile join(s), no gaps; tiles placed within 0.0 cm of their position.
 
-If it finds a gap, the log says where, and asks you to send a **Report a problem…**. The tile maps themselves are still fine. → [Large Areas](Large-Areas)
+If it finds a gap, the log says where, and asks you to send a **Report a problem…**. The tile maps themselves are still fine. → [Large areas](Large-Areas)
 
 ## Where to read it all later
 **LasGuide map info.txt** in your output folder keeps a copy of the important parts:
@@ -118,6 +118,6 @@ In the US, LiDAR uses **NAD83**. Web maps and their aerial photos, such as Esri'
 When this matters to you, compare your map with other NAD83 data, or with GPS tracks that you have converted to NAD83.
 
 ## Good to know
-- The checks use only data that's on your computer, except the height check (step 2), which you can turn off. PROJ only goes online for a grid file if you allow it (**Allow PROJ to download the grid**, or **PROJ network grids (online)** in Advanced mode).
+- The checks use only data that's on your computer, except the height check (step 2), which you can turn off. PROJ only goes online for a grid file if you allow it (**Allow PROJ to download the grid**, or **PROJ network grids (online)** in Expert mode).
 - LasGuide is free for personal, club, school and other non-commercial use.
-- Questions or a strange result? Use **Help › Report a problem…** and see [FAQ and Troubleshooting](FAQ). More on the website: lasguide.app.
+- Questions or a strange result? Use **Help › Report a problem…** and see [FAQ and troubleshooting](FAQ). More on the website: lasguide.app.

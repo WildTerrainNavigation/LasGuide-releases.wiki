@@ -1,4 +1,4 @@
-# Large Areas
+# Large areas
 
 How to handle a typical club project: about **10 × 10 km**, mapped for **1:7 500** or 1:10 000.
 
@@ -27,14 +27,14 @@ Good to know:
 *The .omap background for a split area (a 4-block example). Left: one picture per block (older). Right: one picture for the whole area (current).*
 
 ## Where to find it
-There's no separate screen. Large areas use the normal flow: [Simple Mode](Simple-Mode) or [Advanced Mode](Advanced-Mode) with many tiles checked, or one big file.
+There's no separate screen. Large areas use the normal flow: [Basic mode](Simple-Mode) or [Expert mode](Advanced-Mode) with many tiles checked, or one big file.
 
 ## Steps
 1. **Get the data.** Download tiles, or one big file. A 10 × 10 km area is about 100 one-km tiles (Montana), or about 45 tiles of 5 000 ft (North Carolina). [Finding LiDAR](Finding-LiDAR) does this for you.
 2. **Add them all with Files › Add folder…** (tick **Include subfolders** first if needed). Check the outlines on the map form one block with no gaps.
    ![Tile outlines on the map](images/gs-02-file-loaded.png)
    Each tile is drawn as an outline. Look for missing tiles before you start.
-3. **Crop only to the competition area**, with a margin, if you don't need the whole block ([Merge and Crop](Merge-and-Crop)). You don't need **Merge**: the tiles are combined into one map at the end anyway.
+3. **Crop only to the competition area**, with a margin, if you don't need the whole block ([Merge and crop](Merge-and-Crop)). You don't need **Merge**: the tiles are combined into one map at the end anyway.
 4. **Check CPU cores to use:** the Map tab shows *Using N of M cores*. The app picks about one less than your CPU cores and fewer if memory is short, so you rarely need to change it (advanced options on the Map tab).
 5. **Press ▶ Start.** For an area larger than 20 × 20 km, or a run that would take more than about 1 hour on your computer, LasGuide asks first (**Start anyway** or **Cancel**). The bottom bar shows tiles done, elapsed time and a rough time left. **Cancel** works at any point. Finished tiles are kept and skipped next time.
 6. **Open the result.** The merged map is in `OUT/merged/`, and the `.omap` in a new `omap-<time>` folder in the output folder (the log shows its path). **Open output folder** in the Finished window takes you there. Open the `.omap` in OpenOrienteering Mapper and start mapping. The background map picture is already in place.
@@ -61,9 +61,9 @@ There's no separate screen. Large areas use the normal flow: [Simple Mode](Simpl
 - **Tile joins:** contours in the .omap are joined across tile edges (gaps up to 3 m), and the merged 0.2 m template has no white line along the joins. After a merge, the log says whether any join has a gap. → [Accuracy checks](Accuracy-Checks)
   ![Contours at a tile edge in the .omap: stopped short before, joined after](images/v139-contour-join-before-after.jpg)
 - **Over 20 × 20 km** works, but takes a long time.
-- `work/` can get big. Clear it from **Work folder** when you're done. The run's working files are deleted after a successful run unless **Keep intermediate files** is ticked. → [Settings and Advanced Options](Settings-and-Advanced-Options#where-files-live)
-- **Scale 1:7 500:** Map tab → **Map type** → **Forest 1:7500 (ISOM, 150% enlargement)** sets pullauta's symbol scale to 0.75. The .omap uses 1:7500 too. → [Map Generation](Map-Generation)
+- `work/` can get big. Clear it from **Work folder** when you're done. The run's working files are deleted after a successful run unless **Keep working files** is ticked. → [Settings and options](Settings-and-Advanced-Options#where-files-live)
+- **Scale 1:7 500:** Map tab → **Map type** → **Forest 1:7500 (ISOM, 150% enlargement)** sets pullauta's symbol scale to 0.75. The .omap uses 1:7500 too. → [Map generation](Map-Generation)
 - **Downloading big areas:** when you download with [Finding LiDAR](Finding-LiDAR), an area over 5 × 5 km or a download over 1 GB gets a size and time warning and a **Use a 1 km test area in the middle** button.
 
 ## See also
-[Map Generation](Map-Generation) · [Merge and Crop](Merge-and-Crop) · [Hillshade](Hillshade) · [Export to OOM (.omap)](Export-to-OOM) · [FAQ and Troubleshooting](FAQ)
+[Map generation](Map-Generation) · [Merge and crop](Merge-and-Crop) · [Hillshade](Hillshade) · [Export to OOM (.omap)](Export-to-OOM) · [FAQ and troubleshooting](FAQ)

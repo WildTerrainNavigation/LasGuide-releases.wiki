@@ -1,6 +1,6 @@
 # Stats
 
-LasGuide is a free desktop app. This page records GitHub download counts as they stood on 10 November 2026 (Europe/Athens), before the release pages were re-created that day. After the pages were re-created, GitHub's counters started again at zero.
+LasGuide is a desktop app, free for non-commercial use. This page records GitHub download counts as they stood on 10 November 2026 (Europe/Athens), before the release pages were re-created that day. After the pages were re-created, GitHub's counters started again at zero.
 
 GitHub counts each file separately. Some Windows releases include both a versioned and an unversioned copy of the same installer and the same zip; those copies are added together.
 
@@ -8,7 +8,7 @@ GitHub counts each file separately. Some Windows releases include both a version
 
 Publish dates are the original release date in Europe/Athens.
 
-Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases). What changed in each release is in [Version History](Version-History).
+Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases). What changed in each release is in [Version history](Version-History).
 
 ## Downloads by release
 

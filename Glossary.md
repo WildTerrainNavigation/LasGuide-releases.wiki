@@ -14,10 +14,10 @@
 | **NAVD88** | The North American vertical datum used for US heights (EPSG:5703 in meters, 6360 in US feet). |
 | **Reproject** | Converting coordinates from one CRS to another, here to UTM in meters. |
 | **DEM** | Digital elevation model: a grid of ground heights made from the ground points. |
+| **DTM** | A DEM of bare ground only. **Generate DEM** writes one as a GeoTIFF. → [DEM generation](DEM-Generation) |
 | **Hillshade** | A shaded relief image made from the DEM, as if lit by the sun. It's used as a mapping template. |
 | **pullauta / Karttapullautin** | A free program (GPL-3.0) that makes orienteering base maps (contours, vegetation, cliffs) from LiDAR. This app is a front end for it. |
-| **Block** | A piece of about 2 × 2 km that LasGuide cuts a big file into before mapping. The blocks are merged back into one map in `OUT/merged/`. → [Large Areas](Large-Areas) |
-| **Tile** | A 2×2 km square of LiDAR. **Select** brings in the tiles your area touches, LasGuide maps them one by one and merges them into one map in `OUT/merged/`. → [Large Areas](Large-Areas#how-tiles-become-one-map) |
+| **Tile (block)** | A 2×2 km square of LiDAR. **Select** brings in the tiles your area touches; big single files are cut into tiles of the same size. LasGuide maps them one by one and merges them into one map in `OUT/merged/`. → [Large areas](Large-Areas#how-tiles-become-one-map) |
 | **Contour interval** | The height step between contour lines. 5 m is standard for ISOM forest maps. |
 | **Form lines** | Extra dashed contours between the normal ones that show small terrain shapes. They're drawn only where needed. |
 | **Index contour** | A thicker contour, usually every 5th line. |
@@ -25,8 +25,13 @@
 | **ISSprOM** | International Specification for Sprint Orienteering Maps (1:4 000 or 1:3 000). |
 | **World file (`.pgw`)** | A small text file next to a PNG that tells OCAD or OOM where the image sits on the map. |
 | **DXF** | A vector drawing format. pullauta writes contours, form lines, knolls and so on as DXF to import into OCAD or OOM. |
+| **`.omap` / `.ocd`** | The OpenOrienteering Mapper and OCAD 12 map files. **Build map file** writes both. → [Export to OOM](Export-to-OOM) |
+| **Basic / Expert mode** | The **Expert mode** switch on the top bar. Off (Basic) goes from LiDAR files to a map with safe defaults; On shows every step and option. → [Basic mode](Simple-Mode) · [Expert mode](Advanced-Mode) |
+| **Step bar** | The row under the top menus: ① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file, then Declination…, Open results and Open logs folder. → [Menus](Menus#step-bar) |
+| **Run progress** | The chips in the left panel (Info, Reproject, Merge, Crop, Hillshade, Map) that show each step's state. |
+| **Results folder (Output)** | The folder set in **Output:** where maps, DEMs and hillshades are written. |
 | **Gatekeeper** | The macOS check that blocks unsigned apps on first open (right-click → Open). |
 | **SmartScreen** | The Windows check that warns about unsigned programs (More info → Run anyway). |
 
 ## See also
-[US State Plane data](US-State-Plane-Data) · [FAQ and Troubleshooting](FAQ)
+[US State Plane data](US-State-Plane-Data) · [FAQ and troubleshooting](FAQ)

@@ -1,4 +1,4 @@
-# File Info and CRS
+# File info and CRS
 
 A lasinfo-style view of each tile: point count, LAS version, extent, coordinate system (CRS), units, the suggested UTM zone, and whether it's ready for pullauta.
 
@@ -16,8 +16,8 @@ The window opens at a size that fits most screens. Drag its edges to make it big
 4. **Show center in OpenStreetMap** opens the tile center in your browser.
 5. **Count point classes** makes a quick pass over the points and lists class counts, including whether ground (class 2) exists.
 6. **Check alignment on map** makes a quick hillshade and lays it over the basemap with the tile outlines, so you can see whether the files sit in the right place.
-7. **Use extent for crop** (Advanced) copies the extent to the crop fields on the Merge/Crop tab.
-8. **Draw crop area on map…** (Advanced) opens the crop dialog.
+7. **Use extent for crop** (Expert) copies the extent to the crop fields on the Merge/Crop tab.
+8. **Draw crop area on map…** (Expert) opens the crop dialog.
 
 **2. Read the pullauta-ready column.** The table shows a short value. The **pullauta-ready:** line in the details says the same in full.
 
@@ -25,7 +25,7 @@ The window opens at a size that fits most screens. Drag its edges to make it big
 |---|---|---|
 | Yes | yes (UTM, meters) – UTM zone N, meters | Ready as it is. |
 | No | yes (meters, not UTM) – projected in meters but not UTM (…) | Metric grid such as Montana State Plane (m) or ETRS-TM35FIN. pullauta works with it, even though the table says *No*. |
-| No (feet) | no – feet/degrees, reproject first – units are US survey foot, not meters | Feet or lat/lon. Simple reprojects it for you. In Advanced, keep Reproject on. |
+| No (feet) | no – feet/degrees, reproject first – units are US survey foot, not meters | Feet or lat/lon. Basic reprojects it for you. In Expert, keep Reproject on. |
 | No (?) | unknown – no CRS – … | Set a **Source CRS** on the Reproject tab. |
 | No (CRS?) | not until the CRS is fixed – see the CRS check above | The header CRS doesn't fit where the points are. See step 3. |
 

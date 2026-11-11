@@ -1,22 +1,21 @@
-# Settings and Advanced Options
+# Settings and options
 
 Where settings are kept, how **▸ Show advanced options** works, recent projects, the theme, and where the app stores its files.
 
 ## Where to find it
-- **▸ Show advanced options** at the bottom of each tab (Map, Reproject, Merge/Crop, Hillshade, and Raster DEM in Advanced).
-- The top bar is **Files ▾**, **View ▾**, **Help ▾**, the **Advanced mode** On/Off switch, and **Open results**. Full item list: [Menus](Menus).
+- **▸ Show advanced options** at the bottom of each tab (Map, Reproject, Merge/Crop, Hillshade, and Raster DEM in Expert).
+- The top bar is **Files ▾**, **View ▾**, **Help ▾**, the **Expert mode** On/Off switch and **SUPPORT LASGUIDE**. **Open results**, **Open logs folder** and **Declination…** are on the step bar. Full list: [Menus](Menus).
 
-![Files menu in Advanced mode](images/v145-menu-files-advanced.jpg)
+![Files menu in Expert mode](images/menu-files-expert.jpg)
 
-![View menu in Advanced mode: Advanced processing panel, Layers, Log, Theme, Work offline, New window, Windows](images/v145-menu-view-advanced.jpg)
+![View menu in Basic mode: Advanced processing panel, Layers panel, Log, Show all panels, Theme, Text size, Language, Collapse and Expand all sections, Find LiDAR…](images/menu-view.jpg)
 
-*Older screenshots on this wiki may still show **Project / Add LiDAR** or separate Simple / Advanced buttons. The actions are the same; they moved into **Files** and the Advanced mode switch.*
 
 ## Steps
 
 **1. Show or hide advanced options.** Each tab shows the essential settings first. Click **▸ Show advanced options** to see the rest. The app remembers this per tab, and when values differ from the defaults, the toggle says how many (for example *▸ Show advanced options (2 changed from default)*).
 ![Map tab advanced options with callouts 1-10](images/simple-map-advanced-options-annotated.png)
-See [Simple Mode](Simple-Mode#steps) for what each numbered control does.
+See [Basic mode](Simple-Mode#steps) for what each numbered control does.
 
 **2. Reopen a recent project, or its results.**
 ![Recent menu open with callouts 1-3: the Recent button, a project with its mode, date and result, and its submenu with Open project and Show results](images/recent-menu-annotated.png)
@@ -41,18 +40,18 @@ If some files were moved or deleted, the window says how many are missing. If no
 **View ▾ › Theme** → **Same as system** (default), **Light** or **Dark**. It applies right away and is remembered.
 
 **5. Other toolbar menus.** Full tables: [Menus](Menus).
-- **Files › New project…** clears the file list, crop area and results. It always asks first. Nothing is deleted from disk. **Files** also has **Open recent**, **Open output folder**, and in Advanced **Check file origin…** / **Check data sources…**. → [Help menu](Help-Menu#check-file-origin)
-- **View ▾** → the panels (**Advanced processing panel**, Layers, Log), **Show all panels**, **Theme**, **Text size**, **Collapse / Expand all sections**, and **Work offline**. In Advanced: **New window** (Ctrl+N) and **Windows**, which lists open windows by project. A fourth window asks first, because each map run uses a lot of memory. An unsaved project is listed as *Untitled project (window N)*.
-- **Help ▾** → About LasGuide, Report a problem…, Suggest a feature; in Advanced also Copy diagnostics and Open logs folder. → [Help menu](Help-Menu)
-- **Open results** is greyed out until a map has been made.
-- **Advanced mode** On/Off replaces the old Simple / Advanced buttons. Switching to Advanced can show a tip if slower options are already on.
+- **Files › New project…** clears the file list, crop area and results. It always asks first. Nothing is deleted from disk. **Files** also has **Open recent**, **Open output folder**, **Work offline**, and in Expert **Check file origin…** / **Check data sources…**. → [Help menu](Help-Menu#check-file-origin)
+- **View ▾** → the panels (**Advanced processing panel**, Layers, Log), **Show all panels**, **Theme**, **Text size**, **Language**, **Collapse / Expand all sections** and **Find LiDAR…**. **Work offline** is in **Files**. In Expert: **New window** (Ctrl+N) and **Windows**, which lists open windows by project. A fourth window asks first, because each map run uses a lot of memory. An unsaved project is listed as *Untitled project (window N)*.
+- **Help ▾** → About LasGuide, User guide, Support LasGuide, Report a problem…, Suggest a feature, Share anonymous usage counts; in Expert also Copy diagnostics and Open logs folder. → [Help menu](Help-Menu)
+- **Open results** (step bar) is grayed out until a map has been made.
+- **Expert mode** On/Off. Off is **Basic**, the everyday view. On shows every step and option. Turning it on can show a tip if slower options are already on.
 
 **6. Edit the pullauta ini (experts).** Map tab → advanced options → **Edit ini…** opens pullauta's settings file. **Reset ini** restores the app's own short default ini. **pullauta defaults** resets only the elevation and form line fields.
 
 ## Options
 | Setting | Where | Default |
 |---|---|---|
-| Advanced mode On/Off | Top bar | Off (Simple) on first launch, then remembered |
+| Expert mode On/Off | Top bar | Off (Basic) on first launch, then remembered |
 | Show advanced options (per tab) | Bottom of each tab | Collapsed, then remembered |
 | Theme | **View ▾ › Theme**: Same as system, Light or Dark (remembered). The environment variable `KP_THEME=light` or `KP_THEME=dark` still forces one. | Same as system |
 | Override file CRS | Reproject tab | Off, **never saved** between sessions |
@@ -62,22 +61,22 @@ If some files were moved or deleted, the window says how many are missing. If no
 | What | Where |
 |---|---|
 | `settings.json`, `pullauta(.exe)`, `pullauta_base.ini`, `work/` | Next to the app if that folder is writable (portable, installed Windows app). Otherwise, and **always on macOS**, the per-user data folder below. |
-| Per-user data folder (map tile cache `tile_cache/`, `logs/`) | Windows `%LOCALAPPDATA%\LasGuide` · macOS `~/Library/Application Support/KarttapullautinGUI` · Linux `~/.local/share/KarttapullautinGUI` (or `$XDG_DATA_HOME`) |
-| `recent_projects.json` | Windows `%APPDATA%\LasGuide` · macOS `~/Library/Application Support/KarttapullautinGUI` · Linux `~/.config/KarttapullautinGUI` |
+| Per-user data folder (map tile cache `tile_cache/`, `logs/`) | Windows `%LOCALAPPDATA%\LasGuide` · macOS `~/Library/Application Support/LasGuide` · Linux `~/.local/share/LasGuide` (or `$XDG_DATA_HOME`) |
+| `recent_projects.json` | Windows `%APPDATA%\LasGuide` · macOS `~/Library/Application Support/LasGuide` · Linux `~/.config/LasGuide` |
 | `work/input` | Links or copies of the checked files under unique lowercase names (your originals are never changed) |
 | `work/prep` | Reprojected / merged / cropped LAZ |
 
-Mac and Linux downloads are an older build for now and still use the folder name `KarttapullautinGUI`; see [Version History](Version-History).
+Older versions used the folder name `KarttapullautinGUI`. LasGuide moves it to `LasGuide` the first time it starts.
 
 The log shows *Working folder:* and *Map tile cache:* at startup. `work/` can get big, so clear it from **Work folder** (Map tab, advanced options).
 
-**Keep intermediate files** (Map tab, advanced options, off by default). When it is off, LasGuide deletes the run's working files after a successful run. It deletes only files inside the run's own work folders, and never deletes your LiDAR files, the .omap, the merged map, *LasGuide map info.txt*, or the DXF files when **Also keep DXF files** is ticked. When the alignment check after the run fails or doesn't run, the files are kept anyway and the log says so, so you can find out what went wrong. → [Accuracy checks](Accuracy-Checks)
+**Keep working files** (Map tab, advanced options, off by default). When it is off, LasGuide deletes the run's working files after a successful run. It deletes only files inside the run's own work folders, and never deletes your LiDAR files, the .omap, the merged map, *LasGuide map info.txt*, or the DXF files when **Also keep DXF files** is ticked. When the alignment check after the run fails or doesn't run, the files are kept anyway and the log says so, so you can find out what went wrong. → [Accuracy checks](Accuracy-Checks)
 
-![Map options, advanced: Keep intermediate files, unticked, under Also keep DXF files](images/v139-keep-intermediate-checkbox.jpg)
+![Process options, advanced: Keep working files, unticked, under Also keep DXF files](images/v139-keep-intermediate-checkbox.jpg)
 
 ## Notes and tips
-- Settings you change in Advanced are kept when you switch to Simple, but not used there.
-- Environment switches for testing: `KP_THEME`, and `KP_SELFTEST=1` (see [Log and Diagnostics](Log-and-Diagnostics)).
+- Settings you change in Expert are kept when you switch to Basic, but not used there.
+- Environment switches for testing: `KP_THEME`, and `KP_SELFTEST=1` (see [Log and diagnostics](Log-and-Diagnostics)).
 
 ## See also
-[Simple Mode](Simple-Mode) · [Advanced Mode](Advanced-Mode) · [Log and Diagnostics](Log-and-Diagnostics)
+[Basic mode](Simple-Mode) · [Expert mode](Advanced-Mode) · [Log and diagnostics](Log-and-Diagnostics)

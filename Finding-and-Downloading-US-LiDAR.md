@@ -1,18 +1,18 @@
-# Finding and Downloading US LiDAR
+# How US LiDAR finding and download works
 
-How LasGuide finds LiDAR for an area in the United States, and how it downloads it reliably. This page is for anyone who wants to know how it works, including teams building their own LiDAR pipelines. LasGuide is a free desktop app. This page describes how LasGuide works. It doesn't include the app's source code.
+How LasGuide finds LiDAR for an area in the United States, and how it downloads it reliably. This page is for anyone who wants to know how it works, including teams building their own LiDAR pipelines. LasGuide is a desktop app, free for non-commercial use. This page describes how LasGuide works. It doesn't include the app's source code.
 
 For the step-by-step use of the finder in the app, see [Finding LiDAR](Finding-LiDAR).
 
 ## In plain words
 - **You draw a box. LasGuide asks every free source that covers it, all at the same time:** the USGS (the national 3DEP program), NOAA Digital Coast, and the state programs of Kentucky, Pennsylvania and New York.
-- **It suggests the best set (★):** the newest one you can download directly, then the densest. Sets that you can only order on a website are shown greyed out, with a link. You choose which set to download.
+- **It suggests the best set (★):** the newest one you can download directly, then the densest. Sets that you can only order on a website are shown grayed out, with a link. You choose which set to download.
 - **It downloads only your area whenever it can.** The USGS keeps a second copy of its LiDAR on Amazon's cloud, in a format called **EPT** (Entwine Point Tiles). With EPT, LasGuide fetches only the small pieces that touch your box, several at a time. That's usually much faster than the main USGS download server (rockyweb.usgs.gov), which only sends whole tiles.
 - **If the fast copy fails, LasGuide uses the slower USGS server instead,** and tells you so. Downloads from that server pick up where they stopped, retry by themselves, and notice when the server goes quiet.
-- **Every downloaded file is checked:** that it opens, that it sits where it should, and that its heights are in meters, not feet. → [Accuracy Checks](Accuracy-Checks)
+- **Every downloaded file is checked:** that it opens, that it sits where it should, and that its heights are in meters, not feet. → [Accuracy checks](Accuracy-Checks)
 
 ## Where to find it
-**Files › Find LiDAR…**, or **Find LiDAR for an area** on an empty window. **Files › Check data sources…** (Advanced) tests whether your computer can reach every source.
+**Files › Find LiDAR…**, or **Find LiDAR for an area** on an empty window. **Files › Check data sources…** (Expert) tests whether your computer can reach every source.
 
 ---
 
@@ -40,7 +40,7 @@ How the USGS results become data sets:
 - **Duplicates removed:** two collections flown within a year of each other that cover at least 80% of the same part of the box are shown once. A typical case is NOAA's copy of a USGS collection. The better one is kept.
 - **Ranking:** newest year first, then point density (from the QL, or from NOAA's point spacing), then the source (USGS, then NOAA, then state), then coverage of the box, then the smaller download.
 - **Coverage:** a set that covers at least 90% of the box beats one that covers less. If no single set covers 90%, LasGuide recommends a combination: the best set for its part, plus the sets that fill the rest.
-- **Order-only sets** (listed by NOAA or a state but not directly downloadable, such as NOAA's 2024 North Carolina statewide mission) are shown greyed out with a link to the website. They are never recommended. If one is newer than the recommended set, the reason says *newest you can download*.
+- **Order-only sets** (listed by NOAA or a state but not directly downloadable, such as NOAA's 2024 North Carolina statewide mission) are shown grayed out with a link to the website. They are never recommended. If one is newer than the recommended set, the reason says *newest you can download*.
 - **Cloud copies first:** once LasGuide knows which USGS sets have an EPT copy (see step 3), a set that only exists as whole tiles on rockyweb drops below any cloud set that covers the area.
 - The ★ marks the recommendation. **The user still picks the set and presses Download.** The app never starts a download on its own.
 
@@ -87,7 +87,7 @@ On our test machine, rockyweb sent about 120 KB/s (October 2026). It often drops
 - Every source writes the same output: **2 × 2 km tiles in NAD83(2011) / UTM, heights NAVD88 in meters.**
 
 ### 6. After the download: reprojection and the feet check
-The downloaded tiles go into the normal run. Before mapping, LasGuide checks the CRS and units of every file, the conversion accuracy, the footprint, the ground points, and whether the heights look like feet. It does the feet check by comparing a few ground heights with the Copernicus height model. → [Accuracy Checks](Accuracy-Checks) and [Reproject to UTM](Reproject-to-UTM)
+The downloaded tiles go into the normal run. Before mapping, LasGuide checks the CRS and units of every file, the conversion accuracy, the footprint, the ground points, and whether the heights look like feet. It does the feet check by comparing a few ground heights with the Copernicus height model. → [Accuracy checks](Accuracy-Checks) and [Reproject to UTM](Reproject-to-UTM)
 
 ### 7. Sources by state
 | Where | Source | What LasGuide queries | Website |

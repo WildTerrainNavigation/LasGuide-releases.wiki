@@ -45,9 +45,9 @@ Check the summary and click **Install**. It takes a few seconds.
 Leave **Launch LasGuide** checked and click **Finish**. Next time, start the app from the Start menu.
 
 **7. First launch.**
-![The main window in Simple mode: Files, View and Help, How to start card](images/v145-linux-main.jpg)
+![The main window in Basic mode: Files, View and Help menus, the Expert mode switch, SUPPORT LASGUIDE, the step bar and the How to start card](images/main-window-basic.jpg)
 *The main window: **Files / View / Help**, **Expert mode: Off**, and the step bar. Full menu list: [Menus](Menus).*
-The app opens with **Expert mode: Off** (Simple) and an empty file list. The **pullauta** box says it isn't installed yet. It downloads automatically when you first press **③ LiDAR analysis**. The map area also shows **How to start?** with two buttons: **Use my own LiDAR files** or **Find LiDAR for an area** (see [Finding LiDAR](Finding-LiDAR)). Carry on with [Getting Started](Getting-Started).
+The app opens with **Expert mode: Off** (Basic) and an empty file list. The **pullauta** box says it isn't installed yet. It downloads automatically when you first press **③ LiDAR analysis**. The map area also shows **How to start?** with two buttons: **Use my own LiDAR files** or **Find LiDAR for an area** (see [Finding LiDAR](Finding-LiDAR)). Carry on with [Getting started](Getting-Started).
 
 To uninstall, use **Settings → Apps → Installed apps**. The uninstaller also removes what the app created in its folder, plus its map-tile cache and logs.
 
@@ -55,7 +55,7 @@ To uninstall, use **Settings → Apps → Installed apps**. The uninstaller also
 1. Download `LasGuide-windows-x64.zip` from the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest) and unzip it to a folder you can write to, such as `Documents\LasGuide`.
 2. Double-click `LasGuide.exe`. If SmartScreen warns, click **More info → Run anyway**. You'll see the same first window as in step 7 above.
 
-The portable app keeps its settings and `work` folder next to the `.exe` if that folder is writable (see [Settings and Advanced Options](Settings-and-Advanced-Options#where-files-live)).
+The portable app keeps its settings and `work` folder next to the `.exe` if that folder is writable (see [Settings and options](Settings-and-Advanced-Options#where-files-live)).
 
 ### macOS
 1. Download the `.dmg` that matches your Mac from the [latest release](https://github.com/wdickin/LasGuide-releases/releases/latest): **LasGuide-macos-arm64.dmg** for Apple Silicon, **LasGuide-macos-x86_64.dmg** for Intel. To check, open → About This Mac.
@@ -71,7 +71,7 @@ The portable app keeps its settings and `work` folder next to the `.exe` if that
 chmod +x LasGuide-linux-x86_64
 ./LasGuide-linux-x86_64
 ```
-Download `LasGuide-linux-x86_64` from the [latest release](https://github.com/wdickin/LasGuide-releases/releases/latest). You need a desktop session (X11 or Wayland). Tk is bundled, and the binary needs glibc 2.35 or newer (Ubuntu 22.04 or later). The window looks like the screenshots in [Getting Started](Getting-Started), which were taken on Linux.
+Download `LasGuide-linux-x86_64` from the [latest release](https://github.com/wdickin/LasGuide-releases/releases/latest). You need a desktop session (X11 or Wayland). Tk is bundled, and the binary needs glibc 2.35 or newer (Ubuntu 22.04 or later). The window looks like the screenshots in [Getting started](Getting-Started), which were taken on Linux.
 
 ## Updating
 LasGuide checks for a newer version when it starts and asks once: **Update now**, **Remind me later** or **Skip this version**. Nothing is installed without you. On Windows, **Update now** downloads the new installer, checks it against the published SHA256SUMS.txt, runs it and closes LasGuide, so save your work first. If anything goes wrong, it opens the download page instead. **Help › About LasGuide → Check for updates** checks right away. → [Help menu](Help-Menu#update-check)
@@ -85,4 +85,4 @@ The app's icon is a **small map thumbnail with a compass**. Look for it in the S
 The release builds don't include `pullauta` (on Windows the download is the same; on **Mac** pullauta is never bundled). The first time you press **③ LiDAR analysis**, the app downloads the right pullauta build for your system from the [Karttapullautin releases](https://github.com/karttapullautin/karttapullautin/releases), which needs internet access once. After that, the **pullauta** box on the Map tab shows the installed version and has a **Download latest** button. If you already have `pullauta` on your PATH or next to the app, that copy is used instead.
 
 ## See also
-[Getting Started](Getting-Started) · [FAQ and Troubleshooting](FAQ) · [Version History](Version-History)
+[Getting started](Getting-Started) · [FAQ and troubleshooting](FAQ) · [Version history](Version-History)

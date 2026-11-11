@@ -1,17 +1,17 @@
-# Finding LiDAR (USGS, NOAA, Kentucky, Pennsylvania, New York, NRCan, BC)
+# Finding LiDAR (US, Canada and Europe)
 
-The finder searches seven free sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada. Only the sources that cover your area are asked. Outside the United States and Canada, use **Files › Download European LiDAR…** for Finland, Sweden and Denmark, or add your own LiDAR files. For a worldwide picture of where free national LiDAR is easier to get, and how those ratings are checked, see [LiDAR availability](LiDAR-availability).
+The finder searches seven free sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada. Only the sources that cover your area are asked. Outside the United States and Canada, use **Files › Download European LiDAR…**: Finland, Sweden and Denmark download in the app (Sweden needs a free Geotorget account and Denmark a free Datafordeler key), and for the Netherlands, Switzerland, France and Norway it opens the official download page. Or add your own LiDAR files. For a worldwide picture of where free national LiDAR is easier to get, and how those ratings are checked, see [LiDAR availability](LiDAR-availability).
 
 **View › Find LiDAR…** opens the finder beside the map. Draw or type your area, press **Find**, pick a dataset and press **Download** (at the top of the list). **Back** returns from the dataset list to the search so you can change the area. After the download, the finder shows *Writing the tiles* while it saves your area to disk; that step uses no network.
 
 > **Select vs. Crop.** **Select** grabs an area and brings in the 2×2 km tiles that cover it, shown with a solid blue outline. **Crop** trims those tiles down to just what you need, shown with a dashed red-orange line, and anything outside it is left off the map.
 
-![The finder: Download at the top, the dataset list below, more options under ▸ Advanced options](images/v133-finder-download-top.jpg)
+![The finder: Download at the top, the dataset list below, more options under ▸ Expert options](images/v133-finder-download-top.jpg)
 
 | Where | Source | How it downloads |
 |---|---|---|
 | United States | USGS 3DEP | ⚡ Fast: only your area, from Amazon's free copy. Otherwise whole tiles from USGS. |
-| United States (coasts and more) | NOAA Digital Coast | Only your area, from NOAA's free Amazon copy. Sets NOAA only offers on its website are greyed out as *Website only*, with a plain link; there are no order steps. |
+| United States (coasts and more) | NOAA Digital Coast | Only your area, from NOAA's free Amazon copy. Sets NOAA only offers on its website are grayed out as *Website only*, with a plain link; there are no order steps. |
 | Kentucky | KyFromAbove | Only your area (cloud-optimized files, phases 2 and 3). |
 | Pennsylvania | PASDA (Penn State) | Whole tiles (about 60 MB each), then only your crop area is kept. Replaces the slower USGS copy of the same data. |
 | New York | NYS GIS | Whole tiles (often 200 to 400 MB each), then only your crop area is kept. |
@@ -22,7 +22,7 @@ The finder searches seven free sources at the same time: **USGS 3DEP** and **NOA
 - The same data from two sources (for example NOAA's copy of a USGS project) is shown once.
 - **Old US data (before 2010):** the finder also links to the NOAA Digital Coast viewer, which may have newer LiDAR for the same area.
 - Old LiDAR with **no ground points** (for example USGS 2001 in North Carolina) still works: the app marks the ground itself and says so in the log. → [FAQ](FAQ#troubleshooting)
-- **Search a park:** a park or reserve with an OpenStreetMap outline offers **Use park outline + 100 m buffer** as the crop area. → [Crop and Map Types](Crop-and-Map-Types)
+- **Search a park:** a park or reserve with an OpenStreetMap outline offers **Use park outline + 100 m buffer** as the crop area. → [Crop and map types](Crop-and-Map-Types)
 
 ## Where to find it
 - On an empty window: **How to start?** → **Find LiDAR for an area (US, Canada and parts of Europe, free)**. That button opens the US and Canada finder. For European national portals, use **Files › Download European LiDAR…**.
@@ -41,7 +41,7 @@ Search for a place (for example a park name), or draw a box or polygon on the ma
 3. The summary says how many tiles and how much data will be downloaded, and to which folder.
 4. The dataset list. **★** marks the recommended one: the newest set you can download directly, with the best density, that covers your whole area. It is picked already, so **Download** is ready straight away; size and coverage are on each row's second line. Long names are shortened in the middle; hover for the full name. **⚡ Fast** marks datasets with a fast copy (see Notes).
 5. Details for the picked dataset: when it was collected, quality, point density and its **coordinates** in plain words (for example *State Plane (MT), meters (EPSG:6514)*). Feet and State Plane data are converted to UTM for you.
-6. **Save to:** the folder for the downloaded tiles. Each dataset goes in its own subfolder inside it. The default is `USGS-LiDAR` in your home folder, and NOAA, state and Canada downloads use that same layout. Point density, single tiles and fast/full tiles are under **▸ Advanced options**. See [Where downloads are saved](#where-downloads-are-saved).
+6. **Save to:** the folder for the downloaded tiles. Each dataset goes in its own subfolder inside it. The default is `USGS-LiDAR` in your home folder, and NOAA, state and Canada downloads use that same layout. Point density, single tiles and fast/full tiles are under **▸ Expert options**. See [Where downloads are saved](#where-downloads-are-saved).
 
 **3. Download.**
 Each tile shows its speed and time left, for example *Tile 1 of 2: NAME · 3.1 MB of 189.9 MB · 2.4 MB/s · about 1 min 20 s left*. Cancel keeps the finished tiles, and **Retry** downloads only the rest. When it's done, the tiles are added to the file list, cropped to your area, and left in the **Save to** folder. Then press **③ LiDAR analysis**.
@@ -74,13 +74,13 @@ Hidden folders whose names start with a dot (for example `.ept-…`, `.state-til
 
 ## Show parks (US)
 
-**Show parks** is a tick box inside **View › Find LiDAR…**, not a separate menu item. When it is on, the search finds US parks and draws their outlines on the map. Type a park's name, and a state if you like (e.g. "umstead nc"). Each row shows the name, state, type and park area. Big parks are split into pieces of up to 5×5 km, marked "(part)". Pick one and click **Use park outline +** with a buffer in metres: that outline becomes the Find LiDAR search area. The park lists come with the app (PAD-US 4.1, USGS), so this works offline.
+**Show parks** is a tick box inside **View › Find LiDAR…**, not a separate menu item. When it is on, the search finds US parks and draws their outlines on the map. Type a park's name, and a state if you like (e.g. "umstead nc"). Each row shows the name, state, type and park area. Big parks are split into pieces of up to 5×5 km, marked "(part)". Pick one and click **Use park outline +** with a buffer in meters: that outline becomes the Find LiDAR search area. The park lists come with the app (PAD-US 4.1, USGS), so this works offline.
 
 ![Find a park: searching "umstead" lists William B. Umstead State Park, NC with its park area](images/v143-park-finder.jpg)
 
 The finder also lists US **national forests** near cities (149 forests, in pieces of up to 5×5 km).
 
-**Livelox events:** when you pick a park, the bottom of the window lists [Livelox](https://www.livelox.com/) orienteering events in or near it, newest first. Past events are greyed and marked "(past)". Double-click an event to open it on livelox.com. The list is refreshed daily and a copy comes with the app, so it also works offline. Orienteering events: Livelox (livelox.com).
+**Livelox events:** when you pick a park, the bottom of the window lists [Livelox](https://www.livelox.com/) orienteering events in or near it, newest first. Past events are grayed and marked "(past)". Double-click an event to open it on livelox.com. The list is refreshed daily and a copy comes with the app, so it also works offline. Orienteering events: Livelox (livelox.com).
 
 ![Find a park with Livelox events near William B. Umstead State Park listed below the park, and the Livelox credit](images/v144-park-finder-livelox.jpg)
 
@@ -102,14 +102,14 @@ Find LiDAR then shows the **box area** (North/South/East/West) around the park, 
 
 ## Notes and tips
 - **Fast download (⚡).** Many USGS projects have a copy on Amazon's public servers. The app reads only the parts that touch your area and writes 2 × 2 km tiles in UTM meters (NAD83(2011) / UTM in the US). It's often much faster: about 5 MB/s against about 0.1 MB/s from the USGS server in one test.
-- **Big areas.** For an area over 5 × 5 km (25 km²) or a download over 1 GB, the finder gives the size and a rough time, and offers **Use a 1 km test area in the middle**. See [Large Areas](Large-Areas).
+- **Big areas.** For an area over 5 × 5 km (25 km²) or a download over 1 GB, the finder gives the size and a rough time, and offers **Use a 1 km test area in the middle**. See [Large areas](Large-Areas).
 - **Canada.** NRCan downloads only your area (cloud-optimized files). LidarBC tiles are downloaded whole (often several hundred MB each), then cropped. Output is NAD83(CSRS) / UTM with CGVD2013 heights.
 - **US states.** Kentucky and Pennsylvania tiles are in state plane feet; the app converts state data to UTM meters (NAD83(2011) / UTM of your area, NAVD88 heights in meters).
 - **Old US data.** If the newest USGS data is from before 2010, the finder also links to the **NOAA Digital Coast** viewer, which may have newer LiDAR.
-- **Website-only data.** When a newer set is only on a website (for example a NOAA set you have to order), the finder still picks the newest set it can download directly, shows the newer one greyed out as *Website only*, and gives a plain link to it above the list.
-  ![Find LiDAR: a newer NOAA set greyed out as Website only, with a plain link above the list; the newest set you can download directly is picked](images/v139-finder-website-only-row.jpg)
+- **Website-only data.** When a newer set is only on a website (for example a NOAA set you have to order), the finder still picks the newest set it can download directly, shows the newer one grayed out as *Website only*, and gives a plain link to it above the list.
+  ![Find LiDAR: a newer NOAA set grayed out as Website only, with a plain link above the list; the newest set you can download directly is picked](images/v139-finder-website-only-row.jpg)
 - **Every download is checked** before mapping: the coordinate system, the units, and whether the heights look like feet. → [Accuracy checks](Accuracy-Checks)
-- **Search area vs crop area.** The search area is a thin grey outline with its own **Clear**. A crop area you draw on the map is also used as the search area. See [Crop and Map Types](Crop-and-Map-Types).
+- **Search area vs crop area.** The search area is a thin gray outline with its own **Clear**. A crop area you draw on the map is also used as the search area. See [Crop and map types](Crop-and-Map-Types).
 
 ## See also
-[LiDAR availability](LiDAR-availability) (worldwide ratings and sources) · [Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR) (how it works, for developers) · [Crop and Map Types](Crop-and-Map-Types) · [Getting Started](Getting-Started) · [US State Plane data](US-State-Plane-Data) · [Large Areas](Large-Areas) · [Accuracy checks](Accuracy-Checks)
+[LiDAR availability](LiDAR-availability) (worldwide ratings and sources) · [How US LiDAR download works](Finding-and-Downloading-US-LiDAR) (how it works, for developers) · [Crop and map types](Crop-and-Map-Types) · [Getting started](Getting-Started) · [US State Plane data](US-State-Plane-Data) · [Large areas](Large-Areas) · [Accuracy checks](Accuracy-Checks)

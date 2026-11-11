@@ -1,13 +1,14 @@
 # Feedback and license
 
 ## Feedback
-**Help › Report a problem…** opens the bug form with the app version, Windows and the last step and last error filled in, with file names, names and coordinates taken out. → [Help menu](Help-Menu#report-a-problem)
+**Help › Report a problem…** opens the bug form with the app version, your operating system and the last step and last error filled in, with file names, names and coordinates taken out. → [Help menu](Help-Menu#report-a-problem)
 
 Toolbar › **Help ▾**:
 - **Report a problem…** opens the same bug form.
 - **Suggest a feature** opens the idea form.
+- **Support LasGuide** opens the PayPal page.
 
-![The Help menu: About LasGuide, Report a problem…, Suggest a feature, Copy diagnostics, Open logs folder](images/v139-menu-help.jpg)
+![The Help menu: About LasGuide, User guide, Support LasGuide…, Report a problem…, Suggest a feature, Share anonymous usage counts, What usage counts share…](images/menu-help.jpg)
 
 The forms are on the [releases page's issues](https://github.com/wdickin/LasGuide-releases/issues/new/choose). You need a free GitHub account, which keeps spam out.
 
@@ -16,9 +17,4 @@ LasGuide is free for personal, club, school and other non-commercial use under t
 
 pullauta (Karttapullautin) is a separate program under the GPL-3.0 ([source](https://github.com/karttapullautin/karttapullautin)). It is not covered by this license.
 
-![About: LasGuide and the tagline on top, then the version, the license with Report a problem…, and the height check credits](images/v139-about-report-a-problem.jpg)
-
-## Windows list
-**View › Windows** (Advanced) lists every open window by project. An unsaved project is listed as *Untitled project (window N)*. **View › New window** (Ctrl+N) opens another one. The app asks first when you open a 4th window, because each run uses a lot of memory. → [Menus](Menus)
-
-![Windows list (earlier Project menu screenshot)](images/v139-menu-project-windows.jpg)
+![About: LasGuide and the tagline on top, then the version, the license with Commercial use request and Report a problem…, the credits and the buttons](images/about.jpg)

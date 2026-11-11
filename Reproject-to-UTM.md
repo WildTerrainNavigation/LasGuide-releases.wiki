@@ -3,7 +3,7 @@
 Converts your LiDAR files to UTM in meters, X/Y and Z, so pullauta draws the map at the right scale. Your original files aren't changed.
 
 ## Where to find it
-**Advanced** mode → **Reproject** tab, or click the **Reproject** chip in the step strip. Simple mode does the same automatically for feet and lat/lon files, with fixed defaults.
+**Expert** mode → **Reproject** tab, or click the **Reproject** chip in **Run progress**. Basic mode does the same automatically for feet and lat/lon files, with fixed defaults.
 
 ## Steps
 
@@ -60,4 +60,4 @@ Output: `work/prep/utm/<tile>.laz`, LAS 1.4, same point format and attributes, t
 - Before reprojecting, Start checks that each file's CRS fits its location. See [US State Plane data](US-State-Plane-Data#wrong-header-crs).
 
 ## See also
-[File Info and CRS](File-Info-and-CRS) · [US State Plane data](US-State-Plane-Data) · [Merge and Crop](Merge-and-Crop)
+[File info and CRS](File-Info-and-CRS) · [US State Plane data](US-State-Plane-Data) · [Merge and crop](Merge-and-Crop)

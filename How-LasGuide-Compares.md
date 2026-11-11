@@ -6,8 +6,8 @@ LasGuide does one job: it turns LiDAR into a first orienteering base map, with n
 
 | | LasGuide | LAStools in QGIS | OCAD (Orienteering edition) |
 |---|---|---|---|
-| Cost | Free, not for sale | QGIS is free. Some LAStools are free; the rest need a paid licence for commercial, government or production use | Yearly subscription, about CHF 150 a year |
-| Runs on | Windows (current). Mac and Linux: older build for now; see [Version History](Version-History) | QGIS on Windows, macOS and Linux. LAStools itself is for Windows and Linux | Windows (Mac through Windows in a virtual machine) |
+| Cost | Free for non-commercial use; not for sale | QGIS is free. Some LAStools are free; the rest need a paid license for commercial, government or production use | Yearly subscription, about CHF 150 a year |
+| Runs on | Windows (current). Mac and Linux: older build for now; see [Version history](Version-History) | QGIS on Windows, macOS and Linux. LAStools itself is for Windows and Linux | Windows (Mac through Windows in a virtual machine) |
 | Orienteering-ready output | Yes: an `.omap` on ISOM 2017-2 or ISSprOM symbols | No: general rasters and vector files, no orienteering symbols | Yes, inside your OCAD map |
 | Finds and downloads LiDAR | Yes, for the US and Canada | No, you bring your own files | You bring your own files |
 | Map opens with background images ready | Yes: hillshade, map image and 0.2 m contours, already placed | No, you load each raster yourself | Yes: the DEM Import Wizard loads its results as background maps |
@@ -18,7 +18,7 @@ LasGuide does one job: it turns LiDAR into a first orienteering base map, with n
 [LAStools](https://rapidlasso.de/lastools-as-qgis-plugin/) is a fast, powerful LiDAR toolkit from rapidlasso, and the QGIS plugin puts it in the Processing Toolbox. It's built for any LiDAR job: ground classifying, tiling, DEMs, contours and much more.
 
 Good to know:
-- The tools that do the heavy lifting (for example ground classifying and DEMs) need a licence for commercial, government or production use. Without one, larger runs come out slightly distorted on purpose, with a little noise or diagonal lines. That's fine for testing, but not for a final map.
+- The tools that do the heavy lifting (for example ground classifying and DEMs) need a license for commercial, government or production use. Without one, larger runs come out slightly distorted on purpose, with a little noise or diagonal lines. That's fine for testing, but not for a final map.
 - It has no orienteering symbols. You build the map yourself from its outputs.
 
 **Use it when** you already work in GIS and want full control over every step.
@@ -53,10 +53,10 @@ Only images that overlap your map area (or crop) are included. They're copies in
 ## They work together
 LasGuide isn't a map editor, and it doesn't try to replace one. It makes the base map, and you finish it in the editor you like:
 - **OOM:** open the `.omap` and start mapping.
-- **OCAD:** open the `.omap` in OOM, then **File → Save as…** *OCAD version 12*. LasGuide doesn't write `.ocd` itself. → [Export to OOM](Export-to-OOM#ocad)
+- **OCAD:** LasGuide writes an OCAD 12 `.ocd` next to the `.omap`. Open it in OCAD. → [Export to OOM](Export-to-OOM#ocad)
 
 ## Coming soon
-LasGuide already finds lakes and ponds in the LiDAR. Next, it will find **streams and more water** from the LiDAR too. This is planned, not out yet, so watch the [Version History](Version-History).
+LasGuide already finds lakes and ponds in the LiDAR. Next, it will find **streams and more water** from the LiDAR too. This is planned, not out yet, so watch the [Version history](Version-History).
 
 ## See also
 [FAQ](FAQ) · [Export to OOM (.omap)](Export-to-OOM) · [Finding LiDAR](Finding-LiDAR) · [Privacy](Privacy) · [Home](Home#purpose-and-goal)

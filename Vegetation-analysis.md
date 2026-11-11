@@ -1,8 +1,8 @@
 # Vegetation analysis
 
-This page describes work **planned for LasGuide 1.4.9**. It is not in the current public release (Windows is on 1.4.7; Mac and Linux are on 1.4.5).
+This page describes **planned** work. It is not in LasGuide 1.4.9. See [Proposed releases](Proposed-releases) for when it is expected.
 
-LasGuide will look at how *dense* the vegetation is in the first 3 metres above the ground — the layer that actually gets in a runner’s way — and turn that into the three familiar greens on an orienteering map. The official rules do not set a height cut-off. The 3 m split is common mapping practice, not an IOF rule. [1][3][4][6][7]
+LasGuide will look at how *dense* the vegetation is in the first 3 meters above the ground — the layer that actually gets in a runner’s way — and turn that into the three familiar greens on an orienteering map. The official rules do not set a height cut-off. The 3 m split is common mapping practice, not an IOF rule. [1][3][4][6][7]
 
 The whole analysis will run **offline**, from the LiDAR file already on your computer.
 
@@ -20,7 +20,7 @@ If normal running speed in open forest is taken as 100 %:
 | **409** | Walk, good visibility | 20–60 % | Darker north–south stripes |
 | **410** | Fight | less than 20 % | Dark green |
 
-406, 408 and 410 are the low-visibility greens: dense trees or thickets you cannot see through. 407 and 409 are the undergrowth-stripe symbols: brambles, heather, low bushes or slash that slow you down but leave the visibility good. Both kinds can block a runner. Neither is defined by a height in metres. 410 can be either trees or undergrowth. [1]
+406, 408 and 410 are the low-visibility greens: dense trees or thickets you cannot see through. 407 and 409 are the undergrowth-stripe symbols: brambles, heather, low bushes or slash that slow you down but leave the visibility good. Both kinds can block a runner. Neither is defined by a height in meters. 410 can be either trees or undergrowth. [1]
 
 The sprint specification (ISSprOM 2019-2) uses the same speed bands. It also has **411**, uncrossable vegetation, which ISOM does not. [2]
 
@@ -34,13 +34,13 @@ A LiDAR file is a cloud of laser returns: pulses that bounced back from leaves, 
 - **0.3–3 m** — the runner-blocking band. How *dense* the returns are here, compared with the ground, will drive 406, 408 and 410, and the 407 / 409 stripes. [3][4][6][7]
 - **3 m and above** — treated as canopy (the forest roof). This is for a canopy-height view, not for the greens.
 
-**Why 3 metres, if the rules never mention it?** It is a practical default that sits in the middle of what mapping tools already do. OCAD’s published “near-ground” range for a vegetation base map is ground to 3 m, and its documented vegetation-base-map example uses 0.3–3.0 m. [3] Karttapullautin’s default settings put almost all of their weight between about 1 and 2.65 m, with only a little above that. [4] Terje Mathisen’s method treats vegetation that affects runnability as 0.3–4 m. [6] British Orienteering guidance prefers 0.2–2 m for the undergrowth that slows a runner. [7] Every serious tool puts the runnability signal in a low band that ends around 2–4 m, and treats taller returns as canopy unless the “forest” is itself a short thicket.
+**Why 3 meters, if the rules never mention it?** It is a practical default that sits in the middle of what mapping tools already do. OCAD’s published “near-ground” range for a vegetation base map is ground to 3 m, and its documented vegetation-base-map example uses 0.3–3.0 m. [3] Karttapullautin’s default settings put almost all of their weight between about 1 and 2.65 m, with only a little above that. [4] Terje Mathisen’s method treats vegetation that affects runnability as 0.3–4 m. [6] British Orienteering guidance prefers 0.2–2 m for the undergrowth that slows a runner. [7] Every serious tool puts the runnability signal in a low band that ends around 2–4 m, and treats taller returns as canopy unless the “forest” is itself a short thicket.
 
 An optional, lightly weighted 3–5 m zone will be available when the trees themselves are short, so a dense young thicket is not missed. [4][5][8]
 
 ## Why density, not height
 
-A 20-metre pine stand with clean trunks and no low branches is white forest: you run at full speed. A 2-metre thicket of brambles can be fight. Canopy height alone cannot tell those two apart.
+A 20-meter pine stand with clean trunks and no low branches is white forest: you run at full speed. A 2-meter thicket of brambles can be fight. Canopy height alone cannot tell those two apart.
 
 What matters is how many LiDAR pulses hit something in the 0.3–3 m band, compared with how many reach the ground. A higher share of those mid-height hits means denser undergrowth, and a darker green. [4][5][6][7]
 
@@ -54,13 +54,13 @@ A lower split inside the band (about 0.3–1.3 m, knee to chest) can hint at 407
 
 The IOF specifications say nothing about the season the LiDAR was flown. The file itself has no standard “leaf-on / leaf-off” flag. [1][9]
 
-Most national programmes fly **leaf-off** (winter or early spring, before the leaves come out), because that gives a better ground model and cleaner contours. The downside is that deciduous undergrowth and leafless crowns return fewer mid-height hits than a summer runner will meet, so the greens can look too open, and bare trees can be mistaken for open land. [7] Evergreen patches can also look relatively too green next to bare deciduous forest. [5]
+Most national programs fly **leaf-off** (winter or early spring, before the leaves come out), because that gives a better ground model and cleaner contours. The downside is that deciduous undergrowth and leafless crowns return fewer mid-height hits than a summer runner will meet, so the greens can look too open, and bare trees can be mistaken for open land. [7] Evergreen patches can also look relatively too green next to bare deciduous forest. [5]
 
 **Leaf-on** scans can look closer to summer runnability, but a closed leafy canopy can hide the understorey, and the ground model may be weaker. [7][14]
 
 LasGuide will try to read the survey date from the point timestamps (GPS time) in the file when they are present. The file’s “creation date” is only a hint, not proof of the flight date. [9] Some national datasets also publish flight dates or a leaf-condition note:
 
-- The US 3DEP programme prefers leaf-off; leaf-on collections need prior approval. [10]
+- The US 3DEP program prefers leaf-off; leaf-on collections need prior approval. [10]
 - Denmark’s national model is flown in spring, before leaf-out. [11]
 - The Dutch AHN is in principle acquired from 1 December to 1 April. [12]
 - Sweden’s Laserdata skog carries a per-strip date, and the Forest Agency publishes a with-or-without-leaves assessment. [13]

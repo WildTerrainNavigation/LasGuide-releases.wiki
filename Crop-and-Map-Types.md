@@ -2,7 +2,7 @@
 
 > **Select vs. Crop.** **Select** grabs an area and brings in the 2×2 km tiles that cover it, shown with a solid blue outline. **Crop** trims those tiles down to just what you need, shown with a dashed red-orange line, and anything outside it is left off the map.
 
-![Select vs. Crop on the 2×2 km grid: the selected tile has a solid blue outline, the crop area is the dashed red-orange line; finished tiles are green, a running tile purple, a failed tile magenta and tiles not run yet dark grey](images/v139-tile-colours-2x2-grid.jpg)
+![Select vs. Crop on the 2×2 km grid: the selected tile has a solid blue outline, the crop area is the dashed red-orange line; finished tiles are green, a running tile purple, a failed tile magenta and tiles not run yet dark gray](images/v139-tile-colours-2x2-grid.jpg)
 *Blue = selected tile. Dashed red-orange = crop area. Both have a thin white edge so they show on aerial photos too.*
 
 ## Where downloads are saved
@@ -10,13 +10,13 @@
 LiDAR from **Find LiDAR…** (USGS, NOAA, Kentucky, Pennsylvania, New York, NRCan and LidarBC) is saved in the same layout: a `USGS-LiDAR` folder in your home folder by default, then a subfolder for that project, as 2×2 km tiles. Those files stay there after they are added to the file list; **① Select area** picks which of them to map. European downloads use a separate `lidar` folder, not `USGS-LiDAR`. You can change the folder with **Save to** in the finder. Full details: [Finding LiDAR](Finding-LiDAR#where-downloads-are-saved).
 
 ## Crop area
-First pick your tiles with **① Select area**. Then map toolbar › **② Crop area (optional)** (greyed out until tiles are selected), then **Box** (drag) or **Polygon** (click corners; double-click, Enter or click the first corner to finish).
+First pick your tiles with **① Select area**. Then map toolbar › **② Crop area (optional)** (grayed out until tiles are selected), then **Box** (drag) or **Polygon** (click corners; double-click, Enter or click the first corner to finish).
 
 ![Drawing a crop polygon](images/v133-crop-draw.jpg)
 
 - Only points inside are kept. The map and contours are blank outside the crop and outside your data.
 - Your drawn crop always wins over the finder's search area. **Clear crop** clears both.
-- **Clear crop and selection** drops everything picked at once: the polygon being drawn, the crop and the selected tiles. It's there in Simple mode too.
+- **Clear crop and selection** drops everything picked at once: the polygon being drawn, the crop and the selected tiles. It's there in Basic mode too.
 - **Files › New project…** starts over after asking. Nothing is deleted from disk.
 
 ![New project asks first; Cancel is the default](images/v133-new-project-warning.jpg)
@@ -69,4 +69,4 @@ Typing your own interval sets the map type to Custom.
 After each run, water found in the LiDAR is shown in blue (**Water (detected)** layer). No contours or open land are drawn on water. Detection is on by default (Map tab, advanced: **Detect lakes and ponds**). See [Export to OOM](Export-to-OOM).
 
 ## See also
-[Merge and Crop](Merge-and-Crop) · [Finding LiDAR](Finding-LiDAR) · [Export to OOM (.omap)](Export-to-OOM)
+[Merge and crop](Merge-and-Crop) · [Finding LiDAR](Finding-LiDAR) · [Export to OOM (.omap)](Export-to-OOM)

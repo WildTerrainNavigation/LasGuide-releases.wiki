@@ -1,11 +1,11 @@
-# FAQ and Troubleshooting
+# FAQ and troubleshooting
 
 Short answers first, then fixes for common problems. Each answer links to the full page.
 
 ## FAQ
 
 ### My data is in feet (US State Plane). Do I need to convert it?
-No. **Simple mode** reprojects feet and lat/lon files to UTM in meters automatically, and the Finished window says so. In **Advanced**, keep **Reproject to UTM before processing** on (the default). → [US State Plane data](US-State-Plane-Data)
+No. **Basic mode** reprojects feet and lat/lon files to UTM in meters automatically, and the Finished window says so. In **Expert**, keep **Reproject to UTM before processing** on (the default). → [US State Plane data](US-State-Plane-Data)
 
 ### My tile shows up in the ocean (or the wrong state). What's wrong?
 The file header has the wrong CRS, for example meters where the data is in US feet. Press **Start**: the **CRS check** offers **Use EPSG:xxxx**, so click it. Or set **Source CRS** and check **Override file CRS** on the Reproject tab. → [US State Plane data: wrong header](US-State-Plane-Data#wrong-header-crs)
@@ -17,22 +17,22 @@ The Mac builds aren't signed or notarized. The first time, **right-click the app
 The app isn't code-signed yet. Click **More info → Run anyway**. → [Installation](Installation#windows-installer)
 
 ### Where are the logs?
-**Help › Open logs folder** opens it. **Help › About LasGuide** shows the log file path and has **Copy diagnostics**. The file is `logs/lasguide.log` in your per-user data folder (Windows `%LOCALAPPDATA%\LasGuide`). → [Log and Diagnostics](Log-and-Diagnostics)
+**Help › Open logs folder** opens it. **Help › About LasGuide** shows the log file path and has **Copy diagnostics**. The file is `logs/lasguide.log` in your per-user data folder (Windows `%LOCALAPPDATA%\LasGuide`). → [Log and diagnostics](Log-and-Diagnostics)
 
 ### Can it do a 10 × 10 km area?
-Yes. Add all the tiles (or one big file) and press **Start**. LasGuide splits big files into blocks of about 2 × 2 km, maps them side by side and merges them into one map in `OUT/merged/`, and the .omap is saved automatically, with the merged map as its single background picture. On our 8-core test computer the mapping of a 10 × 10 km area took about 8 minutes. LasGuide asks first before areas over 20 × 20 km or runs over about 1 hour. Finished tiles are skipped if you restart, and **Cancel** works at any time. → [Large Areas](Large-Areas)
+Yes. Add all the tiles (or one big file) and press **Start**. LasGuide splits big files into blocks of about 2 × 2 km, maps them side by side and merges them into one map in `OUT/merged/`, and the .omap is saved automatically, with the merged map as its single background picture. On our 8-core test computer the mapping of a 10 × 10 km area took about 8 minutes. LasGuide asks first before areas over 20 × 20 km or runs over about 1 hour. Finished tiles are skipped if you restart, and **Cancel** works at any time. → [Large areas](Large-Areas)
 
 ### Which scale and contour interval should I use for orienteering?
-Pick a **Map type** on the Map tab: Forest 1:10000 or Forest 1:7500 (5 m contours) or Sprint 1:4000 (2.5 m contours). It sets the contour interval and symbol scale, and the .omap uses the same scale. Keep **Form lines: Normal**; pullauta's form lines are tuned for 5 m. → [Map Generation](Map-Generation) · [Glossary](Glossary)
+Pick a **Map type** on the Map tab: Forest 1:10000 or Forest 1:7500 (5 m contours) or Sprint 1:4000 (2.5 m contours). It sets the contour interval and symbol scale, and the .omap uses the same scale. Keep **Form lines: Normal**; pullauta's form lines are tuned for 5 m. → [Map generation](Map-Generation) · [Glossary](Glossary)
 
 ### How long will a run take?
-Look next to **▶ Start** before you press it: the app shows a rough estimate such as *~10 min*. It's based on the number of points, the steps you've turned on and the cores in use. The first estimates on a new PC can be well off (in our test, ~2 s for a run that took 10 s), but the app learns from every run on your PC. After a run, the Finished window shows the actual time next to the estimate. → [Getting Started](Getting-Started#steps)
+Look next to **▶ Start** before you press it: the app shows a rough estimate such as *~10 min*. It's based on the number of points, the steps you've turned on and the cores in use. The first estimates on a new PC can be well off (in our test, ~2 s for a run that took 10 s), but the app learns from every run on your PC. After a run, the Finished window shows the actual time next to the estimate. → [Getting started](Getting-Started#steps)
 
 ### How many CPU cores does it use?
-The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less than your CPU cores, and fewer if memory is short (about 2 GB per pullauta process). To change it, open **▸ Show advanced options** on the Map tab and set **CPU cores to use:**. → [Map Generation](Map-Generation#options)
+The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less than your CPU cores, and fewer if memory is short (about 2 GB per pullauta process). To change it, open **▸ Show advanced options** on the Map tab and set **CPU cores to use:**. → [Map generation](Map-Generation#options)
 
 ### How do I see the results of an earlier run again?
-**Files › Open recent › your project › Show results…** reopens the Finished window with the list of output files, without running anything. → [Settings and Advanced Options](Settings-and-Advanced-Options#steps)
+**Files › Open recent › your project › Show results…** reopens the Finished window with the list of output files, without running anything. → [Settings and options](Settings-and-Advanced-Options#steps)
 
 ### I don't have LiDAR. Where do I get it?
 Use **Find LiDAR for an area**. It searches free USGS 3DEP, NOAA Digital Coast, Kentucky, Pennsylvania and New York data (US) and NRCan / LidarBC data (Canada) for your area and downloads only what you need. → [Finding LiDAR](Finding-LiDAR)
@@ -64,19 +64,19 @@ No. It works on links or copies in its `work` folder and writes new files to you
 |---|---|---|
 | Log says "no ground points marked (class 2)" | Old LiDAR (e.g. USGS 2001) without a ground class | Nothing to do: the app marks the ground itself. The map may be rougher; newer LiDAR is better. → [Finding LiDAR](Finding-LiDAR) |
 | "pullauta couldn't build the ground model for this data" | pullauta stopped on this data | Try a smaller crop or newer LiDAR. If it keeps happening, **Help › Report a problem…**. |
-| The map is 3× too big, contours look odd | Data in feet was mapped as meters (**Run anyway** on feet in Advanced mode) | Run again with Reproject on. In Simple it's automatic. → [US State Plane data](US-State-Plane-Data) |
+| The map is 3× too big, contours look odd | Data in feet was mapped as meters (**Run anyway** on feet in Expert mode) | Run again with Reproject on. In Basic it's automatic. → [US State Plane data](US-State-Plane-Data) |
 | A **CRS check** dialog appears at Start | The header CRS doesn't fit the data's location | Click **Use EPSG:xxxx**. → [US State Plane data](US-State-Plane-Data#wrong-header-crs) |
-| A **UTM check** dialog: "no CRS … can't be checked" | The file has no CRS | Advanced → Reproject → **Source CRS** with the right EPSG code |
-| "pullauta needs coordinates in meters" (Advanced) | Feet/lat-lon with Reproject off, guard on | Check **Reproject to UTM before processing** and press Start again |
+| A **UTM check** dialog: "no CRS … can't be checked" | The file has no CRS | Expert → Reproject → **Source CRS** with the right EPSG code |
+| "pullauta needs coordinates in meters" (Expert) | Feet/lat-lon with Reproject off, guard on | Check **Reproject to UTM before processing** and press Start again |
 | A tile was skipped / nothing new happened | The tile already has `NAME.png` | Check **Re-process tiles that already have output** |
 | The log says "already reprojected … – skipped" | The tile was reprojected in an earlier run and hasn't changed | Expected, it saves time. Delete `work/prep/utm/` to force a new reprojection. → [Reproject to UTM](Reproject-to-UTM#run-it-again) |
-| I can't find **Clip** or **Draw clip** | It's called **Crop** | Use **Crop area** on the map toolbar or the **Merge/Crop** tab. → [Crop and Map Types](Crop-and-Map-Types) |
-| There's no current Mac or Linux download matching Windows | Mac and Linux downloads are an older build for now | See [Version History](Version-History) and [Installation](Installation) until newer packages are published. |
-| "The app closed unexpectedly last time." at start | The app crashed or was killed in the last session | Click **Copy diagnostics** and send it with your report. **Open log** shows the crash log. → [Log and Diagnostics](Log-and-Diagnostics#crash-logs-and-session-restore) |
+| I can't find **Clip** or **Draw clip** | It's called **Crop** | Use **Crop area** on the map toolbar or the **Merge/Crop** tab. → [Crop and map types](Crop-and-Map-Types) |
+| There's no current Mac or Linux download matching Windows | Mac and Linux downloads are an older build for now | See [Version history](Version-History) and [Installation](Installation) until newer packages are published. |
+| "The app closed unexpectedly last time." at start | The app crashed or was killed in the last session | Click **Copy diagnostics** and send it with your report. **Open log** shows the crash log. → [Log and diagnostics](Log-and-Diagnostics#crash-logs-and-session-restore) |
 | The Finished window says *Finished with warnings* and *no contours* | The tile has no ground points, or is flat or water | Check the warning line and **View log**. Try a newer dataset ([Finding LiDAR](Finding-LiDAR)) or a smaller crop area. |
 | Hillshade log says "area too large for 1.0 m – using X m" | The area is over 25 M cells | Expected for big areas: the hillshade grid is made coarser. → [Hillshade](Hillshade) |
 | A lake or lagoon is streaky, flat or "open land" | No ground returns over water | Expected. Draw water by hand in OCAD/OOM. → [Hillshade](Hillshade#notes-and-tips) |
-| "no ground… lowest point per cell" warning | The tile has no class 2 points | Use a classified tile. Check with **Count point classes**. → [File Info and CRS](File-Info-and-CRS) |
+| "no ground… lowest point per cell" warning | The tile has no class 2 points | Use a classified tile. Check with **Count point classes**. → [File info and CRS](File-Info-and-CRS) |
 | Wrong state or zone in Info / CRS for good files | **Override file CRS** is still on | Click **Turn off** in the yellow bar under the file list |
 | Basemap is blank | No internet | The map switches to *Blank (offline)* and keeps working. Tiles are cached. |
 | pullauta download fails on first Start | No internet or a firewall | Connect and press **Download latest** on the Map tab |
@@ -86,4 +86,4 @@ No. It works on links or copies in its `work` folder and writes new files to you
 Still stuck? Use **Help › Report a problem…**. It opens a bug form with the app version, Windows and the last step and last error filled in (with file names, names and coordinates taken out), and you add what you did. Paste **Help › Copy diagnostics** into it too. → [Help menu](Help-Menu#report-a-problem)
 
 ## See also
-[Getting Started](Getting-Started) · [Log and Diagnostics](Log-and-Diagnostics) · [Glossary](Glossary)
+[Getting started](Getting-Started) · [Log and diagnostics](Log-and-Diagnostics) · [Glossary](Glossary)

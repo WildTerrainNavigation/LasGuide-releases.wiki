@@ -4,17 +4,27 @@
 
 | Item | What it does |
 |---|---|
-| **About LasGuide** | Version, build, license, credits, the height check, log file, **Check for updates**, **Support LasGuide**, **Copy diagnostics**, **Open logs folder** and **Close**. → [Log and Diagnostics](Log-and-Diagnostics) |
-| **User guide** | Opens [Getting Started](Getting-Started) in your browser. |
-| **Support LasGuide** | Optional PayPal tip; LasGuide stays free for non-commercial use. Same action as the **SUPPORT LASGUIDE** button on the top bar. The support window has **Donate** and **Close**. |
+| **About LasGuide** | Version, build, license, credits, the height check, log file, **Check for updates**, **Support LasGuide**, **Copy diagnostics**, **Open logs folder** and **Close**. → [Log and diagnostics](Log-and-Diagnostics) |
+| **User guide** | Opens [Getting started](Getting-Started) in your browser. |
+| **Support LasGuide** | Opens the LasGuide PayPal page (one-time, monthly or yearly). There is no payment form in the app. LasGuide stays free for non-commercial use. Same as **SUPPORT LASGUIDE** on the top bar and the button in About. |
 | **Report a problem…** | Opens a bug form on GitHub with the app version, OS and the last step and last error filled in. See below. |
 | **Suggest a feature** | Opens the idea form on GitHub. |
-| **Copy diagnostics** | Copies a report for a bug report to the clipboard (Expert mode). Also on the log's **…** menu and in About. → [Log and Diagnostics](Log-and-Diagnostics) |
+| **Copy diagnostics** | Copies a report for a bug report to the clipboard (Expert mode). Also on the log's **…** menu and in About. → [Log and diagnostics](Log-and-Diagnostics) |
 | **Open logs folder** | Opens the folder with `lasguide.log` and the crash logs (Expert mode in this menu). The same control also sits on the step bar in both modes, and works before a map is made. |
 | **Share anonymous usage counts** | Opt-in counts of features used. Off unless you say yes. Also in About, labelled **Share anonymous usage counts (off unless you say yes)**. |
 | **What usage counts share…** | Explains what is and isn't included, and lets you turn the counts on or off. |
 
-![About LasGuide](images/v145-about-1.4.5.jpg)
+![SUPPORT LASGUIDE on the right of the top bar](images/toolbar-support.jpg)
+
+## Support prompt
+
+The first time you open a new version, a small window says "LasGuide is free for non-commercial use. If it helps you make maps, please consider supporting it." with **Donate**, **Close** and **Don't show this again**. **Donate** opens the same PayPal page. The prompt won't appear again until the next version. Tick **Don't show this again** to hide it for good.
+
+![The support prompt: the message, Don't show this again, Donate and Close](images/support-prompt.jpg)
+
+## About LasGuide
+
+![About LasGuide: version, license, credits, update and usage-count options, and the buttons Check for updates, Support LasGuide, Open logs folder, Copy diagnostics and Close](images/about.jpg)
 *About dialog. **Work offline** is **Files › Work offline**.*
 
 The two checks live under **Files ▾** in Expert mode:
@@ -24,7 +34,7 @@ The two checks live under **Files ▾** in Expert mode:
 | **Check file origin…** | Says whether an `.omap` was made by LasGuide and whether it has been edited since. |
 | **Check data sources…** | Says which LiDAR download services this computer can reach right now. |
 
-![Files menu in Expert mode, including Check file origin… and Check data sources…](images/v145-menu-files-advanced.jpg)
+![Files menu in Expert mode, including Check file origin… and Check data sources…](images/menu-files-expert.jpg)
 
 ## Report a problem
 
@@ -72,4 +82,4 @@ With no internet, it says nothing. **Help › About LasGuide → Check for updat
 
 ## See also
 
-[Log and Diagnostics](Log-and-Diagnostics) · [Feedback and License](Feedback-and-License) · [FAQ and Troubleshooting](FAQ) · [Menus](Menus)
+[Log and diagnostics](Log-and-Diagnostics) · [Feedback and license](Feedback-and-License) · [FAQ and troubleshooting](FAQ) · [Menus](Menus)

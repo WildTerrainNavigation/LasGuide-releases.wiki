@@ -1,6 +1,16 @@
-# Version History
+# Version history
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
+
+## v1.4.9 (2026-11-11)
+*What's new in 1.4.9: Generate DEM, an OCAD `.ocd` next to the `.omap`, an update check at every start, Open logs folder on the step bar, and Support LasGuide. Downloads on [v1.4.9](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.9).*
+
+- **Generate DEM (Raster DEM tab):** builds one GeoTIFF elevation grid (DTM) and one hillshade, plus a slope image if that option is on, from the LiDAR files you added. They go into the results folder (`dem/` and `hillshade/`). Large areas stay at the hillshade resolution (1 m by default) and are tiled and merged, not coarsened. Progress shows in the window, and you can cancel. It doesn't change your map. When it finishes, an **Open folder** link opens the results folder.
+- **Map files:** **Build map file** also writes an OCAD 12 **.ocd** next to the `.omap`. Both have the same symbols, colors, objects and georeferencing, including the title block and legend as real objects. When a merged hillshade is in the results folder, the `.omap` and `.ocd` use that one image instead of one hillshade per tile. **Files › Save legend & title block…** is removed.
+- **Updates:** if update checks are on, LasGuide looks for an update every time it starts. **Skip this version** and **Remind me later** still work. The About checkbox is **Check for updates when LasGuide starts**. **Update now** starts the new Setup with a clean environment.
+- **Open logs folder:** a button beside **Open results** on the step bar. It works before a map exists.
+- **Support LasGuide** (About, the Help menu and the top bar) opens the PayPal Donate page, with one-time, monthly and yearly options. There is no payment form in the app. A small prompt on the first open of each version says LasGuide is free for non-commercial use, with **Donate**, **Close** and **Don't show this again**. The old **Buy me a $5 coffee** popup is gone.
+- **Fixes:** when a large area is split into tiles, points outside a tile are dropped, not folded onto the tile edge, so the joined elevation grid has no false rim.
 
 ## v1.4.8 (2026-11-10)
 *What's new in 1.4.8: Basic and Expert modes, faster elevation grids, Denmark LiDAR, language packs, a vector title block, Show parks with Livelox events, and disk-space checks. Windows download on [v1.4.8](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.8); Mac and Linux are on [v1.4.7](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.7).*
@@ -11,7 +21,7 @@ What changed in each release, newest first: the current release in full, older o
 - **European LiDAR:** **Denmark** lists and downloads tiles with your own free Datafordeler API key (used for that session only, not saved). Netherlands, Switzerland, France and Norway open the official download page. Sweden still needs a free Geotorget account.
 - **Languages:** **View › Language** downloads Spanish, French, Swedish, Norwegian, Danish, Finnish and Icelandic packs when you pick them. With Work offline on, LasGuide stays in English if a pack is not already downloaded.
 - **Legend and title block:** vegetation labelled **Slow run 406**, **Walk 408** and **Fight 410**; the title block is written as real vector objects in the `.omap`, with a single "LiDAR: source" credit.
-- **Find LiDAR:** **Show parks** draws park outlines on the main map and lists that park's Livelox events (past events greyed out). The basemap list adds **LiDAR availability**.
+- **Find LiDAR:** **Show parks** draws park outlines on the main map and lists that park's Livelox events (past events grayed out). The basemap list adds **LiDAR availability**.
 - **Working files and disk space:** **Keep working files** (off by default) deletes each tile's working files after the map is saved; your LiDAR, map and settings are kept. Free disk space is checked before a run and before saving.
 - **About and usage counts:** About lists what this version can search or download. Optional **Share anonymous usage counts** (Help) is off unless you turn it on, and in this release counts stay on your computer.
 - **Fixes:** Work offline is in the **Files** menu; the rotate-to-magnetic-north dialog shows the angle first; Finished window and result banner agree on tile counts; merge errors show the real reason; dark mode no longer leaves some boxes plain white.
@@ -24,7 +34,7 @@ What changed in each release, newest first: the current release in full, older o
 - **Support:** quiet **SUPPORT LASGUIDE** (top right) and Help / About open a short popup with optional **Buy me a $5 coffee** (PayPal). Donations are optional; LasGuide stays free.
 - **About and updates:** About fits small screens and says this version covers US, Canada, Finland and Sweden plus your own files. Startup update check at most once a day (can be turned off).
 - **Menus:** Find LiDAR under **View** with a Find park tick box; **Files › Run Extract map data again** when OSM data is missing; flatter top bar.
-- **European LiDAR:** **Files › Download European LiDAR…** for Finland (CSC Funet, no account) and Sweden (Lantmäteriet; free Geotorget account needed to download). Licence credit written next to the tiles. Denmark, Netherlands, Switzerland, France and Norway not yet included.
+- **European LiDAR:** **Files › Download European LiDAR…** for Finland (CSC Funet, no account) and Sweden (Lantmäteriet; free Geotorget account needed to download). License credit written next to the tiles. Denmark, Netherlands, Switzerland, France and Norway not yet included.
 - **Raster DEM:** tab shows Generate DEM (later optional plugin) and Use my own DEM (analysis).
 
 ## v1.4.6 (2026-11-09)
@@ -32,12 +42,12 @@ What changed in each release, newest first: the current release in full, older o
 
 - **DEM contours:** when WhiteboxTools is set up and a GeoTIFF DEM is listed, **Make contours from DEM…** writes a shapefile next to the DEM. DEM files stay separate from LiDAR.
 - **Support (optional):** quiet **Support LasGuide…** in Help and About opens paypal.me/wildterrainnav. Donations are optional; LasGuide stays free.
-- **Slope map:** Hillshade tab option **Also make slope map** writes a steepness PNG with a degrees colour key (purple at/above the cliff threshold).
+- **Slope map:** Hillshade tab option **Also make slope map** writes a steepness PNG with a degrees color key (purple at/above the cliff threshold).
 - **Legend and title block:** **Files → Save legend & title block…** writes a margin card (title, scale, bar, contour interval, magnetic north, symbols, credits).
 - **Crop undo:** **Undo crop** on the map toolbar; shorter **Crop** / **Clear all** / **Align** labels.
 - **Park outlines:** Find a park draws real park polygons on the main map; **Use as LiDAR area** keeps that outline. Nearby Livelox events stay linked.
 - **Language:** **View › Language** (English catalog). More languages are planned later.
-- **Fixes:** DEM heights in feet convert to metres before contours; title-block wording and scale bar; slope key matches the cliff threshold; About and Find LiDAR say **View › Work offline**.
+- **Fixes:** DEM heights in feet convert to meters before contours; title-block wording and scale bar; slope key matches the cliff threshold; About and Find LiDAR say **View › Work offline**.
 
 ## v1.4.5 (2026-11-09)
 *What's new in 1.4.5: clearer steps, one Files menu, Advanced mode switch, DEM tab, and Check file help. Windows, Mac (Apple Silicon and Intel) and Linux x86_64 downloads on [v1.4.5](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5).*
@@ -46,7 +56,7 @@ What changed in each release, newest first: the current release in full, older o
 - **Files menu:** one menu for new/open/save project, Add files, Add folder, Find LiDAR, Find a park, output folder and file checks. Work offline, New window and Windows are under **View**.
 - **Advanced mode:** one On/Off switch (remembered) instead of separate Simple and Advanced buttons.
 - **Advice:** switching to Advanced can tip you if slower options are already on; Keep them, or Turn these off.
-- **Declination:** stays grey until a `.omap` is in the output folder.
+- **Declination:** stays gray until a `.omap` is in the output folder.
 - **Raster DEM:** new Advanced tab for elevation-grid GeoTIFF files, separate from LiDAR. Optional WhiteboxTools path. Contour export from a DEM arrived in 1.4.6.
 - **Check file origin…:** in the Files menu, with a **How this check works** explanation.
 
@@ -55,7 +65,7 @@ What changed in each release, newest first: the current release in full, older o
 
 - **Start card:** **How to start?** has a × button (Esc works too), so you can start selecting on the map right away. In a 1024 px window its buttons stack so the whole card fits.
 - **National forests:** the park finder also lists 149 US national forests near cities, in pieces of up to 5×5 km (PAD-US 4.1).
-- **Livelox events:** pick a park and the finder lists [Livelox](https://www.livelox.com/) orienteering events in or near it, newest first, with past events greyed. Double-click one to open it on livelox.com. The list is updated daily. Orienteering events: Livelox (livelox.com).
+- **Livelox events:** pick a park and the finder lists [Livelox](https://www.livelox.com/) orienteering events in or near it, newest first, with past events grayed. Double-click one to open it on livelox.com. The list is updated daily. Orienteering events: Livelox (livelox.com).
 - **Drawing a crop:** the yellow how-to box moves to the top of the map when it would cover the crop, and a click hides it. A polygon that crosses itself shows "area: – (crosses itself)".
 
 ## v1.4.3 (2026-11-04)
@@ -67,10 +77,10 @@ What changed in each release, newest first: the current release in full, older o
 - **Find LiDAR layout:** the box corners sit in two rows and Clear sits under Draw the box, so everything fits a 1024 px wide window.
 
 ## v1.4.2 (2026-11-04)
-*What's new in 1.4.2: save and open projects, new map colours, and symbols on the steps. Windows only: on macOS and Linux, stay on v1.3.3.*
+*What's new in 1.4.2: save and open projects, new map colors, and symbols on the steps. Windows only: on macOS and Linux, stay on v1.3.3.*
 
 - **Projects:** **Project › Save project…** (Ctrl+S) saves your setup as a small .lgd file: input files and folders, the crop, the OpenStreetMap choice, the output folder, Simple/Advanced and the map settings. **Project › Open project…** (Ctrl+O) brings it back. If a file or folder has moved, LasGuide names it and opens the rest. A project file never holds passwords or keys.
-- **Map colours:** the selected area is red and the crop outline is dashed blue. A crop shape that crosses itself shows the crossing edges as a thick black line with a yellow edge.
+- **Map colors:** the selected area is red and the crop outline is dashed blue. A crop shape that crosses itself shows the crossing edges as a thick black line with a yellow edge.
 - **Step bar:** small symbols on ② OSM layers, ③ Start and ④ .omap.
 - **Behind the scenes:** build-server tests that sometimes failed for timing reasons now give the same result every time.
 
@@ -98,9 +108,9 @@ What changed in each release, newest first: the current release in full, older o
 *Maps that line up, contours that join across tiles, and tidier menus. Windows only: on macOS and Linux, stay on v1.3.3.*
 
 - **Maps line up:** your data keeps its own datum (a NAD83 file stays in NAD83 UTM). The run stops before it starts when files use different projections, when LasGuide can't tell which one they use, or when a file has no ground points, and gives you plain options. Heights in feet are found and converted. After each run the log and *LasGuide map info.txt* give the alignment check in cm. → [Accuracy checks](Accuracy-Checks)
-- **Contours and big areas:** contours in the .omap join across tile edges (they used to stop up to 3 m short), the merged 0.2 m template has no white line along the joins, and the .omap gets one merged template for the whole area. After a merge, the log says whether any tile join has a gap. → [Large Areas](Large-Areas)
+- **Contours and big areas:** contours in the .omap join across tile edges (they used to stop up to 3 m short), the merged 0.2 m template has no white line along the joins, and the .omap gets one merged template for the whole area. After a merge, the log says whether any tile join has a gap. → [Large areas](Large-Areas)
 - **After a run:** **Declination…** has its own button by the run clock, and the declination window opens by itself once the .omap is saved. → [Export to OOM](Export-to-OOM#magnetic-north). New **Keep intermediate files** option (off by default): working files are deleted after a successful run, and kept when the alignment check fails or doesn't run. → [Settings](Settings-and-Advanced-Options#where-files-live)
-- **Find LiDAR:** picks the newest set you can download directly; a newer set that is only on a website gets a plain link. Long names are shortened in the middle. Fast downloads write 2 × 2 km tiles. → [Finding LiDAR](Finding-LiDAR), [Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR)
+- **Find LiDAR:** picks the newest set you can download directly; a newer set that is only on a website gets a plain link. Long names are shortened in the middle. Fast downloads write 2 × 2 km tiles. → [Finding LiDAR](Finding-LiDAR), [How US LiDAR download works](Finding-and-Downloading-US-LiDAR)
 - **Map and menus:** the selection is blue and the crop is dashed red-orange; tiles are 2 × 2 km. The **Layers** panel is split into **OSM options and import** and **.omap options**, with a legend toggle and an info icon. **New window** and **Windows** moved to **Project ▾**, **Check file origin…** and **Check data sources…** to **Add LiDAR ▾**, the rotation popup and the 1:N scale to the Map options. **About** has a **Report a problem…** button.
 - **Privacy:** to spot heights in feet, LasGuide sends up to 5 latitude/longitude points per LiDAR file (up to 3 files) to api.open-meteo.com (Copernicus DEM), or up to 3 points to the USGS Elevation Point Query Service if that fails. Nothing else is sent. Set `LASGUIDE_OFFLINE=1` to skip the check. **Report a problem…** now also takes out coordinates written with colons or letters.
 - **Known limits:** **Report a problem…** can't spot a name written all in lower case or all in capitals, or a coordinate with a unit (45.52 m); read the form before you send it. Contour joining closes gaps up to 3 m; form lines that end in the overlap between tiles are left as they are.
@@ -112,7 +122,7 @@ A shorter toolbar (13 controls to 8: **Project ▾**, **Add LiDAR ▾**, **Find 
 The automatic .omap of a big area uses the single `OUT/merged/merged.png` as its map picture instead of one per block, and **Report a problem…** takes out degrees-minutes-seconds coordinates whole. Windows only.
 
 ## v1.3.6 (2026-10-26)
-Big areas just work: files bigger than 2.5 km on a side are cut into blocks of about 2 × 2 km, mapped side by side and merged into one map in `OUT/merged/`. The .omap is saved after every run and carries an origin code (**Help › Check file origin…**). Very big map previews work. New **Help** menu: **Report a problem…**, update check and **Check data sources…**. Windows only. In this version a split area's .omap had one background picture per block (fixed in v1.3.7). → [Large Areas](Large-Areas), [Help menu](Help-Menu)
+Big areas just work: files bigger than 2.5 km on a side are cut into blocks of about 2 × 2 km, mapped side by side and merged into one map in `OUT/merged/`. The .omap is saved after every run and carries an origin code (**Help › Check file origin…**). Very big map previews work. New **Help** menu: **Report a problem…**, update check and **Check data sources…**. Windows only. In this version a split area's .omap had one background picture per block (fixed in v1.3.7). → [Large areas](Large-Areas), [Help menu](Help-Menu)
 
 ## v1.3.5 (2026-10-26)
 The new name **LasGuide**, cleaner .omap maps (ISOM 2017-2 / ISSprOM 2019-2, undergrowth, marsh from OpenStreetMap, magnetic north lines, the *Created with LasGuide* stamp), cliffs that never cross contours, much faster lakes and ponds, OpenStreetMap retries, and **① Select area** before **② Crop area**. The optional PDAL path was removed. Windows only.

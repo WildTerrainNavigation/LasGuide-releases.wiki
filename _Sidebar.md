@@ -2,47 +2,51 @@
 
 **Get started**
 - [Installation](Installation)
-- [Getting Started](Getting-Started)
+- [Getting started](Getting-Started)
 - [Project files and folders](Project-Files-and-Folders)
-- [Simple Mode](Simple-Mode)
-- [Advanced Mode](Advanced-Mode)
-- [Finding LiDAR (US and Canada)](Finding-LiDAR)
-- [Finding and Downloading US LiDAR](Finding-and-Downloading-US-LiDAR)
+- [Basic mode](Simple-Mode)
+- [Expert mode](Advanced-Mode)
+- [Finding LiDAR (US, Canada, Europe)](Finding-LiDAR)
 - [LiDAR availability (worldwide)](LiDAR-availability)
-- [Crop and Map Types](Crop-and-Map-Types)
+- [Crop and map types](Crop-and-Map-Types)
+- [Android companion (preview)](Android-companion)
 
 **Steps (in run order)**
-- [File Info and CRS](File-Info-and-CRS)
+- [File info and CRS](File-Info-and-CRS)
 - [Reproject to UTM](Reproject-to-UTM)
 - [Accuracy checks](Accuracy-Checks)
-- [Merge and Crop](Merge-and-Crop)
+- [Merge and crop](Merge-and-Crop)
 - [Hillshade](Hillshade)
-- [DEM Generation](DEM-Generation)
-- [Map Generation (pullauta)](Map-Generation)
+- [DEM generation](DEM-Generation)
+- [DEMs vs Karttapullautin (background)](DEMs-and-Karttapullautin)
+- [Map generation (pullauta)](Map-Generation)
 - [Export to OOM (.omap)](Export-to-OOM)
 
 **Settings and support**
 - [Menus and toolbar](Menus)
-- [Settings and Advanced Options](Settings-and-Advanced-Options)
+- [Settings and options](Settings-and-Advanced-Options)
 - [Help menu](Help-Menu)
-- [Log and Diagnostics](Log-and-Diagnostics)
-- [Feedback and License](Feedback-and-License)
+- [Log and diagnostics](Log-and-Diagnostics)
+- [Feedback and license](Feedback-and-License)
 - [Privacy](Privacy)
 
 **Workflows**
 - [US State Plane data](US-State-Plane-Data)
-- [Large Areas](Large-Areas)
+- [Large areas](Large-Areas)
 
 **Reference**
-- [How LasGuide compares](How-LasGuide-Compares)
-- [FAQ and Troubleshooting](FAQ)
+- [FAQ and troubleshooting](FAQ)
 - [Glossary](Glossary)
-- [Version History](Version-History)
+
+**Releases**
+- [Version history](Version-History)
 - [Proposed releases](Proposed-releases)
 - [Build history](Build-history)
 - [Stats](Stats)
-- [Android companion (preview)](Android-companion)
-- [Vegetation analysis](Vegetation-analysis)
-- [DEMs and Karttapullautin](DEMs-and-Karttapullautin)
+
+**Background**
+- [How LasGuide compares](How-LasGuide-Compares)
+- [Vegetation analysis (planned)](Vegetation-analysis)
+- [How US LiDAR download works](Finding-and-Downloading-US-LiDAR)
 
 [Download the latest release](https://github.com/wdickin/LasGuide-releases/releases/latest)

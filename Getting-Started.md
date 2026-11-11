@@ -1,4 +1,4 @@
-# Getting Started: your first map in Simple mode
+# Getting started: your first map in Basic mode
 
 Make a first orienteering base map from a LiDAR tile in a few minutes. The example uses one USGS 3DEP tile from Duplin County, North Carolina. It's in US survey feet (NAD83(2011) / North Carolina ftUS), so you'll also see the automatic conversion to meters.
 
@@ -11,9 +11,9 @@ Make a first orienteering base map from a LiDAR tile in a few minutes. The examp
 A few labels in the screenshots may differ from the app; the text uses the names you see in the app.
 
 **1. Start the app.**
-![Main window on first launch in Simple mode, with numbered callouts 1-10 on the mode switch, Add folder, Add files, Find USGS, Output, Contour interval, the cores line, the start panel, Start and Log](images/gs-01-launch-empty-annotated.png)
-The app opens in **Simple** mode with an empty file list. The map starts where you last left it. On the very first launch it makes a rough guess from your computer's time zone (here Europe).
-1. **Expert mode: Off** (Simple) is selected. Leave it.
+![Main window on first launch in Basic mode, with numbered callouts 1-10 on the mode switch, Add folder, Add files, Find USGS, Output, Contour interval, the cores line, the start panel, Start and Log](images/gs-01-launch-empty-annotated.png)
+The app opens in **Basic** mode with an empty file list. The map starts where you last left it. On the very first launch it makes a rough guess from your computer's time zone (here Europe).
+1. **Expert mode: Off** (Basic) is selected. Leave it.
 2. **Files › Add folder…** adds every `.laz`/`.las` in a folder and in folders inside it. This is only on the Files menu, not on the Input files panel.
 3. **Files › Add files…** picks single files. You can mix files from several folders.
 4. **View › Find LiDAR…** searches for free public LiDAR for an area in the United States or Canada and downloads it ([Finding LiDAR](Finding-LiDAR)). For European national portals, use **Files › Download European LiDAR…**.
@@ -25,15 +25,15 @@ The app opens in **Simple** mode with an empty file list. The map starts where y
    ![The "How to start?" card with its × close button, in a 1024 px window](images/v144-start-card-close.jpg)
 
 9. **③ LiDAR analysis** (and **▶ Start** on the Map tab) is grayed out until a file is checked.
-10. The log: the **▾ Log** section at the bottom of the window, or **View ▾ › Log** ([Log and Diagnostics](Log-and-Diagnostics)).
+10. The log: the **▾ Log** section at the bottom of the window, or **View ▾ › Log** ([Log and diagnostics](Log-and-Diagnostics)).
 
 **2. Add your tiles.**
 ![One tile loaded: file list row, tile outline on the map, selection summary, Info / CRS button, the cores line, Start and the run-time estimate, numbered 1-7](images/gs-02-file-loaded-annotated.png)
 Open **Files › Add files…** and pick your tiles. The map moves to your files.
 1. Each file gets a row. The **Use** box checks it in or out (Space works too), and **Status** says *to process*.
-2. The tile is drawn as an outline on the map: **dark grey** for a tile not run yet. Click it, or use **① Select area** in the map toolbar, and it's selected with a **solid blue** outline ([Crop and map types](Crop-and-Map-Types)). Check it's in the right place. If it lands in the ocean, see [File Info and CRS](File-Info-and-CRS).
+2. The tile is drawn as an outline on the map: **dark gray** for a tile not run yet. Click it, or use **① Select area** in the map toolbar, and it's selected with a **solid blue** outline ([Crop and map types](Crop-and-Map-Types)). Check it's in the right place. If it lands in the ocean, see [File info and CRS](File-Info-and-CRS).
 3. The line under the list shows how many files are selected and their total size.
-4. The **ⓘ** button (**Info / CRS…**) above the file list shows each file's coordinate system and units ([File Info and CRS](File-Info-and-CRS)).
+4. The **ⓘ** button (**Info / CRS…**) above the file list shows each file's coordinate system and units ([File info and CRS](File-Info-and-CRS)).
 5. **Using N of M cores** is how many tiles run at once. Change it under **▸ Show advanced options** → **CPU cores to use:**.
 6. **③ LiDAR analysis** is now active.
 7. The **run-time estimate** (here *~2 s*) says roughly how long the run will take.
@@ -48,7 +48,7 @@ Open **Files › Add files…** and pick your tiles. The map moves to your files
 
 There is one step bar at the top under the toolbar. It reads **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**, then **Declination…**, **Open results** and **Open logs folder**. The bottom bar keeps only **Cancel**, the run's progress and the status bar. **Open results** shows the last run's finished files again, and **Declination…** shows the map rotation for the `.omap` ([Export to OOM](Export-to-OOM)). Full list: [Menus](Menus#step-bar).
 
-![The step bar](images/v141-step-bar-top-osm-downloaded.jpg)
+![The step bar: steps ① to ④, Declination…, Open results and Open logs folder](images/step-bar.jpg)
 
 ### What the colors mean
 
@@ -61,7 +61,7 @@ The top step bar and the **Run progress** chips use color differently: a green b
 - **Gray** means the step is not available right now, not that it is finished. ② is gray and says *(off)* when **Work offline** is on, or when no area is selected. ③ is gray when no files are ticked, and while another step is running. ④ and **Open results** stay gray until a map has been made.
 - **① Select area** is a map tool, not a progress light. When nothing else is running and the tool is on, it can look highlighted. During a run it is drawn plain, even if the tool is still on.
 
-**The Run progress chips** (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map**). These sit in the left-hand **Run progress** section (Expert mode). In Simple mode you only see the **Map** chip. Click a chip to open its tab. In Expert mode, click **Merge** or **Crop** to turn that step on or off. What **Merge** does: [What Merge does](Merge-and-Crop#what-merge-does). The mark and the color go together:
+**The Run progress chips** (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map**). These sit in the left-hand **Run progress** section (Expert mode). In Basic mode you only see the **Map** chip. Click a chip to open its tab. In Expert mode, click **Merge** or **Crop** to turn that step on or off. What **Merge** does: [What Merge does](Merge-and-Crop#what-merge-does). The mark and the color go together:
 
 | Mark | Color | Meaning |
 |---|---|---|
@@ -100,7 +100,7 @@ The status changes to *Pullauta: tile 1 of 1 running…*. The first run also dow
 6. **Open map** opens the main map PNG.
 7. **View log** opens the log.
 
-To see this window again later, use **Files › Open recent › your project › Show results…** ([Settings and Advanced Options](Settings-and-Advanced-Options#steps)).
+To see this window again later, use **Files › Open recent › your project › Show results…** ([Settings and options](Settings-and-Advanced-Options#steps)).
 
 **6. Check the map on the basemap.**
 ![The finished map drawn over OpenStreetMap inside a green (done) tile outline](images/gs-06-map-overlay.png)
@@ -118,4 +118,4 @@ For each tile, in the output folder: `NAME.png` (the map), `NAME_depr.png` (with
 - If the result looks 3× too big or the contours look odd, the units were wrong. See [US State Plane data](US-State-Plane-Data).
 
 ## See also
-[Simple Mode](Simple-Mode) · [Map Generation](Map-Generation) · [Advanced Mode](Advanced-Mode) · [FAQ and Troubleshooting](FAQ)
+[Basic mode](Simple-Mode) · [Map generation](Map-Generation) · [Expert mode](Advanced-Mode) · [FAQ and troubleshooting](FAQ)

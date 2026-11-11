@@ -4,7 +4,7 @@ Public releases of LasGuide, the commits they were built from, and the recorded 
 
 This page lists the builds that were published. The source repository is private, so GitHub Actions run numbers are given as plain text (a link would not open for everyone). See [Version history](Version-History) for what changed in each release, [Proposed releases](Proposed-releases) for what is planned, and the [releases page](https://github.com/wdickin/LasGuide-releases/releases) for downloads.
 
-Figures on this page were last checked on 10 November 2026 (Europe/Athens).
+Figures on this page were last checked on 11 November 2026 (Europe/Athens).
 
 ## Budgets
 
@@ -14,9 +14,9 @@ The dollar amounts in the table below are **caps** (spending limits for that rel
 |---|---|---|
 | 1.4.5 | $70 | Published (Windows, Mac and Linux) |
 | 1.4.6 | $40 | Published (Windows) |
-| 1.4.7 | $10 (was $20) | Published (Windows); current latest |
-| 1.4.8 | $160 (raised from $120) | In progress; not yet published |
-| 1.4.9 | $110 (raised from $20) | In progress; not yet published |
+| 1.4.7 | $10 (was $20) | Published (Windows) |
+| 1.4.8 | $160 (raised from $120) | Published (Windows) |
+| 1.4.9 | $110 (raised from $20) | Published (Windows, Mac and Linux); current latest |
 
 GitHub Actions has a separate account-wide monthly budget of **$6**, with usage stopped when that limit is reached. It is not $6 per release.
 
@@ -31,7 +31,23 @@ The billing page could not be re-read on 10 November 2026, so a later total is *
 
 Times are in Europe/Athens (UTC+2).
 
-### 1.4.7 (Windows) — current latest
+### 1.4.9 (Windows, Mac and Linux) — current latest
+
+[Download v1.4.9](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.9)
+
+- Released 11 November 2026, 08:25
+- Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
+- Commit and build runs: not recorded yet
+
+### 1.4.8 (Windows)
+
+[Download v1.4.8](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.8)
+
+- Released 10 November 2026, 22:56
+- Platforms: Windows (plus the language packs)
+- Commit and build run: not recorded yet
+
+### 1.4.7 (Windows)
 
 [Download v1.4.7](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.7)
 
@@ -59,13 +75,3 @@ Times are in Europe/Athens (UTC+2).
 - Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
 - Windows build run 42563076371, 9 November 2026, 06:40–07:06, success
 - Mac and Linux build run 42573810160, 9 November 2026, 08:33–08:58, success
-
-## In progress
-
-### 1.4.8
-
-Work is under way. No public release yet, and no published GitHub Actions build run is recorded for this version. Development cap: $160.
-
-### 1.4.9
-
-Work is under way on a basic Android companion you can sideload. No public release yet, and no GitHub Actions build run is recorded for this version. Development cap: $110.
