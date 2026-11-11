@@ -2,8 +2,22 @@
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
+## v1.4.8 (2026-11-10)
+*What's new in 1.4.8: Basic and Expert modes, faster elevation grids, Denmark LiDAR, language packs, a vector title block, Show parks with Livelox events, and disk-space checks. Windows download on [v1.4.8](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.8); Mac and Linux are on [v1.4.7](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.7).*
+
+- **Basic and Expert:** Simple and Advanced are now **Basic** and **Expert** (switch: **Expert mode**). Basic hides the log and shows a short readout of stage, time elapsed, time left and tile progress; **View › Log** still shows the full log.
+- **Faster elevation grids (Expert):** hillshade and other grids can use several processor cores. Optional **PDAL** engine if it is already installed; otherwise the built-in engine is used. Core use is limited so large, dense files are less likely to run out of memory.
+- **Raster DEM tab:** its own icon and a **?** linking to [DEMs and Karttapullautin](DEMs-and-Karttapullautin). Leads with **Use my own DEM**; Generate DEM from your LiDAR is marked for a later version.
+- **European LiDAR:** **Denmark** lists and downloads tiles with your own free Datafordeler API key (used for that session only, not saved). Netherlands, Switzerland, France and Norway open the official download page. Sweden still needs a free Geotorget account.
+- **Languages:** **View › Language** downloads Spanish, French, Swedish, Norwegian, Danish, Finnish and Icelandic packs when you pick them. With Work offline on, LasGuide stays in English if a pack is not already downloaded.
+- **Legend and title block:** vegetation labelled **Slow run 406**, **Walk 408** and **Fight 410**; the title block is written as real vector objects in the `.omap`, with a single "LiDAR: source" credit.
+- **Find LiDAR:** **Show parks** draws park outlines on the main map and lists that park's Livelox events (past events greyed out). The basemap list adds **LiDAR availability**.
+- **Working files and disk space:** **Keep working files** (off by default) deletes each tile's working files after the map is saved; your LiDAR, map and settings are kept. Free disk space is checked before a run and before saving.
+- **About and usage counts:** About lists what this version can search or download. Optional **Share anonymous usage counts** (Help) is off unless you turn it on, and in this release counts stay on your computer.
+- **Fixes:** Work offline is in the **Files** menu; the rotate-to-magnetic-north dialog shows the angle first; Finished window and result banner agree on tile counts; merge errors show the real reason; dark mode no longer leaves some boxes plain white.
+
 ## v1.4.7 (2026-11-09)
-*What's new in 1.4.7: Work offline fixes, Finland and Sweden LiDAR downloads, Support button, About and Find LiDAR polish. Windows download; Mac and Linux stay on [v1.4.5](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5).*
+*What's new in 1.4.7: Work offline fixes, Finland and Sweden LiDAR downloads, Support button, About and Find LiDAR polish. Windows, Mac (Apple Silicon and Intel) and Linux x86_64 downloads on [v1.4.7](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.7).*
 
 - **Work offline:** height check and OpenStreetMap layer are skipped steps (not warnings), with retry buttons in Finished; basemap tiles are not downloaded while offline; the log stays responsive; run-time estimate shows a range and grows with point count.
 - **Add folder…:** always includes subfolders. **Map options** renamed **Process options**, with **Optimize for speed…** any time.
