@@ -2,6 +2,44 @@
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
+## v1.5.2 (2026-11-16)
+*What's new in 1.5.2: Find LiDAR for more countries, a clearer finder, MapAnt and worldwide Livelox basemaps, Forest 1:15000, a vegetation preview, and an Expert DEM step. Downloads on [v1.5.2](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.5.2).*
+
+Built from commit ffa2eca.
+
+- **Find LiDAR:** Step 1 is **1 Search or select**. Done steps are green and take you back; the current step is marked; a gray step says what to do first. **Continue** / **Download** and **Cancel** stay in a bar at the bottom. The next action you can run is green when it is ready. Place search works worldwide. → [Finding LiDAR](Finding-LiDAR)
+- **New in-app downloads** (no account needed): Switzerland (swissSURFACE3D and swissALTI3D), France (IGN LiDAR HD and its 0.5 m MNT), Germany (North Rhine-Westphalia and Bavaria only), and the United Kingdom (Scotland, and England plus its 1 m DTM; Wales is not covered). Elevation grids go to the Raster DEM list, not the LiDAR files. Sweden and Denmark still need their free logins; the Netherlands and Norway still open the official page. → [Finding LiDAR](Finding-LiDAR)
+- **Basemaps:** **MapAnt Spain**, **MapAnt Finland** and **MapAnt Switzerland** in the map preview (CC BY 4.0, credited on the map and in About). **Livelox events (world)** clusters orienteering events worldwide. → [MapAnt maps](MapAnt)
+- **Start-up:** the **How to start?** card sits on the map and offers three ways in: **Find area on map**, your own LiDAR files, or **Find LiDAR**. → [Getting started](Getting-Started)
+- **Maps:** new map type **Forest 1:15000 (ISOM)**; 1:10000 stays the default. **Build map options** in Layers fold open and shut, and **Also save .ocd (OCAD)** can be turned off. The title block says "Made with the help of LasGuide" and can use Letter, Legal, 11×17, A4 or A3 paper. → [Crop and map types](Crop-and-Map-Types) · [Export to OOM](Export-to-OOM)
+- **Vegetation preview:** **Results ▾ › Vegetation preview…** shows the vegetation with sliders. This is a preview only; the saved map uses the usual splits. → [Vegetation analysis](Vegetation-analysis)
+- **Expert DEM:** an optional **DEM** step right after Hillshade (off by default; click the chip or tick **Make a DEM after each run**). **Download WhiteboxTools…** can fetch WhiteboxTools (MIT licence) from whiteboxgeo.com. → [DEM generation](DEM-Generation)
+- **Step bar:** **Open** is now **Results**. Actions you can run (Start, Continue, LiDAR analysis) are green when they are ready; **Results** and other open actions are blue when they are ready; unavailable actions stay gray. **Files › Clean up working files automatically**. → [Menus](Menus#step-bar)
+
+## v1.5.1 (2026-11-12)
+*What's new in 1.5.1: European LiDAR inside Find LiDAR, Rerun at another scale, cleaner map files, and a simpler Report a problem form. Downloads on [v1.5.1](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.5.1).*
+
+Built from commit e4a7dd2.
+
+- **Find LiDAR:** European national LiDAR is inside **Find LiDAR**, not a separate menu. The country is taken from the area you search. Sweden, Finland and Denmark can be listed and downloaded in the app (Denmark still uses your own free Datafordeler API key for that session only; Sweden still uses a free Geotorget account). For the Netherlands, Switzerland, France and Norway, a result row opened the official download page (Switzerland, France and more later moved to in-app download in 1.5.2). **Save to** defaults to a `lidar` folder in your home directory for European results. US and Canada still default to `USGS-LiDAR`.
+- **Map scale and title block:** the chosen scale is shown on the step bar. **Rerun…** builds the map again at a different scale, reusing the last run's prepared files. Title-block parts have tick boxes.
+- **OpenStreetMap:** after **② Extract map data** finishes, **③ LiDAR analysis** is the next step. Areas are clipped to the crop.
+- **Running a map:** the run-time estimate uses the crop, not the whole tiles. **Generate DEM** also grids the crop. Tiles left out by the crop are skipped, not marked failed.
+- **Map files:** the map is named **LasGuide YYYY-MM-DD 1-10000**. The `.ocd` is written beside the `.omap`. **Open** on the step bar (renamed **Results** in 1.5.2) shows the last run's Finished files, with **Results folder** and **Logs folder** on the arrow beside it.
+- **Report a problem** needs no sign-in. You can attach a log; user names and home folders are taken out, and you can see what will be sent before you press Send.
+- **Projects from the phone:** opening a project made on LasGuide Android shows the area on the desktop.
+
+## v1.5.0 (2026-11-11)
+*What's new in 1.5.0: language packs download again, tile-join gaps are closed, and Generate DEM writes into the current run folder. Downloads on [v1.5.0](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.5.0).*
+
+Built from commit 07c5ea6.
+
+- **Language packs** download again (GitHub's current download host is accepted). Packs published with 1.4.8 do not need to be downloaded again if they are already on your computer.
+- **Map joins:** a 1-pixel gap along neighbouring 2 km tile edges is closed when the map pictures are stitched.
+- **Finished window:** a long warnings list scrolls, and the buttons stay in view. Repeated "crop box doesn't overlap" lines are grouped.
+- **Generate DEM:** if you have already made a map in this session, the grid and hillshade go into that run folder (`dem/` and `hillshade/` there).
+- **Projects:** opening a project whose LiDAR path has moved looks in `LiDAR-library`, `USGS-LiDAR` and `lidar` for the same file name. Your files are never renamed or moved.
+
 ## v1.4.9 (2026-11-11)
 *What's new in 1.4.9: Generate DEM, an OCAD `.ocd` next to the `.omap`, an update check at every start, Open logs folder on the step bar, and Support LasGuide. Downloads on [v1.4.9](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.9).*
 

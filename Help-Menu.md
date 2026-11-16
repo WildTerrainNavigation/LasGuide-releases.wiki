@@ -7,10 +7,10 @@
 | **About LasGuide** | Version, build, license, credits, the height check, log file, **Check for updates**, **Support LasGuide**, **Copy diagnostics**, **Open logs folder** and **Close**. → [Log and diagnostics](Log-and-Diagnostics) |
 | **User guide** | Opens [Getting started](Getting-Started) in your browser. |
 | **Support LasGuide** | Opens the LasGuide PayPal page (one-time, monthly or yearly). There is no payment form in the app. LasGuide stays free for non-commercial use. Same as **SUPPORT LASGUIDE** on the top bar and the button in About. |
-| **Report a problem…** | Opens a bug form on GitHub with the app version, OS and the last step and last error filled in. See below. |
+| **Report a problem…** | Opens a form in the app. No sign-in. You can attach a log. See below. |
 | **Suggest a feature** | Opens the idea form on GitHub. |
 | **Copy diagnostics** | Copies a report for a bug report to the clipboard (Expert mode). Also on the log's **…** menu and in About. → [Log and diagnostics](Log-and-Diagnostics) |
-| **Open logs folder** | Opens the folder with `lasguide.log` and the crash logs (Expert mode in this menu). The same control also sits on the step bar in both modes, and works before a map is made. |
+| **Open logs folder** | Opens the folder with `lasguide.log` and the crash logs (Expert mode in this menu). The same item is on the **Results** menu on the step bar, and works before a map is made. |
 | **Share anonymous usage counts** | Opt-in counts of features used. Off unless you say yes. Also in About, labelled **Share anonymous usage counts (off unless you say yes)**. |
 | **What usage counts share…** | Explains what is and isn't included, and lets you turn the counts on or off. |
 
@@ -24,8 +24,8 @@ The first time you open a new version, a small window says "LasGuide is free for
 
 ## About LasGuide
 
-![About LasGuide: version, license, credits, update and usage-count options, and the buttons Check for updates, Support LasGuide, Open logs folder, Copy diagnostics and Close](images/about.jpg)
-*About dialog. **Work offline** is **Files › Work offline**.*
+![About LasGuide 1.5.2, with Privacy, data sources and licences expanded](images/v152-about-credits.png)
+*About in v1.5.2. **Work offline** is **Files › Work offline**.*
 
 The two checks live under **Files ▾** in Expert mode:
 
@@ -38,11 +38,7 @@ The two checks live under **Files ▾** in Expert mode:
 
 ## Report a problem
 
-**Help › Report a problem…** opens the bug form in your browser with the app version, operating system and the last step and last error already filled in. You write what happened.
-
-Before it fills in the form, LasGuide takes out file paths and file names, anything in quotes, names (such as a place or project name), your user and computer name, email addresses, coordinates and numbers with 5 or more digits. Versions, step counts and sizes with a unit (2.5 km, 36 MiB) stay.
-
-You see the form before anything is sent. GitHub needs a free account to send it. Read it first: LasGuide can't spot a name written all in lower case or all in capitals, or a coordinate written with a unit (45.52 m).
+**Help › Report a problem…** opens a form in the app. You do not need to sign in. **Attach a log file…** lets you choose a log (the current one, or any other). User names and home folders are taken out, and you can see what will be sent before you press Send. Offline, the report is saved so it can be sent later. Each new report, including the attached log, is stored on LasGuide's private reports page only; nothing is emailed, and there is no GitHub link.
 
 ## Check file origin
 
@@ -53,6 +49,7 @@ Every .omap LasGuide saves has an origin code in its map notes (OOM: **Map › M
 - **Made by LasGuide, not edited:** the map objects still match the origin code.
 - **Made by LasGuide, edited since:** objects were moved, added or deleted. That's normal once you work on the map in OpenOrienteering Mapper.
 - **No LasGuide stamp:** it wasn't saved by LasGuide, or its map notes were removed.
+- A map file made with **LasGuide Android** is recognised, and is no longer described as "not saved by LasGuide".
 
 ![Check file origin: Made by LasGuide, not edited; Made by LasGuide, edited since; No LasGuide stamp](images/v136-check-file-origin.jpg)
 

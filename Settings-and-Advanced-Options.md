@@ -4,7 +4,7 @@ Where settings are kept, how **▸ Show advanced options** works, recent project
 
 ## Where to find it
 - **▸ Show advanced options** at the bottom of each tab (Map, Reproject, Merge/Crop, Hillshade, and Raster DEM in Expert).
-- The top bar is **Files ▾**, **View ▾**, **Help ▾**, the **Expert mode** On/Off switch and **SUPPORT LASGUIDE**. **Open results**, **Open logs folder** and **Declination…** are on the step bar. Full list: [Menus](Menus).
+- The top bar is **Files ▾**, **View ▾**, **Help ▾**, the **Expert mode** On/Off switch and **SUPPORT LASGUIDE**. **Results** and **Declination…** are on the step bar. The arrow beside **Results** has **Results folder** and **Logs folder**. Full list: [Menus](Menus).
 
 ![Files menu in Expert mode](images/menu-files-expert.jpg)
 
@@ -43,7 +43,7 @@ If some files were moved or deleted, the window says how many are missing. If no
 - **Files › New project…** clears the file list, crop area and results. It always asks first. Nothing is deleted from disk. **Files** also has **Open recent**, **Open output folder**, **Work offline**, and in Expert **Check file origin…** / **Check data sources…**. → [Help menu](Help-Menu#check-file-origin)
 - **View ▾** → the panels (**Advanced processing panel**, Layers, Log), **Show all panels**, **Theme**, **Text size**, **Language**, **Collapse / Expand all sections** and **Find LiDAR…**. **Work offline** is in **Files**. In Expert: **New window** (Ctrl+N) and **Windows**, which lists open windows by project. A fourth window asks first, because each map run uses a lot of memory. An unsaved project is listed as *Untitled project (window N)*.
 - **Help ▾** → About LasGuide, User guide, Support LasGuide, Report a problem…, Suggest a feature, Share anonymous usage counts; in Expert also Copy diagnostics and Open logs folder. → [Help menu](Help-Menu)
-- **Open results** (step bar) is grayed out until a map has been made.
+- **Results** (step bar) is grayed out until a map has been made, and stays gray while LiDAR analysis runs. When it is ready it is blue.
 - **Expert mode** On/Off. Off is **Basic**, the everyday view. On shows every step and option. Turning it on can show a tip if slower options are already on.
 
 **6. Edit the pullauta ini (experts).** Map tab → advanced options → **Edit ini…** opens pullauta's settings file. **Reset ini** restores the app's own short default ini. **pullauta defaults** resets only the elevation and form line fields.
@@ -70,7 +70,7 @@ Older versions used the folder name `KarttapullautinGUI`. LasGuide moves it to `
 
 The log shows *Working folder:* and *Map tile cache:* at startup. `work/` can get big, so clear it from **Work folder** (Map tab, advanced options).
 
-**Keep working files** (Map tab, advanced options, off by default). When it is off, LasGuide deletes the run's working files after a successful run. It deletes only files inside the run's own work folders, and never deletes your LiDAR files, the .omap, the merged map, *LasGuide map info.txt*, or the DXF files when **Also keep DXF files** is ticked. When the alignment check after the run fails or doesn't run, the files are kept anyway and the log says so, so you can find out what went wrong. → [Accuracy checks](Accuracy-Checks)
+**Files › Clean up working files automatically** (and **Files › Clean up working files**) clears leftover working files from LasGuide's own folder. Map files in the run folder are not touched. **Keep working files** (Map tab, advanced options, off by default) is the older switch: when it is off, LasGuide deletes the run's working files after a successful run. It deletes only files inside the run's own work folders, and never deletes your LiDAR files, the .omap, the merged map, *LasGuide map info.txt*, or the DXF files when **Also keep DXF files** is ticked. When the alignment check after the run fails or doesn't run, the files are kept anyway and the log says so, so you can find out what went wrong. → [Accuracy checks](Accuracy-Checks)
 
 ![Process options, advanced: Keep working files, unticked, under Also keep DXF files](images/v139-keep-intermediate-checkbox.jpg)
 

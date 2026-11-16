@@ -23,7 +23,7 @@ The app isn't code-signed yet. Click **More info → Run anyway**. → [Installa
 Yes. Add all the tiles (or one big file) and press **Start**. LasGuide splits big files into blocks of about 2 × 2 km, maps them side by side and merges them into one map in `OUT/merged/`, and the .omap is saved automatically, with the merged map as its single background picture. On our 8-core test computer the mapping of a 10 × 10 km area took about 8 minutes. LasGuide asks first before areas over 20 × 20 km or runs over about 1 hour. Finished tiles are skipped if you restart, and **Cancel** works at any time. → [Large areas](Large-Areas)
 
 ### Which scale and contour interval should I use for orienteering?
-Pick a **Map type** on the Map tab: Forest 1:10000 or Forest 1:7500 (5 m contours) or Sprint 1:4000 (2.5 m contours). It sets the contour interval and symbol scale, and the .omap uses the same scale. Keep **Form lines: Normal**; pullauta's form lines are tuned for 5 m. → [Map generation](Map-Generation) · [Glossary](Glossary)
+Pick a **Map type** on the Map tab: Forest 1:10000 (the default), Forest 1:15000 or Forest 1:7500 (5 m contours), or Sprint 1:4000 (2.5 m contours). It sets the contour interval and symbol scale, and the .omap uses the same scale. Keep **Form lines: Normal**; pullauta's form lines are tuned for 5 m. → [Map generation](Map-Generation) · [Glossary](Glossary)
 
 ### How long will a run take?
 Look next to **▶ Start** before you press it: the app shows a rough estimate such as *~10 min*. It's based on the number of points, the steps you've turned on and the cores in use. The first estimates on a new PC can be well off (in our test, ~2 s for a run that took 10 s), but the app learns from every run on your PC. After a run, the Finished window shows the actual time next to the estimate. → [Getting started](Getting-Started#steps)
@@ -35,7 +35,7 @@ The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less
 **Files › Open recent › your project › Show results…** reopens the Finished window with the list of output files, without running anything. → [Settings and options](Settings-and-Advanced-Options#steps)
 
 ### I don't have LiDAR. Where do I get it?
-Use **Find LiDAR for an area**. It searches free USGS 3DEP, NOAA Digital Coast, Kentucky, Pennsylvania and New York data (US) and NRCan / LidarBC data (Canada) for your area and downloads only what you need. → [Finding LiDAR](Finding-LiDAR)
+Use **Find LiDAR for an area**. It searches public LiDAR for your area — the United States (USGS 3DEP, NOAA Digital Coast, Kentucky, Pennsylvania and New York), Canada (NRCan / LidarBC), several European countries and parts of the UK — and, where LasGuide can, downloads it in the app. → [Finding LiDAR](Finding-LiDAR)
 
 ### Can I open the result in OpenOrienteering Mapper?
 Yes. Every run saves a georeferenced OOM map on ISOM symbols automatically, in a new `omap-<time>` folder. **Layers › Save as .omap…** is still there for other options. → [Export to OOM (.omap)](Export-to-OOM)

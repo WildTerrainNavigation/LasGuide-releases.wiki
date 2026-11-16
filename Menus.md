@@ -4,7 +4,7 @@ The top bar has three menus — **Files**, **View** and **Help** — plus the **
 
 With **Expert mode: Off** (Basic) some Expert-only items are hidden. They come back when you turn Expert mode on.
 
-![The main window in Basic mode: Files, View and Help menus, the Expert mode switch, SUPPORT LASGUIDE, the step bar and the How to start card](images/main-window-basic.jpg)
+![The main window in Basic mode in v1.5.2: Files, View and Help, the step bar and the How to start card](images/v152-how-to-start.png)
 *Empty window on Linux. The same menus appear on Windows and macOS.*
 
 ![Basic mode with a tile loaded](images/main-window-basic-file.jpg)
@@ -14,13 +14,13 @@ With **Expert mode: Off** (Basic) some Expert-only items are hidden. They come b
 
 | Control | What it does |
 |---|---|
-| **Files ▾** | New, open, recent or save a project; add `.laz`/`.las` files or a folder; download European LiDAR; run Extract map data again; open the output folder; work offline; and (in Expert mode) the file checks. |
+| **Files ▾** | New, open, recent or save a project; add `.laz`/`.las` files or a folder; run Extract map data again; open the output folder; work offline; clean up working files; and (in Expert mode) the file checks. |
 | **View ▾** | Show or hide panels, theme, text size, language, collapse or expand sections, **Find LiDAR…**, and (in Expert mode) New window / Windows. |
 | **Help ▾** | About LasGuide, user guide, Support LasGuide, report a problem, suggest a feature, usage counts, and (in Expert mode) diagnostics and the logs folder. |
 | **Expert mode: Off / On** | Off is Basic: from LiDAR files to a map with safe defaults. On shows every step and option (reproject, merge/crop, hillshade, Raster DEM). LasGuide remembers your choice. |
 | **SUPPORT LASGUIDE** | Opens the PayPal Donate page (one-time, monthly or yearly). Hidden when support is not available. Same action as **Help › Support LasGuide**. |
 
-The four numbered steps, plus **Declination…**, **Open results** and **Open logs folder**, sit on the [step bar](#step-bar) under this toolbar, not on the top bar.
+The four numbered steps, plus **Declination…** and **Results**, sit on the [step bar](#step-bar) under this toolbar, not on the top bar.
 
 ## Files
 
@@ -35,10 +35,10 @@ The four numbered steps, plus **Declination…**, **Open results** and **Open lo
 | **Save project…** (Ctrl+S) | Saves the setup as a `.lgd` file. What the file stores, and how folders are laid out, is on [Project files and folders](Project-Files-and-Folders). | ✓ | ✓ |
 | **Add files…** | Pick individual `.laz` / `.las` files. | ✓ | ✓ |
 | **Add folder…** | Add every `.laz` / `.las` in a folder and its subfolders. This is only in the Files menu, not on the Input files panel. The Input files panel's **Open** / **Browse…** buttons are for the output folder. | ✓ | ✓ |
-| **Download European LiDAR…** | Download free national LiDAR for Finland, Sweden or Denmark, or open the official site for some other European countries. → [Finding LiDAR](Finding-LiDAR#download-european-lidar) | ✓ | ✓ |
 | **Run Extract map data again** | Downloads OpenStreetMap for the selected area again (same action as **② Extract map data** when you want a fresh download). | ✓ | ✓ |
 | **Open output folder** | Opens the folder where maps are written. | ✓ | ✓ |
 | **Work offline** | Turns off online requests (height check, OpenStreetMap download, Find LiDAR, language packs, update check, and similar). Basemap tiles already on disk still show. | ✓ | ✓ |
+| **Clean up working files automatically** | When on, LasGuide clears leftover working files after a run without asking. **Files › Clean up working files** is still there to clear them now (gray when there is nothing to clear). Map files in the run folder are not touched. | ✓ | ✓ |
 | **Check file origin…** | Says whether an `.omap` was made by LasGuide and edited since. → [Help menu](Help-Menu#check-file-origin) | — | ✓ |
 | **Check data sources…** | Which LiDAR download services this computer can reach. → [Help menu](Help-Menu#check-data-sources) | — | ✓ |
 
@@ -68,10 +68,10 @@ On an empty window, **How to start? › Use my own LiDAR files** is the same as 
 | **Show all panels** | Turns the three panels above back on. | ✓ | ✓ |
 | **Theme** | **Same as system**, **Light** or **Dark**. | ✓ | ✓ |
 | **Text size** | **Small**, **Normal** or **Large**. | ✓ | ✓ |
-| **Language** | Language for the menus and buttons. English is built in; other language packs download when you pick them (needs internet, and respects **Files › Work offline**). A change applies the next time you start LasGuide. | ✓ | ✓ |
+| **Language** | Language for the menus and buttons. English is built in; other language packs download when you pick them (needs internet, and respects **Files › Work offline**). After you change it, LasGuide asks **Restart now** or **Later**. The menus update straight away; the rest of the window updates after a restart. | ✓ | ✓ |
 | **Collapse all sections** | Collapses every section in the left panel. The same links sit above the left panel. | ✓ | ✓ |
 | **Expand all sections** | Expands them again. | ✓ | ✓ |
-| **Find LiDAR…** | Search and download free LiDAR for an area (United States and Canada). Tick **Show parks** inside the finder to search US parks by name. → [Finding LiDAR](Finding-LiDAR) | ✓ | ✓ |
+| **Find LiDAR…** | Search and download public LiDAR for an area (United States, Canada, parts of Europe and the UK). Tick **Show parks** inside the finder to search US parks by name. → [Finding LiDAR](Finding-LiDAR) | ✓ | ✓ |
 | **New window** (Ctrl+N) | Opens another LasGuide window. | — | ✓ |
 | **Windows** | Lists open windows by project and brings one to the front. An unsaved project is listed as *Untitled project (window N)*. The app asks first when you open a 4th window, because each run uses a lot of memory. | — | ✓ |
 
@@ -81,7 +81,7 @@ In Basic the View menu includes **Find LiDAR…** but not New window / Windows. 
 
 ### Find LiDAR…
 
-**View › Find LiDAR…** opens the finder beside the map for the United States and Canada. On an empty window, **How to start? › Find LiDAR for an area** does the same. For European national portals, use **Files › Download European LiDAR…**. Details: [Finding LiDAR](Finding-LiDAR).
+**View › Find LiDAR…** opens the finder beside the map. On an empty window, **How to start? › Find LiDAR for an area** does the same. The country is taken from the area you search: the United States, Canada, several European countries and parts of the UK download in the app where LasGuide can. Details: [Finding LiDAR](Finding-LiDAR).
 
 ## Help
 
@@ -90,7 +90,7 @@ In Basic the View menu includes **Find LiDAR…** but not New window / Windows. 
 | **About LasGuide** | Version, license, credits, **Check for updates**, **Support LasGuide**, **Copy diagnostics**, **Open logs folder** and **Close**. → [Help menu](Help-Menu) | ✓ | ✓ |
 | **User guide** | Opens the Getting Started wiki page in your browser. | ✓ | ✓ |
 | **Support LasGuide** | Optional PayPal tip; LasGuide stays free for non-commercial use. Same action as the **SUPPORT LASGUIDE** button. | ✓ | ✓ |
-| **Report a problem…** | Opens a bug form on GitHub with version and last step filled in. | ✓ | ✓ |
+| **Report a problem…** | Opens a form in the app. No sign-in. You can attach a log; user names and home folders are taken out, and you can see what will be sent before you press Send. | ✓ | ✓ |
 | **Suggest a feature** | Opens the idea form on GitHub. | ✓ | ✓ |
 | **Copy diagnostics** | Copies a support report to the clipboard. → [Log and diagnostics](Log-and-Diagnostics) | — | ✓ |
 | **Open logs folder** | Opens the folder with `lasguide.log` and crash logs. The same button also sits on the step bar in both modes, and works before a map is made. | — | ✓ |
@@ -99,16 +99,16 @@ In Basic the View menu includes **Find LiDAR…** but not New window / Windows. 
 
 Details: [Help menu](Help-Menu).
 
-![About LasGuide](images/about.jpg)
-*About dialog. **Work offline** is **Files › Work offline**.*
+![About LasGuide 1.5.2, with Privacy, data sources and licences expanded](images/v152-about-credits.png)
+*About in v1.5.2. **Work offline** is **Files › Work offline**.*
 
 ## Step bar
 
 The step bar sits under the top menus:
 
-**① Select area › ② Extract map data ⓘ › ③ LiDAR analysis › ④ Build map file**, then **Declination…**, **Open results** and **Open logs folder**.
+**① Select area › ② Extract map data ⓘ › ③ LiDAR analysis › ④ Build map file**, then **Declination…** and **Results**. The map scale (for example **1:10000**) sits on the right of the bar.
 
-![The step bar: steps ① to ④, Declination…, Open results and Open logs folder](images/step-bar.jpg)
+![The step bar in v1.5.2: steps ① to ④, Declination…, Results and the map scale](images/v152-step-bar.png)
 
 | Control | What it does |
 |---|---|
@@ -118,8 +118,8 @@ The step bar sits under the top menus:
 | **③ LiDAR analysis** | Starts the map run on the checked files (the same as **▶ Start** on the last Process options tab, or Ctrl+Enter). Gray when no files are ticked, or while another step is running. |
 | **④ Build map file** | Saves the `.omap` again from the finished map, using the **.omap options** in the Layers panel. Pullauta is not run again. Gray until a map has been made. |
 | **Declination…** | Shows the map rotation for the `.omap`. Gray until a `.omap` is in the output folder. → [Export to OOM](Export-to-OOM#magnetic-north) |
-| **Open results** | Reopens the last run's Finished window. Gray until a map has been made. |
-| **Open logs folder** | Shows LasGuide's log files. Works before a map is made. |
+| **Results** | Reopens the last run's Finished window. Gray until a map has been made; blue when it is ready. Stays gray while LiDAR analysis runs. The arrow beside it has **Results folder** and **Logs folder**, each enabled only when that folder exists. |
+| **Results folder** / **Logs folder** | On the **Results** menu. **Logs folder** also stays in Help, and works before a map is made. |
 
 ## How to start?
 
@@ -127,9 +127,11 @@ While the file list is empty, a card on the map asks **How to start?**
 
 | Control | What it does |
 |---|---|
+| **Find area on map** | Zoom in, draw, or turn on **Show parks** and click a park. |
 | **Use my own LiDAR files (.laz / .las on this computer)** | Same as **Files › Add files…**. |
-| **Find LiDAR for an area (US, Canada and parts of Europe, free)** | Same as **View › Find LiDAR…** (US and Canada). For European national portals, use **Files › Download European LiDAR…**. |
-| **×** | Closes the card (Esc does the same) so you can select on the map right away. |
+| **Find LiDAR for an area** | Same as **View › Find LiDAR…**. |
+| **Show parks** | On the card, lists parks in view. The same tick is inside Find LiDAR. |
+| **×** / **Got it** | Closes the card (Esc does the same) so you can select on the map right away. |
 
 ## Map toolbar
 
@@ -137,7 +139,7 @@ Above the map:
 
 | Button | What it does | Basic | Expert |
 |---|---|---|---|
-| Basemap list | Background map (for example OpenStreetMap). **LiDAR availability** shows a worldwide overlay of where free national LiDAR is easier to get. → [LiDAR availability](LiDAR-availability) | ✓ | ✓ |
+| Basemap list | Background map: OpenStreetMap, **MapAnt Spain / Finland / Switzerland**, **Livelox events (world)**, **LiDAR availability**, and others. → [MapAnt maps](MapAnt) · [LiDAR availability](LiDAR-availability) | ✓ | ✓ |
 | **Layers ▾** | Toggles on the map: **Tile footprints**, **Map overlays**, **Water (detected)**, **Scale as 1:N**. Expert mode also has **Source-CRS footprints** and **Hillshade overlays**. These are display switches, not the **Layers panel** on the right. | ✓ | ✓ |
 | **Opacity** | How strong the overlays are, shown as a percent. | ✓ | ✓ |
 | **Hillshade overlay** | Show or hide the gray shaded relief on the map. Disabled until a hillshade exists (run Hillshade, Generate DEM, or **Align**). | — | ✓ |
@@ -200,7 +202,7 @@ Useful buttons on the tabs:
 | **Choose location…** | Reproject | Assigns a coordinate system when a file doesn't have one. |
 | **Draw crop area on map…** | Merge/Crop | Opens the crop dialog. |
 | **Fill from data** | Merge/Crop | Sets the crop box to the combined extent of the ticked tiles. |
-| **Generate DEM** | Raster DEM | Makes one GeoTIFF elevation grid and one hillshade in the results folder. → [DEMs and Karttapullautin](DEMs-and-Karttapullautin#3-generate-dem) |
+| **Generate DEM** | Raster DEM | Makes one GeoTIFF elevation grid and one hillshade in the results folder, and adds it to the Raster DEM list. → [DEM generation](DEM-Generation) |
 | **Open folder** | Raster DEM, after Generate DEM | Opens the folder with those DEM files. |
 
 ## Layers panel
@@ -221,7 +223,7 @@ The **▾ Log** section has a **…** menu: **Copy diagnostics**, **Save log…*
 
 ## Finished window
 
-Opens at the end of a run (if **Show the Finished window after a run** is on), or from **Open results**.
+Opens at the end of a run (if **Show the Finished window after a run** is on), or from **Results**.
 
 | Button | What it does |
 |---|---|

@@ -52,18 +52,24 @@ The area shows in m² or ha. A polygon needs at least 3 corners and its edges ca
 ### Crop notes
 - To pick the search area for [Finding LiDAR](Finding-LiDAR), drag with **① Select area** before adding any files.
 - If the crop area is somewhere else (not over your files), the Merge/Crop tab says *"⚠ Your crop box is somewhere else (about N km from these files). Redraw?"* and Start stops before doing any work.
-- Use the basemap list (OpenStreetMap and others) to see trails and roads while you draw.
+- Use the basemap list (OpenStreetMap, [MapAnt](MapAnt), Livelox events, and others) to see trails, roads or a reference orienteering map while you draw.
 
 ## Map type
-Map tab › **Map type**:
+Process options › **Map type**:
+
+![Process options in v1.5.2, with Map type Forest 1:10000 (ISOM), a complete Rerun… button, and contour interval 5 m](images/v152-process-options.png)
+
 
 | Map type | Contour interval | Symbols |
 |---|---|---|
-| Forest 1:10000 (ISOM) | 5 m | 100 % |
+| Forest 1:10000 (ISOM) | 5 m | 100 % (the default) |
+| Forest 1:15000 (ISOM) | 5 m | OpenOrienteering Mapper's ISOM 2017-2 1:15000 set |
 | Forest 1:7500 (ISOM) | 5 m | 150 % enlargement |
 | Sprint 1:4000 (ISSprOM) | 2.5 m | sprint size |
 
-Typing your own interval sets the map type to Custom.
+Typing your own interval sets the map type to Custom. **Forest 1:15000 (ISOM)** uses OpenOrienteering Mapper's own ISOM 2017-2 1:15000 symbol set. The legend lists each ISOM number and name once (for example "101 Contour").
+
+The basemap list above the map can show OpenStreetMap, [MapAnt](MapAnt) orienteering maps, **Livelox events (world)**, or [LiDAR availability](LiDAR-availability), so you can compare with the area you are drawing.
 
 ## Lakes and ponds
 After each run, water found in the LiDAR is shown in blue (**Water (detected)** layer). No contours or open land are drawn on water. Detection is on by default (Map tab, advanced: **Detect lakes and ponds**). See [Export to OOM](Export-to-OOM).

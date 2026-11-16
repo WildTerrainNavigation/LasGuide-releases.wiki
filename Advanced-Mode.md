@@ -1,6 +1,6 @@
 # Expert mode
 
-Shows the full LiDAR preparation workflow: **Info → Reproject → Merge → Crop → Hillshade → Map**. You can turn each step on or off.
+Shows the full LiDAR preparation workflow: **Info → Reproject → Merge → Crop → Hillshade → DEM (optional) → Map**. You can turn each step on or off.
 
 ## Where to find it
 Set **Expert mode** to **On** in the top bar.
@@ -12,7 +12,7 @@ Set **Expert mode** to **On** in the top bar.
 *A few labels in the screenshot may differ; the names below are the ones in the app.*
 1. **Expert mode: On** is selected.
 2. The **Run progress** chips in the left panel show each step's state: ○ off, ● on and waiting, ◌ queued, a turning circle (◐ ◓ ◑ ◒) running, ✔ done, ✖ failed, – skipped. Click a chip to jump to its tab. What each color means, including the top step bar, is in [Getting started](Getting-Started#what-the-colors-mean).
-3. Four tabs: **Map**, **Reproject**, **Merge/Crop**, **Hillshade**.
+3. The process tabs: **Map**, **Reproject**, **Merge/Crop**, **Hillshade**, and **Raster DEM** (with an optional **DEM** step after Hillshade).
 4. **Crop** in the map toolbar lets you draw a crop box or polygon on the map, once tiles are selected with **① Select area** ([Crop and map types](Crop-and-Map-Types), [Merge and crop](Merge-and-Crop)).
 5. **Align** in the map toolbar makes a quick hillshade and lays it over the basemap with the tile outlines.
 6. **③ LiDAR analysis** (or **▶ Start** on the last tab) runs every step that's switched on.
@@ -45,6 +45,7 @@ In both modes, the Map tab's **▸ Show advanced options** also has **Keep worki
 | Reproject | Reproject to UTM before processing | On | [Reproject to UTM](Reproject-to-UTM) |
 | Merge/Crop | Merge all tiles into one file · Crop to extent (CRS after reprojection): | Off · Off | [Merge and crop](Merge-and-Crop) |
 | Hillshade | Make hillshade (ground DEM → PNG + world file) | Off | [Hillshade](Hillshade) |
+| DEM (optional) | Make a DEM after each run (expert DEM step) | Off | [DEM generation](DEM-Generation) |
 | Map | Make the map (pullauta) | On | [Map generation](Map-Generation) |
 | Map (advanced) | Detect buildings (experimental pullauta feature) | Off | [Map generation](Map-Generation) |
 | Map (advanced) | Only run on UTM in meters (guard) | On | this page |
@@ -60,9 +61,9 @@ In both modes, the Map tab's **▸ Show advanced options** also has **Keep worki
 ![Expert mode in the dark theme, with a finished tile over OpenStreetMap](images/dark-theme-advanced.png)
 
 ## Raster DEM
-In Expert mode, the left panel also has a **Raster DEM** tab. **Generate DEM** makes one GeoTIFF elevation grid and one hillshade from the LiDAR files you added, in the results folder. After it finishes, **Open folder** shows those files. DEM files stay separate from LiDAR and are never sent to pullauta. Details: [DEMs and Karttapullautin](DEMs-and-Karttapullautin#3-generate-dem).
+In Expert mode, the left panel also has a **Raster DEM** tab. **Generate DEM** makes one GeoTIFF elevation grid and one hillshade from the LiDAR files you added, in the results folder, and adds that DEM to the Raster DEM list. **Start** is at the top of the tab, and **Grid size (m)** sits next to the button. After it finishes, **Open folder** shows those files. An optional **DEM** step on the Run progress strip (off by default) makes the DEM after each map run; tick **Make a DEM after each run (expert DEM step)** or click the chip. **Download WhiteboxTools…** can fetch WhiteboxTools if you want contours from a DEM. DEM files stay separate from LiDAR and are never sent to pullauta. Details: [DEM generation](DEM-Generation) and [DEMs and Karttapullautin](DEMs-and-Karttapullautin#3-generate-dem).
 
-![Raster DEM tab: Generate DEM from your LiDAR, finished, with the Open folder link](images/generate-dem-done.jpg)
+![Expert mode: the DEM chip after Hillshade, and Make a DEM after each run on the Raster DEM tab](images/v152-expert-dem-step.png)
 
 Turning Expert mode on can show a **Faster Expert runs** tip if slower options (hillshade, fine contours, merge, and similar) are already on. You can keep them, or turn these off. The same advice is available any time from **Process options › … › Optimize for speed…**.
 

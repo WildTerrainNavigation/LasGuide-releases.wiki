@@ -1,6 +1,14 @@
 # Vegetation analysis
 
-This page describes **planned** work. It is not in LasGuide 1.4.9. See [Proposed releases](Proposed-releases) for when it is expected.
+**Results ▾ › Vegetation preview…** in LasGuide 1.5.2 shows the vegetation with sliders for the slow-run / walk and walk / fight splits, as ISOM classes or a custom color ramp. This is a preview only; the saved map uses the usual splits. It does not change the `.omap`.
+
+![Vegetation preview with ISOM classes and sliders for the slow-run / walk and walk / fight splits](images/v152-vege-preview-classes.png)
+*Vegetation preview, ISOM classes. The line at the bottom reminds you that the saved map keeps the usual splits.*
+
+![The same preview with a custom color ramp](images/v152-vege-preview-ramp.png)
+*The same preview with a custom color ramp.*
+
+The rest of this page describes **planned** work for a fuller vegetation analysis, with sliders that would change the saved map. That analysis is not in this version. See [Proposed releases](Proposed-releases).
 
 LasGuide will look at how *dense* the vegetation is in the first 3 meters above the ground — the layer that actually gets in a runner’s way — and turn that into the three familiar greens on an orienteering map. The official rules do not set a height cut-off. The 3 m split is common mapping practice, not an IOF rule. [1][3][4][6][7]
 

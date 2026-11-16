@@ -16,13 +16,13 @@ The app opens in **Basic** mode with an empty file list. The map starts where yo
 1. **Expert mode: Off** (Basic) is selected. Leave it.
 2. **Files › Add folder…** adds every `.laz`/`.las` in a folder and in folders inside it. This is only on the Files menu, not on the Input files panel.
 3. **Files › Add files…** picks single files. You can mix files from several folders.
-4. **View › Find LiDAR…** searches for free public LiDAR for an area in the United States or Canada and downloads it ([Finding LiDAR](Finding-LiDAR)). For European national portals, use **Files › Download European LiDAR…**.
+4. **View › Find LiDAR…** searches for public LiDAR for an area and, where LasGuide can, downloads it ([Finding LiDAR](Finding-LiDAR)). That includes the United States, Canada, several European countries and parts of the UK.
 5. **Output:** is where results go. It's filled in when you add files.
 6. **Contour interval (m):** 5 m is the best start for pullauta's form lines.
 7. **Using 7 of 8 cores**: how many tiles pullauta works on at once. The app picks this for your PC. It's shown in the status bar at the bottom right and under the Map tab's advanced options.
-8. **How to start?** shows while the file list is empty. Click **×** (or press Esc) to close it and select on the map right away. **Use my own LiDAR files** is the same as **Files › Add files…**, and **Find LiDAR for an area** is the same as **View › Find LiDAR…**.
+8. **How to start?** shows while the file list is empty. The card sits on the map. Click **×** or **Got it** (or press Esc) to close it. It offers three ways in: **Find area on map** (zoom in, draw, or turn on **Show parks** and click a park), **Use my own LiDAR files** (the same as **Files › Add files…**), and **Find LiDAR for an area** (the same as **View › Find LiDAR…**).
 
-   ![The "How to start?" card with its × close button, in a 1024 px window](images/v144-start-card-close.jpg)
+   ![The How to start? card in v1.5.2, with Find area on map, Use my own LiDAR files, and Find LiDAR for an area](images/v152-how-to-start.png)
 
 9. **③ LiDAR analysis** (and **▶ Start** on the Map tab) is grayed out until a file is checked.
 10. The log: the **▾ Log** section at the bottom of the window, or **View ▾ › Log** ([Log and diagnostics](Log-and-Diagnostics)).
@@ -46,20 +46,20 @@ Open **Files › Add files…** and pick your tiles. The map moves to your files
 2. The **estimate** is worked out from the number of points, the steps that will run and the cores in use. It's shown as *~45 s*, *~10 min* or *~2 h*, and changes when you add files or change settings.
 3. **Cancel** becomes active once the run starts.
 
-There is one step bar at the top under the toolbar. It reads **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**, then **Declination…**, **Open results** and **Open logs folder**. The bottom bar keeps only **Cancel**, the run's progress and the status bar. **Open results** shows the last run's finished files again, and **Declination…** shows the map rotation for the `.omap` ([Export to OOM](Export-to-OOM)). Full list: [Menus](Menus#step-bar).
+There is one step bar at the top under the toolbar. It reads **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**, then **Declination…** and **Results**. The map scale (for example **1:10000**) sits on the right of the bar. The bottom bar keeps only **Cancel**, the run's progress and the status bar. **Results** shows the last run's finished files again; the arrow beside it has **Results folder** and **Logs folder**. **Declination…** shows the map rotation for the `.omap` ([Export to OOM](Export-to-OOM)). Full list: [Menus](Menus#step-bar).
 
-![The step bar: steps ① to ④, Declination…, Open results and Open logs folder](images/step-bar.jpg)
+![The step bar in v1.5.2: steps ① to ④, Declination…, Results and the map scale](images/v152-step-bar.png)
 
 ### What the colors mean
 
 The top step bar and the **Run progress** chips use color differently: a green button and a green chip do not mean the same thing.
 
-**The step bar** (**① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**):
+**The step bar** (**① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**), and the action buttons:
 
-- **Green** means that step is running now. Only one of ②, ③ or ④ is green at a time: ② while OpenStreetMap downloads, ③ during the LiDAR analysis, and ④ while the map file is being saved. In light mode the button is a dark green with white text; in dark mode it is a light green with black text.
-- **Plain** (the usual button look) means the step is not running. You can click it if it isn't grayed out. After OpenStreetMap data for the area is already downloaded, ② also shows a check mark.
-- **Gray** means the step is not available right now, not that it is finished. ② is gray and says *(off)* when **Work offline** is on, or when no area is selected. ③ is gray when no files are ticked, and while another step is running. ④ and **Open results** stay gray until a map has been made.
-- **① Select area** is a map tool, not a progress light. When nothing else is running and the tool is on, it can look highlighted. During a run it is drawn plain, even if the tool is still on.
+- **Green** on an action you can run (**Start**, **Continue**, **③ LiDAR analysis**, **Download**) means that action is ready. While a step is running, that running step is also shown in green. Only one of ②, ③ or ④ is running at a time: ② while OpenStreetMap downloads, ③ during the LiDAR analysis, and ④ while the map file is being saved.
+- **Blue** on **Results** and other open actions means that action is ready (for example a finished run you can open). **① Select area** is a map tool: when it is on and nothing else is running, it can look highlighted in blue.
+- **Gray** means the step or button is not available right now, not that it is finished. ② is gray and says *(off)* when **Work offline** is on, or when no area is selected. ③ is gray when no files are ticked, and while another step is running. ④, **Results** and **Declination…** stay gray until a map has been made, and **Results** and **Declination…** stay gray while LiDAR analysis runs.
+- After OpenStreetMap data for the area is already downloaded, ② also shows a check mark.
 
 **The Run progress chips** (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map**). These sit in the left-hand **Run progress** section (Expert mode). In Basic mode you only see the **Map** chip. Click a chip to open its tab. In Expert mode, click **Merge** or **Crop** to turn that step on or off. What **Merge** does: [What Merge does](Merge-and-Crop#what-merge-does). The mark and the color go together:
 
@@ -73,7 +73,7 @@ The top step bar and the **Run progress** chips use color differently: a green b
 | ✖ | Red | Failed. |
 | – | Gray | Skipped — it was queued, but the run ended before it ran. The chip also says *– skipped*. |
 
-In dark mode a running chip is blue, not green. Green on a chip means done. Green on the top step bar means that step is running now.
+In dark mode a running chip is blue, not green. Green on a chip means done. On the top step bar, green means that action is ready or that step is running now; blue means an open action such as **Results** is ready.
 
 
 The first estimates on a new PC are rough. In our test the first run was estimated at ~2 s and took 10 s. The app learns from every finished run on your PC, so the estimates get closer.

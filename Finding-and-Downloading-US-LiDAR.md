@@ -12,7 +12,7 @@ For the step-by-step use of the finder in the app, see [Finding LiDAR](Finding-L
 - **Every downloaded file is checked:** that it opens, that it sits where it should, and that its heights are in meters, not feet. → [Accuracy checks](Accuracy-Checks)
 
 ## Where to find it
-**Files › Find LiDAR…**, or **Find LiDAR for an area** on an empty window. **Files › Check data sources…** (Expert) tests whether your computer can reach every source.
+**View › Find LiDAR…**, or **Find LiDAR for an area** on an empty window. **Files › Check data sources…** (Expert) tests whether your computer can reach every source.
 
 ---
 

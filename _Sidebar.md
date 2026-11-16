@@ -6,9 +6,10 @@
 - [Project files and folders](Project-Files-and-Folders)
 - [Basic mode](Simple-Mode)
 - [Expert mode](Advanced-Mode)
-- [Finding LiDAR (US, Canada, Europe)](Finding-LiDAR)
+- [Finding LiDAR (US, Canada, Europe, UK)](Finding-LiDAR)
 - [LiDAR availability (worldwide)](LiDAR-availability)
 - [Crop and map types](Crop-and-Map-Types)
+- [MapAnt maps](MapAnt)
 - [Android companion (preview)](Android-companion)
 
 **Steps (in run order)**
@@ -46,7 +47,7 @@
 
 **Background**
 - [How LasGuide compares](How-LasGuide-Compares)
-- [Vegetation analysis (planned)](Vegetation-analysis)
+- [Vegetation analysis](Vegetation-analysis)
 - [How US LiDAR download works](Finding-and-Downloading-US-LiDAR)
 
 [Download the latest release](https://github.com/wdickin/LasGuide-releases/releases/latest)

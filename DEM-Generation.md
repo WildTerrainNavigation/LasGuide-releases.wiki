@@ -6,7 +6,7 @@ For what a DEM is, and how this differs from Karttapullautin, see [DEMs and Kart
 
 ## What it makes
 
-On the **Raster DEM** tab (Expert mode), **Generate DEM** writes these files:
+On the **Raster DEM** tab (Expert mode), **Generate DEM** writes these files. **Start** sits at the top of the tab. The **Grid size (m)** control is right next to the button. When the DEM is made, it is also added to the Raster DEM list (the same list as **Use my own DEM**).
 
 | File | What it is |
 | --- | --- |
@@ -52,7 +52,15 @@ If **Keep working files** was ticked, the tidy does not run, and the DEM stays i
 
 ## What the crop does
 
-A crop box on the map does **not** limit Generate DEM. The grid covers the full extent of the LiDAR files you have ticked, as they are — not a cropped or reprojected copy from a map run. If those files are still in feet, the cell size follows the file’s units.
+If you have drawn a crop, Generate DEM grids that crop, not the whole tile. Without a crop, the grid covers the extent of the LiDAR files you have ticked. If those files are still in feet, the cell size follows the file’s units.
+
+## Expert DEM step
+
+In Expert mode, an optional **DEM** step sits on the Run progress strip right after Hillshade (off by default). Click the chip, or tick **Make a DEM after each run (expert DEM step)** under Generate DEM. After the map is made, LasGuide makes the DEM and its hillshade from the same LiDAR into the output’s `dem` folder.
+
+![Expert mode with the DEM chip on the Run progress strip and Make a DEM after each run ticked on the Raster DEM tab](images/v152-expert-dem-step.png)
+
+![The Raster DEM tab: Start at the top, Generate DEM, Grid size, and the Make a DEM after each run tick](images/v152-expert-dem-tab.png)
 
 ## Reusing a DEM, or loading your own
 
@@ -75,7 +83,10 @@ LasGuide does not delete these files for you. They stay until you remove them:
 
 **Nothing extra for Generate DEM.** LasGuide already includes what it needs to build the height grid and the hillshade. It does not download or bundle GDAL, and it does not download or bundle WhiteboxTools.
 
-**WhiteboxTools** is optional, MIT-licensed, and only used if you want contours from a raster DEM. You download it yourself from [whiteboxgeo.com](https://www.whiteboxgeo.com/download-whiteboxtools/), then use **Choose WhiteboxTools…** on the Raster DEM tab (or **Open download page…**) to point LasGuide at the `whitebox_tools` program. It is not part of the LasGuide installer. You do not need it to generate the DEM or to view the hillshade.
+**WhiteboxTools** is optional, MIT-licensed, and only used if you want contours from a raster DEM. On the Raster DEM tab, **Download WhiteboxTools…** fetches WhiteboxTools (about 25 MB) from [whiteboxgeo.com](https://www.whiteboxgeo.com/download-whiteboxtools/) after LasGuide checks for an internet connection. Only the tool and its licence are kept. It is not part of the LasGuide installer. You can still use **Choose WhiteboxTools…** if you already have it. You do not need it to generate the DEM or to view the hillshade.
+
+![Download WhiteboxTools dialog: MIT licence, about 25 MB, from whiteboxgeo.com, with Download, Open page and Cancel](images/v152-wbt-download.png)
+*The download dialog. The “Saved in” path in this shot is from the test capture.*
 
 **PDAL** is also optional, and also not included. In Expert mode, the Hillshade tab has a **DEM engine** choice. The built-in engine is the default and is always available. If PDAL is installed on your computer you can pick it; if it is missing, the choice is grayed out and LasGuide keeps using the built-in engine.
 

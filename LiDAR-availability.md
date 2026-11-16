@@ -2,7 +2,7 @@
 
 The map's basemap list includes **LiDAR availability**: a simple picture of where free national LiDAR is easier to get. The legend is titled **Free LiDAR available**. This page explains how those ratings are set, how often they are updated, and which sources sit behind them.
 
-This is LasGuide's own rough guide to *free* LiDAR, at country level. Coverage inside a country still varies (for example Alaska compared with the rest of the USA). A rating is not a promise that LasGuide can download the data for you. For the in-app finder (United States and Canada), see [Finding LiDAR](Finding-LiDAR).
+This is LasGuide's own rough guide to *free* LiDAR, at country level. Coverage inside a country still varies (for example Alaska compared with the rest of the USA). A rating is not a promise that LasGuide can download the data for you. For the in-app finder (United States, Canada, parts of Europe and the UK), see [Finding LiDAR](Finding-LiDAR).
 
 ## Contents
 
@@ -24,7 +24,7 @@ This is LasGuide's own rough guide to *free* LiDAR, at country level. Coverage i
 
 The colors come from a table shipped with the app (`grades.json`, dated November 2026), not from a live internet check.
 
-- Countries LasGuide already downloads from, or had on its 1.4.8 download list, are graded from those official programs: the United States (USGS 3DEP), Canada (NRCan and LidarBC), Sweden, Finland, Denmark, the Netherlands, Switzerland, France and Norway.
+- Countries LasGuide already downloads from, or had on its download list, are graded from those official programs: the United States (USGS 3DEP), Canada (NRCan and LidarBC), Sweden, Finland, Denmark, the Netherlands, Switzerland, France, Norway, Germany (North Rhine-Westphalia and Bavaria) and the United Kingdom (Scotland and England).
 - A few other well-known open national programs are graded from their public pages: Great Britain, Spain, Estonia, Poland, New Zealand, plus Germany and Australia as **Fair** (regional only).
 - Where LiDAR is known to exist but access and coverage have not been checked enough, the grade is **Unknown**, not a guess.
 - No country is graded **Poor** yet.

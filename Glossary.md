@@ -27,7 +27,7 @@
 | **DXF** | A vector drawing format. pullauta writes contours, form lines, knolls and so on as DXF to import into OCAD or OOM. |
 | **`.omap` / `.ocd`** | The OpenOrienteering Mapper and OCAD 12 map files. **Build map file** writes both. → [Export to OOM](Export-to-OOM) |
 | **Basic / Expert mode** | The **Expert mode** switch on the top bar. Off (Basic) goes from LiDAR files to a map with safe defaults; On shows every step and option. → [Basic mode](Simple-Mode) · [Expert mode](Advanced-Mode) |
-| **Step bar** | The row under the top menus: ① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file, then Declination…, Open results and Open logs folder. → [Menus](Menus#step-bar) |
+| **Step bar** | The row under the top menus: ① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file, then Declination… and Results (the arrow beside Results has Results folder and Logs folder). → [Menus](Menus#step-bar) |
 | **Run progress** | The chips in the left panel (Info, Reproject, Merge, Crop, Hillshade, Map) that show each step's state. |
 | **Results folder (Output)** | The folder set in **Output:** where maps, DEMs and hillshades are written. |
 | **Gatekeeper** | The macOS check that blocks unsigned apps on first open (right-click → Open). |

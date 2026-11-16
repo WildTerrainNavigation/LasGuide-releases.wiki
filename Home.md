@@ -13,10 +13,10 @@ Will Dickinson created LasGuide because he saw a need for it in the orienteering
 
 LasGuide is free for non-commercial use. It is not for sale and has no subscription. It uses the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), so commercial use needs Will's written permission (see [Feedback and license](Feedback-and-License)). Will also runs [Wild Terrain Navigation](https://wildterrainnav.com).
 
-![The main window in Basic mode: Files, View and Help menus, the Expert mode switch, SUPPORT LASGUIDE, the step bar and the How to start card](images/main-window-basic.jpg)
-*The main window: **Files / View / Help** at the top, **Expert mode** On/Off and **SUPPORT LASGUIDE**, the step bar (**Select area → Extract map data → LiDAR analysis → Build map file**, then **Declination…**, **Open results** and **Open logs folder**, shown below), input files and settings on the left, a live map in the middle, **Layers** on the right. On an empty window, pick **Use my own LiDAR files** or **Find LiDAR for an area**. Full menu list: [Menus](Menus).*
+![The main window in Basic mode in v1.5.2: Files, View and Help menus, the Expert mode switch, SUPPORT LASGUIDE, the step bar, and the How to start card with three ways in](images/v152-how-to-start.png)
+*The main window in v1.5.2: **Files / View / Help** at the top, **Expert mode** On/Off and **SUPPORT LASGUIDE**, the step bar (**Select area → Extract map data → LiDAR analysis → Build map file**, then **Declination…** and **Results**, shown below), input files and settings on the left, a live map in the middle, **Layers** on the right. On an empty window the **How to start?** card offers **Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area**. Full menu list: [Menus](Menus).*
 
-![The step bar: steps ① to ④, Declination…, Open results and Open logs folder](images/step-bar.jpg)
+![The step bar: steps ① to ④, Declination…, Results and the map scale](images/v152-step-bar.png)
 
 ## Find the data. Draw your desired area. Let LasGuide make the map.
 1. **Find the data:** [Finding LiDAR](Finding-LiDAR), or add your own `.laz` / `.las` files.
@@ -29,7 +29,7 @@ LasGuide is free for non-commercial use. It is not for sale and has no subscript
 New to the app? Start here:
 1. [Installation](Installation): Windows installer or portable, macOS, Linux.
 2. [Getting started](Getting-Started): your first map in Basic mode.
-3. No data yet? [Find LiDAR for an area](Finding-LiDAR) (US, Canada and parts of Europe, free).
+3. No data yet? [Find LiDAR for an area](Finding-LiDAR) (US, Canada, parts of Europe and the UK).
 4. Using US data? Read [Working with US State Plane data](US-State-Plane-Data) first.
 
 ## Main topics
@@ -47,11 +47,11 @@ Need help with one part of the window? Each step on the step bar, each Run progr
 
 **Info** → [File info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and crop](Merge-and-Crop) and [Crop and map types](Crop-and-Map-Types) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map generation](Map-Generation) · **Layers** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **▾ Log** → [Log and diagnostics](Log-and-Diagnostics) · **Raster DEM** → [DEM generation](DEM-Generation) · **Declination…** → [Export to OOM](Export-to-OOM#magnetic-north) · **Files / View / Help** → [Menus](Menus) · [Help menu](Help-Menu)
 
-Also: [Accuracy checks](Accuracy-Checks) · [How US LiDAR download works](Finding-and-Downloading-US-LiDAR) · [Feedback and license](Feedback-and-License) · [Privacy](Privacy) · [About LasGuide](About)
+Also: [Accuracy checks](Accuracy-Checks) · [MapAnt maps](MapAnt) · [How US LiDAR download works](Finding-and-Downloading-US-LiDAR) · [Feedback and license](Feedback-and-License) · [Privacy](Privacy) · [About LasGuide](About)
 
 ## Downloads
-Ready-to-run builds for Windows, Mac and Linux are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). What changed: [Version history](Version-History). What's next: [Proposed releases](Proposed-releases). Background reading: [DEMs and Karttapullautin](DEMs-and-Karttapullautin) and the planned [Vegetation analysis](Vegetation-analysis).
+Ready-to-run builds for Windows, Mac and Linux are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). What changed: [Version history](Version-History). What's next: [Proposed releases](Proposed-releases). Background reading: [DEMs and Karttapullautin](DEMs-and-Karttapullautin) and [Vegetation analysis](Vegetation-analysis) (a preview is in this version; fuller analysis is still planned).
 
 **Android companion (preview):** LasGuide maps on your phone, with GPS and field notes. See [Android companion](Android-companion).
 
-*Some older screenshots remain on step pages; labels may say *Clip* where the app says *Crop*, or show an earlier **Project / Add LiDAR** toolbar. The hero shot and [Menus](Menus) page show the current menus.*
+*Screenshots of the main window, the step bar, Find LiDAR, MapAnt, Livelox, vegetation preview, the Raster DEM tab and About are from **v1.5.2** (commit ffa2eca, 16 November 2026). Some older step-page screenshots remain; labels may say *Clip* where the app says *Crop*, or show an earlier toolbar or **Open results** instead of **Results**.*

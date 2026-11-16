@@ -55,7 +55,7 @@ Open the `.omap` file in OpenOrienteering Mapper and start mapping.
 
 **④ Build map file** on the step bar, and **Save as .omap…** at the bottom of the Layers panel, write the map again from the finished run. Set the .omap options (magnetic north, small vegetation, cliffs, smooth curves, field check notes) before you click either one.
 
-The saved `.omap` includes a title block (title, scale, contour interval, magnetic north, legend and credits) as map objects you can move or hide in OpenOrienteering Mapper. There is no separate **Save legend & title block…** menu item.
+The saved `.omap` includes a title block (title, scale, contour interval, magnetic north, legend and credits) as map objects you can move or hide in OpenOrienteering Mapper. The title block says "Made with the help of LasGuide" (on by default; the tick is labelled **LasGuide credit**). It can use Letter, Legal, 11×17, A4 or A3 paper, and LasGuide says which of those the area fits at the chosen scale. If the map already fits the page, the title block shares that page and any covered parts are moved into free space. There is no separate **Save legend & title block…** menu item. **Build map options** in the Layers panel fold open and shut, and **Also save .ocd (OCAD)** can be turned off.
 
 ## What goes into the file
 
@@ -118,7 +118,7 @@ Tick **Add magnetic north lines** under **.omap options** on the Layers panel be
 
 ## OCAD
 
-**Build map file** also writes an OCAD 12 `.ocd` next to the `.omap`. It has the same symbols, colors, objects and georeferencing, including the title block and legend. Open it directly in OCAD.
+**Build map file** also writes an OCAD 12 `.ocd` next to the `.omap`, unless you turn off **Also save .ocd (OCAD)** in Build map options. It has the same symbols, colors, objects and georeferencing, including the title block and legend. Open it directly in OCAD.
 
 ## See also
 [Map generation](Map-Generation) · [Crop and map types](Crop-and-Map-Types) · [Glossary](Glossary)
@@ -126,6 +126,6 @@ Tick **Add magnetic north lines** under **.omap options** on the Layers panel be
 ## Symbol set
 
 The .omap uses OpenOrienteering Mapper's own symbol sets, unchanged (Mapper commit 2b6fe4c, GPL-3.0-or-later):
-ISOM 2017-2 1:10000 for Forest 1:10000 and 1:7500, and ISSprOM 2019-2 1:4000 for Sprint. Our layers are coded
+ISOM 2017-2 1:10000 for Forest 1:10000 and 1:7500, ISOM 2017-2 1:15000 for Forest 1:15000 (OpenOrienteering Mapper's own symbol set), and ISSprOM 2019-2 1:4000 for Sprint. Our layers are coded
 in ISOM 2017-2; for sprint they are translated with Mapper's "ISOM 2017-2-ISSprOM 2019.crt" (for example 202 Cliff
 becomes 202.3, and 301.4 bank line becomes 301.6). Pick the set with the map type (Forest / Sprint).
