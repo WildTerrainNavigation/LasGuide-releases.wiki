@@ -36,7 +36,7 @@ Each graded country in the app can store a program name and a source link. Those
 
 The map does **not** refresh itself. Opening the app does not re-download or re-score countries. A rating changes only when LasGuide edits the table and ships a new version.
 
-The November 2026 table's links were not all re-checked when that build was made. The South America sources in the section below were opened and confirmed on 11 November 2026. New Zealand, Australia, Mexico, Central America and a further South America pass were checked on 18 November 2026 (research only; the in-app table does not change until a later release). The plan from here is: at each desktop release, re-check the existing source links (a simple check that the page still responds); do a deeper look when a grade is reported wrong, or when a new country is added. The table will keep an "as of" month.
+The November 2026 table's links were not all re-checked when that build was made. The South America sources in the section below were opened and confirmed on 11 November 2026. New Zealand, Australia, Mexico, Central America, a further South America pass, and German state coverage were checked on 18 November 2026 (research only; the in-app table does not change until a later release). The plan from here is: at each desktop release, re-check the existing source links (a simple check that the page still responds); do a deeper look when a grade is reported wrong, or when a new country is added. The table will keep an "as of" month.
 
 If a grade looks wrong, the source page is the authority — check it before relying on the color.
 
@@ -89,7 +89,7 @@ Programme links here are the ones bundled with the app, unless a note says they 
 | Estonia | Excellent | Maa- ja Ruumiamet ALS point clouds, 1 km sheets; downloads in LasGuide from 1.5.3, Estonian open data licence. Credit in the app: “Elevation data {year}: Republic of Estonia Land and Spatial Development Board (Maa- ja Ruumiamet), open data license (processed with LasGuide)”. ([geoportaal.maaruum.ee](https://geoportaal.maaruum.ee/eng/spatial-data/elevation-data-p308.html); the older maaamet.ee address redirects here) |
 | Finland | Excellent | National Land Survey of Finland laser scanning data ([maanmittauslaitos.fi](https://www.maanmittauslaitos.fi/en)) |
 | France | Good | IGN LiDAR HD (national program, still filling in) ([geoservices.ign.fr/lidarhd](https://geoservices.ign.fr/lidarhd)) |
-| Germany | Fair | Per state (Länder); several publish open point clouds, others do not ([adv-online.de](https://www.adv-online.de/)) |
+| Germany | Fair | Per state (Länder). In LasGuide 1.5.3, only 2 of 16 states download in the app (North Rhine-Westphalia and Bavaria); Brandenburg and Rhineland-Palatinate planned for 1.5.4 — see the Germany note below |
 | Greece | Not assessed | Checks coming soon |
 | Hungary | Not assessed | Checks coming soon |
 | Iceland | Unknown | Partial coverage; not checked (no source link in the app) |
@@ -118,6 +118,35 @@ Programme links here are the ones bundled with the app, unless a note says they 
 | United Kingdom | Good | Environment Agency National LiDAR Programme (England); Scotland and Wales have their own portals ([environment.data.gov.uk/survey](https://environment.data.gov.uk/survey)) |
 
 **French Guiana** is drawn as part of France on this map, so it currently appears **Good**. That follows the country outlines, not a separate check of Guiana LiDAR. IGN LiDAR HD is a metropolitan France program.
+
+#### Germany
+
+In LasGuide 1.5.3, only **2 of 16** states download in the app (North Rhine-Westphalia and Bavaria); Brandenburg and Rhineland-Palatinate are planned for 1.5.4.
+
+![Map of Germany in LasGuide 1.5.3: North Rhine-Westphalia and Bavaria already in the app, Brandenburg and Rhineland-Palatinate marked as planned for 1.5.4, other states with confirmed free official tiles in amber, and states with no free self-serve point-cloud tiles in rose](images/germany-lasguide-1.5.3.png)
+
+Checked 18 November 2026. State borders from [Natural Earth 1:10m Admin 1](https://www.naturalearthdata.com/) (public domain).
+
+| State | In LasGuide | Free tiles | Licence | Official portal |
+|---|---|---|---|---|
+| North Rhine-Westphalia | In the app | Yes, 1 km LAZ, no account | dl-de/zero-2-0 | [OpenGeodata.NRW](https://www.opengeodata.nrw.de/produkte/geobasis/hm/3dm_l_las/3dm_l_las/) |
+| Bavaria | In the app | Yes, 1 km LAZ, no account | CC BY 4.0 (Bayerische Vermessungsverwaltung) | [geodaten.bayern.de](https://geodaten.bayern.de/odd_data/laser/) |
+| Brandenburg | Planned for 1.5.4 | Yes, 1 km LAZ in ZIP | dl-de/by-2-0; credit GeoBasis-DE / LGB | [data.geobasis-bb.de](https://data.geobasis-bb.de/geobasis/daten/als/laz/) |
+| Rhineland-Palatinate | Planned for 1.5.4 | Yes, 1 km LAZ | dl-de/by-2-0; credit ©GeoBasis-DE / LVermGeoRP | [geobasis-rlp.de](https://geobasis-rlp.de/data/las/current/las/) |
+| Berlin | No | Yes, but large area ZIP packs (about 1–50 GB), not 1 km tiles | dl-de/zero-2-0 | [gdi.berlin.de ATOM](https://gdi.berlin.de/data/a_als/atom/) |
+| Saxony | No | Yes, via the official portal; a direct 1 km file URL was not confirmed | dl-de/by-2-0; credit GeoSN | [geodaten.sachsen.de](https://www.geodaten.sachsen.de/) |
+| Thuringia | No | Described as a free ATOM feed of zipped LAZ; the feed was down on 18 November 2026, so live files were **not verified** | CC BY 4.0; credit © GDI-Th | [ATOM feed](https://geoportal.geoportal-th.de/dienste/atom_th_hoehendaten_las) (down on the check date); [AdV-MIS record](https://advmis.geodatenzentrum.de/trefferanzeige?docuuid=c8363eb8-7f2a-49b5-bb59-a1571f40a21f) |
+| Saarland | No | Described as open; a public tile URL was **not confirmed** (**unverified**) | dl-de/by-2-0 (secondary; confirm on the official page) | [LVGL shop / Open Data](https://www.shop.lvgl.saarland.de/) |
+| Hesse | No | Listed as free through the shop, not a public tile list; fees still mentioned for non-automated delivery | Unrestricted use on the open-data page; a secondary source says dl-de/by-2-0 — **confirm in the shop** | [HVBG Open Data](https://hvbg.hessen.de/geoinformation/open-data); [gds.hessen.de](https://gds.hessen.de/) |
+| Saxony-Anhalt | No | Not statewide. Secondary sources: samples only; the rest is paid. Official pages failed on 18 November 2026 (**partly unverified**) | Samples: dl-de/by-2-0 (secondary) | No official portal confirmed in this check |
+| Baden-Württemberg | No | No self-serve tiles; order by email, service fee (minimum €60 plus VAT) | dl-de/by-2-0; credit Datenquelle: LGL, www.lgl-bw.de | [LGL ALS_1](https://www.lgl-bw.de/Produkte/3D-Produkte/Laserscandaten/ALS_1/) |
+| Lower Saxony | No | Point clouds are supplied on request, for a fee. The 1 m terrain grid (DGM1) is open | Point cloud: paid / AGNB terms. DGM1: CC BY 4.0 / LGLN terms | [LGLN 3D-Messdaten](https://lgln-geodaten.niedersachsen.de/startseite/luftbilder_und_3d_produkte/3d_produkte/3d_messdaten/3d-messdaten-142870.html) |
+| Bremen | No | Open data is grids only. Point clouds are ordered (about €80/km², secondary, March 2026) | Point cloud: paid. Grids: CC BY 4.0 | [GeoInformation Bremen](https://www.geo.bremen.de/produkte/3d-produkte/hoehenmodelle-12482) |
+| Mecklenburg-Western Pomerania | No | Official ALS is charged. Open data is the terrain grid and image-based products, not ALS LAZ | ALS: paid. Open DGM / bDOM: CC BY 4.0 (secondary) | No official portal confirmed in this check |
+| Hamburg | No | No public point cloud (withheld for privacy, secondary, March 2026). DGM1 is open | DGM1: dl-de/by-2-0. Point cloud: not published | No official portal confirmed in this check |
+| Schleswig-Holstein | No | No open ALS point cloud (secondary, March 2026). DGM1 and an image-based model are open | DGM1 / bDOM: CC BY 4.0. ALS: not published | No official portal confirmed in this check |
+
+Items marked **unverified** were not confirmed on a live official page on 18 November 2026. Some “no public point cloud” notes follow [Wiesehahn’s ALS overview](https://wiesehahn.github.io/posts/lidar_availability/) (updated 25 March 2026). There is no single federal German point-cloud download.
 
 ### North America
 
