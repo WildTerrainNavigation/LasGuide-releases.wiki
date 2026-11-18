@@ -22,7 +22,7 @@
 - [DEMs vs Karttapullautin (background)](DEMs-and-Karttapullautin)
 - [Map generation (pullauta)](Map-Generation)
 - [Export to OOM (.omap)](Export-to-OOM)
-- [OCAD symbols (.ocd)](OCAD-symbols)
+- [OCAD symbols (.ocd)](OCAD‐symbols)
 
 **Settings and support**
 - [Menus and toolbar](Menus)
