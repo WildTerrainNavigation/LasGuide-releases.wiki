@@ -18,6 +18,7 @@ This is LasGuide's own rough guide to *free* LiDAR, at country level. Coverage i
   - [Pacific](#pacific)
   - [Africa and the Middle East](#africa-and-the-middle-east)
   - [Antarctica and the Southern Ocean](#antarctica-and-the-southern-ocean)
+- [Where orienteers are active (Livelox) and LiDAR leads](#where-orienteers-are-active-livelox-and-lidar-leads)
 - [See also](#see-also)
 
 ## How the ratings are checked
@@ -36,7 +37,7 @@ Each graded country in the app can store a program name and a source link. Those
 
 The map does **not** refresh itself. Opening the app does not re-download or re-score countries. A rating changes only when LasGuide edits the table and ships a new version.
 
-The November 2026 table's links were not all re-checked when that build was made. The South America sources in the section below were opened and confirmed on 11 November 2026. New Zealand, Australia, Mexico, Central America, a further South America pass, and German state coverage were checked on 18 November 2026 (research only; the in-app table does not change until a later release). The plan from here is: at each desktop release, re-check the existing source links (a simple check that the page still responds); do a deeper look when a grade is reported wrong, or when a new country is added. The table will keep an "as of" month.
+The November 2026 table's links were not all re-checked when that build was made. The South America sources in the section below were opened and confirmed on 11 November 2026. New Zealand, Australia, Mexico, Central America, a further South America pass, and German state coverage were checked on 18 November 2026 (research only; the in-app table does not change until a later release). A pass over recent Livelox event counts, and official LiDAR pages in busy countries without an in-app LasGuide source, was also done on 18 November 2026. The plan from here is: at each desktop release, re-check the existing source links (a simple check that the page still responds); do a deeper look when a grade is reported wrong, or when a new country is added. The table will keep an "as of" month.
 
 If a grade looks wrong, the source page is the authority — check it before relying on the color.
 
@@ -78,9 +79,9 @@ Programme links here are the ones bundled with the app, unless a note says they 
 | Country | Grade | Source |
 |---|---|---|
 | Albania | Not assessed | Checks coming soon |
-| Austria | Unknown | Per state; open terrain models known, point clouds not checked (no source link in the app) |
+| Austria | Unknown | Per state. Carinthia and Vorarlberg publish some open point clouds (CC BY 4.0), with limited coverage ([Carinthia STAC](https://gis.ktn.gv.at/api/stac/v1/); [Vorarlberg](https://vogis.cnv.at/geodaten/api/public/dl/OTSj-JMs/gelaendemodelle/lidarpunkte/vlbg/pc2023.vpc)). Styria's point cloud is paid. National terrain models: [data.bev.gv.at](https://data.bev.gv.at/). Checked 18 November 2026. |
 | Belarus | Not assessed | Checks coming soon |
-| Belgium | Unknown | Flanders and Wallonia each publish elevation data; not checked (no source link in the app) |
+| Belgium | Unknown | Flanders publishes open LAZ tiles (DHMV) with a public tile list and no account, Free Open Data Licence Flanders v1.2 ([openlidar](https://remotesensing.vlaanderen.be/apps/openlidar/)). Wallonia also publishes free point clouds, in large province packs ([geoportail.wallonie.be/lidar](https://geoportail.wallonie.be/lidar)). Checked 18 November 2026. |
 | Bosnia and Herz. | Not assessed | Checks coming soon |
 | Bulgaria | Not assessed | Checks coming soon |
 | Croatia | Not assessed | Checks coming soon |
@@ -91,13 +92,13 @@ Programme links here are the ones bundled with the app, unless a note says they 
 | France | Good | IGN LiDAR HD (national program, still filling in) ([geoservices.ign.fr/lidarhd](https://geoservices.ign.fr/lidarhd)) |
 | Germany | Fair | Per state (Länder). In LasGuide 1.5.3, only 2 of 16 states download in the app (North Rhine-Westphalia and Bavaria); Brandenburg and Rhineland-Palatinate planned for 1.5.4 — see the Germany note below |
 | Greece | Not assessed | Checks coming soon |
-| Hungary | Not assessed | Checks coming soon |
+| Hungary | Not assessed | No free national point cloud was found in the 18 November 2026 check. The national terrain model from Lechner is paid ([lechnerkozpont.hu](https://lechnerkozpont.hu/oldal/domborzatmodell)). A free 25 m LiDAR terrain grid exists for Veszprém county only ([inspire.lechnerkozpont.hu](https://inspire.lechnerkozpont.hu/inspire/ves_opendata/ves_opendata_landing.html)); that licence was not stated. |
 | Iceland | Unknown | Partial coverage; not checked (no source link in the app) |
 | Ireland | Unknown | Partial coverage (OPW, GSI); not checked (no source link in the app) |
-| Italy | Unknown | National and regional LiDAR exists; open access not checked (no source link in the app) |
+| Italy | Unknown | Regional. Trentino publishes an open folder of raw LAZ tiles (2014/2018), CC BY 4.0 ([siatservices.provincia.tn.it](https://siatservices.provincia.tn.it/stemdata/2014_lidar_laz/)), checked 18 November 2026. South Tyrol publishes LiDAR as CC0 through the official catalogue ([data.civis.bz.it](https://data.civis.bz.it/dataset?tags=LiDAR)); that download is not a public tile list. National coverage and other regions were not fully checked. |
 | Kosovo | Not assessed | Checks coming soon |
 | Latvia | Excellent | LĢIA classified ALS for the whole country (2013–2019, at least 4 points/m²); downloads in LasGuide from 1.5.3, CC BY 4.0. Credit in the app: “Latvijas Ģeotelpiskās informācijas aģentūra (LĢIA), digitālā augstuma modeļa pamatdati, CC BY 4.0 (processed with LasGuide)”. ([lgia.gov.lv](https://www.lgia.gov.lv/en/Digit%C4%81lais%20virsmas%20modelis)) |
-| Lithuania | Unknown | National ALS; open access not checked (no source link in the app) |
+| Lithuania | Unknown | NŽT publishes Lidar_DR_LT (2025–26 scans) ([geoportal.lt news](https://www.geoportal.lt/geoportal/naujienos/-/asset_publisher/sUiF20Ur705t/content/id/3250511)). Whether a free account is needed, and the official licence, were **not confirmed** on the official page in the 18 November 2026 check. |
 | Luxembourg | Not assessed | Planned for LasGuide 1.5.4. Checks coming soon |
 | Moldova | Not assessed | Checks coming soon |
 | Montenegro | Not assessed | Checks coming soon |
@@ -105,16 +106,16 @@ Programme links here are the ones bundled with the app, unless a note says they 
 | North Macedonia | Not assessed | Checks coming soon |
 | Norway | Excellent | Kartverket Nasjonal detaljert høydemodell (hoydedata.no) ([hoydedata.no](https://hoydedata.no/)) |
 | Poland | Good | GUGiK national ALS point clouds (ISOK and later) ([geoportal.gov.pl](https://www.geoportal.gov.pl/)). Planned for LasGuide 1.5.4 |
-| Portugal | Not assessed | Checks coming soon |
+| Portugal | Not assessed | DGT LiDAR 2024 covers most of mainland Portugal (about 90% released at the check date), 10 points/m², CC BY 4.0, with a free account ([dgterritorio.gov.pt](https://www.dgterritorio.gov.pt/descarregamento-de-dados-lidar-de-portugal-continental); [cdd.dgterritorio.gov.pt](https://cdd.dgterritorio.gov.pt/)). Madeira is not in that release. Checked 18 November 2026. |
 | Romania | Not assessed | Checks coming soon |
 | Russia | Not assessed | Checks coming soon |
 | Serbia | Not assessed | Checks coming soon |
 | Slovakia | Not assessed | Checks coming soon |
-| Slovenia | Unknown | National LiDAR 2011–2015 (ARSO); not checked (no source link in the app) |
-| Spain | Good | IGN/CNIG PNOA-LiDAR (national, lower density) ([centrodedescargas.cnig.es](https://centrodedescargas.cnig.es/)) |
+| Slovenia | Unknown | GURS CLSS 2023–25 covers the whole country, free, no registration, in 1 km tiles through the official 3D viewer ([clss.si](https://clss.si/); [gov.si announcement](https://www.gov.si/novice/2026-06-03-lidarski-podatki-za-celotno-slovenijo-dostopni-v-pregledovalniku-3d-podatkov/)). A direct download address for the viewer was **not confirmed**. The licence is **unverified** (CC BY 4.0 is claimed on secondary pages). Checked 18 November 2026. |
+| Spain | Good | IGN/CNIG PNOA-LiDAR (national, lower density) ([centrodedescargas.cnig.es](https://centrodedescargas.cnig.es/)). Navarre and Catalonia also publish open LAZ folders ([Navarre 2024](https://filescartografia.navarra.es/5_LIDAR/5_6_2024_NAV_cam_EPSG25830/); [ICGC](https://datacloud.icgc.cat/datacloud/lidar-territorial/laz_unzip/)). ICGC licence **unverified**. Regional folders checked 18 November 2026. |
 | Sweden | Excellent | Lantmäteriet Laserdata Nedladdning, skog ([lantmateriet.se](https://www.lantmateriet.se/)) |
 | Switzerland | Excellent | swisstopo swissSURFACE3D ([swisstopo.admin.ch](https://www.swisstopo.admin.ch/)) |
-| Ukraine | Not assessed | Checks coming soon |
+| Ukraine | Not assessed | No open national LiDAR was found in the 18 November 2026 check. NSDI publishes topographic base maps ([nsdi.gov.ua](https://nsdi.gov.ua/docs/portal/2karta/2basemaps.html)). |
 | United Kingdom | Good | Environment Agency National LiDAR Programme (England); Scotland and Wales have their own portals ([environment.data.gov.uk/survey](https://environment.data.gov.uk/survey)) |
 
 **French Guiana** is drawn as part of France on this map, so it currently appears **Good**. That follows the country outlines, not a separate check of Guiana LiDAR. IGN LiDAR HD is a metropolitan France program.
@@ -252,7 +253,7 @@ Bolivia, Ecuador, Guyana, Paraguay, Peru, Suriname, Venezuela and the Falkland I
 | Bhutan | Not assessed | Checks coming soon |
 | Brunei | Not assessed | Checks coming soon |
 | Cambodia | Not assessed | Checks coming soon |
-| China | Not assessed | Checks coming soon |
+| China | Not assessed | No open national LiDAR was found in the 18 November 2026 check. |
 | India | Not assessed | Checks coming soon |
 | Indonesia | Not assessed | Checks coming soon |
 | Iran | Not assessed | Checks coming soon |
@@ -388,7 +389,7 @@ A short form, which should link to that page, is: “Sourced from LINZ. CC BY 4.
 | Tanzania | Not assessed | Checks coming soon |
 | Togo | Not assessed | Checks coming soon |
 | Tunisia | Not assessed | Checks coming soon |
-| Turkey | Not assessed | Checks coming soon |
+| Turkey | Not assessed | No free national LiDAR was found in the 18 November 2026 check. The national mapping agency (HGM) supplies data on request, not as an open download. |
 | Uganda | Not assessed | Checks coming soon |
 | United Arab Emirates | Not assessed | Checks coming soon |
 | W. Sahara | Not assessed | Checks coming soon |
@@ -404,6 +405,32 @@ A short form, which should link to that page, is: “Sourced from LINZ. CC BY 4.
 |---|---|---|
 | Antarctica | Not assessed | Checks coming soon |
 | Fr. S. Antarctic Lands | Not assessed | Checks coming soon |
+
+## Where orienteers are active (Livelox) and LiDAR leads
+
+Event counts below come from LasGuide's cached copy of the public Livelox events file, for starts between 18 November 2025 and 18 November 2026. They are approximate (the country is the one Livelox recorded for each event).
+
+![Horizontal bar chart of Livelox events in the last 12 months for the 30 busiest countries, coloured by whether LasGuide 1.5.3 can download LiDAR there, can download it only in part of the country, has a download planned for 1.5.4, offers an official page link, or has no source](images/livelox-activity-vs-coverage.png)
+
+The table lists busy countries where LasGuide cannot yet download LiDAR in the app. Official pages were opened on 18 November 2026. Items marked **unverified** were not confirmed on a live official page. Czechia (2,497 events) and Poland (1,488) are also busy; in-app download for both is already planned for LasGuide 1.5.4, and their sources are in the Europe table above.
+
+| Country | Events (12 months) | Best free LiDAR lead | Licence | Note |
+|---|---|---|---|---|
+| Norway | 2,867 | Kartverket høydedata.no ([hoydedata.no](https://hoydedata.no/)) | CC BY 4.0 / NLOD | Already a page link in LasGuide. A direct tile download was **not confirmed**. |
+| Türkiye | 989 | None found | — | The national mapping agency supplies data on request, not as an open download. |
+| Spain | 710 | National: CNIG PNOA-LiDAR ([centrodedescargas.cnig.es](https://centrodedescargas.cnig.es/CentroDescargas/lidar-tercera-cobertura)). Regional open folders: [Navarre 2024](https://filescartografia.navarra.es/5_LIDAR/5_6_2024_NAV_cam_EPSG25830/) and [Catalonia ICGC](https://datacloud.icgc.cat/datacloud/lidar-territorial/laz_unzip/) | CC BY 4.0 (CNIG; Navarre per IDENA). ICGC licence **unverified** | National files are per-tile downloads. Navarre and Catalonia are open folders; they cover only a small share of Spain's events. |
+| Italy | 692 | Trentino PAT LiDAR 2014/2018 open LAZ folder ([siatservices.provincia.tn.it](https://siatservices.provincia.tn.it/stemdata/2014_lidar_laz/)) | CC BY 4.0 (Trentino) | Trentino is the busiest Italian region in this count (~122 events). South Tyrol is CC0 through the [official catalogue](https://data.civis.bz.it/dataset?tags=LiDAR), not a public tile list. |
+| China | 464 | None found | — | No open national LiDAR was found in this check. |
+| Australia | 433 | Geoscience Australia ELVIS ([elevation.fsdf.org.au](https://elevation.fsdf.org.au/)) | Mostly CC BY; some state data is non-commercial or paid | Official page link only, planned for LasGuide 1.5.4 (already noted on this page). |
+| Lithuania | 414 | NŽT Lidar_DR_LT ([geoportal.lt](https://www.geoportal.lt/geoportal/naujienos/-/asset_publisher/sUiF20Ur705t/content/id/3250511)) | Licence **unverified** (CC BY 4.0 claimed on a secondary page) | 2025–26 scans. Whether a free account is needed is **unverified**. |
+| Ukraine | 392 | None found | — | No open national LiDAR was found in this check. |
+| Portugal | 389 | DGT LiDAR 2024, mainland ([dgterritorio.gov.pt](https://www.dgterritorio.gov.pt/descarregamento-de-dados-lidar-de-portugal-continental); [cdd.dgterritorio.gov.pt](https://cdd.dgterritorio.gov.pt/)) | CC BY 4.0 | About 90% released at the check date, 10 points/m². Needs a free account. Madeira is not in this release. |
+| Hungary | 373 | None found (national model is paid) | — | The national terrain model from [Lechner](https://lechnerkozpont.hu/oldal/domborzatmodell) is paid. A free 25 m grid exists for Veszprém county only. |
+| Austria | 360 | Limited regional point clouds: [Carinthia STAC](https://gis.ktn.gv.at/api/stac/v1/), [Vorarlberg](https://vogis.cnv.at/geodaten/api/public/dl/OTSj-JMs/gelaendemodelle/lidarpunkte/vlbg/pc2023.vpc) | CC BY 4.0 (Carinthia and Vorarlberg) | Carinthia covers only a few alpine blocks. Styria, where much of the activity is, is paid. |
+| Belgium | 315 | Flanders DHMV open LAZ, public tile list ([openlidar](https://remotesensing.vlaanderen.be/apps/openlidar/)) | Free Open Data Licence Flanders v1.2 | Flanders tiles download with no account (checked end to end). Wallonia publishes free point clouds in large province packs ([geoportail.wallonie.be/lidar](https://geoportail.wallonie.be/lidar)). |
+| Slovenia | 265 | GURS CLSS 2023–25, whole country ([clss.si](https://clss.si/)) | **Unverified** (CC BY 4.0 claimed on secondary pages) | Free, no registration, 1 km tiles in the official 3D viewer, up to 10 tiles at a time. A direct download address was **not confirmed**. |
+
+Livelox credit: event data from Livelox.
 
 ## See also
 
