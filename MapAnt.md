@@ -6,7 +6,10 @@ Processing the raw LiDAR yourself is better when you want a map you can adjust. 
 
 ## Where to find it
 
-The basemap list above the map, next to **Opacity**. Pick **MapAnt Spain**, **MapAnt Finland** or **MapAnt Switzerland**.
+The basemap list above the map, next to **Opacity**. Pick **MapAnt Spain**, **MapAnt Finland** or **MapAnt Switzerland**. The chosen MapAnt layer zooms to that country (or to the selected area, if it lies in that country) and is drawn on top of OpenStreetMap at the Opacity slider, not on a white world map.
+
+![MapAnt Spain in v1.5.3, zoomed to the country and drawn over OpenStreetMap, with Portugal, France and North Africa still visible around it](images/v153-mapant-spain-over-osm-map.png)
+*MapAnt Spain over OpenStreetMap. MapAnt Spain (mapant.es) © MapAnt ES, CC BY 4.0. Derived from LiDAR-PNOA and BTN25 © Instituto Geográfico Nacional, and OpenStreetMap (ODbL).*
 
 ![MapAnt Switzerland in the basemap list, showing an orienteering map around Schwarzenburg](images/v152-mapant-switzerland.png)
 *MapAnt Switzerland around Schwarzenburg, used as a basemap in LasGuide. MapAnt Switzerland (mapant.ch) © MapAnt CH / OCAD AG, CC BY 4.0. Source data © swisstopo. Reprojected to Web Mercator by LasGuide.*

@@ -6,6 +6,7 @@ The .omap is **saved automatically at the end of every run**, with no extra dial
 
 ## The Layers panel
 ![The Layers panel: OSM options and import at the top, Map symbols (ISOM) with the preview-only note, Templates, the ▾ Legend, and .omap options with Save as .omap… at the bottom](images/v139-layers-simple-light.jpg)
+*Layers panel from an earlier version. In v1.5.3 the legend uses red for selected tiles and dashed blue for the crop; the shot may still show the old colours.*
 
 The panel has these sections, top to bottom:
 
@@ -14,15 +15,16 @@ The panel has these sections, top to bottom:
 **2. Pick what to show.** The checkboxes under **Map symbols (ISOM)** only change the preview on the map, not your saved files.
 - **Map symbols (ISOM):** contours, form lines, vegetation, open land, cliffs and rocks, water, buildings. The number is the ISOM symbol code (for example 401 = open land). The ⓘ next to the heading explains why contours and form lines hide together in the preview.
 - **Templates:** the finished map image, the tile outlines and **Water (detected)**.
-- **▾ Legend** opens a small legend that lists only the tile states on the map right now, for example ◐ Running, ✓ Done, **Selected tiles (2×2 km)** in blue and **Crop (map edge)** in dashed red-orange.
+- **▾ Legend** opens a small legend that lists only the tile states on the map right now, for example ◐ Running, ✓ Done, **Selected tiles (2×2 km)** in red and **Crop (map edge)** in dashed blue.
 - In **Expert** mode the panel also has **Hillshade** and **Original-CRS outlines**.
 
 **3. .omap options** (the settings for the saved file): **Save as .omap…**, **Add magnetic north lines**, **Keep small vegetation**, **Include cliffs**, **Smooth to curves** and **Field check notes**.
 
 ![The same panel in Expert mode, dark theme, with Hillshade and Original-CRS outlines](images/v139-layers-advanced-dark.jpg)
+*Also from an earlier version.*
 
 **4. The .omap** (saved after every run, or with **Save as .omap…**) is a ready-to-open OOM map in a new `omap-<time>` folder:
-- Contours, index contours, form lines, small knolls and depressions, cliffs, lakes and ponds, open land, green vegetation and buildings, on ISOM 2017-2 symbols (ISSprOM 2019-2 for Sprint).
+- Contours, index contours, form lines, small knolls and depressions, cliffs, lakes and ponds, open land, green vegetation and buildings, on LasGuide's own IOF symbol sets: ISOM 2017-2 for forest maps, ISSprOM 2019-2 for Sprint (or whichever **Symbol set** you picked on the Map tab).
 - The scale follows the map type: 1:10000, 1:7500 or 1:4000. See [Map generation](Map-Generation).
 - Georeferenced in its UTM zone, grid north up. The hillshade and the map image come along as georeferenced templates.
 - Only the crop area and this run's tiles are included. For split big areas, the background map is the one merged picture. It is copied into the `omap-<time>` folder next to the .omap, with its world file. If there is no usable merged map, you get one picture per block. The hillshade and the 0.2 m detail contours are still one per block. → [Large areas](Large-Areas)
@@ -55,7 +57,9 @@ Open the `.omap` file in OpenOrienteering Mapper and start mapping.
 
 **④ Build map file** on the step bar, and **Save as .omap…** at the bottom of the Layers panel, write the map again from the finished run. Set the .omap options (magnetic north, small vegetation, cliffs, smooth curves, field check notes) before you click either one.
 
-The saved `.omap` includes a title block (title, scale, contour interval, magnetic north, legend and credits) as map objects you can move or hide in OpenOrienteering Mapper. The title block says "Made with the help of LasGuide" (on by default; the tick is labelled **LasGuide credit**). It can use Letter, Legal, 11×17, A4 or A3 paper, and LasGuide says which of those the area fits at the chosen scale. If the map already fits the page, the title block shares that page and any covered parts are moved into free space. There is no separate **Save legend & title block…** menu item. **Build map options** in the Layers panel fold open and shut, and **Also save .ocd (OCAD)** can be turned off.
+The saved `.omap` includes a title block (title, scale, contour interval, magnetic north, legend and credits) as map objects you can move or hide in OpenOrienteering Mapper. The title block says "Made with the help of LasGuide" (on by default; the tick is labelled **LasGuide credit**). It can use Letter, Legal, 11×17, A4 or A3 paper, and LasGuide says which of those the area fits at the chosen scale. If the map already fits the page, the title block shares that page and any covered parts are moved into free space. The `.omap` also carries print setup for that paper, landscape, one sheet centred on the map and title block, at the map's scale, so File › Print in OpenOrienteering Mapper opens on LasGuide's page. The `.ocd` gets the same part of the map and a "LasGuide page" print rectangle for OCAD. There is no separate **Save legend & title block…** menu item. **Build map options** in the Layers panel fold open and shut, and **Also save .ocd (OCAD)** can be turned off.
+
+A symbol cross-reference table (`<map name>.crt`) is saved next to the `.omap` and `.ocd` and listed in the Finished window. It maps every symbol of the map's standard to the other one (ISOM 2017-2 ↔ ISSprOM 2019-2), in OpenOrienteering Mapper's format for Symbols › Replace symbol set. OCAD has no such file; in OCAD use Symbol › Load symbols from… with a map of the other standard.
 
 ## What goes into the file
 
@@ -76,7 +80,7 @@ The status bar shows each step (Vegetation, Contours/cliffs/knolls, OpenStreetMa
 
 ## Symbol codes
 
-Forest maps use **ISOM 2017-2**. Sprint 1:4000 uses **ISSprOM 2019-2**.
+Forest maps use **ISOM 2017-2**. Sprint 1:4000 uses **ISSprOM 2019-2**. These are LasGuide's own sets, made from the IOF specifications (every symbol of the standard, with the IOF colour table). **Symbol set** on the Map tab can override the automatic choice. OpenOrienteering Mapper's symbol files are not shipped with LasGuide.
 
 | Object | ISOM 2017-2 (forest) | ISSprOM 2019-2 (sprint) |
 |---|---|---|

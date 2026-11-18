@@ -26,8 +26,8 @@ Free for personal, club, school and other non-commercial use under the [PolyForm
 
 ## This version
 
-![About LasGuide 1.5.2, with Privacy, data sources and licences expanded](images/v152-about-credits.png)
-*About in v1.5.2, with **Privacy, data sources and licences** open. The list includes the Find LiDAR countries and the MapAnt credits (CC BY 4.0).*
+![About LasGuide 1.5.3, with Privacy, data sources and licences expanded](images/v152-about-credits.png)
+*About in v1.5.3 (commit 630e8d8), with **Privacy, data sources and licences** open. The list includes Latvia and Estonia, the other Find LiDAR countries, and the MapAnt credits (CC BY 4.0).*
 
 ## Links
 - Website: [lasguide.app](https://lasguide.app)

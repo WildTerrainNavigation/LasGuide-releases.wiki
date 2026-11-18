@@ -24,8 +24,8 @@ The first time you open a new version, a small window says "LasGuide is free for
 
 ## About LasGuide
 
-![About LasGuide 1.5.2, with Privacy, data sources and licences expanded](images/v152-about-credits.png)
-*About in v1.5.2. **Work offline** is **Files › Work offline**.*
+![About LasGuide 1.5.3, with Privacy, data sources and licences expanded](images/v152-about-credits.png)
+*About in v1.5.3. **Work offline** is **Files › Work offline**.*
 
 The two checks live under **Files ▾** in Expert mode:
 

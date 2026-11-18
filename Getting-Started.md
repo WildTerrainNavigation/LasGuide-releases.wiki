@@ -11,18 +11,16 @@ Make a first orienteering base map from a LiDAR tile in a few minutes. The examp
 A few labels in the screenshots may differ from the app; the text uses the names you see in the app.
 
 **1. Start the app.**
-![Main window on first launch in Basic mode, with numbered callouts 1-10 on the mode switch, Add folder, Add files, Find USGS, Output, Contour interval, the cores line, the start panel, Start and Log](images/gs-01-launch-empty-annotated.png)
-The app opens in **Basic** mode with an empty file list. The map starts where you last left it. On the very first launch it makes a rough guess from your computer's time zone (here Europe).
+![The main window on first launch in Basic mode in v1.5.3: Expert mode Off, the How to start? card on the map, and OpenStreetMap loading behind the card](images/v152-how-to-start.png)
+The app opens in **Basic** mode with an empty file list. OpenStreetMap loads behind the **How to start?** card. The map starts where you last left it. On the very first launch it makes a rough guess from your computer's time zone (here Europe). New maps start at **Forest 1:7500 (ISOM)**; the scale **1:7500** is on the right of the step bar.
 1. **Expert mode: Off** (Basic) is selected. Leave it.
 2. **Files › Add folder…** adds every `.laz`/`.las` in a folder and in folders inside it. This is only on the Files menu, not on the Input files panel.
 3. **Files › Add files…** picks single files. You can mix files from several folders.
 4. **View › Find LiDAR…** searches for public LiDAR for an area and, where LasGuide can, downloads it ([Finding LiDAR](Finding-LiDAR)). That includes the United States, Canada, several European countries and parts of the UK.
 5. **Output:** is where results go. It's filled in when you add files.
-6. **Contour interval (m):** 5 m is the best start for pullauta's form lines.
-7. **Using 7 of 8 cores**: how many tiles pullauta works on at once. The app picks this for your PC. It's shown in the status bar at the bottom right and under the Map tab's advanced options.
-8. **How to start?** shows while the file list is empty. The card sits on the map. Click **×** or **Got it** (or press Esc) to close it. It offers three ways in: **Find area on map** (zoom in, draw, or turn on **Show parks** and click a park), **Use my own LiDAR files** (the same as **Files › Add files…**), and **Find LiDAR for an area** (the same as **View › Find LiDAR…**).
-
-   ![The How to start? card in v1.5.2, with Find area on map, Use my own LiDAR files, and Find LiDAR for an area](images/v152-how-to-start.png)
+6. **Map type** starts at Forest 1:7500 (ISOM). **Symbol set** is Automatic (ISOM 2017-2) until you pick otherwise. **Contour interval (m):** 5 m is the best start for pullauta's form lines.
+7. **Using 7 of 8 cores** in the status bar: how many tiles pullauta works on at once. The app picks this for your PC. You can change it under the Map tab's advanced options.
+8. **How to start?** shows while the file list is empty. The card sits on the map, with the basemap visible behind it. Click **×** or **Got it** (or press Esc) to close it. It offers three ways in: **Find area on map** (zoom in, draw, or turn on **Show parks** and click a park), **Use my own LiDAR files** (the same as **Files › Add files…**), and **Find LiDAR for an area** (the same as **View › Find LiDAR…**).
 
 9. **③ LiDAR analysis** (and **▶ Start** on the Map tab) is grayed out until a file is checked.
 10. The log: the **▾ Log** section at the bottom of the window, or **View ▾ › Log** ([Log and diagnostics](Log-and-Diagnostics)).
@@ -31,14 +29,14 @@ The app opens in **Basic** mode with an empty file list. The map starts where yo
 ![One tile loaded: file list row, tile outline on the map, selection summary, Info / CRS button, the cores line, Start and the run-time estimate, numbered 1-7](images/gs-02-file-loaded-annotated.png)
 Open **Files › Add files…** and pick your tiles. The map moves to your files.
 1. Each file gets a row. The **Use** box checks it in or out (Space works too), and **Status** says *to process*.
-2. The tile is drawn as an outline on the map: **dark gray** for a tile not run yet. Click it, or use **① Select area** in the map toolbar, and it's selected with a **solid blue** outline ([Crop and map types](Crop-and-Map-Types)). Check it's in the right place. If it lands in the ocean, see [File info and CRS](File-Info-and-CRS).
+2. The tile is drawn as an outline on the map: **dark gray** for a tile not run yet. Click it, or use **① Select area** in the map toolbar, and it's selected with a **solid red** outline ([Crop and map types](Crop-and-Map-Types)). Check it's in the right place. If it lands in the ocean, see [File info and CRS](File-Info-and-CRS).
 3. The line under the list shows how many files are selected and their total size.
 4. The **ⓘ** button (**Info / CRS…**) above the file list shows each file's coordinate system and units ([File info and CRS](File-Info-and-CRS)).
 5. **Using N of M cores** is how many tiles run at once. Change it under **▸ Show advanced options** → **CPU cores to use:**.
 6. **③ LiDAR analysis** is now active.
 7. The **run-time estimate** (here *~2 s*) says roughly how long the run will take.
 
-**① Select area.** With many tiles, drag on the map with **① Select area** (the default map tool) to pick your area. LasGuide brings in every 2×2 km tile the box touches, shown with a solid blue outline. With no files loaded yet, the same drag opens **Find LiDAR…** for that area. To trim the tiles further, turn on Expert mode and use **Crop** on the map toolbar ([Crop and map types](Crop-and-Map-Types)).
+**① Select area.** With many tiles, drag on the map with **① Select area** (the default map tool) to pick your area. LasGuide brings in every 2×2 km tile the box touches, shown with a solid red outline. With no files loaded yet, the same drag opens **Find LiDAR…** for that area. To trim the tiles further, turn on Expert mode and use **Crop** on the map toolbar ([Crop and map types](Crop-and-Map-Types)).
 
 **3. Check the estimate, then press Start.**
 ![The bottom bar: Start, the run-time estimate next to it, and Cancel, numbered 1-3](images/start-bar-eta-annotated.png)
@@ -48,7 +46,7 @@ Open **Files › Add files…** and pick your tiles. The map moves to your files
 
 There is one step bar at the top under the toolbar. It reads **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**, then **Declination…** and **Results**. The map scale (for example **1:10000**) sits on the right of the bar. The bottom bar keeps only **Cancel**, the run's progress and the status bar. **Results** shows the last run's finished files again; the arrow beside it has **Results folder** and **Logs folder**. **Declination…** shows the map rotation for the `.omap` ([Export to OOM](Export-to-OOM)). Full list: [Menus](Menus#step-bar).
 
-![The step bar in v1.5.2: steps ① to ④, Declination…, Results and the map scale](images/v152-step-bar.png)
+![The step bar in v1.5.3: steps ① to ④, Declination…, Results and the map scale 1:7500](images/v152-step-bar.png)
 
 ### What the colors mean
 

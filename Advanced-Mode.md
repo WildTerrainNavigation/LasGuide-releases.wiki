@@ -28,7 +28,7 @@ These only show in Expert:
 
 In both modes, the Map tab's **▸ Show advanced options** also has **Keep working files** (off: the work files are deleted after a run) and **Detect lakes and ponds (blue water)** (on), with the rest listed in [Basic mode](Simple-Mode#options).
 
-**3. Work through the tabs.** Each tab has **Next ▸** at the bottom (Enter does the same), and on the last visible step it becomes **▶ Start**. The tab pages are [Reproject to UTM](Reproject-to-UTM), [Merge and crop](Merge-and-Crop), [Hillshade](Hillshade), [Map generation](Map-Generation) and [Raster DEM](#raster-dem).
+**3. Work through the tabs.** Each run-step tab has **Next ▸** at the bottom (Enter does the same), and on the last run-step tab (Hillshade, in Expert mode) it becomes **▶ Start**. The run-step tabs are [Reproject to UTM](Reproject-to-UTM), [Merge and crop](Merge-and-Crop) and [Hillshade](Hillshade). [Map generation](Map-Generation) stays on the first tab. [Raster DEM](#raster-dem) is a tools tab: it has **Generate DEM** at the top, not Start, and Next or Enter there never starts a run.
 
 **4. Press ③ LiDAR analysis and follow the chips.**
 ![Run in progress: Info and Reproject chips done, Hillshade chip running, status bar "Hillshade tile…", progress 95 %, Cancel](images/hillshade-running-annotated.png)
@@ -61,9 +61,9 @@ In both modes, the Map tab's **▸ Show advanced options** also has **Keep worki
 ![Expert mode in the dark theme, with a finished tile over OpenStreetMap](images/dark-theme-advanced.png)
 
 ## Raster DEM
-In Expert mode, the left panel also has a **Raster DEM** tab. **Generate DEM** makes one GeoTIFF elevation grid and one hillshade from the LiDAR files you added, in the results folder, and adds that DEM to the Raster DEM list. **Start** is at the top of the tab, and **Grid size (m)** sits next to the button. After it finishes, **Open folder** shows those files. An optional **DEM** step on the Run progress strip (off by default) makes the DEM after each map run; tick **Make a DEM after each run (expert DEM step)** or click the chip. **Download WhiteboxTools…** can fetch WhiteboxTools if you want contours from a DEM. DEM files stay separate from LiDAR and are never sent to pullauta. Details: [DEM generation](DEM-Generation) and [DEMs and Karttapullautin](DEMs-and-Karttapullautin#3-generate-dem).
+In Expert mode, the left panel also has a **Raster DEM** tab. **Generate DEM** makes one GeoTIFF elevation grid and one hillshade from the LiDAR files you added, into the results folder you are looking at (or the newest results folder that already holds a map), and adds that DEM to the Raster DEM list. **Generate DEM** and **Grid size (m)** sit at the top of the tab; there is no Start button here. After it finishes, **Open folder** shows those files. An optional **DEM** step on the Run progress strip (off by default) makes the DEM after each map run; tick **Make a DEM after each run (expert DEM step)** or click the chip. **Download WhiteboxTools…** can fetch WhiteboxTools if you want contours from a DEM; a progress window runs during the download, and a failed download offers Retry. DEM files stay separate from LiDAR and are never sent to pullauta. Details: [DEM generation](DEM-Generation) and [DEMs and Karttapullautin](DEMs-and-Karttapullautin#3-generate-dem).
 
-![Expert mode: the DEM chip after Hillshade, and Make a DEM after each run on the Raster DEM tab](images/v152-expert-dem-step.png)
+![Expert mode in v1.5.3: the DEM chip after Hillshade, and Generate DEM with Grid size on the Raster DEM tab (no Start button)](images/v152-expert-dem-step.png)
 
 Turning Expert mode on can show a **Faster Expert runs** tip if slower options (hillshade, fine contours, merge, and similar) are already on. You can keep them, or turn these off. The same advice is available any time from **Process options › … › Optimize for speed…**.
 

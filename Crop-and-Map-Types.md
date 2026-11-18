@@ -1,9 +1,11 @@
 # Crop and map types
 
-> **Select vs. Crop.** **Select** grabs an area and brings in the 2×2 km tiles that cover it, shown with a solid blue outline. **Crop** trims those tiles down to just what you need, shown with a dashed red-orange line, and anything outside it is left off the map.
+> **Select vs. Crop.** **Select** grabs an area and brings in the 2×2 km tiles that cover it, shown with a solid red outline (#d32f2f). **Crop** trims those tiles down to just what you need, shown with a dashed blue line (#1e6fd9), and anything outside it is left off the map.
 
-![Select vs. Crop on the 2×2 km grid: the selected tile has a solid blue outline, the crop area is the dashed red-orange line; finished tiles are green, a running tile purple, a failed tile magenta and tiles not run yet dark gray](images/v139-tile-colours-2x2-grid.jpg)
-*Blue = selected tile. Dashed red-orange = crop area. Both have a thin white edge so they show on aerial photos too.*
+![Two LiDAR tiles in v1.5.3, not yet run (dark gray file outlines). The crop is the dashed blue line; the ground outside it is dimmed](images/v153-select-vs-crop-map.png)
+*Dashed blue (#1e6fd9) = crop area. Selected 2×2 km tiles are solid red (#d32f2f). Tiles not run yet are dark gray, a running tile is purple, a finished tile is green and a failed tile is magenta. The Output path in the full window is from the test capture.*
+
+![The same view in the v1.5.3 main window, with Crop on in Expert mode](images/v153-select-vs-crop.png)
 
 ## Where downloads are saved
 
@@ -23,7 +25,7 @@ First pick your tiles with **① Select area**. Then map toolbar › **② Crop 
 
 
 ### Step by step
-![The map toolbar: basemap list, Opacity at 70 %, hillshade toggle, Check alignment, Fit, ① Select area (on), Box, ② Crop area (optional), Clear crop, Clear crop and selection, and the hint line under it](images/v139-map-toolbar.jpg)
+![The map toolbar in v1.5.3: basemap list, Opacity at 70 %, hillshade toggle, Check alignment, Project, Box, Crop, Clear crop, Undo crop, Clear all, and the hint line under it](images/v153-map-toolbar.png)
 
 **1. Select your tiles with ① Select area, then press ② Crop area (optional) and pick Box or Polygon.** The map zooms to your files first. A note at the bottom of the map says what to do.
 
@@ -55,19 +57,21 @@ The area shows in m² or ha. A polygon needs at least 3 corners and its edges ca
 - Use the basemap list (OpenStreetMap, [MapAnt](MapAnt), Livelox events, and others) to see trails, roads or a reference orienteering map while you draw.
 
 ## Map type
-Process options › **Map type**:
+Process options › **Map type**. New maps start at **Forest 1:7500 (ISOM)**. If the area is over 5 km² (the crop, the search area, or else the ticked tiles), LasGuide suggests **Forest 1:10000 (ISOM)** with a short note; you can change it any time. Once you pick a map type yourself, LasGuide does not change it again.
 
-![Process options in v1.5.2, with Map type Forest 1:10000 (ISOM), a complete Rerun… button, and contour interval 5 m](images/v152-process-options.png)
+Under Map type is **Symbol set**: **Automatic** (the default) follows the map type — ISOM 2017-2 for forest maps, ISSprOM 2019-2 for Sprint 1:4000. You can also pick ISOM 2017-2 or ISSprOM 2019-2 for any map type; scale and contours stay as the map type sets them. LasGuide writes its own IOF symbol sets (not OpenOrienteering Mapper's bundled files). The set used is shown in the log, the Finished window and the map info file.
+
+![Process options in v1.5.3, with Map type Forest 1:7500 (ISOM) and the Symbol set list open: Automatic (ISOM 2017-2), ISOM 2017-2 and ISSprOM 2019-2](images/v152-process-options.png)
 
 
 | Map type | Contour interval | Symbols |
 |---|---|---|
-| Forest 1:10000 (ISOM) | 5 m | 100 % (the default) |
-| Forest 1:15000 (ISOM) | 5 m | OpenOrienteering Mapper's ISOM 2017-2 1:15000 set |
-| Forest 1:7500 (ISOM) | 5 m | 150 % enlargement |
-| Sprint 1:4000 (ISSprOM) | 2.5 m | sprint size |
+| Forest 1:7500 (ISOM) | 5 m | 150 % enlargement (the default for new maps) |
+| Forest 1:10000 (ISOM) | 5 m | 100 % (suggested when the area is over 5 km²) |
+| Forest 1:15000 (ISOM) | 5 m | ISOM 2017-2 at 1:15000 |
+| Sprint 1:4000 (ISSprOM) | 2.5 m | ISSprOM 2019-2 at sprint size |
 
-Typing your own interval sets the map type to Custom. **Forest 1:15000 (ISOM)** uses OpenOrienteering Mapper's own ISOM 2017-2 1:15000 symbol set. The legend lists each ISOM number and name once (for example "101 Contour").
+Typing your own interval sets the map type to Custom. The legend lists each ISOM or ISSprOM number and name once (for example "101 Contour").
 
 The basemap list above the map can show OpenStreetMap, [MapAnt](MapAnt) orienteering maps, **Livelox events (world)**, or [LiDAR availability](LiDAR-availability), so you can compare with the area you are drawing.
 

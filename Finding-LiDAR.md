@@ -4,7 +4,7 @@
 
 In the United States and Canada the finder searches seven sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada.
 
-In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia and Bavaria only), the **United Kingdom** (Scotland, and England plus its 1 m DTM; Wales is not covered), and **Finland**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). For the **Netherlands** and **Norway**, a result row opens the official download page.
+In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia and Bavaria only), the **United Kingdom** (Scotland, and England plus its 1 m DTM; Wales is not covered), **Finland**, **Latvia** and **Estonia**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). For the **Netherlands** and **Norway**, a result row opens the official download page.
 
 Place search works worldwide. Places where LasGuide can't download LiDAR say "(no LiDAR download here)". An area outside every supported source says "LasGuide can't download LiDAR files for this area", with the countries it covers. Or add your own LiDAR files. For a worldwide picture of where free national LiDAR is easier to get, see [LiDAR availability](LiDAR-availability).
 
@@ -34,16 +34,20 @@ The finder docks beside the map, so you can still see and draw on the map. On a 
 
 ## Steps
 **1. Search or select.**
-![The Find LiDAR panel at step 1, Search or select: Place search, Draw area, folded Box corners, and a buffer, with Continue and Cancel in the bar at the bottom](images/v152-find-lidar-search.png)
+![The Find LiDAR panel at step 1 in v1.5.3: Draw area and Clear on one row, green Continue and Cancel under the Area line, and Livelox events in this area](images/v152-find-lidar-search.png)
 Search for a place, draw an area on the map, or enter the box corners. If the place is a park or reserve with an OpenStreetMap outline, you can pick **Use park outline + 100 m buffer**. The buffer can be changed; the label is **Add a buffer around the area**. A crop area you already drew is used as the search area.
-1. The steps across the top: **1 Search or select › 2 Choose your data › 3 Download**. Done steps are green and take you back. The current step is marked. A gray step says what to do first (for example "Set an area first").
-2. **Continue** or **Download**, and **Cancel**, sit in a bar at the bottom that stays fully visible. The next action you can run is green when it is ready; unavailable actions stay gray.
+1. The steps across the top: **1 Search or select › 2 Choose your data › 3 Download**. Done steps are green and take you back. The current step is marked. A gray step says what to do first (for example "Set an area first"). After you draw or set an area, the hint says "Press Continue to choose your data."
+2. **Draw area** and **Clear** sit on one row. **Continue** (green when an area is set) and **Cancel** sit right under the "Area: … km²" line. There is no bar pinned to the bottom of this step. Steps 2 and 3 still use the pinned footer. The next action you can run is green when it is ready; unavailable actions stay gray.
 3. One **Draw area** button. In Merge/Crop it is **Change area…** and uses the same drawing on the main map (box or polygon).
-4. **Box corners (degrees)** fold away under an arrow and open when you draw or type a box. Livelox events have their own box.
+4. **Box corners (degrees)** fold away under an arrow and open when you draw or type a box.
+5. **Livelox events in this area** is always on step 1, for any search area (not only a park with Show parks on). Before you set an area it says "Pick or draw an area to see Livelox events here." After that it lists published events in the area, including the buffer if it is on, with **View on Livelox** links. While the events file loads it says "Loading Livelox events…"; offline with no cache it says "Livelox events unavailable offline."
+
+![Livelox events in this area on Find LiDAR step 1, with a year group and View on Livelox links](images/v153-livelox-events-box.png)
+*A Helsingborg search in v1.5.3, from the worldwide Livelox events file that comes with the app.*
 
 **2. Choose your data.**
 ![The Find LiDAR panel at Choose your data for a box in Switzerland: step 1 is green (done), swissALTI3D DTM 0.5 m is recommended, with the licence and a note that edge sheets were left out](images/v152-find-lidar-switzerland.png)
-*A Switzerland search in v1.5.2, with **swissALTI3D** (the 0.5 m elevation grid) recommended. Elevation grids go to the Raster DEM list, not to the LiDAR files. The Save-to path in this shot is from the test capture, not a typical user folder.*
+*A Switzerland search, with **swissALTI3D** (the 0.5 m elevation grid) recommended. Elevation grids go to the Raster DEM list, not to the LiDAR files. The Save-to path in this shot is from the test capture, not a typical user folder. Step 2 still uses the pinned footer (Download, Back, Cancel). The left-hand process options in this shot are from v1.5.2; in v1.5.3 the default map type is Forest 1:7500 and a Symbol set list sits under it.*
 1. **‹ Back** returns to Search or select with your area kept, so you can change it and search again.
 2. The summary says how many tiles and how much data will be downloaded, and to which folder. Each source's credit and licence is shown in the results and in [About](About).
 3. The dataset list. **★** marks the recommended one: the newest set you can download directly, with the best density, that covers your whole area. It is picked already, so **Download** is ready straight away. Sheets that only touch the edge of the area are left out, and LasGuide warns when most of the area has no LiDAR.
@@ -52,6 +56,17 @@ Search for a place, draw an area on the map, or enter the box corners. If the pl
 
 **3. Download.**
 Each tile shows its speed and time left. Cancel keeps the finished tiles, and **Retry** downloads only the rest. **Cancel** while downloading is the same big button as in the other steps. ZIP tiles are unpacked after download. When it's done, LiDAR tiles are added to the file list and left in the **Save to** folder; an elevation grid goes to the Raster DEM list instead. Then press **③ LiDAR analysis**.
+
+A search always ends with a visible result: the data, **"No LiDAR found for this area in …"** with a hint to try a bigger box or your own files, or **"Couldn't reach …"** with **Try again**. Searches time out if a source does not answer.
+
+![Find LiDAR step 2: a UK (Scotland) search that found data, with the credit and Download ready](images/v153-uk-search-found-panel.png)
+*UK (Scotland) found state, from a test capture with mocked lookup results (not a live download).*
+
+![No LiDAR found for this area in United Kingdom (Scotland)](images/v153-uk-search-no-results-panel.png)
+*No-results state, mocked lookup.*
+
+![Couldn't reach United Kingdom (Scotland): no connection, with Try again](images/v153-uk-search-error-panel.png)
+*Error state, mocked lookup.*
 
 ## Countries that download in LasGuide
 
@@ -64,6 +79,8 @@ These sources download in the app. Each source's credit and licence is shown in 
 | Germany | North Rhine-Westphalia (Geobasis NRW) and Bavaria (Bayerische Vermessungsverwaltung) | No account needed. Other German states are not in the app. |
 | United Kingdom | Scotland (Scottish Remote Sensing Portal, newest collection per 1 km square) and England (Environment Agency National LIDAR Programme, 5 km tiles, plus the 1 m DTM) | No account needed. Wales is not covered. |
 | Finland | National Land Survey of Finland (NLS) laser scanning data | No account needed. The data is open. |
+| Latvia | LĢIA classified LAS (digitālā augstuma modeļa pamatdati), 1 km sheets, 2013–2019, CC BY 4.0 | No account needed. The files have no coordinate system in them, so LasGuide adds LKS-92 / Latvia TM (EPSG:3059). The files are large and uncompressed, often 200–400 MB per km². |
+| Estonia | Maa- ja Ruumiamet LAZ, 1 km sheets, L-EST97 (EPSG:3301) | No account needed. LasGuide takes the newest flight for each sheet. The credit names the data's year, as the licence asks. |
 | Sweden | Lantmäteriet "Laserdata Nedladdning, skog" | Downloading needs a free [Geotorget](https://geotorget.lantmateriet.se/geodataprodukter/laserdata-nedladdning-skog-api) account. Listing tiles works without it. The password is used only for that download and is not saved. |
 | Denmark | Datafordeler | Listing and downloading need a free Datafordeler API key. Create a free account and an IT system on [Datafordeler Administration](https://portal.datafordeler.dk), then create an API key there. The key is used only for that download and is not saved. |
 | Netherlands | Official [AHN](https://www.ahn.nl/) site | A result row opens the official page. The data is free. There is no in-app login. |
@@ -99,7 +116,7 @@ Hidden folders whose names start with a dot (for example `.ept-…`, `.state-til
 
 The finder also lists US **national forests** near cities (149 forests, in pieces of up to 5×5 km). **Show parks** can also list bundled parks that intersect a drawn or typed box.
 
-**Livelox events:** when you pick a park, the finder lists [Livelox](https://www.livelox.com/) orienteering events in or near it, grouped by year with a count (this year open). Every event has a **View on Livelox** link. Past events are grayed. The list is refreshed daily and a copy comes with the app, so it also works offline. Orienteering events: Livelox (livelox.com). The map's basemap list also has **Livelox events (world)**. → [MapAnt maps](MapAnt#also-in-the-basemap-list)
+**Livelox events:** step 1 lists [Livelox](https://www.livelox.com/) orienteering events for any search area, not only a picked park. Events are grouped by year with a count. Every event has a **View on Livelox** link. Past events are grayed. The list is refreshed daily and a copy comes with the app, so it also works offline. Orienteering events: Livelox (livelox.com). The map's basemap list also has **Livelox events (world)**. → [MapAnt maps](MapAnt#also-in-the-basemap-list)
 
 ![Find a park with Livelox events near William B. Umstead State Park listed below the park, and the Livelox credit](images/v144-park-finder-livelox.jpg)
 

@@ -2,6 +2,14 @@
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
 
+## v1.5.3
+*What's new in 1.5.3: Latvia and Estonia in Find LiDAR, a tighter Find LiDAR step 1, Livelox events for any search area, MapAnt over OpenStreetMap, a Symbol set choice with IOF-matching OCAD symbols, and a clearer WhiteboxTools download. Built from commit 630e8d8. This entry is ready for the release; add the downloads link when the tag is published.*
+
+- **Find LiDAR:** **Draw area** and **Clear** sit on one row; **Continue** and **Cancel** sit under the Area line, not in a bar at the bottom of step 1. Steps 2 and 3 still use the pinned footer. Livelox events are listed for any search area, not only a park. A search always ends with a visible result (data, no LiDAR found, or couldn't reach the source, with Try again). **Latvia** and **Estonia** download in the app with no account. → [Finding LiDAR](Finding-LiDAR)
+- **Basemaps:** MapAnt Spain, Finland and Switzerland zoom to the country and are drawn on top of OpenStreetMap at the Opacity slider. OpenStreetMap loads on a fresh start, behind the How to start? card. The false "Offline – basemap tiles not loading" bar over a loaded map is gone. The LiDAR availability layer marks what LasGuide itself downloads, including Latvia and Estonia as Excellent. → [MapAnt maps](MapAnt) · [LiDAR availability](LiDAR-availability)
+- **Maps:** new maps start at **Forest 1:7500**; an area over 5 km² is suggested as 1:10000, and you can change it any time. **Symbol set** on the Map tab (Automatic, ISOM 2017-2 or ISSprOM 2019-2). LasGuide writes its own IOF symbol sets; a `.crt` cross-reference table is saved next to the `.omap` and `.ocd`. Vegetation and other areas are filled again in the `.ocd`. Printing opens on LasGuide's page. → [Crop and map types](Crop-and-Map-Types) · [Export to OOM](Export-to-OOM)
+- **Raster DEM:** the tab no longer has a Start button; **Generate DEM** and the grid size sit at the top. Start stays on the last run-step tab (Hillshade in Expert mode). Generate DEM writes into the results you are looking at, or the newest results folder that already holds a map. **Download WhiteboxTools…** shows progress and a Retry on failure. → [DEM generation](DEM-Generation)
+
 ## v1.5.2 (2026-11-16)
 *What's new in 1.5.2: Find LiDAR for more countries, a clearer finder, MapAnt and worldwide Livelox basemaps, Forest 1:15000, a vegetation preview, and an Expert DEM step. Downloads on [v1.5.2](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.5.2).*
 

@@ -1,6 +1,6 @@
 # Vegetation analysis
 
-**Results ▾ › Vegetation preview…** in LasGuide 1.5.2 shows the vegetation with sliders for the slow-run / walk and walk / fight splits, as ISOM classes or a custom color ramp. This is a preview only; the saved map uses the usual splits. It does not change the `.omap`.
+**Results ▾ › Vegetation preview…** in LasGuide (from 1.5.2) shows the vegetation with sliders for the slow-run / walk and walk / fight splits, as ISOM classes or a custom color ramp. This is a preview only; the saved map uses the usual splits. It does not change the `.omap`.
 
 ![Vegetation preview with ISOM classes and sliders for the slow-run / walk and walk / fight splits](images/v152-vege-preview-classes.png)
 *Vegetation preview, ISOM classes. The line at the bottom reminds you that the saved map keeps the usual splits.*

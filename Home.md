@@ -13,8 +13,8 @@ Will Dickinson created LasGuide because he saw a need for it in the orienteering
 
 LasGuide is free for non-commercial use. It is not for sale and has no subscription. It uses the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), so commercial use needs Will's written permission (see [Feedback and license](Feedback-and-License)). Will also runs [Wild Terrain Navigation](https://wildterrainnav.com).
 
-![The main window in Basic mode in v1.5.2: Files, View and Help menus, the Expert mode switch, SUPPORT LASGUIDE, the step bar, and the How to start card with three ways in](images/v152-how-to-start.png)
-*The main window in v1.5.2: **Files / View / Help** at the top, **Expert mode** On/Off and **SUPPORT LASGUIDE**, the step bar (**Select area → Extract map data → LiDAR analysis → Build map file**, then **Declination…** and **Results**, shown below), input files and settings on the left, a live map in the middle, **Layers** on the right. On an empty window the **How to start?** card offers **Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area**. Full menu list: [Menus](Menus).*
+![The main window in Basic mode in v1.5.3: Files, View and Help menus, the Expert mode switch, SUPPORT LASGUIDE, the step bar, and the How to start card with OpenStreetMap behind it](images/v152-how-to-start.png)
+*The main window in v1.5.3: **Files / View / Help** at the top, **Expert mode** On/Off and **SUPPORT LASGUIDE**, the step bar (**Select area → Extract map data → LiDAR analysis → Build map file**, then **Declination…** and **Results**, shown below), input files and settings on the left, a live map in the middle, **Layers** on the right. On an empty window OpenStreetMap loads behind the **How to start?** card, which offers **Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area**. New maps start at Forest 1:7500. Full menu list: [Menus](Menus).*
 
 ![The step bar: steps ① to ④, Declination…, Results and the map scale](images/v152-step-bar.png)
 
@@ -54,4 +54,4 @@ Ready-to-run builds for Windows, Mac and Linux are on the [releases page](https:
 
 **Android companion (preview):** LasGuide maps on your phone, with GPS and field notes. See [Android companion](Android-companion).
 
-*Screenshots of the main window, the step bar, Find LiDAR, MapAnt, Livelox, vegetation preview, the Raster DEM tab and About are from **v1.5.2** (commit ffa2eca, 16 November 2026). Some older step-page screenshots remain; labels may say *Clip* where the app says *Crop*, or show an earlier toolbar or **Open results** instead of **Results**.*
+*Screenshots of the main window, the step bar, Find LiDAR, MapAnt, Livelox, Symbol set, the Raster DEM tab, WhiteboxTools, select vs crop and About are from **v1.5.3** (commit 630e8d8, 17 November 2026). Some older step-page screenshots remain (Getting Started walkthrough after launch, Layers panel, theme menus, installers); labels there may differ from the app.*

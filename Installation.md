@@ -45,7 +45,7 @@ Check the summary and click **Install**. It takes a few seconds.
 Leave **Launch LasGuide** checked and click **Finish**. Next time, start the app from the Start menu.
 
 **7. First launch.**
-![The main window in Basic mode in v1.5.2: the How to start card with three ways in](images/v152-how-to-start.png)
+![The main window in Basic mode in v1.5.3: the How to start card with three ways in, and OpenStreetMap behind it](images/v152-how-to-start.png)
 *The main window: **Files / View / Help**, **Expert mode: Off**, and the step bar. Full menu list: [Menus](Menus).*
 The app opens with **Expert mode: Off** (Basic) and an empty file list. The **pullauta** box says it isn't installed yet. It downloads automatically when you first press **③ LiDAR analysis**. The map area also shows **How to start?** with three ways in: **Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area** (see [Finding LiDAR](Finding-LiDAR)). Carry on with [Getting started](Getting-Started).
 

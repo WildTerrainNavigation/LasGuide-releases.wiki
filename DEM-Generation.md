@@ -6,7 +6,7 @@ For what a DEM is, and how this differs from Karttapullautin, see [DEMs and Kart
 
 ## What it makes
 
-On the **Raster DEM** tab (Expert mode), **Generate DEM** writes these files. **Start** sits at the top of the tab. The **Grid size (m)** control is right next to the button. When the DEM is made, it is also added to the Raster DEM list (the same list as **Use my own DEM**).
+On the **Raster DEM** tab (Expert mode), **Generate DEM** writes these files. **Generate DEM** and **Grid size (m)** sit at the top of the tab. This tab is a tools tab, not a run step: it has no **▶ Start**, and Next or Enter here never starts a map run. When the DEM is made, it is also added to the Raster DEM list (the same list as **Use my own DEM**).
 
 | File | What it is |
 | --- | --- |
@@ -21,18 +21,18 @@ This is not sent to Karttapullautin.
 
 ## Where the files go
 
-**If you have not yet made a map in this session,** the files go into the **Output:** folder itself:
+**If you have already made a map in this session,** the files go into the results you are looking at (`dem/` and `hillshade/` in that run folder).
+
+**If you have not yet made a map in this session** (a fresh start or an opened project), the DEM goes into the newest results folder in the Output folder that already holds a map, not into the Output folder itself. Generate DEM never makes a new results folder.
 
 ```
-<your Output folder>/
+<that results folder>/
   dem/<name>_dtm.tif
   dem/<name>_dtm.prj
   hillshade/<name>_hillshade.png
   hillshade/<name>_hillshade.pgw
   hillshade/<name>_hillshade.prj
 ```
-
-**If you have already made a map in this session,** they go into that run’s folder (`dem/` and `hillshade/` there).
 
 After a normal map run, LasGuide tidies the dated folder in Output and keeps only the `.omap`, its templates and the map info. The other run files are **moved** (not deleted) to the app data folder:
 
@@ -44,7 +44,7 @@ So if you click Generate DEM after a map has finished and been tidied, the DEM a
 
 **How to find them.** When Generate DEM finishes, the status line names the two files and an **Open folder** link appears. That opens the folder that actually contains `dem/` and `hillshade/`. The log also prints the full path. You can also paste the `runs` path above into your file manager, or use **Open logs folder** and go up one folder, then into `runs`.
 
-If **Keep working files** was ticked, the tidy does not run, and the DEM stays in the dated folder in Output, next to the `.omap`. If you start a new project (or clear the file list), Generate DEM goes back to the Output folder.
+If **Keep working files** was ticked, the tidy does not run, and the DEM stays in the dated folder in Output, next to the `.omap`. If you start a new project (or clear the file list), Generate DEM again uses the newest results folder in Output that already holds a map, and still does not write into the Output folder itself.
 
 ![Generate DEM running: the button is gray and the status says Making the DEM and hillshade…](images/generate-dem-running.jpg)
 
@@ -58,9 +58,9 @@ If you have drawn a crop, Generate DEM grids that crop, not the whole tile. With
 
 In Expert mode, an optional **DEM** step sits on the Run progress strip right after Hillshade (off by default). Click the chip, or tick **Make a DEM after each run (expert DEM step)** under Generate DEM. After the map is made, LasGuide makes the DEM and its hillshade from the same LiDAR into the output’s `dem` folder.
 
-![Expert mode with the DEM chip on the Run progress strip and Make a DEM after each run ticked on the Raster DEM tab](images/v152-expert-dem-step.png)
+![Expert mode in v1.5.3: the DEM chip on the Run progress strip, and Generate DEM with Grid size on the Raster DEM tab (no Start button)](images/v152-expert-dem-step.png)
 
-![The Raster DEM tab: Start at the top, Generate DEM, Grid size, and the Make a DEM after each run tick](images/v152-expert-dem-tab.png)
+![The Raster DEM tab in v1.5.3: Generate DEM and Grid size at the top, with no Start button on this tab](images/v152-expert-dem-tab.png)
 
 ## Reusing a DEM, or loading your own
 
@@ -85,8 +85,16 @@ LasGuide does not delete these files for you. They stay until you remove them:
 
 **WhiteboxTools** is optional, MIT-licensed, and only used if you want contours from a raster DEM. On the Raster DEM tab, **Download WhiteboxTools…** fetches WhiteboxTools (about 25 MB) from [whiteboxgeo.com](https://www.whiteboxgeo.com/download-whiteboxtools/) after LasGuide checks for an internet connection. Only the tool and its licence are kept. It is not part of the LasGuide installer. You can still use **Choose WhiteboxTools…** if you already have it. You do not need it to generate the DEM or to view the hillshade.
 
+A progress window shows the download (for example "Downloading WhiteboxTools… 0.5 of 8.0 MB") and you can Cancel. The window stays responsive. On success, LasGuide says WhiteboxTools is ready, the Raster DEM status line shows the installed path, and **Make contours from DEM…** is enabled when a DEM is loaded. On failure, a plain error names the reason and offers **Retry**, **Open page** and **Cancel**.
+
 ![Download WhiteboxTools dialog: MIT licence, about 25 MB, from whiteboxgeo.com, with Download, Open page and Cancel](images/v152-wbt-download.png)
 *The download dialog. The “Saved in” path in this shot is from the test capture.*
+
+![Download WhiteboxTools progress window with a determinate bar and Cancel](images/v153-wbt-progress.png)
+*Progress during a test capture (the download was paused, not a real 8 MB file).*
+
+![WhiteboxTools download failed, with a plain error, Retry, Open page and Cancel](images/v153-wbt-error-retry.png)
+*Error with Retry, from a test capture that mocked a failed secure connection.*
 
 **PDAL** is also optional, and also not included. In Expert mode, the Hillshade tab has a **DEM engine** choice. The built-in engine is the default and is always available. If PDAL is installed on your computer you can pick it; if it is missing, the choice is grayed out and LasGuide keeps using the built-in engine.
 

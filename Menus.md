@@ -4,7 +4,7 @@ The top bar has three menus — **Files**, **View** and **Help** — plus the **
 
 With **Expert mode: Off** (Basic) some Expert-only items are hidden. They come back when you turn Expert mode on.
 
-![The main window in Basic mode in v1.5.2: Files, View and Help, the step bar and the How to start card](images/v152-how-to-start.png)
+![The main window in Basic mode in v1.5.3: Files, View and Help, the step bar and the How to start card, with OpenStreetMap behind the card](images/v152-how-to-start.png)
 *Empty window on Linux. The same menus appear on Windows and macOS.*
 
 ![Basic mode with a tile loaded](images/main-window-basic-file.jpg)
@@ -81,7 +81,7 @@ In Basic the View menu includes **Find LiDAR…** but not New window / Windows. 
 
 ### Find LiDAR…
 
-**View › Find LiDAR…** opens the finder beside the map. On an empty window, **How to start? › Find LiDAR for an area** does the same. The country is taken from the area you search: the United States, Canada, several European countries and parts of the UK download in the app where LasGuide can. Details: [Finding LiDAR](Finding-LiDAR).
+**View › Find LiDAR…** opens the finder beside the map. On an empty window, **How to start? › Find LiDAR for an area** does the same. The country is taken from the area you search: the United States, Canada, several European countries (including Latvia and Estonia) and parts of the UK download in the app where LasGuide can. On step 1, Continue and Cancel sit under the Area line; Livelox events are listed for any search area. Details: [Finding LiDAR](Finding-LiDAR).
 
 ## Help
 
@@ -99,8 +99,8 @@ In Basic the View menu includes **Find LiDAR…** but not New window / Windows. 
 
 Details: [Help menu](Help-Menu).
 
-![About LasGuide 1.5.2, with Privacy, data sources and licences expanded](images/v152-about-credits.png)
-*About in v1.5.2. **Work offline** is **Files › Work offline**.*
+![About LasGuide 1.5.3, with Privacy, data sources and licences expanded](images/v152-about-credits.png)
+*About in v1.5.3. **Work offline** is **Files › Work offline**.*
 
 ## Step bar
 
@@ -108,7 +108,7 @@ The step bar sits under the top menus:
 
 **① Select area › ② Extract map data ⓘ › ③ LiDAR analysis › ④ Build map file**, then **Declination…** and **Results**. The map scale (for example **1:10000**) sits on the right of the bar.
 
-![The step bar in v1.5.2: steps ① to ④, Declination…, Results and the map scale](images/v152-step-bar.png)
+![The step bar in v1.5.3: steps ① to ④, Declination…, Results and the map scale 1:7500](images/v152-step-bar.png)
 
 | Control | What it does |
 |---|---|
@@ -123,7 +123,7 @@ The step bar sits under the top menus:
 
 ## How to start?
 
-While the file list is empty, a card on the map asks **How to start?**
+While the file list is empty, a card on the map asks **How to start?** OpenStreetMap loads behind the card.
 
 | Control | What it does |
 |---|---|
