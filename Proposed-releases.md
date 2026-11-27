@@ -25,6 +25,7 @@ These items are **not** in 1.5.5. They were moved out of the 1.5.5 branch. Order
 - The Find LiDAR download-stop label error.
 - Short freezes while Extract map data reads points.
 - The repeated "wait for the current job" message.
+- Narrow-window (1024 px) Expert layout polish (top-right toolbar clipping, Vegetation label spacing, and top Log line clipping).
 
 ## Later (not scheduled)
 
