@@ -117,7 +117,7 @@ The same **Open in Organic Maps** action is also in the bar under the map, for y
 - It is not in the Play Store. You sideload the APK yourself.
 - There is no account and no sync between the phone and the desktop app. Copy the map folder to the phone, and export notes when you want them on the computer.
 - The Android app is still a preview. A full release is planned; see [Proposed releases](Proposed-releases).
-- Elevation, slope or a height profile from a DEM is not in this preview. That idea is described on [DEMs and Karttapullautin](DEMs-and-Karttapullautin#lighter-analysis-on-the-android-app).
+- Elevation, slope or a height profile from a DEM is not in this preview. That idea is described on [DEMs and pullauta](DEMs-and-pullauta#lighter-analysis-on-the-android-app).
 
 Planned work for later builds is listed under [What's coming](#whats-coming-planned-not-in-the-current-preview) below.
 
@@ -145,7 +145,7 @@ These are plans for later Android builds. They are not in the preview you can do
 **Expert mode** adds more control:
 
 - Multiple template layers (a LasGuide map, a DEM, a GeoTIFF, OpenStreetMap, and the converted orienteering layer). Each layer has show/hide, a transparency slider, and reorder, and those settings are saved with the project.
-- DEM height, slope and a height profile. See [DEMs and Karttapullautin](DEMs-and-Karttapullautin#lighter-analysis-on-the-android-app).
+- DEM height, slope and a height profile. See [DEMs and pullauta](DEMs-and-pullauta#lighter-analysis-on-the-android-app).
 - Measuring.
 - Later: drawing and editing orienteering symbols, in a similar way to OpenOrienteering Mapper's Android app.
 
@@ -153,4 +153,4 @@ These are plans for later Android builds. They are not in the preview you can do
 
 OpenStreetMap data © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/copyright)). Contours are not part of the OSM conversion; they come from LiDAR in the desktop app.
 
-See also [Proposed releases](Proposed-releases), the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases), and [DEMs and Karttapullautin](DEMs-and-Karttapullautin).
+See also [Proposed releases](Proposed-releases), the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases), and [DEMs and pullauta](DEMs-and-pullauta).

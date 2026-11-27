@@ -2,7 +2,7 @@
 
 LasGuide is a desktop app, free for non-commercial use. **Generate DEM** turns the LiDAR files you have ticked into one bare-earth height grid and one hillshade for the whole area. It does not change your orienteering map: contours, vegetation and cliffs still come from the [Map](Map-Generation) step.
 
-For what a DEM is, and how this differs from the orienteering map built by pullauta, see [DEMs and Karttapullautin](DEMs-and-Karttapullautin).
+For what a DEM is, and how this differs from the orienteering map built by pullauta, see [DEMs and pullauta](DEMs-and-pullauta).
 
 ## What it makes
 
@@ -144,4 +144,4 @@ That’s expected. Generate DEM only writes the grid and the hillshade. Run the 
 
 ## See also
 
-[DEMs and Karttapullautin](DEMs-and-Karttapullautin) · [Hillshade](Hillshade) · [Map generation](Map-Generation) · [Project files and folders](Project-Files-and-Folders) · [Expert mode](Advanced-Mode)
+[DEMs and pullauta](DEMs-and-pullauta) · [Hillshade](Hillshade) · [Map generation](Map-Generation) · [Project files and folders](Project-Files-and-Folders) · [Expert mode](Advanced-Mode)

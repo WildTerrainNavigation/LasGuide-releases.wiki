@@ -91,7 +91,7 @@ Built from commit 07c5ea6.
 
 - **Basic and Expert:** Simple and Advanced are now **Basic** and **Expert** (switch: **Expert mode**). Basic hides the log and shows a short readout of stage, time elapsed, time left and tile progress; **View › Log** still shows the full log.
 - **Faster elevation grids (Expert):** hillshade and other grids can use several processor cores. Optional **PDAL** engine if it is already installed; otherwise the built-in engine is used. Core use is limited so large, dense files are less likely to run out of memory.
-- **Raster DEM tab:** its own icon and a **?** linking to [DEMs and Karttapullautin](DEMs-and-Karttapullautin). Leads with **Use my own DEM**; Generate DEM from your LiDAR is marked for a later version.
+- **Raster DEM tab:** its own icon and a **?** linking to [DEMs and pullauta](DEMs-and-pullauta). Leads with **Use my own DEM**; Generate DEM from your LiDAR is marked for a later version.
 - **European LiDAR:** **Denmark** lists and downloads tiles with your own free Datafordeler API key (used for that session only, not saved). Netherlands, Switzerland, France and Norway open the official download page. Sweden still needs a free Geotorget account.
 - **Languages:** **View › Language** downloads Spanish, French, Swedish, Norwegian, Danish, Finnish and Icelandic packs when you pick them. With Work offline on, LasGuide stays in English if a pack is not already downloaded.
 - **Legend and title block:** vegetation labelled **Slow run 406**, **Walk 408** and **Fight 410**; the title block is written as real vector objects in the `.omap`, with a single "LiDAR: source" credit.

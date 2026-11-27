@@ -19,7 +19,7 @@
 - [Merge and crop](Merge-and-Crop)
 - [Hillshade](Hillshade)
 - [DEM generation](DEM-Generation)
-- [DEMs vs Karttapullautin (background)](DEMs-and-Karttapullautin)
+- [DEMs vs pullauta (background)](DEMs-and-pullauta)
 - [Map generation (pullauta)](Map-Generation)
 - [Analysis Suite](Analysis-Suite)
 - [Layers](Layers)

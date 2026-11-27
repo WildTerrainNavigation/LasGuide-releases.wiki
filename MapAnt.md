@@ -16,7 +16,7 @@ The basemap list above the map, next to **Opacity**. Pick **MapAnt Spain**, **Ma
 
 ## How MapAnt is made
 
-Most MapAnt projects use [pullauta](https://github.com/karttapullautin/karttapullautin), the same map engine LasGuide runs, to turn national LiDAR into contours, cliffs and vegetation. Each project then adds roads, paths, water and buildings from national topographic maps or OpenStreetMap, using its own settings and often an older survey. That is why a LasGuide run on fresh LiDAR can look different, and more up to date, than the MapAnt map for the same forest.
+Most MapAnt projects use pullauta, the same map engine LasGuide runs, to turn national LiDAR into contours, cliffs and vegetation. Each project then adds roads, paths, water and buildings from national topographic maps or OpenStreetMap, using its own settings and often an older survey. That is why a LasGuide run on fresh LiDAR can look different, and more up to date, than the MapAnt map for the same forest.
 
 | MapAnt | How it is made | What you can get from it |
 |---|---|---|
