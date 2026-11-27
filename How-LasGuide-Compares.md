@@ -6,6 +6,7 @@ LasGuide does one job: it turns LiDAR into a first orienteering base map, with n
 
 | | LasGuide | LAStools in QGIS | OCAD (Orienteering edition) |
 |---|---|---|---|
+| Cost | Free for non-commercial use; not for sale | QGIS is free. Some LAStools are free; the rest need a paid license for commercial, government or production use | Yearly subscription, about CHF 150 a year |
 | Runs on | Windows (current). Mac and Linux: older build for now; see [Version history](Version-History) | QGIS on Windows, macOS and Linux. LAStools itself is for Windows and Linux | Windows (Mac through Windows in a virtual machine) |
 | Orienteering-ready output | Yes: an `.omap` on ISOM 2017-2 or ISSprOM symbols | No: general rasters and vector files, no orienteering symbols | Yes, inside your OCAD map |
 | Finds and downloads LiDAR | Yes, for the US and Canada | No, you bring your own files | You bring your own files |
