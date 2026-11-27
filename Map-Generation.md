@@ -1,13 +1,15 @@
-# Map generation (pullauta)
+# Map generation
 
-Runs [Karttapullautin](https://github.com/karttapullautin/karttapullautin) (`pullauta`) in batch mode on the prepared tiles. It writes a map PNG, vegetation images and DXF vectors for each tile.
+Makes the orienteering base map from the prepared tiles. It writes a map PNG, vegetation images and DXF vectors for each tile. (The map-engine credit is in [About](About).)
+
+A merged run saves the finished picture as `merged_map.png` (an older `merged_pullauta.png` is still listed). Unmerged tile pictures go in `tiles/`.
 
 ## Where to find it
-The **Map** tab and **Map** chip, in both modes. In Basic mode it's the only step.
+The **Map** tab and **Map** chip, in both modes. In Simple mode it is reached from the **Make map** and **Output** tasks. In Expert mode it is **④ Build map file**, after the [Analysis Suite](Analysis-Suite).
 
 ## Steps
 
-**1. Set the map options.** Pick the **Map type:** **Forest 1:7500 (ISOM)** (the default for new maps), **Forest 1:10000 (ISOM)** (suggested when the area is over 5 km²), **Forest 1:15000 (ISOM)** or **Sprint 1:4000 (ISSprOM)**. Each one sets the contour interval (5 m / 5 m / 5 m / 2.5 m), index contours (every 5th) and pullauta's symbol scale. **Symbol set** (under Map type) is Automatic by default: ISOM 2017-2 for forest maps, ISSprOM 2019-2 for Sprint. You can pick either set for any map type; scale and contours stay as the map type sets them. LasGuide writes its own IOF symbol sets. If you type your own interval, the map type becomes *Custom*. See the numbered screenshots in [Basic mode](Simple-Mode#steps): **Contour interval (m):**, **Form lines:**, and the advanced options. The line **Using N of M cores** tells you how many tiles pullauta will work on at once. The app sets this for your PC: about one less than your CPU cores, and fewer if memory is short (each pullauta process needs about 2 GB). To change it, open **▸ Show advanced options** and set **CPU cores to use:**.
+**1. Set the map options.** Pick the **Map type:** **Forest 1:7500 (ISOM)** (the default for new maps), **Forest 1:10000 (ISOM)** (suggested when the area is over 5 km²), **Forest 1:15000 (ISOM)** or **Sprint 1:4000 (ISSprOM)**. Each one sets the contour interval (5 m / 5 m / 5 m / 2.5 m), index contours (every 5th) and pullauta's symbol scale. **Symbol set** (under Map type) is Automatic by default: ISOM 2017-2 for forest maps, ISSprOM 2019-2 for Sprint. You can pick either set for any map type; scale and contours stay as the map type sets them. LasGuide writes its own IOF symbol sets. If you type your own interval, the map type becomes *Custom*. See the numbered screenshots in [Simple mode](Simple-Mode#steps): **Contour interval (m):**, **Form lines:**, and the advanced options. The line **Using N of M cores** tells you how many tiles pullauta will work on at once. The app sets this for your PC: about one less than your CPU cores, and fewer if memory is short (each pullauta process needs about 2 GB). To change it, open **▸ Show advanced options** and set **CPU cores to use:**.
 
 **2. Choose form lines.**
 ![The same area with Form lines Off (left) and Extra in flat areas (right)](images/formlines-off-vs-extra.png)

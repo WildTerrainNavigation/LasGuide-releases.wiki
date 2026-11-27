@@ -1,6 +1,10 @@
 # Expert mode
 
-Shows the full LiDAR preparation workflow: **Info → Reproject → Merge → Crop → Hillshade → DEM (optional) → Map**. You can turn each step on or off.
+Expert mode (**Expert mode: On**) shows the full workflow on the step bar: **① Select area** → **② Extract map data** → **③ LiDAR analysis** → **④ Build map file**, then **Declination…** and **Results**. The Run progress chips still follow the preparation steps (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **DEM**, **Map**), which you can turn on or off.
+
+The [Analysis Suite](Analysis-Suite) — **Generate DEM**, **Hillshade**, **Contours**, **Slope**, **Depressions**, **Vegetation**, **Advanced ▾** Whitebox tools, sliders, **Compare**, and the template ticks — is available in Expert mode once **Build map file** is green.
+
+Screenshots on this page are from an earlier version; labels may differ in 1.5.5. A 1.5.5 screenshot of the analysis row still needs capturing.
 
 ## Where to find it
 Set **Expert mode** to **On** in the top bar.
@@ -15,18 +19,18 @@ Set **Expert mode** to **On** in the top bar.
 3. The process tabs: **Map**, **Reproject**, **Merge/Crop**, **Hillshade**, and **Raster DEM** (with an optional **DEM** step after Hillshade).
 4. **Crop** in the map toolbar lets you draw a crop box or polygon on the map, once tiles are selected with **① Select area** ([Crop and map types](Crop-and-Map-Types), [Merge and crop](Merge-and-Crop)).
 5. **Align** in the map toolbar makes a quick hillshade and lays it over the basemap with the tile outlines.
-6. **③ LiDAR analysis** (or **▶ Start** on the last tab) runs every step that's switched on.
+6. **③ LiDAR analysis** (or **▶ Start** on the last tab) runs every preparation step that's switched on. Analysis tools and **④ Build map file** come after that — see [Analysis Suite](Analysis-Suite).
 
 **2. Set the Expert-only Process options.**
 ![Map tab in Expert mode with callouts 1-5 on the map step, Detect buildings, the UTM guard and Copy prepared LAZ](images/advanced-map-advanced-options-annotated.png)
 These only show in Expert:
-1. **Make the map (pullauta)**: uncheck it to prepare data only (reproject, crop, hillshade) without making a map.
+1. **Make the orienteering map**: uncheck it to prepare data only (reproject, crop, hillshade) without making a map.
 2. Use **Align** in the map toolbar to check whether the files sit in the right place.
 3. **Detect buildings (experimental pullauta feature)**: off by default.
 4. **Only run on UTM in meters (guard)**: blocks feet and lat/lon files when Reproject is off.
 5. **Copy prepared LAZ to output folder**: keeps the reprojected/cropped LAZ next to the maps.
 
-In both modes, the Map tab's **▸ Show advanced options** also has **Keep working files** (off: the work files are deleted after a run) and **Detect lakes and ponds (blue water)** (on), with the rest listed in [Basic mode](Simple-Mode#options).
+In both modes, the Map tab's **▸ Show advanced options** also has **Keep working files** (off: the work files are deleted after a run) and **Detect lakes and ponds (blue water)** (on), with the rest listed in [Simple mode](Simple-Mode#options).
 
 **3. Work through the tabs.** Each run-step tab has **Next ▸** at the bottom (Enter does the same), and on the last run-step tab (Hillshade, in Expert mode) it becomes **▶ Start**. The run-step tabs are [Reproject to UTM](Reproject-to-UTM), [Merge and crop](Merge-and-Crop) and [Hillshade](Hillshade). [Map generation](Map-Generation) stays on the first tab. [Raster DEM](#raster-dem) is a tools tab: it has **Generate DEM** at the top, not Start, and Next or Enter there never starts a run.
 
@@ -46,11 +50,11 @@ In both modes, the Map tab's **▸ Show advanced options** also has **Keep worki
 | Merge/Crop | Merge all tiles into one file · Crop to extent (CRS after reprojection): | Off · Off | [Merge and crop](Merge-and-Crop) |
 | Hillshade | Make hillshade (ground DEM → PNG + world file) | Off | [Hillshade](Hillshade) |
 | DEM (optional) | Make a DEM after each run (expert DEM step) | Off | [DEM generation](DEM-Generation) |
-| Map | Make the map (pullauta) | On | [Map generation](Map-Generation) |
+| Map | Make the orienteering map | On | [Map generation](Map-Generation) |
 | Map (advanced) | Detect buildings (experimental pullauta feature) | Off | [Map generation](Map-Generation) |
 | Map (advanced) | Only run on UTM in meters (guard) | On | this page |
 | Map (advanced) | Copy prepared LAZ to output folder | Off | this page |
-| Map (advanced) | Keep working files | Off | [Basic mode](Simple-Mode#options) |
+| Map (advanced) | Keep working files | Off | [Simple mode](Simple-Mode#options) |
 | Map (advanced) | Detect lakes and ponds (blue water) | On | [Crop and map types](Crop-and-Map-Types#lakes-and-ponds) |
 
 ## Notes and tips
@@ -70,4 +74,4 @@ Turning Expert mode on can show a **Faster Expert runs** tip if slower options (
 ![Faster Expert runs tip when switching to Expert](images/v145-advanced-advice.jpg)
 
 ## See also
-[Basic mode](Simple-Mode) · [Settings and options](Settings-and-Advanced-Options) · [Large areas](Large-Areas)
+[Simple mode](Simple-Mode) · [Settings and options](Settings-and-Advanced-Options) · [Large areas](Large-Areas)

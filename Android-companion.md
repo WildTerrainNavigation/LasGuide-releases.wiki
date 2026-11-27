@@ -6,7 +6,7 @@ This preview is not in the Play Store. Nothing syncs to a server, and you do not
 
 ## Download
 
-Get it from the [android-v1.4.9-preview2](https://github.com/wdickin/LasGuide-releases/releases/tag/android-v1.4.9-preview2) release, or download the [APK](https://github.com/wdickin/LasGuide-releases/releases/download/android-v1.4.9-preview2/LasGuide-v1.4.9-preview2.apk) directly.
+Get it from the [android-v1.4.9-preview2](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.4.9-preview2) release, or download the [APK](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/download/android-v1.4.9-preview2/LasGuide-v1.4.9-preview2.apk) directly.
 
 - Android 7 or newer
 - SHA-256: `40598cc968e4c577ebe7bb9523c92d9d96507d284accbd5978f9eccbd6016a89`
@@ -153,4 +153,4 @@ These are plans for later Android builds. They are not in the preview you can do
 
 OpenStreetMap data © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/copyright)). Contours are not part of the OSM conversion; they come from LiDAR in the desktop app.
 
-See also [Proposed releases](Proposed-releases), the [releases page](https://github.com/wdickin/LasGuide-releases/releases), and [DEMs and Karttapullautin](DEMs-and-Karttapullautin).
+See also [Proposed releases](Proposed-releases), the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases), and [DEMs and Karttapullautin](DEMs-and-Karttapullautin).

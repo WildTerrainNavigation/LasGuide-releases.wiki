@@ -1,9 +1,35 @@
 # Version history
 
-What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
+What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases).
+
+## v1.5.5
+*What's new in 1.5.5: an in-app update install, tighter Find LiDAR search and cancel, the Analysis Suite and Compare, Simple mode's five tasks, project template ticks, Fight / no-go as ISOM 411, and Files › Clean up old projects…. Staged from the `v1.5.5-dev` branch at commit ed79d42 (27 November 2026). The published tag may be a later commit. This entry is ready for the release; add the downloads link when the tag is published.*
+
+- **Updates:** an available update installs inside the app again.
+- **Find LiDAR:** the search stays on the rectangle you drew and uses the country under that rectangle (or the country you picked). Cancel stops the search instead of closing the window; Back returns to the previous step; Continue starts the search. A border-crossing rectangle is searched for every country it touches. Where there is no source, the line says "No country here. Use your own LiDAR files (Files › Add files…)." A catalogue that does not answer in 60 seconds is named, with Retry.
+- **Simple mode** has five tasks: **Find LiDAR**, **Extract map data**, **Make map**, **Adjust map**, and **Output**. Make map uses the default templates (hillshade, map image, 0.2 m contours, and field check notes). Analysis tools stay in Expert mode. → [Simple mode](Simple-Mode)
+- **Analysis Suite:** **Generate DEM**, **Hillshade**, **Contours**, **Slope**, **Depressions** and **Vegetation** share one job queue. **Cancel** stops the running tool. A newer run of the same tool replaces the one that is waiting. The analysis row stays while **Build map file** is green. Slope, Depressions and Vegetation say Done only after that tool has finished. → [Analysis Suite](Analysis-Suite)
+- **Compare** opens a split inside the main window. The right side is **Live (your settings)**; the left is **Saved**, or **Before last change** when an earlier map exists. Lists show only layers that exist. Pan and zoom stay linked until you turn the link off. Esc, **Exit Compare**, or **View › Close Compare** leaves it. → [Analysis Suite](Analysis-Suite#4-compare)
+- **Templates and 411:** template ticks (**Hillshade**, **Map image**, **0.2 m contours**, **Field check notes**) belong to the project and default to on. **Add Fight / no-go as ISOM 411 on the map** is off by default. Isolated trees have no symbol number until they are field-checked.
+- **Files › Clean up old projects…** lists old project folders at or above the size you set, skips the open project and the recent list, and moves ticked folders to the recycle bin after you confirm.
+- **Map:** the Pan button is an open hand. The step bar shows the scale, for example **Scale: Forest (1:7,500)**. Unmerged tile pictures go in `tiles/`. **Files › Free up space…** can remove `tiles/` after a finished merge. The preview square can be 200, 400, 600 or 800 m and is rebuilt from the project files when you move a slider.
+- **About** says Wild Terrain Navigation is the company that designs and supports LasGuide. About, the status bar and the Windows setup say 1.5.5.
+- **Not in 1.5.5** (moved to 1.5.6): contour pick; Wales and North Carolina LiDAR coverage; the Livelox date slider; problem-report grouping; the preview legend strip; a lake detector the size of the preview square; the 1 km timing check; the gap at tile joins; and several Find LiDAR / queue label fixes. → [Proposed releases](Proposed-releases)
+
+## v1.5.4 (2026-11-19)
+*What's new in 1.5.4: Find LiDAR for Luxembourg, Czechia, Poland and Brandenburg, MapAnt Luxembourg, a clearer OCAD symbols note, merged_map.png, lakes that no longer have contours drawn through them, and the Windows install folder under your own Programs directory. Downloads on [v1.5.4](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.4).*
+
+Built from commit 6b8a0c2.
+
+- **Find LiDAR:** a country dropdown for sources outside the US or Canada. **Luxembourg**, **Czechia**, **Poland** and **Brandenburg** download in the app. The Netherlands, New Zealand and Rhineland-Palatinate still open the official page. Place search always says what happened (type a name, Searching…, or no match). → [Finding LiDAR](Finding-LiDAR)
+- **Basemaps:** **MapAnt Luxembourg** zooms to the country over OpenStreetMap (tiles from mapant-lasguide.orienteering.lu; credit: Administration du cadastre et de la topographie). → [MapAnt maps](MapAnt)
+- **OCAD symbols:** objects in the `.ocd` are tagged with ISOM 2017-2 numbers. LasGuide cannot ship OCAD's official symbol set, so the Symbol Box can look empty until you use **Map → Symbol Set Conversion** in OCAD. A `.crt` table and a short how-to note are saved next to the map. → [OCAD symbols](OCAD‐symbols)
+- **Names and folders:** a merged map is saved as `merged_map.png` (an older `merged_pullauta.png` is still listed). The Windows installer keeps a new install in `%LOCALAPPDATA%\Programs\LasGuide`. The map step does not name the map engine in the UI.
+- **Maps:** contours and form lines stop at the shoreline, so a contour no longer runs straight across a lake. Exported maps say "Made with LasGuide · lasguide.app" in the margin. **Open output folder** is the blue button; **Open template map** opens the template picture.
+- **Look:** distance boxes show the unit in the number (for example "5 m").
 
 ## v1.5.3
-*What's new in 1.5.3: Latvia and Estonia in Find LiDAR, a tighter Find LiDAR step 1, Livelox events for any search area, MapAnt over OpenStreetMap, a Symbol set choice with IOF-matching OCAD symbols, and a clearer WhiteboxTools download. Built from commit 630e8d8. This entry is ready for the release; add the downloads link when the tag is published.*
+*What's new in 1.5.3: Latvia and Estonia in Find LiDAR, a tighter Find LiDAR step 1, Livelox events for any search area, MapAnt over OpenStreetMap, a Symbol set choice with IOF-matching OCAD symbols, and a clearer WhiteboxTools download. Built from commit 630e8d8. 1.5.3 shipped; 1.5.4 and 1.5.5 follow above.*
 
 - **Find LiDAR:** **Draw area** and **Clear** sit on one row; **Continue** and **Cancel** sit under the Area line, not in a bar at the bottom of step 1. Steps 2 and 3 still use the pinned footer. Livelox events are listed for any search area, not only a park. A search always ends with a visible result (data, no LiDAR found, or couldn't reach the source, with Try again). **Latvia** and **Estonia** download in the app with no account. → [Finding LiDAR](Finding-LiDAR)
 - **Basemaps:** MapAnt Spain, Finland and Switzerland zoom to the country and are drawn on top of OpenStreetMap at the Opacity slider. OpenStreetMap loads on a fresh start, behind the How to start? card. The false "Offline – basemap tiles not loading" bar over a loaded map is gone. The LiDAR availability layer marks what LasGuide itself downloads, including Latvia and Estonia as Excellent. → [MapAnt maps](MapAnt) · [LiDAR availability](LiDAR-availability)
@@ -11,7 +37,7 @@ What changed in each release, newest first: the current release in full, older o
 - **Raster DEM:** the tab no longer has a Start button; **Generate DEM** and the grid size sit at the top. Start stays on the last run-step tab (Hillshade in Expert mode). Generate DEM writes into the results you are looking at, or the newest results folder that already holds a map. **Download WhiteboxTools…** shows progress and a Retry on failure. → [DEM generation](DEM-Generation)
 
 ## v1.5.2 (2026-11-16)
-*What's new in 1.5.2: Find LiDAR for more countries, a clearer finder, MapAnt and worldwide Livelox basemaps, Forest 1:15000, a vegetation preview, and an Expert DEM step. Downloads on [v1.5.2](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.5.2).*
+*What's new in 1.5.2: Find LiDAR for more countries, a clearer finder, MapAnt and worldwide Livelox basemaps, Forest 1:15000, a vegetation preview, and an Expert DEM step. Downloads on [v1.5.2](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.2).*
 
 Built from commit ffa2eca.
 
@@ -25,7 +51,7 @@ Built from commit ffa2eca.
 - **Step bar:** **Open** is now **Results**. Actions you can run (Start, Continue, LiDAR analysis) are green when they are ready; **Results** and other open actions are blue when they are ready; unavailable actions stay gray. **Files › Clean up working files automatically**. → [Menus](Menus#step-bar)
 
 ## v1.5.1 (2026-11-12)
-*What's new in 1.5.1: European LiDAR inside Find LiDAR, Rerun at another scale, cleaner map files, and a simpler Report a problem form. Downloads on [v1.5.1](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.5.1).*
+*What's new in 1.5.1: European LiDAR inside Find LiDAR, Rerun at another scale, cleaner map files, and a simpler Report a problem form. Downloads on [v1.5.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.1).*
 
 Built from commit e4a7dd2.
 
@@ -38,7 +64,7 @@ Built from commit e4a7dd2.
 - **Projects from the phone:** opening a project made on LasGuide Android shows the area on the desktop.
 
 ## v1.5.0 (2026-11-11)
-*What's new in 1.5.0: language packs download again, tile-join gaps are closed, and Generate DEM writes into the current run folder. Downloads on [v1.5.0](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.5.0).*
+*What's new in 1.5.0: language packs download again, tile-join gaps are closed, and Generate DEM writes into the current run folder. Downloads on [v1.5.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.0).*
 
 Built from commit 07c5ea6.
 
@@ -49,7 +75,7 @@ Built from commit 07c5ea6.
 - **Projects:** opening a project whose LiDAR path has moved looks in `LiDAR-library`, `USGS-LiDAR` and `lidar` for the same file name. Your files are never renamed or moved.
 
 ## v1.4.9 (2026-11-11)
-*What's new in 1.4.9: Generate DEM, an OCAD `.ocd` next to the `.omap`, an update check at every start, Open logs folder on the step bar, and Support LasGuide. Downloads on [v1.4.9](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.9).*
+*What's new in 1.4.9: Generate DEM, an OCAD `.ocd` next to the `.omap`, an update check at every start, Open logs folder on the step bar, and Support LasGuide. Downloads on [v1.4.9](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.9).*
 
 - **Generate DEM (Raster DEM tab):** builds one GeoTIFF elevation grid (DTM) and one hillshade, plus a slope image if that option is on, from the LiDAR files you added. They go into the results folder (`dem/` and `hillshade/`). Large areas stay at the hillshade resolution (1 m by default) and are tiled and merged, not coarsened. Progress shows in the window, and you can cancel. It doesn't change your map. When it finishes, an **Open folder** link opens the results folder.
 - **Map files:** **Build map file** also writes an OCAD 12 **.ocd** next to the `.omap`. Both have the same symbols, colors, objects and georeferencing, including the title block and legend as real objects. When a merged hillshade is in the results folder, the `.omap` and `.ocd` use that one image instead of one hillshade per tile. **Files › Save legend & title block…** is removed.
@@ -59,7 +85,7 @@ Built from commit 07c5ea6.
 - **Fixes:** when a large area is split into tiles, points outside a tile are dropped, not folded onto the tile edge, so the joined elevation grid has no false rim.
 
 ## v1.4.8 (2026-11-10)
-*What's new in 1.4.8: Basic and Expert modes, faster elevation grids, Denmark LiDAR, language packs, a vector title block, Show parks with Livelox events, and disk-space checks. Windows download on [v1.4.8](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.8); Mac and Linux are on [v1.4.7](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.7).*
+*What's new in 1.4.8: Basic and Expert modes, faster elevation grids, Denmark LiDAR, language packs, a vector title block, Show parks with Livelox events, and disk-space checks. Windows download on [v1.4.8](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.8); Mac and Linux are on [v1.4.7](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.7).*
 
 - **Basic and Expert:** Simple and Advanced are now **Basic** and **Expert** (switch: **Expert mode**). Basic hides the log and shows a short readout of stage, time elapsed, time left and tile progress; **View › Log** still shows the full log.
 - **Faster elevation grids (Expert):** hillshade and other grids can use several processor cores. Optional **PDAL** engine if it is already installed; otherwise the built-in engine is used. Core use is limited so large, dense files are less likely to run out of memory.
@@ -73,7 +99,7 @@ Built from commit 07c5ea6.
 - **Fixes:** Work offline is in the **Files** menu; the rotate-to-magnetic-north dialog shows the angle first; Finished window and result banner agree on tile counts; merge errors show the real reason; dark mode no longer leaves some boxes plain white.
 
 ## v1.4.7 (2026-11-09)
-*What's new in 1.4.7: Work offline fixes, Finland and Sweden LiDAR downloads, Support button, About and Find LiDAR polish. Windows, Mac (Apple Silicon and Intel) and Linux x86_64 downloads on [v1.4.7](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.7).*
+*What's new in 1.4.7: Work offline fixes, Finland and Sweden LiDAR downloads, Support button, About and Find LiDAR polish. Windows, Mac (Apple Silicon and Intel) and Linux x86_64 downloads on [v1.4.7](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.7).*
 
 - **Work offline:** height check and OpenStreetMap layer are skipped steps (not warnings), with retry buttons in Finished; basemap tiles are not downloaded while offline; the log stays responsive; run-time estimate shows a range and grows with point count.
 - **Add folder…:** always includes subfolders. **Map options** renamed **Process options**, with **Optimize for speed…** any time.
@@ -84,7 +110,7 @@ Built from commit 07c5ea6.
 - **Raster DEM:** tab shows Generate DEM (later optional plugin) and Use my own DEM (analysis).
 
 ## v1.4.6 (2026-11-09)
-*What's new in 1.4.6: DEM contours, slope map, legend and title block, park outlines on the main map, and a language menu. Windows download; Mac and Linux builds are on [v1.4.5](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5).*
+*What's new in 1.4.6: DEM contours, slope map, legend and title block, park outlines on the main map, and a language menu. Windows download; Mac and Linux builds are on [v1.4.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.5).*
 
 - **DEM contours:** when WhiteboxTools is set up and a GeoTIFF DEM is listed, **Make contours from DEM…** writes a shapefile next to the DEM. DEM files stay separate from LiDAR.
 - **Support (optional):** quiet **Support LasGuide…** in Help and About opens paypal.me/wildterrainnav. Donations are optional; LasGuide stays free.
@@ -96,7 +122,7 @@ Built from commit 07c5ea6.
 - **Fixes:** DEM heights in feet convert to meters before contours; title-block wording and scale bar; slope key matches the cliff threshold; About and Find LiDAR say **View › Work offline**.
 
 ## v1.4.5 (2026-11-09)
-*What's new in 1.4.5: clearer steps, one Files menu, Advanced mode switch, DEM tab, and Check file help. Windows, Mac (Apple Silicon and Intel) and Linux x86_64 downloads on [v1.4.5](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5).*
+*What's new in 1.4.5: clearer steps, one Files menu, Advanced mode switch, DEM tab, and Check file help. Windows, Mac (Apple Silicon and Intel) and Linux x86_64 downloads on [v1.4.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.5).*
 
 - **Step names:** ① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file. View › **Advanced processing panel** shows or hides the left panel.
 - **Files menu:** one menu for new/open/save project, Add files, Add folder, Find LiDAR, Find a park, output folder and file checks. Work offline, New window and Windows are under **View**.
@@ -192,4 +218,4 @@ Windows installer and macOS disk images. Simple mode reprojects US feet and lat/
 First public ready-to-run builds for Windows, macOS and Linux, with the Info → Reproject → Merge → Clip → Hillshade → Map workflow, Simple and Advanced modes and the live map.
 
 ## Coming next
-Plans for 1.4.8 and later are on [Proposed releases](Proposed-releases). New builds appear on the [releases page](https://github.com/wdickin/LasGuide-releases/releases).
+Plans for 1.4.8 and later are on [Proposed releases](Proposed-releases). New builds appear on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases).

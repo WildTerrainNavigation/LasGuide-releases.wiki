@@ -2,7 +2,7 @@
 
 Public releases of LasGuide, the commits they were built from, and the recorded budgets. LasGuide is free for personal, club, school and other non-commercial use.
 
-This page lists the builds that were published. The source repository is private, so GitHub Actions run numbers are given as plain text (a link would not open for everyone). See [Version history](Version-History) for what changed in each release, [Proposed releases](Proposed-releases) for what is planned, and the [releases page](https://github.com/wdickin/LasGuide-releases/releases) for downloads.
+This page lists the builds that were published. The source repository is private, so GitHub Actions run numbers are given as plain text (a link would not open for everyone). See [Version history](Version-History) for what changed in each release, [Proposed releases](Proposed-releases) for what is planned, and the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases) for downloads.
 
 Figures on this page were last checked on 11 November 2026 (Europe/Athens).
 
@@ -33,7 +33,7 @@ Times are in Europe/Athens (UTC+2).
 
 ### 1.4.9 (Windows, Mac and Linux) — current latest
 
-[Download v1.4.9](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.9)
+[Download v1.4.9](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.9)
 
 - Released 11 November 2026, 08:25
 - Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
@@ -41,7 +41,7 @@ Times are in Europe/Athens (UTC+2).
 
 ### 1.4.8 (Windows)
 
-[Download v1.4.8](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.8)
+[Download v1.4.8](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.8)
 
 - Released 10 November 2026, 22:56
 - Platforms: Windows (plus the language packs)
@@ -49,7 +49,7 @@ Times are in Europe/Athens (UTC+2).
 
 ### 1.4.7 (Windows)
 
-[Download v1.4.7](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.7)
+[Download v1.4.7](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.7)
 
 - Released 9 November 2026, 21:36
 - Commit `ac1af7891b927bbbc61aaae4b75d0e619764cab4` (`ac1af78`)
@@ -58,7 +58,7 @@ Times are in Europe/Athens (UTC+2).
 
 ### 1.4.6 (Windows)
 
-[Download v1.4.6](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.6)
+[Download v1.4.6](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.6)
 
 - Released 9 November 2026, 18:36
 - Commit `6f709aa4481b4434de5d9dd7bb418ff7124d63f2` (`6f709aa`)
@@ -67,7 +67,7 @@ Times are in Europe/Athens (UTC+2).
 
 ### 1.4.5 (Windows, Mac and Linux)
 
-[Download v1.4.5](https://github.com/wdickin/LasGuide-releases/releases/tag/v1.4.5)
+[Download v1.4.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.5)
 
 - Windows released 9 November 2026, 07:10; Mac and Linux added the same day, 21:16
 - Windows commit `299a419bdde1c9eaebea4c19e2a51559d2fdf2a9` (`299a419`)

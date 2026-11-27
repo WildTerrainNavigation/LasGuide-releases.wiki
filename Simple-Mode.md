@@ -1,16 +1,20 @@
-# Basic mode
+# Simple mode
 
-Runs **Karttapullautin only** on the checked files, with safe defaults. Use it for your first maps.
+In LasGuide 1.5.5, Simple mode (**Expert mode: Off**) walks you through five tasks: **Find LiDAR**, **Extract map data**, **Make map**, **Adjust map**, and **Output**. The app remembers your choice, and the first launch opens with Expert mode off.
+
+**Make map** always uses the default templates: hillshade, map image, 0.2 m contours, and field check notes. There is no template checklist in Simple mode, and the Analysis Suite stays in Expert mode (the message is **Switch to Expert for analysis tools**). **Extract map data** downloads OpenStreetMap for this area; you can skip it, and the map is still made. With **Work offline** on, that download is skipped. **Adjust map** shows a live preview square (200, 400, 600 or 800 m).
+
+The rest of this page still describes the Map tab options and the automatic reprojection rules, with screenshots from an earlier version. Some labels in those pictures (including "Basic mode") may differ from 1.5.5. For analysis tools, Compare, and the Expert template ticks, see [Analysis Suite](Analysis-Suite) and [Expert mode](Advanced-Mode).
 
 ## Where to find it
-Set **Expert mode** to **Off** in the top bar (Basic). The app remembers your choice, and the first launch opens with Expert mode off.
+Set **Expert mode** to **Off** in the top bar. The app remembers your choice, and the first launch opens with Expert mode off.
 
 ## Steps
 
 **1. Switch to Basic and check the Map tab.**
 ![Basic mode Map tab with numbered callouts 1-10 on the mode switch, hint, contour interval, Finished window option, re-process, cores line, form lines, pullauta box, Download latest and the advanced options toggle](images/simple-map-tab-annotated.png)
-In Basic mode only the **Map** step chip and the **Map** tab are shown. A few labels in the screenshot may differ; the names below are the ones in the app.
-1. **Expert mode: Off** (Basic) is the selected mode.
+In Simple mode the task list and the **Map** step chip and the **Map** tab are shown. A few labels in the screenshot may differ; the names below are the ones in the app.
+1. **Expert mode: Off** is the selected mode.
 2. The hint line in the screenshot is gone. Hover over the mode control for the same tip: *from LiDAR files to a map in one click, with safe defaults*.
 3. **Contour interval (m):** 5 by default.
 4. **Show the Finished window after a run**: on by default.
@@ -37,13 +41,13 @@ These are the same in both modes. Most people never need them.
 
 > *Using N of M cores* sits on its own line under the CPU cores box, so the value boxes stay visible at the default panel width.
 
-The current list also has options the screenshot doesn't show: **Keep working files**, **Rotation popup after saving .omap**, **Map scale bar as 1:N too**, **Detect lakes and ponds (blue water)**, **Add OpenStreetMap roads and water (ISOM)** and **0.2 m detail contours (template PNG)**. See the table below.
+In 1.5.5 the **Cliff angle** control is on the panel in Simple mode as well as Expert. The current list also has options the screenshot doesn't show: **Keep working files**, **Rotation popup after saving .omap**, **Map scale bar as 1:N too**, **Detect lakes and ponds (blue water)**, **Add OpenStreetMap roads and water (ISOM)** and **0.2 m detail contours (template PNG)**. See the table below.
 
-**3. Add files and press ③ LiDAR analysis.** See [Getting started](Getting-Started) for the full walkthrough with screenshots of the run and the Finished window.
+**3. Add files and run the Simple tasks through to Output**, or in an older layout press the map-run control. See [Getting started](Getting-Started) for the walkthrough. Screenshots of the five-task Simple mode still need capturing on a 1.5.5 build.
 
-## What Basic does for you
-- **Feet or lat/lon files** are reprojected to UTM in meters automatically before mapping. Each tile gets its own UTM zone, and X/Y and Z go from feet to meters. Basic always uses these built-in defaults, never the hidden Expert settings. The Finished window says how many files were reprojected.
-- **Feet data never runs as-is.** Basic mode doesn't offer **Run anyway** for data in US survey feet, international feet, or with a wrong header. It reprojects the data, or it stops and asks.
+## What Simple does for you
+- **Feet or lat/lon files** are reprojected to UTM in meters automatically before mapping. Each tile gets its own UTM zone, and X/Y and Z go from feet to meters. Simple always uses these built-in defaults, never the hidden Expert settings. The Finished window says how many files were reprojected.
+- **Feet data never runs as-is.** Simple mode doesn't offer **Run anyway** for data in US survey feet, international feet, or with a wrong header. It reprojects the data, or it stops and asks.
 - **Wrong header CRS:** if a file's CRS puts it somewhere its coordinates can't be, the **CRS check** dialog stops the run and offers the CRS that fits ([US State Plane data](US-State-Plane-Data#wrong-header-crs)):
 
   ![CRS check dialog in Basic mode with callouts 1-3: the message, Use EPSG:2271 and Cancel. There is no Run anyway button](images/crs-check-dialog-annotated.png)

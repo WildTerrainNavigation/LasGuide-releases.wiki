@@ -4,7 +4,7 @@
 - [Installation](Installation)
 - [Getting started](Getting-Started)
 - [Project files and folders](Project-Files-and-Folders)
-- [Basic mode](Simple-Mode)
+- [Simple mode](Simple-Mode)
 - [Expert mode](Advanced-Mode)
 - [Finding LiDAR (US, Canada, Europe, UK)](Finding-LiDAR)
 - [LiDAR availability (worldwide)](LiDAR-availability)
@@ -20,7 +20,8 @@
 - [Hillshade](Hillshade)
 - [DEM generation](DEM-Generation)
 - [DEMs vs Karttapullautin (background)](DEMs-and-Karttapullautin)
-- [Map generation (pullauta)](Map-Generation)
+- [Map generation](Map-Generation)
+- [Analysis Suite](Analysis-Suite)
 - [Export to OOM (.omap)](Export-to-OOM)
 - [OCAD symbols (.ocd)](OCAD‐symbols)
 
@@ -51,4 +52,4 @@
 - [Vegetation analysis](Vegetation-analysis)
 - [How US LiDAR download works](Finding-and-Downloading-US-LiDAR)
 
-[Download the latest release](https://github.com/wdickin/LasGuide-releases/releases/latest)
+[Download the latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest)

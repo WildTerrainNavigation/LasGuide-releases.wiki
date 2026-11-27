@@ -17,17 +17,17 @@ With **Expert mode: Off** (Basic) some Expert-only items are hidden. They come b
 | **Files ▾** | New, open, recent or save a project; add `.laz`/`.las` files or a folder; run Extract map data again; open the output folder; work offline; clean up working files; and (in Expert mode) the file checks. |
 | **View ▾** | Show or hide panels, theme, text size, language, collapse or expand sections, **Find LiDAR…**, and (in Expert mode) New window / Windows. |
 | **Help ▾** | About LasGuide, user guide, Support LasGuide, report a problem, suggest a feature, usage counts, and (in Expert mode) diagnostics and the logs folder. |
-| **Expert mode: Off / On** | Off is Basic: from LiDAR files to a map with safe defaults. On shows every step and option (reproject, merge/crop, hillshade, Raster DEM). LasGuide remembers your choice. |
+| **Expert mode: Off / On** | Off is Simple mode: five tasks (Find LiDAR, Extract map data, Make map, Adjust map, Output) with safe defaults. On is Expert mode: every step and option, including the [Analysis Suite](Analysis-Suite). LasGuide remembers your choice. |
 | **SUPPORT LASGUIDE** | Opens the PayPal Donate page (one-time, monthly or yearly). Hidden when support is not available. Same action as **Help › Support LasGuide**. |
 
-The four numbered steps, plus **Declination…** and **Results**, sit on the [step bar](#step-bar) under this toolbar, not on the top bar.
+The four numbered steps, plus **Declination…** and **Results**, sit on the [step bar](#step-bar) under this toolbar, not on the top bar. In Expert mode the [Analysis Suite](Analysis-Suite) tools sit on the analysis row (while **Build map file** is green) and in the **Analysis** menu.
 
 ## Files
 
 ![Files menu in Expert mode](images/menu-files-expert.jpg)
 *Expert mode Files menu. **Save legend & title block…** in this screenshot has since been removed; the title block and legend are now part of the map file. **Find a park…** and **Include subfolders** are no longer menu items.*
 
-| Item | What it does | Basic | Expert |
+| Item | What it does | Simple | Expert |
 |---|---|---|---|
 | **New project…** | Clears the file list, crop and results after asking. Nothing is deleted from disk. | ✓ | ✓ |
 | **Open project…** (Ctrl+O) | Opens a saved `.lgd` project. | ✓ | ✓ |
@@ -39,12 +39,14 @@ The four numbered steps, plus **Declination…** and **Results**, sit on the [st
 | **Open output folder** | Opens the folder where maps are written. | ✓ | ✓ |
 | **Work offline** | Turns off online requests (height check, OpenStreetMap download, Find LiDAR, language packs, update check, and similar). Basemap tiles already on disk still show. | ✓ | ✓ |
 | **Clean up working files automatically** | When on, LasGuide clears leftover working files after a run without asking. **Files › Clean up working files** is still there to clear them now (gray when there is nothing to clear). Map files in the run folder are not touched. | ✓ | ✓ |
+| **Clean up old projects…** | Lists old LasGuide project folders at or above the size you set, skips the project you have open and the recent list, and moves the ones you tick to the recycle bin after you confirm. Nothing is deleted permanently. | ✓ | ✓ |
+| **Free up space…** | After a finished merge, can remove the `tiles/` folder and shows how big it is. If the merge did not finish, `tiles/` stays. | ✓ | ✓ |
 | **Check file origin…** | Says whether an `.omap` was made by LasGuide and edited since. → [Help menu](Help-Menu#check-file-origin) | — | ✓ |
 | **Check data sources…** | Which LiDAR download services this computer can reach. → [Help menu](Help-Menu#check-data-sources) | — | ✓ |
 
-In Basic the Files menu stops at **Work offline** (no file checks).
+In Simple mode the Files menu does not include the Expert file checks (**Check file origin…**, **Check data sources…**).
 
-![Files menu in Basic mode](images/menu-files-basic.jpg)
+![Files menu in Simple mode](images/menu-files-basic.jpg)
 *The Files menu. **Save legend & title block…** in this screenshot has since been removed; the title block and legend are now part of the map file.*
 
 ### Add files… and Add folder…
@@ -60,7 +62,7 @@ On an empty window, **How to start? › Use my own LiDAR files** is the same as 
 ![View menu in Expert mode](images/v145-menu-view-advanced.jpg)
 *Expert mode View menu. **Find LiDAR…** is at the end of this menu. **Work offline** is under **Files**, not View.*
 
-| Item | What it does | Basic | Expert |
+| Item | What it does | Simple | Expert |
 |---|---|---|---|
 | **Advanced processing panel** | Shows or hides the left panel (Run progress, Input files, Process options). | ✓ | ✓ |
 | **Layers panel** | Shows or hides the Layers panel on the right. | ✓ | ✓ |
@@ -71,13 +73,14 @@ On an empty window, **How to start? › Use my own LiDAR files** is the same as 
 | **Language** | Language for the menus and buttons. English is built in; other language packs download when you pick them (needs internet, and respects **Files › Work offline**). After you change it, LasGuide asks **Restart now** or **Later**. The menus update straight away; the rest of the window updates after a restart. | ✓ | ✓ |
 | **Collapse all sections** | Collapses every section in the left panel. The same links sit above the left panel. | ✓ | ✓ |
 | **Expand all sections** | Expands them again. | ✓ | ✓ |
+| **Close Compare** | Leaves the Compare split view. You can also press Esc (unless you are mid-draw) or use **Exit Compare**. → [Analysis Suite](Analysis-Suite#4-compare) | ✓ | ✓ |
 | **Find LiDAR…** | Search and download public LiDAR for an area (United States, Canada, parts of Europe and the UK). Tick **Show parks** inside the finder to search US parks by name. → [Finding LiDAR](Finding-LiDAR) | ✓ | ✓ |
 | **New window** (Ctrl+N) | Opens another LasGuide window. | — | ✓ |
 | **Windows** | Lists open windows by project and brings one to the front. An unsaved project is listed as *Untitled project (window N)*. The app asks first when you open a 4th window, because each run uses a lot of memory. | — | ✓ |
 
-In Basic the View menu includes **Find LiDAR…** but not New window / Windows. Ctrl+N still opens a new window.
+In Simple mode the View menu includes **Find LiDAR…** but not New window / Windows. Ctrl+N still opens a new window.
 
-![View menu in Basic mode](images/menu-view.jpg)
+![View menu in Simple mode](images/menu-view.jpg)
 
 ### Find LiDAR…
 
@@ -85,7 +88,7 @@ In Basic the View menu includes **Find LiDAR…** but not New window / Windows. 
 
 ## Help
 
-| Item | What it does | Basic | Expert |
+| Item | What it does | Simple | Expert |
 |---|---|---|---|
 | **About LasGuide** | Version, license, credits, **Check for updates**, **Support LasGuide**, **Copy diagnostics**, **Open logs folder** and **Close**. → [Help menu](Help-Menu) | ✓ | ✓ |
 | **User guide** | Opens the Getting Started wiki page in your browser. | ✓ | ✓ |
@@ -137,7 +140,7 @@ While the file list is empty, a card on the map asks **How to start?** OpenStree
 
 Above the map:
 
-| Button | What it does | Basic | Expert |
+| Button | What it does | Simple | Expert |
 |---|---|---|---|
 | Basemap list | Background map: OpenStreetMap, **MapAnt Spain / Finland / Switzerland**, **Livelox events (world)**, **LiDAR availability**, and others. → [MapAnt maps](MapAnt) · [LiDAR availability](LiDAR-availability) | ✓ | ✓ |
 | **Layers ▾** | Toggles on the map: **Tile footprints**, **Map overlays**, **Water (detected)**, **Scale as 1:N**. Expert mode also has **Source-CRS footprints** and **Hillshade overlays**. These are display switches, not the **Layers panel** on the right. | ✓ | ✓ |

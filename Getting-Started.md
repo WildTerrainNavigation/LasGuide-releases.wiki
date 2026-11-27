@@ -1,6 +1,8 @@
-# Getting started: your first map in Basic mode
+# Getting started: your first map in Simple mode
 
 Make a first orienteering base map from a LiDAR tile in a few minutes. The example uses one USGS 3DEP tile from Duplin County, North Carolina. It's in US survey feet (NAD83(2011) / North Carolina ftUS), so you'll also see the automatic conversion to meters.
+
+In LasGuide 1.5.5, Simple mode (**Expert mode: Off**) uses five tasks: **Find LiDAR**, **Extract map data**, **Make map**, **Adjust map**, and **Output**. The walkthrough and screenshots below are still from v1.5.3 and use the older step-bar labels (including **③ LiDAR analysis**). The ideas are the same: add files or find LiDAR, select the area, run the map, then open the `.omap` or `.ocd`. A fresh 1.5.5 walkthrough still needs capturing. Analysis tools are in [Expert mode](Advanced-Mode) — see [Analysis Suite](Analysis-Suite).
 
 ## What you need
 - One or more `.laz` or `.las` tiles with **ground points (class 2)**. Most national LiDAR downloads have them, including USGS 3DEP.
@@ -11,9 +13,9 @@ Make a first orienteering base map from a LiDAR tile in a few minutes. The examp
 A few labels in the screenshots may differ from the app; the text uses the names you see in the app.
 
 **1. Start the app.**
-![The main window on first launch in Basic mode in v1.5.3: Expert mode Off, the How to start? card on the map, and OpenStreetMap loading behind the card](images/v152-how-to-start.png)
-The app opens in **Basic** mode with an empty file list. OpenStreetMap loads behind the **How to start?** card. The map starts where you last left it. On the very first launch it makes a rough guess from your computer's time zone (here Europe). New maps start at **Forest 1:7500 (ISOM)**; the scale **1:7500** is on the right of the step bar.
-1. **Expert mode: Off** (Basic) is selected. Leave it.
+![The main window on first launch in Simple mode in v1.5.3: Expert mode Off, the How to start? card on the map, and OpenStreetMap loading behind the card](images/v152-how-to-start.png)
+The app opens in **Simple** mode with an empty file list. OpenStreetMap loads behind the **How to start?** card. The map starts where you last left it. On the very first launch it makes a rough guess from your computer's time zone (here Europe). New maps start at **Forest 1:7500 (ISOM)**; the scale **1:7500** is on the right of the step bar.
+1. **Expert mode: Off** is selected. Leave it.
 2. **Files › Add folder…** adds every `.laz`/`.las` in a folder and in folders inside it. This is only on the Files menu, not on the Input files panel.
 3. **Files › Add files…** picks single files. You can mix files from several folders.
 4. **View › Find LiDAR…** searches for public LiDAR for an area and, where LasGuide can, downloads it ([Finding LiDAR](Finding-LiDAR)). That includes the United States, Canada, several European countries and parts of the UK.

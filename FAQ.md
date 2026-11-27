@@ -5,7 +5,7 @@ Short answers first, then fixes for common problems. Each answer links to the fu
 ## FAQ
 
 ### My data is in feet (US State Plane). Do I need to convert it?
-No. **Basic mode** reprojects feet and lat/lon files to UTM in meters automatically, and the Finished window says so. In **Expert**, keep **Reproject to UTM before processing** on (the default). → [US State Plane data](US-State-Plane-Data)
+No. **Simple mode** (Expert mode Off) reprojects feet and lat/lon files to UTM in meters automatically, and the Finished window says so. In **Expert**, keep **Reproject to UTM before processing** on (the default). → [US State Plane data](US-State-Plane-Data)
 
 ### My tile shows up in the ocean (or the wrong state). What's wrong?
 The file header has the wrong CRS, for example meters where the data is in US feet. Press **Start**: the **CRS check** offers **Use EPSG:xxxx**, so click it. Or set **Source CRS** and check **Override file CRS** on the Reproject tab. → [US State Plane data: wrong header](US-State-Plane-Data#wrong-header-crs)
@@ -23,7 +23,7 @@ The app isn't code-signed yet. Click **More info → Run anyway**. → [Installa
 Yes. Add all the tiles (or one big file) and press **Start**. LasGuide splits big files into blocks of about 2 × 2 km, maps them side by side and merges them into one map in `OUT/merged/`, and the .omap is saved automatically, with the merged map as its single background picture. On our 8-core test computer the mapping of a 10 × 10 km area took about 8 minutes. LasGuide asks first before areas over 20 × 20 km or runs over about 1 hour. Finished tiles are skipped if you restart, and **Cancel** works at any time. → [Large areas](Large-Areas)
 
 ### Which scale and contour interval should I use for orienteering?
-Pick a **Map type** on the Map tab: Forest 1:10000 (the default), Forest 1:15000 or Forest 1:7500 (5 m contours), or Sprint 1:4000 (2.5 m contours). It sets the contour interval and symbol scale, and the .omap uses the same scale. Keep **Form lines: Normal**; pullauta's form lines are tuned for 5 m. → [Map generation](Map-Generation) · [Glossary](Glossary)
+Pick a **Map type** on the Map tab: new maps start at **Forest 1:7500** (5 m contours); Forest 1:10000, Forest 1:15000, Sprint 1:4000 (2.5 m contours), or Custom are also available. An area over 5 km² is suggested as 1:10000, and you can change it any time. It sets the contour interval and symbol scale, and the .omap uses the same scale. Keep **Form lines: Normal**; pullauta's form lines are tuned for 5 m. → [Map generation](Map-Generation) · [Glossary](Glossary)
 
 ### How long will a run take?
 Look next to **▶ Start** before you press it: the app shows a rough estimate such as *~10 min*. It's based on the number of points, the steps you've turned on and the cores in use. The first estimates on a new PC can be well off (in our test, ~2 s for a run that took 10 s), but the app learns from every run on your PC. After a run, the Finished window shows the actual time next to the estimate. → [Getting started](Getting-Started#steps)
@@ -37,6 +37,9 @@ The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less
 ### I don't have LiDAR. Where do I get it?
 Use **Find LiDAR for an area**. It searches public LiDAR for your area — the United States (USGS 3DEP, NOAA Digital Coast, Kentucky, Pennsylvania and New York), Canada (NRCan / LidarBC), several European countries and parts of the UK — and, where LasGuide can, downloads it in the app. → [Finding LiDAR](Finding-LiDAR)
 
+### I opened the .ocd in OCAD and the Symbol Box looks empty.
+That is expected. LasGuide tags each object with its ISOM 2017-2 number, but it cannot ship OCAD's official symbol set. In OCAD go to **Map → Symbol Set Conversion**, pick your ISOM 2017 set (for example `Orienteering Map ISOM 2017 10 000.ocd`) and the CRT file `ISOM 2000 to ISOM 2017.ocdCrt`, then click **OK**. The Symbol Box fills with the official symbols. → [Using LasGuide maps in OCAD: symbols](OCAD‐symbols)
+
 ### Can I open the result in OpenOrienteering Mapper?
 Yes. Every run saves a georeferenced OOM map on ISOM symbols automatically, in a new `omap-<time>` folder. **Layers › Save as .omap…** is still there for other options. → [Export to OOM (.omap)](Export-to-OOM)
 
@@ -46,8 +49,8 @@ Yes. **Files › Check file origin…** says whether LasGuide made the file and 
 ### How is LasGuide different from OOM, OCAD or LAStools in QGIS?
 LasGuide makes the orienteering base map from LiDAR; OOM and OCAD are where you draw the finished map, and LAStools in QGIS is a general GIS toolkit. → [How LasGuide compares](How-LasGuide-Compares) has a side-by-side table and when to use which.
 
-### What's the difference between a DEM and Karttapullautin?
-A DEM is a grid of heights, good for contours, hillshade and slope. Karttapullautin works from the raw LiDAR points and also estimates vegetation. → [DEMs and Karttapullautin](DEMs-and-Karttapullautin#faq-dem-vs-karttapullautin)
+### What's the difference between a DEM and the orienteering map?
+A DEM is a grid of heights, good for contours, hillshade and slope. LasGuide also builds the orienteering map from the raw LiDAR points, including vegetation. → [DEMs and Karttapullautin](DEMs-and-Karttapullautin#faq-dem-vs-karttapullautin) (background page; the title still uses the map-engine name).
 
 ### Does LasGuide replace field checking?
 No. LasGuide gets you a base map faster, so you spend less time preparing at your desk and more time in the field. LiDAR shows the shape of the ground and the vegetation height, but it can't tell how runnable a forest is, how visible a feature is, or whether a boulder or pit is prominent enough to map. Use the LasGuide map as a starting point, then walk the area to check each feature's position, its prominence and how well it can be seen, and add or remove features as needed.

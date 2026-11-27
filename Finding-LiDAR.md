@@ -4,7 +4,10 @@
 
 In the United States and Canada the finder searches seven sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada.
 
-In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia and Bavaria only), the **United Kingdom** (Scotland, and England plus its 1 m DTM; Wales is not covered), **Finland**, **Latvia** and **Estonia**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). For the **Netherlands** and **Norway**, a result row opens the official download page.
+In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia, Bavaria and Brandenburg), the **United Kingdom** (Scotland, and England plus its 1 m DTM; Wales is not covered), **Finland**, **Latvia**, **Estonia**, **Luxembourg**, **Czechia** and **Poland**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). For the **Netherlands**, **Norway**, **New Zealand** and **Rhineland-Palatinate**, a result row opens the official download page.
+
+
+In 1.5.5 the search stays on the rectangle you drew and uses the country under that rectangle (or the country you picked). **Cancel** stops the search instead of closing the window; **Back** returns to the previous step; **Continue** starts the search. A rectangle that crosses a border is searched for every country it touches. Where LasGuide has no source, the line says "No country here. Use your own LiDAR files (Files › Add files…)." If a catalogue does not answer in 60 seconds, the line names it and offers **Retry**.
 
 Place search works worldwide. Places where LasGuide can't download LiDAR say "(no LiDAR download here)". An area outside every supported source says "LasGuide can't download LiDAR files for this area", with the countries it covers. Or add your own LiDAR files. For a worldwide picture of where free national LiDAR is easier to get, see [LiDAR availability](LiDAR-availability).
 
@@ -76,15 +79,19 @@ These sources download in the app. Each source's credit and licence is shown in 
 |---|---|---|
 | Switzerland | swisstopo swissSURFACE3D point cloud (newest flight per 1 km tile), and swissALTI3D 0.5 m elevation grid | No account needed. |
 | France | IGN LiDAR HD point cloud (COPC) and its 0.5 m MNT elevation grid | No account needed. |
-| Germany | North Rhine-Westphalia (Geobasis NRW) and Bavaria (Bayerische Vermessungsverwaltung) | No account needed. Other German states are not in the app. |
+| Germany | North Rhine-Westphalia (Geobasis NRW), Bavaria (Bayerische Vermessungsverwaltung) and Brandenburg | No account needed. Rhineland-Palatinate opens the official page. Other German states are not in the app. |
 | United Kingdom | Scotland (Scottish Remote Sensing Portal, newest collection per 1 km square) and England (Environment Agency National LIDAR Programme, 5 km tiles, plus the 1 m DTM) | No account needed. Wales is not covered. |
 | Finland | National Land Survey of Finland (NLS) laser scanning data | No account needed. The data is open. |
 | Latvia | LĢIA classified LAS (digitālā augstuma modeļa pamatdati), 1 km sheets, 2013–2019, CC BY 4.0 | No account needed. The files have no coordinate system in them, so LasGuide adds LKS-92 / Latvia TM (EPSG:3059). The files are large and uncompressed, often 200–400 MB per km². |
 | Estonia | Maa- ja Ruumiamet LAZ, 1 km sheets, L-EST97 (EPSG:3301) | No account needed. LasGuide takes the newest flight for each sheet. The credit names the data's year, as the licence asks. |
+| Luxembourg | Downloads in the app (from 1.5.4) | No account needed. |
+| Czechia | Downloads in the app (from 1.5.4) | No account needed. |
+| Poland | Downloads in the app (from 1.5.4) | No account needed. |
 | Sweden | Lantmäteriet "Laserdata Nedladdning, skog" | Downloading needs a free [Geotorget](https://geotorget.lantmateriet.se/geodataprodukter/laserdata-nedladdning-skog-api) account. Listing tiles works without it. The password is used only for that download and is not saved. |
 | Denmark | Datafordeler | Listing and downloading need a free Datafordeler API key. Create a free account and an IT system on [Datafordeler Administration](https://portal.datafordeler.dk), then create an API key there. The key is used only for that download and is not saved. |
 | Netherlands | Official [AHN](https://www.ahn.nl/) site | A result row opens the official page. The data is free. There is no in-app login. |
 | Norway | Official [hoydedata.no](https://hoydedata.no/LaserInnsyn2/) page | A result row opens the official page. Norwegian LiDAR is free, but some datasets on that site need a login (Norge digitalt partners) or can be ordered through a Kartverket distributor. |
+| New Zealand | Official download page | A result row opens the official page. There is no in-app tile index LasGuide can read. |
 
 ## Where downloads are saved
 

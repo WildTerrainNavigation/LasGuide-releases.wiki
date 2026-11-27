@@ -1,6 +1,8 @@
 # Vegetation analysis
 
-**Results ▾ › Vegetation preview…** in LasGuide (from 1.5.2) shows the vegetation with sliders for the slow-run / walk and walk / fight splits, as ISOM classes or a custom color ramp. This is a preview only; the saved map uses the usual splits. It does not change the `.omap`.
+In LasGuide 1.5.5, **Vegetation** is a tool in the [Analysis Suite](Analysis-Suite), next to **Slope** and **Depressions**. It writes a georeferenced picture in `analysis/vegetation.png`. The Vegetation sliders can recolour that picture, and the preview square rebuilds vegetation in the map's own colours from the project files. **Add Fight / no-go as ISOM 411 on the map** (Expert, off by default) writes the darkest band as ISOM 411. Isolated trees have no symbol number until they are checked in the field.
+
+The screenshots below are the **Vegetation preview** from 1.5.2–1.5.3 (**Results ▾ › Vegetation preview…**). That earlier preview did not change the saved `.omap`. A 1.5.5 screenshot of the Vegetation tool on the analysis row still needs capturing.
 
 ![Vegetation preview with ISOM classes and sliders for the slow-run / walk and walk / fight splits](images/v152-vege-preview-classes.png)
 *Vegetation preview, ISOM classes. The line at the bottom reminds you that the saved map keeps the usual splits.*
@@ -8,7 +10,7 @@
 ![The same preview with a custom color ramp](images/v152-vege-preview-ramp.png)
 *The same preview with a custom color ramp.*
 
-The rest of this page describes **planned** work for a fuller vegetation analysis, with sliders that would change the saved map. That analysis is not in this version. See [Proposed releases](Proposed-releases).
+The rest of this page is background on the three ISOM greens (runnability) and how a density-from-LiDAR analysis is meant to work. Some of that design is now in 1.5.5 (the Vegetation tool, sliders, and the Fight 411 option). Other items, including the preview legend strip, are still listed for 1.5.6. See [Analysis Suite](Analysis-Suite) and [Proposed releases](Proposed-releases).
 
 LasGuide will look at how *dense* the vegetation is in the first 3 meters above the ground — the layer that actually gets in a runner’s way — and turn that into the three familiar greens on an orienteering map. The official rules do not set a height cut-off. The 3 m split is common mapping practice, not an IOF rule. [1][3][4][6][7]
 

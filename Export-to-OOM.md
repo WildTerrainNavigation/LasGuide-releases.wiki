@@ -59,7 +59,7 @@ Open the `.omap` file in OpenOrienteering Mapper and start mapping.
 
 The saved `.omap` includes a title block (title, scale, contour interval, magnetic north, legend and credits) as map objects you can move or hide in OpenOrienteering Mapper. The title block says "Made with the help of LasGuide" (on by default; the tick is labelled **LasGuide credit**). It can use Letter, Legal, 11×17, A4 or A3 paper, and LasGuide says which of those the area fits at the chosen scale. If the map already fits the page, the title block shares that page and any covered parts are moved into free space. The `.omap` also carries print setup for that paper, landscape, one sheet centred on the map and title block, at the map's scale, so File › Print in OpenOrienteering Mapper opens on LasGuide's page. The `.ocd` gets the same part of the map and a "LasGuide page" print rectangle for OCAD. There is no separate **Save legend & title block…** menu item. **Build map options** in the Layers panel fold open and shut, and **Also save .ocd (OCAD)** can be turned off.
 
-A symbol cross-reference table (`<map name>.crt`) is saved next to the `.omap` and `.ocd` and listed in the Finished window. It maps every symbol of the map's standard to the other one (ISOM 2017-2 ↔ ISSprOM 2019-2), in OpenOrienteering Mapper's format for Symbols › Replace symbol set. OCAD has no such file; in OCAD use Symbol › Load symbols from… with a map of the other standard.
+A symbol table (`<map name>.crt`) and a short how-to note are saved next to the `.omap` and `.ocd` and listed in the Finished window. In OpenOrienteering Mapper, a cross-reference table can be used with Symbols › Replace symbol set. In OCAD, the official symbols are not applied just because those files are in the folder. If the Symbol Box looks empty, use **Map → Symbol Set Conversion** — see [Using LasGuide maps in OCAD: symbols](OCAD‐symbols).
 
 ## What goes into the file
 
@@ -122,10 +122,12 @@ Tick **Add magnetic north lines** under **.omap options** on the Layers panel be
 
 ## OCAD
 
-**Build map file** also writes an OCAD 12 `.ocd` next to the `.omap`, unless you turn off **Also save .ocd (OCAD)** in Build map options. It has the same symbols, colors, objects and georeferencing, including the title block and legend. Open it directly in OCAD.
+**Build map file** also writes an OCAD 12 `.ocd` next to the `.omap`, unless you turn off **Also save .ocd (OCAD)** in Build map options. It has the same objects, colors and georeferencing, including the title block and legend, and each object is tagged with its ISOM 2017-2 symbol number. Open it directly in OCAD.
+
+> **Symbol Box looks empty?** That is expected until you load OCAD's official set. In OCAD go to **Map → Symbol Set Conversion**, pick your ISOM 2017 symbol set (for example `Orienteering Map ISOM 2017 10 000.ocd`) and the CRT file `ISOM 2000 to ISOM 2017.ocdCrt`, then click **OK**. The Symbol Box fills with the official symbols. Full steps and a screenshot: [Using LasGuide maps in OCAD: symbols](OCAD‐symbols).
 
 ## See also
-[Map generation](Map-Generation) · [Crop and map types](Crop-and-Map-Types) · [Glossary](Glossary)
+[Map generation](Map-Generation) · [Analysis Suite](Analysis-Suite) · [OCAD symbols](OCAD‐symbols) · [Crop and map types](Crop-and-Map-Types) · [Glossary](Glossary)
 
 ## Symbol set
 

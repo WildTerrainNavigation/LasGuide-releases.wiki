@@ -6,7 +6,7 @@ Processing the raw LiDAR yourself is better when you want a map you can adjust. 
 
 ## Where to find it
 
-The basemap list above the map, next to **Opacity**. Pick **MapAnt Spain**, **MapAnt Finland** or **MapAnt Switzerland**. The chosen MapAnt layer zooms to that country (or to the selected area, if it lies in that country) and is drawn on top of OpenStreetMap at the Opacity slider, not on a white world map.
+The basemap list above the map, next to **Opacity**. Pick **MapAnt Spain**, **MapAnt Finland**, **MapAnt Switzerland** or **MapAnt Luxembourg**. The chosen MapAnt layer zooms to that country (or to the selected area, if it lies in that country) and is drawn on top of OpenStreetMap at the Opacity slider, not on a white world map.
 
 ![MapAnt Spain in v1.5.3, zoomed to the country and drawn over OpenStreetMap, with Portugal, France and North Africa still visible around it](images/v153-mapant-spain-over-osm-map.png)
 *MapAnt Spain over OpenStreetMap. MapAnt Spain (mapant.es) © MapAnt ES, CC BY 4.0. Derived from LiDAR-PNOA and BTN25 © Instituto Geográfico Nacional, and OpenStreetMap (ODbL).*
@@ -27,7 +27,8 @@ Most MapAnt projects use [Karttapullautin](https://github.com/rphlo/karttapullau
 | Sweden ([GoKartor](https://www.gokartor.se/licens/)) | Karttapullautin for contours, finished in OCAD | Private non-commercial viewing; other use needs a licence |
 | Switzerland ([mapant.ch](https://mapant.ch)) | OCAD, not Karttapullautin, from swisstopo data | Map tiles, georeferenced tiles for OCAD |
 | France ([mapant.fr](https://mapant.fr/blog/cassini-pour-les-nuls)) | Started with Karttapullautin; now Cassini, a tool inspired by it | Map tiles |
-| Luxembourg ([mapant.orienteering.lu](https://mapant.orienteering.lu/)), Germany ([mapant-germany](https://github.com/grst/mapant-germany)), New Zealand ([omap.nz](https://omap.nz)) | Karttapullautin | Map tiles (Germany: vector tiles, non-commercial licence) |
+| Luxembourg ([mapant.orienteering.lu](https://mapant.orienteering.lu/)) | Karttapullautin; in LasGuide the tiles come from mapant-lasguide.orienteering.lu | Map tiles. **MapAnt Luxembourg** is a basemap in LasGuide 1.5.4 and later. |
+| Germany ([mapant-germany](https://github.com/grst/mapant-germany)), New Zealand ([omap.nz](https://omap.nz)) | Karttapullautin | Map tiles (Germany: vector tiles, non-commercial licence). These are not basemaps in LasGuide. |
 
 The full list of projects is on [mapant.net](https://mapant.net/).
 
@@ -39,11 +40,12 @@ MapAnt Spain is the one exception that matches LasGuide's own files. Its Downloa
 
 ## Credits
 
-All three MapAnt layers are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The same credit appears on the map and under **Privacy, data sources and licences** in [About](About):
+The MapAnt layers in LasGuide are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except where a project states otherwise. The same credit appears on the map and under **Privacy, data sources and licences** in [About](About):
 
 - **MapAnt Spain** ([mapant.es](https://mapant.es)): © MapAnt ES. Derived from LiDAR-PNOA and BTN25 © Instituto Geográfico Nacional, and OpenStreetMap (ODbL).
 - **MapAnt Finland** ([mapant.fi](https://mapant.fi)): laser scanning and Topographic Database data © National Land Survey of Finland (MML).
 - **MapAnt Switzerland** ([mapant.ch](https://mapant.ch)): © MapAnt CH / OCAD AG; source data © swisstopo; reprojected to Web Mercator by LasGuide.
+- **MapAnt Luxembourg**: tiles from mapant-lasguide.orienteering.lu. Credit: Administration du cadastre et de la topographie (ACT). If the tiles cannot be loaded securely, the map says so and keeps the credit and the zoom.
 
 ## Also in the basemap list
 

@@ -3,7 +3,7 @@
 Download a ready-to-run build for Windows, macOS or Linux. You don't need Python. Everything runs on your own computer: see [Privacy](Privacy) for what goes online.
 
 ## Where to find it
-All builds are on the public [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest). Each release also has a `SHA256SUMS.txt` file for checking downloads.
+All builds are on the public [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). Each release also has a `SHA256SUMS.txt` file for checking downloads.
 
 | System | File | Notes |
 |---|---|---|
@@ -13,14 +13,14 @@ All builds are on the public [releases page](https://github.com/wdickin/LasGuide
 | macOS, Intel | `LasGuide-macos-x86_64.dmg` (or `.zip`) | Always the latest Mac release. Unsigned: see below. |
 | Linux x86_64 (Ubuntu 22.04+ / Debian 12+) | `LasGuide-linux-x86_64` | Always the latest Linux release. Mark executable and run. |
 
-> These are the always-latest names on the [latest release](https://github.com/wdickin/LasGuide-releases/releases/latest). Windows, Mac and Linux are all on the same current release.
+> These are the always-latest names on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). Windows, Mac and Linux are all on the same current release.
 
 > The installer screenshots below were taken under Wine on Linux, so the fonts and window frame look a little different from Windows.
 
 ## Steps
 
 ### Windows, installer
-**1. Run the installer.** Download `LasGuide-Setup-x64.exe` from the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest) and double-click it. If **SmartScreen** says "Windows protected your PC", click **More info**, then **Run anyway**. The app isn't code-signed.
+**1. Run the installer.** Download `LasGuide-Setup-x64.exe` from the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and double-click it. If **SmartScreen** says "Windows protected your PC", click **More info**, then **Run anyway**. The app isn't code-signed.
 
 **2. Choose the install mode.**
 ![The "Select install mode" dialog: "LasGuide can be installed for you only, or for all users", with "Install for me only (recommended)" highlighted](images/v136-install-01-mode.png)
@@ -52,13 +52,13 @@ The app opens with **Expert mode: Off** (Basic) and an empty file list. The **pu
 To uninstall, use **Settings → Apps → Installed apps**. The uninstaller also removes what the app created in its folder, plus its map-tile cache and logs.
 
 ### Windows, portable
-1. Download `LasGuide-windows-x64.zip` from the [releases page](https://github.com/wdickin/LasGuide-releases/releases/latest) and unzip it to a folder you can write to, such as `Documents\LasGuide`.
+1. Download `LasGuide-windows-x64.zip` from the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and unzip it to a folder you can write to, such as `Documents\LasGuide`.
 2. Double-click `LasGuide.exe`. If SmartScreen warns, click **More info → Run anyway**. You'll see the same first window as in step 7 above.
 
 The portable app keeps its settings and `work` folder next to the `.exe` if that folder is writable (see [Settings and options](Settings-and-Advanced-Options#where-files-live)).
 
 ### macOS
-1. Download the `.dmg` that matches your Mac from the [latest release](https://github.com/wdickin/LasGuide-releases/releases/latest): **LasGuide-macos-arm64.dmg** for Apple Silicon, **LasGuide-macos-x86_64.dmg** for Intel. To check, open → About This Mac.
+1. Download the `.dmg` that matches your Mac from the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest): **LasGuide-macos-arm64.dmg** for Apple Silicon, **LasGuide-macos-x86_64.dmg** for Intel. To check, open → About This Mac.
 2. Open the `.dmg` and drag `LasGuide.app` onto **Applications**.
 3. **The first time only:** in Applications, **right-click (or Ctrl-click) LasGuide → Open**, then click **Open** again. The builds aren't signed or notarized by Apple (ad-hoc / unsigned), so a normal double-click shows "unidentified developer" or "can't be opened". If there's no Open button (newer macOS), go to **System Settings → Privacy & Security** and click **Open Anyway**. Or run this in Terminal: `xattr -dr com.apple.quarantine /Applications/LasGuide.app`
 4. The app opens. The window has the same **Files / View / Help** menus as on Windows; macOS also shows its own menu bar at the top of the screen.
@@ -71,7 +71,7 @@ The portable app keeps its settings and `work` folder next to the `.exe` if that
 chmod +x LasGuide-linux-x86_64
 ./LasGuide-linux-x86_64
 ```
-Download `LasGuide-linux-x86_64` from the [latest release](https://github.com/wdickin/LasGuide-releases/releases/latest). You need a desktop session (X11 or Wayland). Tk is bundled, and the binary needs glibc 2.35 or newer (Ubuntu 22.04 or later). The window looks like the screenshots in [Getting started](Getting-Started), which were taken on Linux.
+Download `LasGuide-linux-x86_64` from the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). You need a desktop session (X11 or Wayland). Tk is bundled, and the binary needs glibc 2.35 or newer (Ubuntu 22.04 or later). The window looks like the screenshots in [Getting started](Getting-Started), which were taken on Linux.
 
 ## Updating
 LasGuide checks for a newer version when it starts and asks once: **Update now**, **Remind me later** or **Skip this version**. Nothing is installed without you. On Windows, **Update now** downloads the new installer, checks it against the published SHA256SUMS.txt, runs it and closes LasGuide, so save your work first. If anything goes wrong, it opens the download page instead. **Help › About LasGuide → Check for updates** checks right away. → [Help menu](Help-Menu#update-check)
