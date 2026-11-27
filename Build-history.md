@@ -1,31 +1,8 @@
 # Build history
 
-Public releases of LasGuide, the commits they were built from, and the recorded budgets. LasGuide is free for personal, club, school and other non-commercial use.
+Public releases of LasGuide and the commits they were built from. LasGuide is free for personal, club, school and other non-commercial use.
 
 This page lists the builds that were published. The source repository is private, so GitHub Actions run numbers are given as plain text (a link would not open for everyone). See [Version history](Version-History) for what changed in each release, [Proposed releases](Proposed-releases) for what is planned, and the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases) for downloads.
-
-Figures on this page were last checked on 11 November 2026 (Europe/Athens).
-
-## Budgets
-
-The dollar amounts in the table below are **caps** (spending limits for that release), not bills. Actual development spend is **not recorded**.
-
-| Release | Development cap | Status |
-|---|---|---|
-| 1.4.5 | $70 | Published (Windows, Mac and Linux) |
-| 1.4.6 | $40 | Published (Windows) |
-| 1.4.7 | $10 (was $20) | Published (Windows) |
-| 1.4.8 | $160 (raised from $120) | Published (Windows) |
-| 1.4.9 | $110 (raised from $20) | Published (Windows, Mac and Linux); current latest |
-
-GitHub Actions has a separate account-wide monthly budget of **$6**, with usage stopped when that limit is reached. It is not $6 per release.
-
-Recorded Actions billed spend (metered charges after included minutes, November 2026):
-
-- 9 November 2026, 06:39 (Europe/Athens): **$0.06** billed for 1–30 November ($3.93 gross before included minutes).
-- 9 November 2026, 20:03 (Europe/Athens): **$0.10** billed for 1–30 November.
-
-The billing page could not be re-read on 10 November 2026, so a later total is **not recorded**. Charges for individual build runs are also **not recorded**.
 
 ## Published builds
 

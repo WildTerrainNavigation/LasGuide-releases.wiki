@@ -83,7 +83,7 @@ Built from commit 07c5ea6.
 - **Map files:** **Build map file** also writes an OCAD 12 **.ocd** next to the `.omap`. Both have the same symbols, colors, objects and georeferencing, including the title block and legend as real objects. When a merged hillshade is in the results folder, the `.omap` and `.ocd` use that one image instead of one hillshade per tile. **Files › Save legend & title block…** is removed.
 - **Updates:** if update checks are on, LasGuide looks for an update every time it starts. **Skip this version** and **Remind me later** still work. The About checkbox is **Check for updates when LasGuide starts**. **Update now** starts the new Setup with a clean environment.
 - **Open logs folder:** a button beside **Open results** on the step bar. It works before a map exists.
-- **Support LasGuide** (About, the Help menu and the top bar) opens the PayPal Donate page, with one-time, monthly and yearly options. There is no payment form in the app. A small prompt on the first open of each version says LasGuide is free for non-commercial use, with **Donate**, **Close** and **Don't show this again**. The old **Buy me a $5 coffee** popup is gone.
+- **Support LasGuide** (About, the Help menu and the top bar) opens the PayPal Donate page, with one-time, monthly and yearly options. There is no payment form in the app. A small prompt on the first open of each version says LasGuide is free for non-commercial use, with **Donate**, **Close** and **Don't show this again**. The old **Buy me a coffee** popup is gone.
 - **Fixes:** when a large area is split into tiles, points outside a tile are dropped, not folded onto the tile edge, so the joined elevation grid has no false rim.
 
 ## v1.4.8 (2026-11-10)
@@ -105,7 +105,7 @@ Built from commit 07c5ea6.
 
 - **Work offline:** height check and OpenStreetMap layer are skipped steps (not warnings), with retry buttons in Finished; basemap tiles are not downloaded while offline; the log stays responsive; run-time estimate shows a range and grows with point count.
 - **Add folder…:** always includes subfolders. **Map options** renamed **Process options**, with **Optimize for speed…** any time.
-- **Support:** quiet **SUPPORT LASGUIDE** (top right) and Help / About open a short popup with optional **Buy me a $5 coffee** (PayPal). Donations are optional; LasGuide stays free.
+- **Support:** quiet **SUPPORT LASGUIDE** (top right) and Help / About open a short popup with optional **Buy me a coffee** (PayPal). Donations are optional; LasGuide stays free for non-commercial use.
 - **About and updates:** About fits small screens and says this version covers US, Canada, Finland and Sweden plus your own files. Startup update check at most once a day (can be turned off).
 - **Menus:** Find LiDAR under **View** with a Find park tick box; **Files › Run Extract map data again** when OSM data is missing; flatter top bar.
 - **European LiDAR:** **Files › Download European LiDAR…** for Finland (CSC Funet, no account) and Sweden (Lantmäteriet; free Geotorget account needed to download). License credit written next to the tiles. Denmark, Netherlands, Switzerland, France and Norway not yet included.
