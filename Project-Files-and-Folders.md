@@ -1,10 +1,32 @@
 # Project files and folders
 
-What a **LasGuide project** (`.lgd`) file remembers, where OpenStreetMap and working files live, what is cleaned up after a run, and a recommended way to keep the source LiDAR, working files, templates, `.omap` and OCAD file easy to find.
+What a **LasGuide project** (`.lgd`) file remembers, where files are written on disk, what the `.omap` and `.ocd` still need as linked templates, and how to reclaim space with **Clean up working files**, **Free up space…** and **Clean up old projects…**.
 
 LasGuide is free for personal, club, school and other non-commercial use.
 
-This page has two layers: **what works today**, and a **planned** project-folder layout and file-flow chart for a later version (not built yet).
+These pages describe LasGuide **1.5.5**.
+
+```mermaid
+flowchart TD
+    src["Your LiDAR .laz / .las — never changed"] --> add[Add files, Add folder, or Find LiDAR]
+    add --> lgd["Save project .lgd — setup only, not a copy of the points"]
+    add --> work["App work folder: input, prep, blockmerge, osm_selection.json"]
+    add --> run["Run folder: LasGuide YYYY-MM-DD HHMM"]
+    work --> run
+    run --> dem["dem/ and hillshade/ and analysis/"]
+    run --> pics["Map PNG + .pgw + .prj, vegetation, 0.2 m contours, field notes"]
+    run --> map["LasGuide ....omap and .ocd"]
+    run --> info["LasGuide map info.txt"]
+    pics --> map
+    map --> oom[Open in Mapper or OCAD — templates must stay next to the map file]
+    run --> extras["_work, tiles, water, merged, pullauta temps"]
+    extras --> cleanWork["Files > Clean up working files / automatic clean — extras in the app folder"]
+    extras --> freeSpace["Files > Free up space — leftover intermediates; keeps DEM, hillshade, analysis, merged map, LiDAR, map files"]
+    run --> old["Files > Clean up old projects — whole output folders that contain LasGuide map info.txt, sent to Trash"]
+```
+
+![Clean up old projects](images/dialog-cleanup-old.png)
+*Files › Clean up old projects…. A folder counts when it contains `LasGuide map info.txt`. The default threshold is 1 GB; this capture used a lower threshold so a small example folder would appear. **Delete…** sends ticked folders to the Recycle Bin / Trash — nothing is deleted permanently from this dialog.*
 
 ## What a .lgd project file saves
 
@@ -129,7 +151,7 @@ Your original `.las` / `.laz` files are never copied into the run folder and are
 
 ### Planned: one project folder per map
 
-A later version would use a shared library named `LiDAR-library` (one subfolder per dataset, including NOAA, USGS and national European sets), and gather everything that belongs to one map into one folder:
+This layout is **not in LasGuide 1.5.5**. The table under **What works today** is what the app writes now. A later version would use a shared library named `LiDAR-library` (one subfolder per dataset, including NOAA, USGS and national European sets), and gather everything that belongs to one map into one folder:
 
 ```
 LiDAR-library/                      shared source library
@@ -218,31 +240,58 @@ flowchart TD
 
 What the two Merge steps do, and whether ticking Merge can leave blank areas, is on [What Merge does](Merge-and-Crop#what-merge-does).
 
-## What gets kept / what gets cleaned up
 
-**Keep working files** is off by default (Map tab, advanced options). Cleanup runs only after a run that **saved the `.omap`** and whose **alignment check passed**. If the map file could not be saved, the check failed, or you cancelled, the working files are left as they are so you can see what happened.
+## What the map file still needs
 
-Your original LiDAR, in whatever folder you added or downloaded it to, is never deleted.
+The `.omap` and `.ocd` are not self-contained pictures. OpenOrienteering Mapper and OCAD look **next to the map file** for template images and their world files:
+
+- The finished map image (`*.png` + `.pgw` + `.prj`)
+- Hillshade (`hillshade/` or `*_hillshade.png` + world file), if that template is on
+- 0.2 m contours PNG + world file, if that template is on
+- Field check notes PNG + world file, if that template is on
+- Vegetation / undergrowth pictures the map traces from, when they were written
+
+If you move the `.omap` or `.ocd`, move those PNG + world files with it. **Clean up working files** and **Free up space…** are written so they do **not** delete these templates, the DEM, analysis pictures, the merged map, or your LiDAR. **Clean up old projects…** is different: it can send a **whole output folder** (including the map file and its templates) to the Trash — use it only for folders you no longer need.
+
+## Three ways to reclaim disk space
+
+These are all on **Files ▾**. None of them touches your original `.laz` / `.las` in the folder you added or downloaded it to.
+
+| Command | What it looks at | What it removes | What it keeps |
+|---|---|---|---|
+| **Clean up working files** | Leftover working files in LasGuide's own folder (per-tile pictures, DXF and GeoJSON, the merge folder), after they were moved out of a tidy run folder | Those working files, after you confirm (or automatically, if the tick is on) | Map files in the run folder, your LiDAR |
+| **Clean up working files automatically** | The same set, after a successful run | The same, without asking | The same |
+| **Free up space…** | Leftover intermediates: the run's `_work/`, the app work folder's `input/`, `prep/` and `blockmerge/`, and unmerged per-tile files under `tiles/` **only after a successful merge** | Those leftovers, after you confirm | DEM, hillshade, analysis, the merged map, map files (`.omap` / `.ocd`), and your LiDAR |
+| **Clean up old projects…** | Downloads, Documents, Desktop and folders next to recent projects, for folders that contain `LasGuide map info.txt` and are at least the size you set (default 1 GB). The current output folder and recent projects are skipped. | Ticked folders, sent to the Recycle Bin / Trash | Everything you did not tick. This can include a finished `.omap` if you tick that folder — check before you delete. |
+
+If **Clean up working files** or **Free up space…** has nothing to do, there is no dialog: the status line says so.
+
+## What gets kept / what gets cleaned up after a run
+
+**Keep working files** is off by default (Map tab, advanced options). The automatic tidy after a run runs only after a run that **saved the `.omap`** and whose **alignment check passed**. If the map file could not be saved, the check failed, or you cancelled, the working files are left as they are so you can see what happened.
+
+Your original LiDAR, in whatever folder you added or downloaded it to, is never deleted by a map run.
 
 | What | When Keep working files is off (default) | When it is on |
 |---|---|---|
 | Your source `.las` / `.laz` (and other inputs you added) | Always kept, wherever they already were | Kept |
 | The `.omap` / `.ocd`, `LasGuide map info.txt`, and the pictures the `.omap` uses | Kept in the run folder | Kept |
-| The merged map (`merged/`) | Kept (moved to the app's `runs/` folder with the other extras; never deleted) | Stays in the run folder |
+| The merged map (`merged/`) | Kept (moved to the app's `runs/` folder with the other extras; never deleted by the tidy) | Stays in the run folder |
 | Per-tile map pictures, world files, and OSM `.dxf` / `.geojson` at the top of the run folder | **Several tiles that were merged:** deleted from the run folder after the map file is saved. **One tile:** kept — those pictures *are* the map | Kept |
 | DXF vectors (`_contours`, `_formlines`, and so on) | Moved into `_work/`, then the `_work` folder is moved to the app's `runs/` folder. Tick **Also keep DXF files** to leave them in the run folder first; they are still moved out unless **Keep working files** is on | Stay in the run folder |
 | `hillshade/`, `water/`, `prepared_laz/` in the run folder | Moved to the app's `runs/` folder, not deleted | Stay in the run folder |
 | Work folder `prep/` (reprojected / cropped LAZ) and `blockmerge/` | Deleted after a successful, checked run | Kept |
 | Work folder `input/` (staged links or copies) | Copies can be deleted; a link to your original is left (the original is never removed) | Kept |
+| `dem/`, `hillshade/` (Generate DEM) and `analysis/` | Kept. **Free up space…** also leaves these alone. | Kept |
 | `osm_selection.json` and the shared `osm/` cache | Left in place (reused, up to 7 days) | Left in place |
 | pullauta's `temp1/` folder and `temp1.xyz.bin` (unpacked points, often the largest files) | **Not deleted at the end of the run.** They stay in the work folder until you close the app (the next start clears a finished window's work folder) or start another run in the same window | Same — these are pullauta's own temps, not removed by the tick box |
 | Download folders (`USGS-LiDAR\…`, `lidar/`, and so on) | Never cleaned by a map run. Hidden `.ept-*`, `.state-tiles` and `.lidarbc-tiles` folders are only used during a download and are removed when that download finishes | — |
 
-Generate DEM writes `dem/` and `hillshade/` into the Output folder only if you have not yet made a map in this session. If you have, they go into that run’s folder. After the usual tidy, that folder is the app data `runs/` folder, so the DEM is not next to the `.omap` in Output. LasGuide does not delete these files; you can remove an old dated folder under `runs/` yourself (that does not delete a `.omap` already saved in Output). Leave a run’s `runs` folder alone if you still want to Retry OpenStreetMap or save the `.omap` again from that run. How to find the files: [DEM generation](DEM-Generation).
+Generate DEM writes `dem/` and `hillshade/` into the Output folder only if you have not yet made a map in this session. If you have, they go into that run's folder. After the usual tidy, that folder may be the app data `runs/` folder, so the DEM is not next to the `.omap` in Output. LasGuide does not delete these files; you can remove an old dated folder under `runs/` yourself (that does not delete a `.omap` already saved in Output). Leave a run's `runs` folder alone if you still want to Retry OpenStreetMap or save the `.omap` again from that run. How to find the files: [DEM generation](DEM-Generation).
 
 Two important differences from “keep only the source LiDAR and the final map”:
 
-1. After a good run the **run folder** is tidied so it holds the `.omap`, its pictures and the map info. The other run files are **moved** to the app data folder under `runs/`, not deleted. They still take disk space until you remove that `runs/` folder yourself.
+1. After a good run the **run folder** is tidied so it holds the `.omap`, its pictures and the map info. The other run files are **moved** to the app data folder under `runs/`, not deleted. They still take disk space until you use **Clean up working files** or remove that `runs/` folder yourself.
 2. pullauta's **temporary files in the work folder** (especially `temp1/` and `temp1.xyz.bin`) are not part of that tidy-up. They can be several times larger than the source tile and remain until the app is closed or another run overwrites them.
 
 pullauta itself is told `savetempfiles=1` (so the vegetation pictures and vectors are written into the run folder — the `.omap` needs them) and `savetempfolders=0` (so it does not keep a full copy of each tile's internal temp folder). Those two settings are fixed by the app; there is no tick box for them.
@@ -276,6 +325,7 @@ Find LiDAR also warns if the download folder's disk has less than about 1.2 time
 - To keep every working file in the run folder, tick **Keep working files** before you start.
 - **Files › New project…** clears the file list, crop and results in the window. It does not delete anything on disk.
 
+
 ## See also
 
-[DEM generation](DEM-Generation) · [Settings and options](Settings-and-Advanced-Options) · [Log and diagnostics](Log-and-Diagnostics) · [Map generation](Map-Generation) · [Export to OOM](Export-to-OOM) · [Merge and crop](Merge-and-Crop) · [Accuracy checks](Accuracy-Checks) · [Finding LiDAR](Finding-LiDAR)
+[Menus](Menus#files) · [Finding LiDAR](Finding-LiDAR#where-downloads-are-saved) · [Export to OOM](Export-to-OOM) · [Layers](Layers) · [Analysis Suite](Analysis-Suite) · [Large areas](Large-Areas) · [Getting started](Getting-Started)

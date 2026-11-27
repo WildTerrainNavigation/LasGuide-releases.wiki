@@ -20,8 +20,9 @@
 - [Hillshade](Hillshade)
 - [DEM generation](DEM-Generation)
 - [DEMs vs Karttapullautin (background)](DEMs-and-Karttapullautin)
-- [Map generation](Map-Generation)
+- [Map generation (pullauta)](Map-Generation)
 - [Analysis Suite](Analysis-Suite)
+- [Layers](Layers)
 - [Export to OOM (.omap)](Export-to-OOM)
 - [OCAD symbols (.ocd)](OCAD‐symbols)
 

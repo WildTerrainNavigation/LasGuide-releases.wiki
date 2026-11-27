@@ -1,117 +1,108 @@
 # Analysis Suite
 
-LasGuide is free for non-commercial use.
+The Analysis Suite is an **Expert mode** set of tools for building a DEM and extra pictures (hillshade, contours, slope, depressions, vegetation), comparing them in a split view, choosing which pictures go into the map file as templates, and optionally writing the darkest vegetation as ISOM 411.
 
-In **Expert mode**, after you have extracted map data, the Analysis Suite lets you build an elevation grid, run landform and vegetation tools, compare layers side by side, then tick the templates you want in the `.omap` / `.ocd`.
+In **Expert mode: Off**, **Analysis ▾** has one item: **Switch to Expert for analysis tools**. Everyday mapping still uses the default templates (hillshade, map image, 0.2 m contours, field check notes) when you reach **③ Make map** / **⑤ Output**. There is no checklist in that mode, and the ticks are not remembered from it.
 
-**Simple mode** does not show these tools (the message is **Switch to Expert for analysis tools**). Simple **Make map** always uses the default templates: hillshade, map image, 0.2 m contours, and field check notes. Turn **Expert mode** **On** for the Analysis Suite.
+These pages describe LasGuide **1.5.5**.
 
-This page describes LasGuide 1.5.5 as implemented on the `v1.5.5-dev` branch. Screenshots of the analysis row, Compare, and the template list still need capturing on a green 1.5.5 build; none are linked here yet.
+![The Analysis row, Expert step bar and Layers / adjusters panel](images/panel-analysis-bar.png)
+*CREATE tools on the left of the Analysis row, **Compare ◧** under ANALYSE on the right. The Layers panel holds the Vegetation sliders, **Add Fight / no-go as ISOM 411 on the map**, Map layers and Contours controls.*
+
+![Analysis menu in Expert mode](images/menu-analysis-expert.png)
+*The same CREATE tools as the row. Items stay grey until each one can run — the status line says why (for example "Needs a DEM – press Generate DEM").*
 
 ## How the flow works
 
 ```mermaid
 flowchart TD
     start[Open LasGuide] --> mode{Expert mode?}
-    mode -->|Off: Simple| simple[Five tasks: Find LiDAR, Extract map data, Make map, Adjust map, Output]
-    simple --> simpleOut[Make map uses the default templates]
-    simpleOut --> export[Output: .omap and .ocd]
-    mode -->|On: Expert| steps["Step bar: Select area → Extract map data → LiDAR analysis → Build map file"]
-    steps --> extract[Extract map data]
-    extract --> ready[Build map file turns green]
-    ready --> tools[Analysis tools row and the Analysis menu]
-    tools --> create[CREATE: Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation]
-    tools --> advanced["Advanced ▾: Whitebox tools · Expert mode"]
-    tools --> analyse[ANALYSE: sliders, Update, Revert, Compare]
-    create --> demNeed{Needs a DEM?}
-    demNeed -->|Generate DEM: no| runTool[Run the tool]
-    demNeed -->|Hillshade, Contours, Slope, Depressions, Vegetation: yes| genFirst[Generate DEM first]
-    genFirst --> runTool
-    advanced --> runTool
-    runTool --> queue[One job queue — Cancel stops the running tool]
-    queue --> outputs["Georeferenced PNG in dem/, hillshade/, or analysis/"]
-    analyse --> compare["Compare: split view, Saved vs Live"]
-    outputs --> templates["Templates: Hillshade, Map image, 0.2 m contours, Field check notes"]
-    compare --> templates
-    templates --> fight{"Add Fight / no-go as ISOM 411 on the map?"}
+    mode -->|Off| simple[Everyday steps: Find LiDAR, Extract map data, Make map, Adjust map, Output]
+    simple --> simpleTpl[Make map uses the default templates]
+    simpleTpl --> export[Output: .omap and .ocd]
+    mode -->|On| steps[Select area → Extract map data → Create and analyse → Build map file]
+    steps --> green{Build map file is the green step, and the window is tall enough?}
+    green -->|No: short window| menu[Use Analysis menu — the row stays hidden so the map has room]
+    green -->|Yes| row[Analysis row appears under the steps]
+    menu --> create
+    row --> create[CREATE: Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation]
+    create --> demFirst[Generate DEM first — the other tools need that grid]
+    demFirst --> analyse[ANALYSE: Compare split view in the main window]
+    analyse --> templates[Template ticks: Hillshade, Map image, 0.2 m contours, Field check notes]
+    templates --> fight[Add Fight / no-go as ISOM 411 — off by default]
     fight --> export
 ```
+
+The Analysis row is shown only while **④ Build map file** is the green step **and** the window is at least about 780 px tall. Compare can stay open in a shorter window, and from Simple mode, so you can still leave it. The **Analysis** menu always has the CREATE tools in Expert mode.
+
+WhiteboxTools is not a CREATE button. **Contours** (contours from the DEM) is the tool that needs it. Set it up from **Files › Settings…** (or the "Whitebox not found – Set up" hint on the Analysis row).
 
 ## Step by step
 
 ### 1. Switch to Expert and prepare the area
 
-1. Set **Expert mode** to **On** in the top bar.
-2. Use the step bar: **① Select area** → **② Extract map data** → **③ LiDAR analysis** → **④ Build map file**, then **Declination…** and **Results**. The step bar also shows the map scale, for example **Scale: Forest (1:7,500)** or **Scale: Custom (1:10,000)**.
-3. Draw or load an area, add LiDAR (or use **Find LiDAR…**), and run **Extract map data**. You need LiDAR for the analysis tools that read the point cloud, and a DEM for most of the CREATE tools.
-
-The analysis tool row stays visible while **Build map file** is green (and the window is tall enough). If the window is short, the row can hide; the **Analysis** menu still opens the same tools. **Compare** keeps the row visible even in a short window, and in Simple mode, so you can leave Compare.
+1. Turn **Expert mode** on (or choose **Analysis › Switch to Expert for analysis tools**).
+2. **① Select area** — draw or load an area, or use [Find LiDAR](Finding-LiDAR).
+3. **② Extract map data** — OpenStreetMap for the area, if you want those layers in the map.
+4. Run **③ Create & analyse** far enough that **④ Build map file** is the green step, so the Analysis row and adjusters appear.
 
 ### 2. CREATE tools
 
-These are the tools on the analysis row:
+Run **Generate DEM** first. The others stay grey until they have what they need.
 
-| Tool | What it does | Before you run it | Where the picture goes |
-|---|---|---|---|
-| **Generate DEM** | Builds the elevation grid (the **Go** button). | LiDAR for the area. This tool does not need an existing DEM. | `dem/` (for example `*_dtm.tif`) |
-| **Hillshade** | Shaded relief from the elevation grid. | A DEM. | `hillshade/` |
-| **Contours** | Contours from the elevation grid (WhiteboxTools **ContoursFromRaster**; this control shows a WBT badge). | A DEM, and WhiteboxTools installed. | with the other contour / DEM outputs |
-| **Slope** | Slope picture. | A DEM. | `analysis/slope.png` (plus `.pgw` and `.prj` world files) |
-| **Depressions** | Depression picture. | A DEM. | `analysis/depressions.png` |
-| **Vegetation** | Vegetation picture, with the Vegetation / Slope sliders in the ANALYSE group. | A DEM. | `analysis/vegetation.png` |
+| Tool | What it writes | Notes |
+|---|---|---|
+| **Generate DEM** | A ground-model grid under the run's `dem/` folder | Built-in; does not need WhiteboxTools. |
+| **Hillshade** | A shaded-relief PNG + world file under `hillshade/` | From the DEM. Also a template tick for the map file. |
+| **Contours** | Contour vectors from the DEM | The only CREATE tool that launches WhiteboxTools (`ContoursFromRaster`). |
+| **Slope** | `analysis/slope.png` (and world file) | Gentle green to steep red. Toggle it from the Layers panel too. |
+| **Depressions** | `analysis/depressions.png` | Low spots in the DEM. Toggle it from the Layers panel too. |
+| **Vegetation** | `analysis/vegetation.png` | Tune forest density and canopy cover with the sliders in the Layers panel, then Update. |
 
-**Generate DEM** is the first CREATE tool to run if you do not already have a grid. Hillshade, Contours, Slope, Depressions and Vegetation stay unavailable until a DEM is ready. A tool says **Done** only after that tool has actually finished — starting a new project and running **Generate DEM** no longer marks Slope, Depressions or Vegetation as done.
+Each tool can be cancelled. Finished tiles are kept. Run a tool again to replace its own files only — the map file, your LiDAR, and other analysis pictures stay.
 
-**Advanced ▾** (next to **Contours**, Expert only) opens **Whitebox tools · Expert mode**. These also need a DEM (and WhiteboxTools), except **Vegetation** in this menu, which uses the built-in finder:
-
-- **Relief:** Smoothed contours, Slope, Knolls & depressions, Terrain shape (geomorphons), Cliff candidates, Openness, Ruggedness (TRI), Multiscale TPI, Multi-direction hillshade.
-- **Vegetation & water:** Vegetation, Canopy height, Streams & drainage.
-
-Outputs from a Whitebox tool go under `dem/wbt_<key>/`. Finished labels can also appear in Compare once that tool has written a picture.
+**Advanced ▾** on the Analysis row is the WhiteboxTools entry (grey until Whitebox is installed). Further Whitebox tools stay behind **Files › Settings…** / **Whitebox setup**. In 1.5.5 the Analysis menu itself lists the six CREATE tools above, not a separate Advanced or Compare item.
 
 ### 3. Running, cancelling and running again
 
-- Tools share **one job queue**. Only one analysis job runs at a time.
-- A newer run of the **same** tool replaces the one that is still waiting.
-- **Cancel** stops the tool that is running. While vegetation is stopping, the status says **Cancelling Vegetation…**.
-- If you start a step that already has results, LasGuide asks before it replaces them. **Cancel** on that question keeps the old files.
-- A failed tool shows one sentence, not a traceback.
-- Moving the **Vegetation** sliders can recolour a cached vegetation picture without reading the LiDAR again.
-- Analysis pictures are georeferenced: LasGuide writes the `.png` together with `.pgw` and `.prj` world files.
+The status line names the tool that is running and, when a tool is grey, why it is blocked. **Cancel** on the bottom bar stops the current job. To replace a picture, run that CREATE tool again; LasGuide asks if results already exist in this folder.
 
-The **ANALYSE** group also has **Update** and **Revert**, plus the vegetation and slope sliders. **Tune…** holds Vegetation and Slope when you are in Compare.
+Results also appear in the Layers panel under "Results appear here after you run a tool. Tick to show, untick to hide."
 
 ### 4. Compare
 
-**Compare ◧** opens a split view **inside the main window**, not a separate window.
+**Compare ◧** on the Analysis row opens a split view **inside the main window**, not a separate window. (This is the 1.5.5 design: Compare does not open a second window.)
 
-- The **left** side is labelled **Saved**, or **Before last change** when an earlier map already exists. It does not offer “before last change” until that earlier map exists.
-- The **right** side is labelled **Live (your settings)** and draws the layer its list names.
-- Each list shows only pictures that already exist: **Hillshade**, **DEM**, **Contours**, **Slope**, **Depressions**, **Vegetation**, **Map**, plus any finished Advanced / Whitebox labels. Layers that are still running, queued, failed or blocked are omitted. The default pair prefers Hillshade (then Map, then DEM) on the left, and the newest picture on the right.
-- Each side draws what **its own** list names. Vegetation on one side is not replaced by the other side’s picture.
-- Pan and zoom stay linked until you turn the link off. Both sides share the same header, zoom buttons, scale bar and resolution, and the project outline is the same shape on both.
-- The preview square hides while Compare is on.
-- Leave Compare with **Exit Compare**, **View › Close Compare**, or **Esc** (Esc does not close it while you are in the middle of drawing a box or a polygon). You can also leave from a short window, from step 3, and from Simple mode.
+- The **left** side is labelled **Saved**, or **Before last change** when an earlier map already exists.
+- The **right** side is labelled **Live (your settings)**.
+- Each side has a list of pictures that already exist. The choices in 1.5.5 are **Analysis (unsaved)**, **Original map**, **Map**, **Hillshade**, **Slope**, **Depressions**, **Vegetation**, and **Map before last setting change** (only after a real earlier map exists). Layers that are still running, queued, failed or blocked are omitted.
+- Each side draws what **its own** list names. Vegetation on one side is not replaced by the other side's picture.
+- Pan and zoom stay **Linked** until you turn the link off. A divider handle resizes the split (the fraction is remembered). A swap button exchanges the two sides.
+- The preview square hides while Compare is on: both sides already show the whole area.
+- The basemap dropdown is hidden while Compare is on. Each pane header chooses its source.
+- Leave Compare with **✕ Exit Compare**, **View › Close Compare**, or **Esc** (Esc does not close it while you are in the middle of drawing a box or a polygon). You can also leave from a short window, from step 3, and from Expert mode Off.
 
-**MapAnt** (Spain, Finland, Switzerland, Luxembourg) is a basemap on the main map preview, drawn over OpenStreetMap. Compare itself lists finished analysis and map pictures, not MapAnt as a layer of its own. If MapAnt tiles are not available for your area, they simply do not appear as a basemap choice.
+**MapAnt** (Spain, Finland, Switzerland, Luxembourg) is a [basemap](Layers#basemaps) on the main map preview, drawn over OpenStreetMap at the Opacity slider. Compare itself lists finished analysis and map pictures, not MapAnt as a layer of its own.
+
+A dedicated Compare screenshot is not in this set: Compare needs a created analysis picture, which this 1.5.5 capture did not run. The Analysis row and **View › Close Compare** are shown in the menu shots.
 
 ### 5. Templates, Fight 411, and export
 
-Before **④ Build map file**, check the template ticks on the analysis panel (Expert). A new project starts from the defaults. A saved project keeps the ticks you chose.
+Before **④ Build map file**, check the template ticks on the analysis panel (Expert). A new project starts from the defaults. A saved project keeps the ticks you chose. In Expert mode Off the same four defaults are always used; there is no checklist.
 
-| Template tick | Default |
-|---|---|
-| **Hillshade** | On |
-| **Map image** | On |
-| **0.2 m contours** | On |
-| **Field check notes** | On |
+| Template tick | Default | What is written |
+|---|---|---|
+| **Hillshade** | On | Shaded relief as a georeferenced background picture (PNG + `.pgw` / `.prj`) next to the map file |
+| **Map image** | On | The finished map picture as a template |
+| **0.2 m contours** | On | A grey guide for fine landforms, not ISOM symbols |
+| **Field check notes** | On | A nearly blank georeferenced layer for drawing field notes in Mapper |
 
-These templates are added to the `.omap` / `.ocd` as background pictures (the 0.2 m contours are a gray guide for fine landforms, not ISOM symbols). There is also an **Export as template** button.
+These templates are added to the `.omap` / `.ocd` as background pictures. The `.omap` and `.ocd` still need those PNG + world files beside them — do not throw the pictures away if you want the templates to open in the right place.
 
 **Add Fight / no-go as ISOM 411 on the map** is an Expert option and is **off** by default. When you tick it, the darkest vegetation band is written as ISOM 411. Isolated trees have no symbol number until they are checked in the field.
 
-Then run **④ Build map file**. Unless you turn off **Also save .ocd (OCAD)**, LasGuide writes both the `.omap` and the `.ocd`. If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Symbol Set Conversion** — see [Using LasGuide maps in OCAD: symbols](OCAD‐symbols).
+Then run **④ Build map file**. Unless you turn off **Also save .ocd (OCAD)** in [Layers](Layers#build-map-options), LasGuide writes both the `.omap` and the `.ocd`. If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Symbol Set Conversion**: pick your ISOM 2017 symbol set and the ISOM 2000 to ISOM 2017 CRT, then click **OK**. → [Using LasGuide maps in OCAD: symbols](OCAD‐symbols)
 
 ## See also
 
-[Expert mode](Advanced-Mode) · [Simple mode](Simple-Mode) · [Export to OOM](Export-to-OOM) · [OCAD symbols](OCAD‐symbols) · [Vegetation analysis](Vegetation-analysis) · [DEM generation](DEM-Generation) · [Hillshade](Hillshade) · [Map generation](Map-Generation)
+[Menus](Menus#analysis) · [Layers](Layers) · [Expert mode](Advanced-Mode) · [Simple mode](Simple-Mode) · [Export to OOM](Export-to-OOM) · [OCAD symbols](OCAD‐symbols) · [Vegetation analysis](Vegetation-analysis) · [DEM generation](DEM-Generation) · [Hillshade](Hillshade) · [Map generation](Map-Generation) · [Project files and folders](Project-Files-and-Folders)

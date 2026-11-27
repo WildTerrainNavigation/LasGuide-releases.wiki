@@ -2,12 +2,47 @@
 
 **View › Find LiDAR…** searches public LiDAR for the area you pick and, where LasGuide can, downloads it in the app. Only the sources that cover your area are asked.
 
+In **Expert mode: Off**, the first everyday step is **① Find LiDAR**, and the **How to start?** card has the same **Find LiDAR for an area** button. In **Expert mode: On**, use **View › Find LiDAR…** (or How to start, if the card is still open). The finder itself is the same in both modes.
+
+These pages describe LasGuide **1.5.5**.
+
+![Find LiDAR docked beside the map, at step 1 Search or select](images/dialog-find-lidar.png)
+*The finder in 1.5.5, Expert mode On. The three steps sit at the top. **Show parks**, **Draw area**, **Add a buffer around the area** (default 100 m), country (after an area is set) and **Livelox events in this area** are all on step 1. The Analysis row above is the Expert CREATE tools — it is not part of the finder.*
+
+```mermaid
+flowchart TD
+    open[How to start, or View > Find LiDAR, or step 1 Find LiDAR] --> finder[Finder docks beside the map]
+    finder --> step1[1 Search or select]
+    step1 --> how{How do you set the area?}
+    how --> place[Search for a place]
+    how --> draw[Draw area on the map — box or polygon]
+    how --> corners[Type box corners]
+    how --> parks[Tick Show parks and search a park by name]
+    place --> area[Area set — Continue turns green]
+    draw --> area
+    corners --> area
+    parks --> buffer[Use park outline + buffer]
+    buffer --> area
+    area --> livelox[Livelox events in this area listed]
+    livelox --> step2[2 Choose your data]
+    step2 --> src{What did the search find?}
+    src -->|Tiles or a DEM for this country| pick[Recommended dataset is already ticked]
+    src -->|Nothing in this area| none[No LiDAR found — try a bigger box or your own files]
+    src -->|Network failed| fail[Could not reach the source — Try again]
+    pick --> mapantNote[Optional: switch the map basemap to MapAnt if that country has one — this is a comparison basemap, not a Find LiDAR download]
+    mapantNote --> step3[3 Download]
+    step3 --> kind{What arrived?}
+    kind -->|Point cloud .laz / .las| files[Tiles are added to the file list and left in Save to]
+    kind -->|National elevation grid| dem[Grid is added to the Raster DEM list]
+    files --> nextStep[Continue with Extract map data, then Make map or Create and analyse]
+    dem --> nextStep
+```
+
+**MapAnt** (Spain, Finland, Switzerland, Luxembourg) is **not** a choice inside Find LiDAR in 1.5.5. It is a comparison [basemap](Layers#basemaps) on the main map. If your area is in one of those countries, you can switch the basemap to MapAnt after (or while) you search, to compare the orienteering map with the LiDAR area. Find LiDAR still downloads LiDAR or a national elevation grid; it does not ask “use MapAnt instead of building from LiDAR.”
+
 In the United States and Canada the finder searches seven sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada.
 
-In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia, Bavaria and Brandenburg), the **United Kingdom** (Scotland, and England plus its 1 m DTM; Wales is not covered), **Finland**, **Latvia**, **Estonia**, **Luxembourg**, **Czechia** and **Poland**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). For the **Netherlands**, **Norway**, **New Zealand** and **Rhineland-Palatinate**, a result row opens the official download page.
-
-
-In 1.5.5 the search stays on the rectangle you drew and uses the country under that rectangle (or the country you picked). **Cancel** stops the search instead of closing the window; **Back** returns to the previous step; **Continue** starts the search. A rectangle that crosses a border is searched for every country it touches. Where LasGuide has no source, the line says "No country here. Use your own LiDAR files (Files › Add files…)." If a catalogue does not answer in 60 seconds, the line names it and offers **Retry**.
+In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia, Bavaria and Brandenburg), the **United Kingdom** (Scotland, and England plus its 1 m DTM; Wales is not covered), **Finland**, **Latvia**, **Estonia**, **Luxembourg**, **Czechia** and **Poland**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). For the **Netherlands**, **Norway** and **New Zealand**, a result row opens the official download page.
 
 Place search works worldwide. Places where LasGuide can't download LiDAR say "(no LiDAR download here)". An area outside every supported source says "LasGuide can't download LiDAR files for this area", with the countries it covers. Or add your own LiDAR files. For a worldwide picture of where free national LiDAR is easier to get, see [LiDAR availability](LiDAR-availability).
 
@@ -30,27 +65,30 @@ Place search works worldwide. Places where LasGuide can't download LiDAR say "(n
 - **Search a park:** a park or reserve with an OpenStreetMap outline offers **Use park outline + 100 m buffer** as the crop area. → [Crop and map types](Crop-and-Map-Types)
 
 ## Where to find it
+
 - On an empty window: **How to start?** → **Find LiDAR for an area**. That button opens the same finder as **View › Find LiDAR…**.
+- **Expert mode Off:** the first step on the step bar is **① Find LiDAR**.
 - Any time: **View › Find LiDAR…**.
 
 The finder docks beside the map, so you can still see and draw on the map. On a small screen at 150 % (1024 px wide) the left panel folds away while the finder is open, so the steps and the bottom bar fit; it comes back when you close the panel.
 
 ## Steps
+
 **1. Search or select.**
-![The Find LiDAR panel at step 1 in v1.5.3: Draw area and Clear on one row, green Continue and Cancel under the Area line, and Livelox events in this area](images/v152-find-lidar-search.png)
+
 Search for a place, draw an area on the map, or enter the box corners. If the place is a park or reserve with an OpenStreetMap outline, you can pick **Use park outline + 100 m buffer**. The buffer can be changed; the label is **Add a buffer around the area**. A crop area you already drew is used as the search area.
+
 1. The steps across the top: **1 Search or select › 2 Choose your data › 3 Download**. Done steps are green and take you back. The current step is marked. A gray step says what to do first (for example "Set an area first"). After you draw or set an area, the hint says "Press Continue to choose your data."
-2. **Draw area** and **Clear** sit on one row. **Continue** (green when an area is set) and **Cancel** sit right under the "Area: … km²" line. There is no bar pinned to the bottom of this step. Steps 2 and 3 still use the pinned footer. The next action you can run is green when it is ready; unavailable actions stay gray.
+2. **Draw area** and **Clear** sit on one row. **Continue** (green when an area is set) and **Cancel** / **Close** sit in the footer. The next action you can run is green when it is ready; unavailable actions stay gray ("Set an area first").
 3. One **Draw area** button. In Merge/Crop it is **Change area…** and uses the same drawing on the main map (box or polygon).
 4. **Box corners (degrees)** fold away under an arrow and open when you draw or type a box.
-5. **Livelox events in this area** is always on step 1, for any search area (not only a park with Show parks on). Before you set an area it says "Pick or draw an area to see Livelox events here." After that it lists published events in the area, including the buffer if it is on, with **View on Livelox** links. While the events file loads it says "Loading Livelox events…"; offline with no cache it says "Livelox events unavailable offline."
+5. **Looking for LiDAR outside the US or Canada?** The country list is ready once an area is set ("Country: choose an area first" until then).
+6. **Livelox events in this area** is always on step 1, for any search area (not only a park with Show parks on). Before you set an area it says "Pick or draw an area to see Livelox events here." After that it lists published events in the area, including the buffer if it is on, with **View on Livelox** links. While the events file loads it says "Loading Livelox events…"; offline with no cache it says "Livelox events unavailable offline."
 
-![Livelox events in this area on Find LiDAR step 1, with a year group and View on Livelox links](images/v153-livelox-events-box.png)
-*A Helsingborg search in v1.5.3, from the worldwide Livelox events file that comes with the app.*
+**2. Choose your data** and **3. Download** were not re-captured in this 1.5.5 screenshot set (they need a live search). The behaviour is unchanged from the description below: the recommended dataset is already picked, **Download** starts step 3, Cancel keeps finished tiles, and **Retry** downloads only the rest.
 
 **2. Choose your data.**
-![The Find LiDAR panel at Choose your data for a box in Switzerland: step 1 is green (done), swissALTI3D DTM 0.5 m is recommended, with the licence and a note that edge sheets were left out](images/v152-find-lidar-switzerland.png)
-*A Switzerland search, with **swissALTI3D** (the 0.5 m elevation grid) recommended. Elevation grids go to the Raster DEM list, not to the LiDAR files. The Save-to path in this shot is from the test capture, not a typical user folder. Step 2 still uses the pinned footer (Download, Back, Cancel). The left-hand process options in this shot are from v1.5.2; in v1.5.3 the default map type is Forest 1:7500 and a Symbol set list sits under it.*
+
 1. **‹ Back** returns to Search or select with your area kept, so you can change it and search again.
 2. The summary says how many tiles and how much data will be downloaded, and to which folder. Each source's credit and licence is shown in the results and in [About](About).
 3. The dataset list. **★** marks the recommended one: the newest set you can download directly, with the best density, that covers your whole area. It is picked already, so **Download** is ready straight away. Sheets that only touch the edge of the area are left out, and LasGuide warns when most of the area has no LiDAR.
@@ -58,18 +96,10 @@ Search for a place, draw an area on the map, or enter the box corners. If the pl
 5. **Save to:** the folder for the downloaded tiles. See [Where downloads are saved](#where-downloads-are-saved). Point density, single tiles and fast/full tiles are under **▸ Expert options**.
 
 **3. Download.**
-Each tile shows its speed and time left. Cancel keeps the finished tiles, and **Retry** downloads only the rest. **Cancel** while downloading is the same big button as in the other steps. ZIP tiles are unpacked after download. When it's done, LiDAR tiles are added to the file list and left in the **Save to** folder; an elevation grid goes to the Raster DEM list instead. Then press **③ LiDAR analysis**.
+
+Each tile shows its speed and time left. Cancel keeps the finished tiles, and **Retry** downloads only the rest. **Cancel** while downloading is the same big button as in the other steps. ZIP tiles are unpacked after download. When it's done, LiDAR tiles are added to the file list and left in the **Save to** folder; an elevation grid goes to the Raster DEM list instead. Then continue with **② Extract map data**, and **③ Make map** or **③ Create & analyse**.
 
 A search always ends with a visible result: the data, **"No LiDAR found for this area in …"** with a hint to try a bigger box or your own files, or **"Couldn't reach …"** with **Try again**. Searches time out if a source does not answer.
-
-![Find LiDAR step 2: a UK (Scotland) search that found data, with the credit and Download ready](images/v153-uk-search-found-panel.png)
-*UK (Scotland) found state, from a test capture with mocked lookup results (not a live download).*
-
-![No LiDAR found for this area in United Kingdom (Scotland)](images/v153-uk-search-no-results-panel.png)
-*No-results state, mocked lookup.*
-
-![Couldn't reach United Kingdom (Scotland): no connection, with Try again](images/v153-uk-search-error-panel.png)
-*Error state, mocked lookup.*
 
 ## Countries that download in LasGuide
 
@@ -79,19 +109,19 @@ These sources download in the app. Each source's credit and licence is shown in 
 |---|---|---|
 | Switzerland | swisstopo swissSURFACE3D point cloud (newest flight per 1 km tile), and swissALTI3D 0.5 m elevation grid | No account needed. |
 | France | IGN LiDAR HD point cloud (COPC) and its 0.5 m MNT elevation grid | No account needed. |
-| Germany | North Rhine-Westphalia (Geobasis NRW), Bavaria (Bayerische Vermessungsverwaltung) and Brandenburg | No account needed. Rhineland-Palatinate opens the official page. Other German states are not in the app. |
+| Germany | North Rhine-Westphalia (Geobasis NRW), Bavaria (Bayerische Vermessungsverwaltung) and Brandenburg | No account needed. Other German states are not in the app. |
 | United Kingdom | Scotland (Scottish Remote Sensing Portal, newest collection per 1 km square) and England (Environment Agency National LIDAR Programme, 5 km tiles, plus the 1 m DTM) | No account needed. Wales is not covered. |
 | Finland | National Land Survey of Finland (NLS) laser scanning data | No account needed. The data is open. |
 | Latvia | LĢIA classified LAS (digitālā augstuma modeļa pamatdati), 1 km sheets, 2013–2019, CC BY 4.0 | No account needed. The files have no coordinate system in them, so LasGuide adds LKS-92 / Latvia TM (EPSG:3059). The files are large and uncompressed, often 200–400 MB per km². |
 | Estonia | Maa- ja Ruumiamet LAZ, 1 km sheets, L-EST97 (EPSG:3301) | No account needed. LasGuide takes the newest flight for each sheet. The credit names the data's year, as the licence asks. |
-| Luxembourg | Downloads in the app (from 1.5.4) | No account needed. |
-| Czechia | Downloads in the app (from 1.5.4) | No account needed. |
-| Poland | Downloads in the app (from 1.5.4) | No account needed. |
+| Luxembourg | Administration du cadastre et de la topographie (ACT) | No account needed. LiDAR 2019 is CC0. MapAnt Luxembourg is a separate comparison basemap, not this download. |
+| Czechia | ČÚZK DMR 5G | Downloads in the app. No account needed. |
+| Poland | GUGiK | Downloads in the app. No account needed. |
+| Rhineland-Palatinate / New Zealand | Official download page | A result row opens the official page, like the Netherlands and Norway. 
 | Sweden | Lantmäteriet "Laserdata Nedladdning, skog" | Downloading needs a free [Geotorget](https://geotorget.lantmateriet.se/geodataprodukter/laserdata-nedladdning-skog-api) account. Listing tiles works without it. The password is used only for that download and is not saved. |
 | Denmark | Datafordeler | Listing and downloading need a free Datafordeler API key. Create a free account and an IT system on [Datafordeler Administration](https://portal.datafordeler.dk), then create an API key there. The key is used only for that download and is not saved. |
 | Netherlands | Official [AHN](https://www.ahn.nl/) site | A result row opens the official page. The data is free. There is no in-app login. |
 | Norway | Official [hoydedata.no](https://hoydedata.no/LaserInnsyn2/) page | A result row opens the official page. Norwegian LiDAR is free, but some datasets on that site need a login (Norge digitalt partners) or can be ordered through a Kartverket distributor. |
-| New Zealand | Official download page | A result row opens the official page. There is no in-app tile index LasGuide can read. |
 
 ## Where downloads are saved
 
@@ -154,4 +184,5 @@ Find LiDAR then shows the **box area** (North/South/East/West) around the park, 
 - **Search area vs crop area.** The search area is a thin gray outline with its own **Clear**. A crop area you draw on the map is also used as the search area. See [Crop and map types](Crop-and-Map-Types).
 
 ## See also
-[LiDAR availability](LiDAR-availability) (worldwide ratings and sources) · [MapAnt maps](MapAnt) · [How US LiDAR download works](Finding-and-Downloading-US-LiDAR) (how it works, for developers) · [Crop and map types](Crop-and-Map-Types) · [Getting started](Getting-Started) · [US State Plane data](US-State-Plane-Data) · [Large areas](Large-Areas) · [Accuracy checks](Accuracy-Checks)
+
+[LiDAR availability](LiDAR-availability) (worldwide ratings and sources) · [MapAnt maps](MapAnt) · [Layers](Layers#basemaps) · [How US LiDAR download works](Finding-and-Downloading-US-LiDAR) · [Crop and map types](Crop-and-Map-Types) · [Getting started](Getting-Started) · [Menus](Menus) · [US State Plane data](US-State-Plane-Data) · [Large areas](Large-Areas) · [Accuracy checks](Accuracy-Checks) · [Project files and folders](Project-Files-and-Folders)
