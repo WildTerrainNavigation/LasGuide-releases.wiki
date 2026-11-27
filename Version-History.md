@@ -220,4 +220,4 @@ Windows installer and macOS disk images. Simple mode reprojects US feet and lat/
 First public ready-to-run builds for Windows, macOS and Linux, with the Info → Reproject → Merge → Clip → Hillshade → Map workflow, Simple and Advanced modes and the live map.
 
 ## Coming next
-Plans after 1.5.5, including work aimed at 1.5.6, are on [Proposed releases](Proposed-releases). New builds appear on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases).
+**1.5.6 is not published yet.** There is no 1.5.6 download on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases). What is already in the unpublished 1.5.6 development source, and what is still later, is on [Proposed releases](Proposed-releases).
