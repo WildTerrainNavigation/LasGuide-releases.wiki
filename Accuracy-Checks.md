@@ -5,7 +5,7 @@ LasGuide checks every run to make sure your map lands in the right place and has
 This page explains what LasGuide checks, in the order it happens, and where you can read the results.
 
 ## Where to find it
-There's no separate button. The checks run every time you press **▶ Start**, in [Basic mode](Simple-Mode) and in [Expert mode](Advanced-Mode). The results show up in two places:
+There's no separate button. The checks run every time you press **▶ Start**, in [Simple mode](Simple-Mode) and in [Expert mode](Advanced-Mode). The results show up in two places:
 - the **log** (the **▾ Log** section at the bottom of the window, or **View ▾ › Log**), see [Log and diagnostics](Log-and-Diagnostics);
 - the file **LasGuide map info.txt** in your output folder, next to your map.
 

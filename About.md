@@ -17,15 +17,15 @@ The orienteering community needed two things: an easy way to turn LiDAR into an 
 LAS is the standard LiDAR file format, and `.laz` is compressed LAS. Hence the name: a guide for your LAS files.
 
 ## How it works
-LasGuide finds or opens your LiDAR, prepares it (file info, reprojection to UTM, merge, crop, hillshade) and then makes the orienteering map. A separate program, [pullauta (Karttapullautin)](https://github.com/karttapullautin/karttapullautin), is used under GNU GPL v3.0. It is not part of LasGuide's license.
+LasGuide finds or opens your LiDAR, prepares it (file info, reprojection to UTM, merge, crop, hillshade) and then makes the orienteering map. A separate program, [pullauta](https://github.com/karttapullautin/karttapullautin), is used under GNU GPL v3.0. It is not part of LasGuide's license.
 
 ## License
 Free for personal, club, school and other non-commercial use under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Commercial use needs written permission. See [Feedback and license](Feedback-and-License).
 
 ## This version
 
-![About LasGuide 1.5.3, with Privacy, data sources and licences expanded](images/v152-about-credits.png)
-*About in **v1.5.3** (commit 630e8d8), with **Privacy, data sources and licences** open. In 1.5.5 the window also says that Wild Terrain Navigation designs and supports LasGuide, and the version line reads 1.5.5. A 1.5.5 screenshot still needs capturing.*
+![About LasGuide 1.5.5, with Privacy, data sources and licences expanded](images/dialog-about.png)
+*About in **1.5.5**. The window says that Wild Terrain Navigation designs and supports LasGuide. The map engine is credited once as **pullauta** (GPL-3.0). **lasguide.app** is listed with the licence and commercial-use request.*
 
 ## Links
 - Website: [lasguide.app](https://lasguide.app)

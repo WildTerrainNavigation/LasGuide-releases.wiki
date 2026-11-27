@@ -87,7 +87,7 @@ Your output folder/                          (the path in Output:)
     <tile>_contours_0p2m.png                 only if 0.2 m detail contours is on
     hillshade/                               <tile>_hillshade.png + world file (Hillshade tab)
     water/                                   <tile>_water.png, .geojson, .dxf, …
-    merged/                                  the joined map, when several tiles were merged
+    merged/                                  the joined map (`merged_map.png`), when several tiles were merged
     _work/                                   pullauta's vector DXFs (unless you tick Also keep DXF files)
     prepared_laz/                            only if Copy prepared LAZ is on (Expert)
 
@@ -233,7 +233,7 @@ flowchart TD
 | Stage for a run | Your original LiDAR (never changed) | App work folder `input/` | `project/working/input/` |
 | Reproject, crop, merge, split | The staged files | App work folder `prep/` | `project/working/prep/` |
 | pullauta | The prepared LAZ | Large temps in the app work folder; pictures into the dated run folder | Temps in `project/working/`; pictures in `project/templates/` |
-| Join tile maps (automatic when two or more tiles were mapped) | The per-tile pictures and DXFs | `merged/` in the dated run folder (this is the progress-bar Merge step) | `project/templates/` and the finished maps; see [What Merge does](Merge-and-Crop#what-merge-does) |
+| Join tile maps (automatic when two or more tiles were mapped) | The per-tile pictures and DXFs | `merged/merged_map.png` in the dated run folder (this is the progress-bar Merge step) | `project/templates/` and the finished maps; see [What Merge does](Merge-and-Crop#what-merge-does) |
 | OpenStreetMap | The internet, or the 7-day cache | App data `osm/` and `work/osm_selection.json`; layer files in the run folder | Also kept in `project/source/`; layer files in `project/templates/` |
 | Finished maps | Templates and vectors | `.omap` and `.ocd` together in the dated run folder | `project/omap/` and `project/ocad/` |
 | Cleanup after a good run | Extras in the run folder | Moved to app data `runs/` (easy to miss). pullauta temps stay until the app is closed | Stay in `project/working/` and are auto-cleaned there |
@@ -276,7 +276,7 @@ Your original LiDAR, in whatever folder you added or downloaded it to, is never 
 |---|---|---|
 | Your source `.las` / `.laz` (and other inputs you added) | Always kept, wherever they already were | Kept |
 | The `.omap` / `.ocd`, `LasGuide map info.txt`, and the pictures the `.omap` uses | Kept in the run folder | Kept |
-| The merged map (`merged/`) | Kept (moved to the app's `runs/` folder with the other extras; never deleted by the tidy) | Stays in the run folder |
+| The merged map (`merged/merged_map.png`) | Kept (moved to the app's `runs/` folder with the other extras; never deleted by the tidy) | Stays in the run folder |
 | Per-tile map pictures, world files, and OSM `.dxf` / `.geojson` at the top of the run folder | **Several tiles that were merged:** deleted from the run folder after the map file is saved. **One tile:** kept — those pictures *are* the map | Kept |
 | DXF vectors (`_contours`, `_formlines`, and so on) | Moved into `_work/`, then the `_work` folder is moved to the app's `runs/` folder. Tick **Also keep DXF files** to leave them in the run folder first; they are still moved out unless **Keep working files** is on | Stay in the run folder |
 | `hillshade/`, `water/`, `prepared_laz/` in the run folder | Moved to the app's `runs/` folder, not deleted | Stay in the run folder |

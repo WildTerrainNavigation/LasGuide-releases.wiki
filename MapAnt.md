@@ -16,19 +16,19 @@ The basemap list above the map, next to **Opacity**. Pick **MapAnt Spain**, **Ma
 
 ## How MapAnt is made
 
-Most MapAnt projects use [Karttapullautin](https://github.com/rphlo/karttapullautin), the same engine LasGuide runs, to turn national LiDAR into contours, cliffs and vegetation. Each project then adds roads, paths, water and buildings from national topographic maps or OpenStreetMap, using its own settings and often an older survey. That is why a LasGuide run on fresh LiDAR can look different, and more up to date, than the MapAnt map for the same forest.
+Most MapAnt projects use [pullauta](https://github.com/karttapullautin/karttapullautin), the same map engine LasGuide runs, to turn national LiDAR into contours, cliffs and vegetation. Each project then adds roads, paths, water and buildings from national topographic maps or OpenStreetMap, using its own settings and often an older survey. That is why a LasGuide run on fresh LiDAR can look different, and more up to date, than the MapAnt map for the same forest.
 
 | MapAnt | How it is made | What you can get from it |
 |---|---|---|
-| Finland ([mapant.fi](https://www.mapant.fi/about.php)) | Karttapullautin, the original MapAnt (2016), plus National Land Survey topographic data | Map tiles (WMTS/WMS), PNG or KMZ export |
-| Norway ([mapant.no](https://mapant.no/)) | Karttapullautin and LAStools, plus Kartverket FKB data | Map tiles, georeferenced PNG export |
-| Estonia ([MapAnt ee](https://routegadget.net/ee/about.php), beta) | Karttapullautin (Rust version), merged with Land Board base maps | WMS, georeferenced PNG export |
-| Spain ([mapant.es](https://mapant.es)) | Karttapullautin and LAStools, plus BTN25, SIGPAC and OpenStreetMap | Map tiles, GeoTIFF, OpenOrienteering Mapper file, GeoJSON, and the raw Karttapullautin output files |
-| Sweden ([GoKartor](https://www.gokartor.se/licens/)) | Karttapullautin for contours, finished in OCAD | Private non-commercial viewing; other use needs a licence |
-| Switzerland ([mapant.ch](https://mapant.ch)) | OCAD, not Karttapullautin, from swisstopo data | Map tiles, georeferenced tiles for OCAD |
-| France ([mapant.fr](https://mapant.fr/blog/cassini-pour-les-nuls)) | Started with Karttapullautin; now Cassini, a tool inspired by it | Map tiles |
-| Luxembourg ([mapant.orienteering.lu](https://mapant.orienteering.lu/)) | Karttapullautin; in LasGuide the tiles come from mapant-lasguide.orienteering.lu | Map tiles. **MapAnt Luxembourg** is a basemap in LasGuide 1.5.4 and later. |
-| Germany ([mapant-germany](https://github.com/grst/mapant-germany)), New Zealand ([omap.nz](https://omap.nz)) | Karttapullautin | Map tiles (Germany: vector tiles, non-commercial licence). These are not basemaps in LasGuide. |
+| Finland ([mapant.fi](https://www.mapant.fi/about.php)) | pullauta, the original MapAnt (2016), plus National Land Survey topographic data | Map tiles (WMTS/WMS), PNG or KMZ export |
+| Norway ([mapant.no](https://mapant.no/)) | pullauta and LAStools, plus Kartverket FKB data | Map tiles, georeferenced PNG export |
+| Estonia ([MapAnt ee](https://routegadget.net/ee/about.php), beta) | pullauta (Rust version), merged with Land Board base maps | WMS, georeferenced PNG export |
+| Spain ([mapant.es](https://mapant.es)) | pullauta and LAStools, plus BTN25, SIGPAC and OpenStreetMap | Map tiles, GeoTIFF, OpenOrienteering Mapper file, GeoJSON, and the raw pullauta output files |
+| Sweden ([GoKartor](https://www.gokartor.se/licens/)) | pullauta for contours, finished in OCAD | Private non-commercial viewing; other use needs a licence |
+| Switzerland ([mapant.ch](https://mapant.ch)) | OCAD, not pullauta, from swisstopo data | Map tiles, georeferenced tiles for OCAD |
+| France ([mapant.fr](https://mapant.fr/blog/cassini-pour-les-nuls)) | Started with pullauta; now Cassini, a tool inspired by it | Map tiles |
+| Luxembourg ([mapant.orienteering.lu](https://mapant.orienteering.lu/)) | pullauta; in LasGuide the tiles come from mapant-lasguide.orienteering.lu | Map tiles. **MapAnt Luxembourg** is a basemap in LasGuide 1.5.4 and later. |
+| Germany ([mapant-germany](https://github.com/grst/mapant-germany)), New Zealand ([omap.nz](https://omap.nz)) | pullauta | Map tiles (Germany: vector tiles, non-commercial licence). These are not basemaps in LasGuide. |
 
 The full list of projects is on [mapant.net](https://mapant.net/).
 
@@ -36,7 +36,7 @@ The full list of projects is on [mapant.net](https://mapant.net/).
 
 Not as input. LasGuide's analysis step needs a LiDAR point cloud, and no MapAnt site publishes one. MapAnt gives you a finished map, so in LasGuide it is a visual reference you compare by eye.
 
-MapAnt Spain is the one exception that matches LasGuide's own files. Its Download menu offers the stored Karttapullautin output: vegetation and cliff images and contour DXF files, the same kinds of file a LasGuide run writes. You can open those next to your own run to cross-check contours and vegetation. Spain's settings and survey year will differ from yours, so treat it as a second opinion, not ground truth.
+MapAnt Spain is the one exception that matches LasGuide's own files. Its Download menu offers the stored pullauta output: vegetation and cliff images and contour DXF files, the same kinds of file a LasGuide run writes. You can open those next to your own run to cross-check contours and vegetation. Spain's settings and survey year will differ from yours, so treat it as a second opinion, not ground truth.
 
 ## Credits
 

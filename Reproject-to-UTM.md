@@ -3,7 +3,7 @@
 Converts your LiDAR files to UTM in meters, X/Y and Z, so pullauta draws the map at the right scale. Your original files aren't changed.
 
 ## Where to find it
-**Expert** mode → **Reproject** tab, or click the **Reproject** chip in **Run progress**. Basic mode does the same automatically for feet and lat/lon files, with fixed defaults.
+**Expert** mode → **Reproject** tab, or click the **Reproject** chip in **Run progress**. Simple mode does the same automatically for feet and lat/lon files, with fixed defaults.
 
 ## Steps
 

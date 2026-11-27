@@ -42,7 +42,9 @@ flowchart TD
 
 In the United States and Canada the finder searches seven sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada.
 
-In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia, Bavaria and Brandenburg), the **United Kingdom** (Scotland, and England plus its 1 m DTM; Wales is not covered), **Finland**, **Latvia**, **Estonia**, **Luxembourg**, **Czechia** and **Poland**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). For the **Netherlands**, **Norway** and **New Zealand**, a result row opens the official download page.
+In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia, Bavaria and Brandenburg), **Scotland**, **Finland**, **Latvia**, **Estonia**, **Luxembourg**, **Czechia** and **Poland**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). For the **Netherlands**, **Norway**, **New Zealand** and **Rhineland-Palatinate**, a result row opens the official download page. Wales is not covered.
+
+> **England in 1.5.5.** Find LiDAR's Environment Agency lookup for England (the National LIDAR Programme tiles and the 1 m DTM) currently returns **404**. Until a fix ships, England does not download in the app. You can still use Scotland in the app, or add your own England files with **Files › Add files…**.
 
 Place search works worldwide. Places where LasGuide can't download LiDAR say "(no LiDAR download here)". An area outside every supported source says "LasGuide can't download LiDAR files for this area", with the countries it covers. Or add your own LiDAR files. For a worldwide picture of where free national LiDAR is easier to get, see [LiDAR availability](LiDAR-availability).
 
@@ -110,7 +112,7 @@ These sources download in the app. Each source's credit and licence is shown in 
 | Switzerland | swisstopo swissSURFACE3D point cloud (newest flight per 1 km tile), and swissALTI3D 0.5 m elevation grid | No account needed. |
 | France | IGN LiDAR HD point cloud (COPC) and its 0.5 m MNT elevation grid | No account needed. |
 | Germany | North Rhine-Westphalia (Geobasis NRW), Bavaria (Bayerische Vermessungsverwaltung) and Brandenburg | No account needed. Other German states are not in the app. |
-| United Kingdom | Scotland (Scottish Remote Sensing Portal, newest collection per 1 km square) and England (Environment Agency National LIDAR Programme, 5 km tiles, plus the 1 m DTM) | No account needed. Wales is not covered. |
+| United Kingdom | Scotland (Scottish Remote Sensing Portal, newest collection per 1 km square) downloads in the app. England (Environment Agency National LIDAR Programme, 5 km tiles, plus the 1 m DTM) is listed, but in 1.5.5 the lookup returns **404** | No account needed for Scotland. England does not download in 1.5.5 until the endpoint fix ships. Wales is not covered. |
 | Finland | National Land Survey of Finland (NLS) laser scanning data | No account needed. The data is open. |
 | Latvia | LĢIA classified LAS (digitālā augstuma modeļa pamatdati), 1 km sheets, 2013–2019, CC BY 4.0 | No account needed. The files have no coordinate system in them, so LasGuide adds LKS-92 / Latvia TM (EPSG:3059). The files are large and uncompressed, often 200–400 MB per km². |
 | Estonia | Maa- ja Ruumiamet LAZ, 1 km sheets, L-EST97 (EPSG:3301) | No account needed. LasGuide takes the newest flight for each sheet. The credit names the data's year, as the licence asks. |

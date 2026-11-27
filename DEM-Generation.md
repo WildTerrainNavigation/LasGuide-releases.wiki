@@ -2,7 +2,7 @@
 
 LasGuide is a desktop app, free for non-commercial use. **Generate DEM** turns the LiDAR files you have ticked into one bare-earth height grid and one hillshade for the whole area. It does not change your orienteering map: contours, vegetation and cliffs still come from the [Map](Map-Generation) step.
 
-For what a DEM is, and how this differs from Karttapullautin, see [DEMs and Karttapullautin](DEMs-and-Karttapullautin).
+For what a DEM is, and how this differs from the orienteering map built by pullauta, see [DEMs and Karttapullautin](DEMs-and-Karttapullautin).
 
 ## What it makes
 
@@ -17,7 +17,7 @@ If **Also make slope map** is on (Hillshade tab), a slope picture is written nex
 
 The cell size is the **Resolution** on the Hillshade tab: **1 m** by default (you can pick 0.5, 1, 2 or 3 m). Large areas **stay at that size**. The work is split into chunks, run using your **Processor cores** setting, then joined into the one grid and the one hillshade, so you do not get a coarser picture and the finished files have no tile seams. **Multidirectional (softer shadows)** is also read from the Hillshade tab (on by default).
 
-This is not sent to Karttapullautin.
+This is not sent to pullauta.
 
 ## Where the files go
 
@@ -66,7 +66,7 @@ In Expert mode, an optional **DEM** step sits on the Run progress strip right af
 
 Generate DEM always builds a new grid from the LiDAR files you have ticked. It does not reuse a DEM that is already on disk, and it overwrites the same file names if you run it again with the same files and the same destination.
 
-To use a DEM you already have (a national elevation grid, or a `_dtm.tif` from an earlier Generate DEM), go to **Use my own DEM** on the same Raster DEM tab and click **Add DEM file…**. That list is only for making contours (when WhiteboxTools is set up). It is not saved in the project file (`.lgd`), and those files are never sent to Karttapullautin.
+To use a DEM you already have (a national elevation grid, or a `_dtm.tif` from an earlier Generate DEM), go to **Use my own DEM** on the same Raster DEM tab and click **Add DEM file…**. That list is only for making contours (when WhiteboxTools is set up). It is not saved in the project file (`.lgd`), and those files are never sent to pullauta.
 
 When you later save a `.omap` / `.ocd`, LasGuide uses this **one** hillshade as the background only if the `dem/` and `hillshade/` pair sits in the same folder it is reading the run from. After a tidied map run, that is the `runs` folder above. It then copies the hillshade next to the `.omap`. You can also load the hillshade PNG yourself in OpenOrienteering Mapper or OCAD (it has a world file), or import the GeoTIFF into OCAD as a DEM, or open it in QGIS.
 
@@ -96,12 +96,12 @@ A progress window shows the download (for example "Downloading WhiteboxTools… 
 ![WhiteboxTools download failed, with a plain error, Retry, Open page and Cancel](images/v153-wbt-error-retry.png)
 *Error with Retry, from a test capture that mocked a failed secure connection.*
 
-**PDAL** is also optional, and also not included. In Expert mode, the Hillshade tab has a **DEM engine** choice. The built-in engine is the default and is always available. If PDAL is installed on your computer you can pick it; if it is missing, the choice is grayed out and LasGuide keeps using the built-in engine.
+In LasGuide 1.5.5, **Generate DEM** uses the built-in engine only. There is no separate engine to install, and there is no PDAL choice on the Hillshade tab. An older settings file that still names another engine is read as the built-in one.
 
 ## How to use the results
 
 1. **Look at the hillshade.** Open `*_hillshade.png` (use **Open folder** to get there). That is the picture of the ground.
-2. **Make contours from the grid** (optional). On the same Raster DEM tab, under **Use my own DEM**, add the `.tif` with **Add DEM file…**. If WhiteboxTools is set up, **Make contours from DEM…** writes a shapefile next to the DEM, using the contour interval from the Map tab. Feet heights are converted to meters first. The DEM is never sent to Karttapullautin.
+2. **Make contours from the grid** (optional). On the same Raster DEM tab, under **Use my own DEM**, add the `.tif` with **Add DEM file…**. If WhiteboxTools is set up, **Make contours from DEM…** writes a shapefile next to the DEM, using the contour interval from the Map tab. Feet heights are converted to meters first. The DEM is never sent to pullauta.
 3. **Use them as templates.** Load the hillshade PNG (it has a world file) in OpenOrienteering Mapper or OCAD as a georeferenced template. You can also import the GeoTIFF into OCAD as a DEM, or open it in QGIS.
 
 To just *see* the result, you only need step 1. Loading the `.tif` into the Raster DEM tab is only for making contours from it.
@@ -110,19 +110,17 @@ To just *see* the result, you only need step 1. Loading the `.tif` into the Rast
 
 | | How the ground model is made |
 | --- | --- |
-| **LasGuide (built-in)** | Ground points (class 2). In each square at the chosen resolution (1 m by default) it keeps the lowest ground height, then fills empty squares from their neighbours. If a file has no ground class, it uses the lowest point in each square. It makes the ground model (DTM) only, plus a hillshade. Free, and nothing extra to install. |
-| **PDAL** | Free and optional, not included with LasGuide. If it is installed, the Expert mode Hillshade tab **DEM engine** can use it. It also uses ground points, and by default takes a distance-weighted average (IDW) in each square, which is a bit smoother. It is slower to set up. |
+| **LasGuide (built-in)** | Ground points (class 2). In each square at the chosen resolution (1 m by default) it keeps the lowest ground height, then fills empty squares from their neighbours. If a file has no ground class, it uses the lowest point in each square. It makes the ground model (DTM) only, plus a hillshade. Included with LasGuide; nothing extra to install. |
+| **PDAL** | A separate free tool, not included with LasGuide, and not used by Generate DEM in 1.5.5. It also uses ground points, and by default takes a distance-weighted average (IDW) in each square, which is a bit smoother. |
 | **LAStools** | `blast2dem` builds a triangle mesh (TIN) from ground points and turns that into a grid. `lasground` can reclassify ground. Full use is a paid license. |
 | **OCAD** | The DEM Import Wizard makes a DTM and a DSM, and from them hill shading, slope, vegetation height, intensity, classification and feature maps. It is part of the paid OCAD program. |
 
-LasGuide does not make a DSM. The map does not need one, because Karttapullautin reads vegetation from the LiDAR points directly. Optional extra views are on the [Coming next](#coming-next) list.
+LasGuide does not make a DSM. The map does not need one, because pullauta reads vegetation from the LiDAR points directly. Optional extra views are listed under [Later work](#later-work).
 
-## Coming next
+## Later work
 
-These are planned, and are not in the app yet:
+Generate DEM, Hillshade and Contours are already in the [Analysis Suite](Analysis-Suite) in 1.5.5, and a DEM made after a map run is written into that run folder. These items are still later work, not promises:
 
-- The DEM saved into the project folder, so it lives with the map
-- The hillshade shown on the map, with a one-click **Make contours from this** button
 - Intensity and classification maps, with a slider for the color ramp
 - A vegetation-height view (top surface minus ground)
 - A feature map that counts every LiDAR point in a height band you choose above the ground, so boulders, stone walls, fences and tree trunks show up as bumps

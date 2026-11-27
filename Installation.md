@@ -28,7 +28,7 @@ This is the first window you'll see. Click **Install for me only (recommended)**
 
 **3. Check the folder.**
 ![Select Destination Location page: "Where should LasGuide be installed?" with the default folder under AppData\Local\Programs\LasGuide](images/v136-install-02-destination.png)
-The default folder is `C:\Users\<you>\AppData\Local\Programs\LasGuide`. Keep it and click **Next**. If Karttapullautin GUI is already installed, the installer upgrades it in its existing folder, and your settings, logs, recent projects and tile cache move over on first start.
+The default folder is `C:\Users\<you>\AppData\Local\Programs\LasGuide`. Keep it and click **Next**. If an older LasGuide install is already present, the installer upgrades it in its existing folder, and your settings, logs, recent projects and tile cache move over on first start.
 
 **4. Pick extra tasks.**
 ![Select Additional Tasks page with two unchecked options, "Create a desktop shortcut" and "Open .laz / .las files with LasGuide", and the Next button](images/v136-install-03-tasks.png)
@@ -45,9 +45,9 @@ Check the summary and click **Install**. It takes a few seconds.
 Leave **Launch LasGuide** checked and click **Finish**. Next time, start the app from the Start menu.
 
 **7. First launch.**
-![The main window in Basic mode in v1.5.3: the How to start card with three ways in, and OpenStreetMap behind it](images/v152-how-to-start.png)
-*The main window: **Files / View / Help**, **Expert mode: Off**, and the step bar. Full menu list: [Menus](Menus).*
-The app opens with **Expert mode: Off** (Basic) and an empty file list. The **pullauta** box says it isn't installed yet. It downloads automatically when you first press **③ LiDAR analysis**. The map area also shows **How to start?** with three ways in: **Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area** (see [Finding LiDAR](Finding-LiDAR)). Carry on with [Getting started](Getting-Started).
+![The main window in Simple mode in 1.5.5: the How to start card with three ways in, and OpenStreetMap behind it](images/menu-main-simple-howto.png)
+*The main window in **1.5.5** Simple mode: **Files / View / Help**, **Expert mode: Off**, and the five-task step bar. Full menu list: [Menus](Menus).*
+The app opens with **Expert mode: Off** (Simple mode) and an empty file list. The first run downloads pullauta automatically when you press **③ Make map**. The map area also shows **How to start?** with three ways in: **Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area** (see [Finding LiDAR](Finding-LiDAR)). Carry on with [Getting started](Getting-Started).
 
 To uninstall, use **Settings → Apps → Installed apps**. The uninstaller also removes what the app created in its folder, plus its map-tile cache and logs.
 
@@ -82,7 +82,7 @@ To update, run the new installer over the old one, or unzip the new portable zip
 The app's icon is a **small map thumbnail with a compass**. Look for it in the Start menu, in the Dock on macOS, and on the desktop shortcut if you made one. If Windows shows an old icon, it may be a cached copy: unpin and pin the app again, or sign out and back in.
 
 ## First start: pullauta download
-The release builds don't include `pullauta` (on Windows the download is the same; on **Mac** pullauta is never bundled). The first time you press **③ LiDAR analysis**, the app downloads the right pullauta build for your system from the [Karttapullautin releases](https://github.com/karttapullautin/karttapullautin/releases), which needs internet access once. After that, the **pullauta** box on the Map tab shows the installed version and has a **Download latest** button. If you already have `pullauta` on your PATH or next to the app, that copy is used instead.
+The release builds don't include `pullauta` (on Windows the download is the same; on **Mac** pullauta is never bundled). The first time you press **③ Make map** (or **Start** in Expert mode), the app downloads the right pullauta build for your system from the [pullauta releases](https://github.com/karttapullautin/karttapullautin/releases), which needs internet access once. After that, the **pullauta** box on the Map tab shows the installed version and has a **Download latest** button. If you already have `pullauta` on your PATH or next to the app, that copy is used instead.
 
 ## See also
 [Getting started](Getting-Started) · [FAQ and troubleshooting](FAQ) · [Version history](Version-History)

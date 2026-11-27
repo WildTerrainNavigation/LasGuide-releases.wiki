@@ -25,7 +25,7 @@ The window opens at a size that fits most screens. Drag its edges to make it big
 |---|---|---|
 | Yes | yes (UTM, meters) – UTM zone N, meters | Ready as it is. |
 | No | yes (meters, not UTM) – projected in meters but not UTM (…) | Metric grid such as Montana State Plane (m) or ETRS-TM35FIN. pullauta works with it, even though the table says *No*. |
-| No (feet) | no – feet/degrees, reproject first – units are US survey foot, not meters | Feet or lat/lon. Basic reprojects it for you. In Expert, keep Reproject on. |
+| No (feet) | no – feet/degrees, reproject first – units are US survey foot, not meters | Feet or lat/lon. Simple mode reprojects it for you. In Expert, keep Reproject on. |
 | No (?) | unknown – no CRS – … | Set a **Source CRS** on the Reproject tab. |
 | No (CRS?) | not until the CRS is fixed – see the CRS check above | The header CRS doesn't fit where the points are. See step 3. |
 

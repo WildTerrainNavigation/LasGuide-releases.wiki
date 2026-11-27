@@ -17,6 +17,51 @@ Times are in Europe/Athens (UTC+2).
 - Commit `5bc88e59968fd9573daff6a1ed9a2ab6dd11c8a8` (`5bc88e5`)
 - Build run 45991731123, attempt 2, success
 
+### 1.5.4 (Windows, Mac and Linux)
+
+[Download v1.5.4](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.4)
+
+- Released 19 November 2026, 12:55 (UTC+2)
+- Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
+- Commit `6b8a0c2` (named in [Version history](Version-History#v154))
+- Build run: not recorded on the public release
+
+### 1.5.3 (Windows, Mac and Linux)
+
+[Download v1.5.3](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.3)
+
+- Released 18 November 2026, 07:20 (UTC+2)
+- Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
+- Commit `630e8d8` (named in [Version history](Version-History#v153))
+- Build run: not recorded on the public release
+
+### 1.5.2 (Windows, Mac and Linux)
+
+[Download v1.5.2](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.2)
+
+- Released 16 November 2026, 22:43 (UTC+2)
+- Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
+- Commit `ffa2eca` (named in [Version history](Version-History#v152))
+- Build run: not recorded on the public release
+
+### 1.5.1 (Windows, Mac and Linux)
+
+[Download v1.5.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.1)
+
+- Released 12 November 2026, 12:10 (UTC+2)
+- Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
+- Commit `e4a7dd2` (named in [Version history](Version-History#v151))
+- Build run: not recorded on the public release
+
+### 1.5.0 (Windows, Mac and Linux)
+
+[Download v1.5.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.0)
+
+- Released 11 November 2026, 11:27 (UTC+2)
+- Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
+- Commit `07c5ea6` (named in the public release notes)
+- Build run: not recorded on the public release
+
 ### 1.4.9 (Windows, Mac and Linux)
 
 [Download v1.4.9](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.9)

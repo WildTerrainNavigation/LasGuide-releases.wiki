@@ -3,7 +3,7 @@
 Most US LiDAR (USGS 3DEP and state programs) comes in a **State Plane** coordinate system, often in **US survey feet**, with heights in feet too. pullauta needs **meters**. This page explains what the app does with that data and what to look out for.
 
 ## The short version
-- **Basic mode:** feet data is reprojected to UTM in meters automatically. You don't need to do anything.
+- **Simple mode:** feet data is reprojected to UTM in meters automatically. You don't need to do anything.
 - **Expert mode:** keep **Reproject to UTM before processing** on (it's the default).
 - **If a tile lands in the wrong place** (the ocean, another state), the file header is wrong. Use the **CRS check** dialog's **Use EPSG:xxxx** button, or set **Source CRS** + **Override file CRS**.
 
@@ -14,7 +14,7 @@ Most US LiDAR (USGS 3DEP and state programs) comes in a **State Plane** coordina
 | International foot (ft) | 0.3048 | Some county and state deliveries |
 | Meter | 1 | Montana State Plane (EPSG:6514) |
 
-If feet data were mapped as if it were meters, the map would come out **3.28× too large**, with contours and vegetation all wrong. The app prevents this: Basic reprojects automatically, and the Expert guard blocks it.
+If feet data were mapped as if it were meters, the map would come out **3.28× too large**, with contours and vegetation all wrong. The app prevents this: Simple mode reprojects automatically, and the Expert guard blocks it.
 
 ## Wrong header CRS
 Some older files store the wrong CRS. The PA statewide 2006-2008 tiles say *NAD83 / Pennsylvania North* in **meters** (EPSG:32128), but the coordinates are really in US feet (EPSG:2271).
@@ -24,7 +24,7 @@ Some older files store the wrong CRS. The PA statewide 2006-2008 tiles say *NAD8
 1. ⚠ in the CRS column. 2. The **CRS CHECK** line with the suggested EPSG:2271. 3. The summary warning.
 
 **2. Press ▶ Start: the CRS check stops the run.**
-![CRS check dialog in Basic mode with callouts 1-3: the message, Use EPSG:2271 and Cancel](images/crs-check-dialog-annotated.png)
+![CRS check dialog in Simple mode with callouts 1-3: the message, Use EPSG:2271 and Cancel](images/crs-check-dialog-annotated.png)
 1. The message: the CRS doesn't fit where the coordinates are, so reprojecting would put the map in the wrong UTM zone. It also names the CRS that fits.
 2. **Use EPSG:2271** uses that CRS as the source for this run. **This is usually the right choice.**
 3. **Cancel** stops so you can check the data.

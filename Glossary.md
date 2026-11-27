@@ -16,8 +16,8 @@
 | **DEM** | Digital elevation model: a grid of ground heights made from the ground points. |
 | **DTM** | A DEM of bare ground only. **Generate DEM** writes one as a GeoTIFF. → [DEM generation](DEM-Generation) |
 | **Hillshade** | A shaded relief image made from the DEM, as if lit by the sun. It's used as a mapping template. |
-| **pullauta / Karttapullautin** | A free program (GPL-3.0) that makes orienteering base maps (contours, vegetation, cliffs) from LiDAR. This app is a front end for it. |
-| **Tile (block)** | A 2×2 km square of LiDAR. **Select** brings in the tiles your area touches; big single files are cut into tiles of the same size. LasGuide maps them one by one and merges them into one map in `OUT/merged/`. → [Large areas](Large-Areas#how-tiles-become-one-map) |
+| **pullauta** | A GPL-3.0 program that makes orienteering base maps (contours, vegetation, cliffs) from LiDAR. LasGuide runs it to build the map. The credit is in [About](About). |
+| **Tile (block)** | A 2×2 km square of LiDAR. **Select** brings in the tiles your area touches; big single files are cut into tiles of the same size. LasGuide maps them one by one and merges them into one `merged_map.png` in the dated run folder. → [Large areas](Large-Areas#how-tiles-become-one-map) |
 | **Contour interval** | The height step between contour lines. 5 m is standard for ISOM forest maps. |
 | **Form lines** | Extra dashed contours between the normal ones that show small terrain shapes. They're drawn only where needed. |
 | **Index contour** | A thicker contour, usually every 5th line. |
@@ -26,8 +26,8 @@
 | **World file (`.pgw`)** | A small text file next to a PNG that tells OCAD or OOM where the image sits on the map. |
 | **DXF** | A vector drawing format. pullauta writes contours, form lines, knolls and so on as DXF to import into OCAD or OOM. |
 | **`.omap` / `.ocd`** | The OpenOrienteering Mapper and OCAD 12 map files. **Build map file** writes both. → [Export to OOM](Export-to-OOM) |
-| **Basic / Expert mode** | The **Expert mode** switch on the top bar. Off (Basic) goes from LiDAR files to a map with safe defaults; On shows every step and option. → [Basic mode](Simple-Mode) · [Expert mode](Advanced-Mode) |
-| **Step bar** | The row under the top menus: ① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file, then Declination… and Results (the arrow beside Results has Results folder and Logs folder). → [Menus](Menus#step-bar) |
+| **Simple / Expert mode** | The **Expert mode** switch on the top bar. Off (Simple mode) goes from LiDAR files to a map with safe defaults, in five tasks: **Find LiDAR**, **Extract map data**, **Make map**, **Adjust map**, **Output**. On shows every step and option. → [Simple mode](Simple-Mode) · [Expert mode](Advanced-Mode) |
+| **Step bar** | The row under the top menus. In Simple mode: ① Find LiDAR › ② Extract map data › ③ Make map › ④ Adjust map › ⑤ Output, then Declination… and Map files. In Expert mode: ① Select area › ② Extract map data › ③ Create & analyse › ④ Build map file, then Declination… and Results. → [Menus](Menus#step-bar) |
 | **Run progress** | The chips in the left panel (Info, Reproject, Merge, Crop, Hillshade, Map) that show each step's state. |
 | **Results folder (Output)** | The folder set in **Output:** where maps, DEMs and hillshades are written. |
 | **Gatekeeper** | The macOS check that blocks unsigned apps on first open (right-click → Open). |

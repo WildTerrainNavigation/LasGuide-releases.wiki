@@ -1,6 +1,6 @@
 # Android companion
 
-**Preview available.** The LasGuide 1.4.9 Android companion is a free sideload preview. It puts a LasGuide map on your phone, shows your GPS position, and lets you drop field notes. Desktop 1.4.9 is out. The Android app is still a preview.
+**Preview available.** The LasGuide 1.4.9 Android companion is a sideload preview. It puts a LasGuide map on your phone, shows your GPS position, and lets you drop field notes. Desktop **1.5.5** is out for Windows, Mac and Linux. The Android app is still the 1.4.9 preview 2.
 
 This preview is not in the Play Store. Nothing syncs to a server, and you do not need an account.
 

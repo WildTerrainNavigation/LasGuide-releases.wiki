@@ -205,7 +205,7 @@ The new name **LasGuide**, cleaner .omap maps (ISOM 2017-2 / ISSprOM 2019-2, und
 Save as .omap for OpenOrienteering Mapper, OpenStreetMap layers as ISOM DXF / GeoJSON, exact polygon crop and **Clear crop and selection**. Includes the v1.3.3.1 hotfix (Theme menu, readable menus, **‹ Back** in the finder). Windows only.
 
 ## v1.3.3 (2026-10-19)
-Light and dark themes, map types (Forest 1:10000 / 1:7500, Sprint 1:4000), Canada (NRCan, LidarBC) in the finder, lake and pond detection, and the PolyForm Noncommercial license. The current release for macOS and Linux.
+Light and dark themes, map types (Forest 1:10000 / 1:7500, Sprint 1:4000), Canada (NRCan, LidarBC) in the finder, lake and pond detection, and the PolyForm Noncommercial license. At the time, this was the current release for macOS and Linux; later releases again shipped all three platforms together.
 
 ## v1.3.2 (2026-10-18)
 "Clip" became **Crop**, with box or polygon. Slow work moved to the background so the window doesn't freeze, crash logs and **Copy diagnostics** on the next start, and ⚡ fast USGS download.
@@ -220,4 +220,4 @@ Windows installer and macOS disk images. Simple mode reprojects US feet and lat/
 First public ready-to-run builds for Windows, macOS and Linux, with the Info → Reproject → Merge → Clip → Hillshade → Map workflow, Simple and Advanced modes and the live map.
 
 ## Coming next
-Plans for 1.4.8 and later are on [Proposed releases](Proposed-releases). New builds appear on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases).
+Plans after 1.5.5, including work aimed at 1.5.6, are on [Proposed releases](Proposed-releases). New builds appear on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases).

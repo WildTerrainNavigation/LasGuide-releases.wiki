@@ -6,9 +6,9 @@
 
 Two different steps both use the word **Merge**. They are easy to mix up.
 
-**1. The run-progress step, “Merging the tiles”** (automatic). After the map engine has made a map for each tile, including the 2 km auto-tiles, LasGuide stitches those finished pictures and DXF lines into one map. It writes `merged.png`, `merged_vege.png` and the merged DXFs into a `merged/` folder inside the run folder. It does **not** join your original `.las` / `.laz` files. It runs on its own whenever two or more tiles were mapped, in Basic and Expert mode, whether or not the checkbox below is ticked. It is skipped if only one tile was mapped, or if you cancel (the separate tile maps are kept).
+**1. The run-progress step, “Merging the tiles”** (automatic). After the map engine has made a map for each tile, including the 2 km auto-tiles, LasGuide stitches those finished pictures and DXF lines into one map. It writes `merged_map.png`, the matching vegetation picture and the merged DXFs into a `merged/` folder inside the dated run folder. It does **not** join your original `.las` / `.laz` files. It runs on its own whenever two or more tiles were mapped, in Simple and Expert mode, whether or not the checkbox below is ticked. It is skipped if only one tile was mapped, or if you cancel (the separate tile maps are kept).
 
-**2. The Expert checkbox, “Merge all tiles into one file”** (optional, off by default, Merge/Crop tab). This is a different, earlier step. It joins the source LiDAR files into one `.laz` file before mapping (`work/prep/merged/`). It is meant for a small area, so the engine can map the tiles as one piece. It is not used in Basic mode.
+**2. The Expert checkbox, “Merge all tiles into one file”** (optional, off by default, Merge/Crop tab). This is a different, earlier step. It joins the source LiDAR files into one `.laz` file before mapping (`work/prep/merged/`). It is meant for a small area, so the engine can map the tiles as one piece. It is not used in Simple mode.
 
 The 2 km auto-tiling is separate again: if a file is wider or taller than about 2.5 km, LasGuide splits it into about 2 km blocks, maps each block, then always does step 1 to join the finished maps. So the progress-bar Merge is for those auto-tiles (and any other multi-tile run). It is not a merge of “unloaded” or leftover source files.
 
@@ -24,7 +24,7 @@ Where LiDAR is actually missing (a gap between tiles, or an empty corner of the 
 - If a gap or an irregular shape (for example an L of tiles) leaves a whole edge of the ground model empty, pullauta can stop with "part of the ground model is empty".
 - So on a messy footprint, ticking Merge can hurt: made-up contours in the gaps, or a failed run — not useful blank patches.
 
-With Merge off (the usual path, including Basic):
+With Merge off (the usual path, including Simple mode):
 
 - The 2 km auto-tiles do not overlap in the files (each point is in exactly one block). Pullauta reads the neighbouring block as an edge buffer, so the joins should match, not show a blank strip. A leftover 0.5–3 m contour gap at the tile edge is closed later when the `.omap` is saved.
 - The automatic "Merging the tiles" step only stitches the finished pictures. It does not fill missing LiDAR.

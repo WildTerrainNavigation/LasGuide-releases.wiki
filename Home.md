@@ -13,11 +13,11 @@ Will Dickinson created LasGuide because he saw a need for it in the orienteering
 
 LasGuide is free for non-commercial use. It is not for sale and has no subscription. It uses the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), so commercial use needs Will's written permission (see [Feedback and license](Feedback-and-License)). Will also runs [Wild Terrain Navigation](https://wildterrainnav.com), the company that designs and supports LasGuide.
 
-![The main window in Simple mode in v1.5.3: Files, View and Help menus, the Expert mode switch, SUPPORT LASGUIDE, the step bar, and the How to start card with OpenStreetMap behind it](images/v152-how-to-start.png)
-*The main window in **v1.5.3** (labels may differ in 1.5.5): **Files / View / Help** at the top, **Expert mode** On/Off and **SUPPORT LASGUIDE**, the step bar, input files and settings on the left, a live map in the middle, **Layers** on the right. In 1.5.5, Simple mode uses five tasks (**Find LiDAR**, **Extract map data**, **Make map**, **Adjust map**, **Output**), and Expert mode keeps **Select area → Extract map data → LiDAR analysis → Build map file**, then **Declination…** and **Results**. On an empty window OpenStreetMap loads behind the **How to start?** card (**Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area**). New maps start at Forest 1:7500. Full menu list: [Menus](Menus). A 1.5.5 screenshot of this window still needs capturing.*
+![The main window in Simple mode in 1.5.5, with the How to start card over OpenStreetMap](images/menu-main-simple-howto.png)
+*The main window in **1.5.5** Simple mode (Expert mode Off): **Files / View / Help** at the top, **Expert mode** Off and **SUPPORT LASGUIDE**, the five-task step bar (**Find LiDAR**, **Extract map data**, **Make map**, **Adjust map**, **Output**), then **Declination…** and **Map files**. On an empty window OpenStreetMap loads behind the **How to start?** card (**Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area**). New maps start at Forest 1:7500. Full menu list: [Menus](Menus).*
 
-![The step bar: steps ① to ④, Declination…, Results and the map scale](images/v152-step-bar.png)
-*The step bar in v1.5.3. In 1.5.5 the same row also shows the scale, for example **Scale: Forest (1:7,500)**.*
+![The main window in Simple mode in 1.5.5, after the How to start card is closed](images/menu-main-simple.png)
+*The same window with the start card closed. Input files and settings are on the left, a live map in the middle, and **Layers** on the right. The step bar shows the scale, for example **Scale: Forest (1:7,500)**.*
 
 ## Find the data. Draw your desired area. Let LasGuide make the map.
 1. **Find the data:** [Finding LiDAR](Finding-LiDAR), or add your own `.laz` / `.las` files.
@@ -46,7 +46,7 @@ New to the app? Start here:
 ## Screens and steps
 Need help with one part of the window? Each step on the step bar, each Run progress chip and each tab has its own page:
 
-**Info** → [File info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and crop](Merge-and-Crop) and [Crop and map types](Crop-and-Map-Types) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map generation](Map-Generation) · **Analysis** → [Analysis Suite](Analysis-Suite) · **Layers** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **▾ Log** → [Log and diagnostics](Log-and-Diagnostics) · **Raster DEM** → [DEM generation](DEM-Generation) · **Declination…** → [Export to OOM](Export-to-OOM#magnetic-north) · **Files / View / Help** → [Menus](Menus) · [Help menu](Help-Menu)
+**Info** → [File info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and crop](Merge-and-Crop) and [Crop and map types](Crop-and-Map-Types) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map generation](Map-Generation) · **Analysis** → [Analysis Suite](Analysis-Suite) · **Layers** → [Layers](Layers) · **Save as .omap** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **▾ Log** → [Log and diagnostics](Log-and-Diagnostics) · **Raster DEM** → [DEM generation](DEM-Generation) · **Declination…** → [Export to OOM](Export-to-OOM#magnetic-north) · **Files / View / Help** → [Menus](Menus) · [Help menu](Help-Menu)
 
 Also: [Accuracy checks](Accuracy-Checks) · [MapAnt maps](MapAnt) · [How US LiDAR download works](Finding-and-Downloading-US-LiDAR) · [Feedback and license](Feedback-and-License) · [Privacy](Privacy) · [About LasGuide](About)
 
@@ -55,4 +55,4 @@ Ready-to-run builds for Windows, Mac and Linux are on the [releases page](https:
 
 **Android companion (preview):** LasGuide maps on your phone, with GPS and field notes. See [Android companion](Android-companion).
 
-*Most screenshots of the main window, the step bar, Find LiDAR, MapAnt, Livelox, Symbol set, the Raster DEM tab, WhiteboxTools, select vs crop and About are still from **v1.5.3** (commit 630e8d8, 17 November 2026). Captions note that. A fresh 1.5.5 screenshot set has not been added to the wiki yet. Some older step-page screenshots remain (Getting Started walkthrough after launch, Layers panel, theme menus, installers); labels there may differ from the app.*
+*The main window, menus, Find LiDAR, Analysis Suite, Layers, project-file dialogs and About screenshots on this wiki are from **1.5.5**. Some older step-page shots remain (for example Crop, Raster DEM, MapAnt Spain, Vegetation preview, and the Windows installer); captions say so, and labels there may differ from the app.*
