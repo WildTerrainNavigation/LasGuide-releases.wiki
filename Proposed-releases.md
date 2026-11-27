@@ -2,11 +2,11 @@
 
 Roadmap as of 27 November 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits, build run numbers and recorded budgets, and the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases) for downloads.
 
-LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.5.4** (19 November 2026) for Windows, Mac and Linux. This wiki draft describes **1.5.5** as implemented on the `v1.5.5-dev` branch; it is not the published release until Will publishes the tag.
+LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.5.5** (27 November 2026) for Windows, Mac and Linux.
 
 ## Shipped
 
-Shipped releases are listed in [Version history](Version-History). 1.5.4 included Luxembourg, Czechia, Poland and Brandenburg in Find LiDAR, MapAnt Luxembourg, the OCAD symbol-loading note, merged_map.png, and the correction that LasGuide does not ship OCAD's official symbols. 1.5.5 (staged) adds the Analysis Suite, Compare, Simple mode's five tasks, in-app update install, Clean up old projects, and the other items in [Version history](Version-History#v155).
+Shipped releases are listed in [Version history](Version-History). 1.5.5 includes the Analysis Suite, Compare, Simple mode's five tasks, in-app update install, Clean up old projects, the built-in elevation grid, and the other items in [Version history](Version-History#v155). 1.5.4 included Luxembourg, Czechia, Poland and Brandenburg in Find LiDAR, MapAnt Luxembourg, the OCAD symbol-loading note, merged_map.png, and the correction that LasGuide does not ship OCAD's official symbols.
 
 ## Planned
 

@@ -31,7 +31,16 @@ The billing page could not be re-read on 10 November 2026, so a later total is *
 
 Times are in Europe/Athens (UTC+2).
 
-### 1.4.9 (Windows, Mac and Linux) — current latest
+### 1.5.5 (Windows, Mac and Linux) — current latest
+
+[Download v1.5.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.5)
+
+- Released 27 November 2026, 15:17 (UTC+2)
+- Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
+- Commit `5bc88e59968fd9573daff6a1ed9a2ab6dd11c8a8` (`5bc88e5`)
+- Build run 45991731123, attempt 2, success
+
+### 1.4.9 (Windows, Mac and Linux)
 
 [Download v1.4.9](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.9)
 

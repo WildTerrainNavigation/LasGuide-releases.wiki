@@ -2,8 +2,8 @@
 
 What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases).
 
-## v1.5.5
-*What's new in 1.5.5: an in-app update install, tighter Find LiDAR search and cancel, the Analysis Suite and Compare, Simple mode's five tasks, project template ticks, Fight / no-go as ISOM 411, and Files › Clean up old projects…. Staged from the `v1.5.5-dev` branch at commit ed79d42 (27 November 2026). The published tag may be a later commit. This entry is ready for the release; add the downloads link when the tag is published.*
+## v1.5.5 (2026-11-27)
+*What's new in 1.5.5: an in-app update install, tighter Find LiDAR search and cancel, the Analysis Suite and Compare, Simple mode's five tasks, project template ticks, Fight / no-go as ISOM 411, and Files › Clean up old projects…. Published 27 November 2026 for Windows, Mac and Linux. Built from commit 5bc88e5. Downloads on [v1.5.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.5).*
 
 - **Updates:** an available update installs inside the app again.
 - **Find LiDAR:** the search stays on the rectangle you drew and uses the country under that rectangle (or the country you picked). Cancel stops the search instead of closing the window; Back returns to the previous step; Continue starts the search. A border-crossing rectangle is searched for every country it touches. Where there is no source, the line says "No country here. Use your own LiDAR files (Files › Add files…)." A catalogue that does not answer in 60 seconds is named, with Retry.
@@ -12,7 +12,9 @@ What changed in each release, newest first: the current release in full, older o
 - **Compare** opens a split inside the main window. The right side is **Live (your settings)**; the left is **Saved**, or **Before last change** when an earlier map exists. Lists show only layers that exist. Pan and zoom stay linked until you turn the link off. Esc, **Exit Compare**, or **View › Close Compare** leaves it. → [Analysis Suite](Analysis-Suite#4-compare)
 - **Templates and 411:** template ticks (**Hillshade**, **Map image**, **0.2 m contours**, **Field check notes**) belong to the project and default to on. **Add Fight / no-go as ISOM 411 on the map** is off by default. Isolated trees have no symbol number until they are field-checked.
 - **Files › Clean up old projects…** lists old project folders at or above the size you set, skips the open project and the recent list, and moves ticked folders to the recycle bin after you confirm.
-- **Map:** the Pan button is an open hand. The step bar shows the scale, for example **Scale: Forest (1:7,500)**. Unmerged tile pictures go in `tiles/`. **Files › Free up space…** can remove `tiles/` after a finished merge. The preview square can be 200, 400, 600 or 800 m and is rebuilt from the project files when you move a slider.
+- **Map:** the Pan button is an open hand. The step bar shows the scale, for example **Scale: Forest (1:7,500)**. Unmerged tile pictures go in `tiles/`. **Files › Free up space…** can remove `tiles/` after a finished merge. The preview square can be 200, 400, 600 or 800 m and is rebuilt from the project files when you move a slider. At a 1024 px-wide window in Expert mode, the Layers pane no longer crowds out the map, so the crop-draw hint stays off the area you are drawing.
+- **Elevation grid:** Generate DEM uses the built-in engine. There is no separate engine to install. An older settings file that still names another engine is read as the built-in one.
+- **Streams:** the threshold is the area of land that drains into the stream, from 1,000 m² to 50 ha, starting at 1 ha. Below 1 ha the number is in square metres; at 1 ha and above it is in hectares.
 - **About** says Wild Terrain Navigation is the company that designs and supports LasGuide. About, the status bar and the Windows setup say 1.5.5.
 - **Not in 1.5.5** (moved to 1.5.6): contour pick; Wales and North Carolina LiDAR coverage; the Livelox date slider; problem-report grouping; the preview legend strip; a lake detector the size of the preview square; the 1 km timing check; the gap at tile joins; and several Find LiDAR / queue label fixes. → [Proposed releases](Proposed-releases)
 

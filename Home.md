@@ -55,4 +55,4 @@ Ready-to-run builds for Windows, Mac and Linux are on the [releases page](https:
 
 **Android companion (preview):** LasGuide maps on your phone, with GPS and field notes. See [Android companion](Android-companion).
 
-*Most screenshots of the main window, the step bar, Find LiDAR, MapAnt, Livelox, Symbol set, the Raster DEM tab, WhiteboxTools, select vs crop and About are still from **v1.5.3** (commit 630e8d8, 17 November 2026). Captions note that. A fresh 1.5.5 set should be taken once a green all-platforms build is ready. Some older step-page screenshots remain (Getting Started walkthrough after launch, Layers panel, theme menus, installers); labels there may differ from the app.*
+*Most screenshots of the main window, the step bar, Find LiDAR, MapAnt, Livelox, Symbol set, the Raster DEM tab, WhiteboxTools, select vs crop and About are still from **v1.5.3** (commit 630e8d8, 17 November 2026). Captions note that. A fresh 1.5.5 screenshot set has not been added to the wiki yet. Some older step-page screenshots remain (Getting Started walkthrough after launch, Layers panel, theme menus, installers); labels there may differ from the app.*
