@@ -1,6 +1,6 @@
 # LasGuide 1.5.6 cheat sheet
 
-A short reminder of the 1.5.6 workflow. LasGuide is **free** for non-commercial use. Site: [lasguide.app](https://lasguide.app). Hover any button in the app for a short tip; a grey button's tip says what is missing. Full walkthrough: [The workflow](Workflow).
+A short reminder of the 1.5.6 workflow. LasGuide is free for non-commercial use. Site: [lasguide.app](https://lasguide.app). Hover any button in the app for a short tip; a grey button's tip says what is missing. Full walkthrough: [The workflow](Workflow).
 
 ![The LasGuide 1.5.6 window in Expert mode, after LiDAR analysis, with Make map ready](images/cs-expert-window.png)
 *Expert mode: On, after ③ LiDAR analysis. **④ Build map file** is the green step. The **CREATE** and **ANALYSE** tools sit under the steps, and a green **Make map** button is pinned above the Layers pane.*
@@ -125,7 +125,7 @@ flowchart LR
     make --> file[Map file saved]
 ```
 
-In 1.5.6, moving the vegetation, knoll, water or cliff sliders, or the **402** and isolated-trees ticks, redraws the **Preview square** and Compare. That is a **preview only**: it does not change the saved map file. Knolls 109/111 in the saved map come from the map program (pullauta) at a fixed sensitivity. **Advanced ▾** Whitebox parameters write tool output files, not symbols in the saved `.omap`. Press **Make map** when you are ready to save.
+Up to 1.5.6, moving the vegetation, knoll, water or cliff sliders redrew only the **Preview square** and Compare. **From 1.5.8 most of these settings also change the saved map**: forest density, the open-land edge, cliff angle, marsh sensitivity, knoll sensitivity, the Small knolls and Form lines boxes, the Templates and the Streams setting. The **402** tick and the forest-start canopy limit are still preview only. **Isolated trees** and **Form line position** are grey, **Coming in a later version**. **Advanced ▾** Whitebox parameters write tool output files, not symbols in the saved `.omap`. Press **Make map** when you are ready to save. (This sheet's screenshots and step names are from 1.5.6; the 1.5.6 PDF is attached to the v1.5.6 release.)
 
 ## Key controls
 

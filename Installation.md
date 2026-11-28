@@ -3,7 +3,7 @@
 Download a ready-to-run build for Windows, macOS or Linux. You don't need Python. Everything runs on your own computer: see [Privacy](Privacy) for what goes online.
 
 ## Where to find it
-All builds are on the public [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). Each release also has a `SHA256SUMS.txt` file for checking downloads.
+The current release is **v1.5.8** (28 November 2026). All builds are on the public [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). Each release also has a `SHA256SUMS.txt` file for checking downloads. The v1.5.8 files are named exactly: `LasGuide-Setup-x64.exe`, `LasGuide-windows-x64.zip`, `LasGuide-macos-arm64.dmg`, `LasGuide-macos-arm64.zip`, `LasGuide-macos-x86_64.dmg`, `LasGuide-macos-x86_64.zip`, `LasGuide-linux-x86_64` and `SHA256SUMS.txt`.
 
 | System | File | Notes |
 |---|---|---|
@@ -13,7 +13,7 @@ All builds are on the public [releases page](https://github.com/WildTerrainNavig
 | macOS, Intel | `LasGuide-macos-x86_64.dmg` (or `.zip`) | Always the latest Mac release. Unsigned: see below. |
 | Linux x86_64 (Ubuntu 22.04+ / Debian 12+) | `LasGuide-linux-x86_64` | Always the latest Linux release. Mark executable and run. |
 
-> These are the always-latest names on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). Windows, Mac and Linux are all on the same current release.
+> These are the always-latest names on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). The file names carry no version number, so `https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest/download/<name>` always gets the newest build. The About box, the status bar and the Windows setup show the version (1.5.8 now). Windows, Mac and Linux are all on the same current release.
 
 > The installer screenshots below were taken under Wine on Linux, so the fonts and window frame look a little different from Windows.
 

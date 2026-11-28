@@ -1,14 +1,14 @@
-# Features and settings (1.5.6)
+# Features and settings (1.5.8)
 
-A reference for every main feature in LasGuide 1.5.6: what it does, how the app handles it, and the settings (default and range) taken from the 1.5.6 source.
+A reference for every main feature in LasGuide: what it does, how the app handles it, and the settings (default and range). Defaults and ranges were taken from the 1.5.6 source. The 1.5.8 release changed which analysis settings reach the saved map, and those rows are updated below; other defaults were not re-checked for 1.5.8.
 
-LasGuide is a **free** desktop app for making orienteering base maps from LiDAR. Site: [lasguide.app](https://lasguide.app).
+LasGuide is a desktop app for making orienteering base maps from LiDAR, free for non-commercial use. Site: [lasguide.app](https://lasguide.app).
 
 **Three rules that are easy to miss**
 
-1. In 1.5.6, **many sliders only change the preview** — the **Preview square** and **Compare** — not the saved `.omap` / `.ocd`. That includes the forest **density** and **canopy** sliders, the **knoll / landform** slider, **402**, isolated trees, and the **cliffs** preview sliders. A few controls *are* used when you next **Make map** / **④ Build map file**: **form-line sensitivity** (synced to the map program's form-line steepness), **shift** (contour height offset), **marsh sensitivity** (when lakes/ponds and LiDAR marsh are found during the run), **Add Fight / no-go as ISOM 411**, **Keep small vegetation**, and the **form-line presets** in Process options. When only the square was regenerated, the status says the whole map changes when you make it again.
-2. Controls that have no engine yet are greyed and tip **Coming in a later version**: **Extra contours**, **boulder** detection / sensitivity / size, and **Add the roofs found in the points to OpenStreetMap's buildings**.
-3. **Buildings come from OpenStreetMap**, from **② Extract map data**. LasGuide 1.5.6 does not pick buildings out of the LiDAR points.
+1. **In 1.5.8, most analysis settings are written into the saved map** (`.omap` / `.ocd`) when you next **Make map** / **④ Build map file**: forest **density**, the **open-land edge**, **cliff angle**, **marsh sensitivity** (0 removes marsh from the last run), **knoll sensitivity**, the **Small knolls** and **Form lines** check boxes, the **Templates** choices, the **Streams** setting (ISOM 306, and 305 for large catchments), **Add Fight / no-go as ISOM 411**, and **Keep small vegetation**. Two are still **preview only** (the Preview square and Compare): **Open land with scattered trees (402)** and the forest-start canopy limit. In 1.5.6 and earlier, these sliders were preview only. Details: [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158).
+2. Controls that have no engine yet are greyed and tip **Coming in a later version**: **Isolated trees**, **Form line position**, **Extra contours**, **boulder** detection / sensitivity / size, and **Add the roofs found in the points to OpenStreetMap's buildings**. They do not work yet.
+3. **Buildings come from OpenStreetMap**, from **② Extract map data**. LasGuide does not pick buildings out of the LiDAR points. (Settings › Map defaults has an experimental, Expert-only box that paints building blocks onto the map image; it is not saved in the `.omap`.)
 
 For a short walk-through, see the [cheat sheet](Cheat-Sheet) and [the workflow](Workflow). Terms are in the [glossary](Glossary).
 
@@ -148,35 +148,35 @@ Header in the app: **Whitebox tools · Expert mode**. These need a DEM first (st
 
 ### Slope
 
-A slope layer from the DEM, for finding steep ground, cliffs and earthbanks. **Cliffs sensitivity** (default 50, 0–100) and **Min. slope (deg)** (default **35**, **20–60**) control how the **Cliffs** preview is drawn — preview only in 1.5.6, unless noted below. **Show cliffs** default is off.
+A slope layer from the DEM, for finding steep ground, cliffs and earthbanks. **Cliffs sensitivity** (default 50, 0–100) and **Min. slope (deg)** (default **35**, **20–60**) control how the **Cliffs** preview is drawn. In 1.5.8 the cliff angle (the slope that counts as a cliff) is also written into the saved map; the slider and the Expert field stay in step. **Show cliffs** default is off.
 
 ### Depressions
 
-Highlights pits, knolls and small hollows. Pairs with the landform sliders. In 1.5.6 the knoll slider and the small-knolls tick redraw the **Preview square** / **Compare** only. Knolls 109/111 in the saved `.omap` come from the map program (pullauta) at a fixed sensitivity (0.6).
+Highlights pits, knolls and small hollows. Pairs with the landform sliders. In 1.5.8, **Knoll sensitivity** reaches the map program, and the **Small knolls** and **Form lines** check boxes are saved in the `.omap` (in 1.5.6 they redrew only the preview).
 
 | Setting | Default | Range | Written to the saved map? |
 |---|---|---|---|
-| **Small knolls, depressions, pits and gullies** (on) | On | On / off | Preview / Compare only. Does not change knolls 109/111 in the saved map. |
-| Knoll / landform slider | **50** | 0–100 | Preview / Compare only. Saved knolls 109/111 come from pullauta at a fixed sensitivity (0.6). |
-| **Form lines** on | On | On / off | Preview (the square). To turn form lines off in the saved map, use the Process options preset **Off**. |
+| **Small knolls, depressions, pits and gullies** (on) | On | On / off | **Saved in the `.omap`** (1.5.8). |
+| **Knoll sensitivity** (landform slider) | **50** | 0–100 | **Saved:** reaches the map program (1.5.8). Before 1.5.8, saved knolls 109/111 used a fixed 0.6. |
+| **Form lines** on | On | On / off | **Saved in the `.omap`** (1.5.8). The Process options preset **Off** also turns them off. |
 | Form sensitivity | **37** (matches form-line steepness 0.37) | 0–100 | **Yes, on the next map run** — synced to the map program's `formlinesteepness`. |
-| Form position | **50** | 0–100 | Preview (the square). Not separately confirmed as a pullauta key. |
+| Form line position | **50** | 0–100 | **Grey: Coming in a later version.** Does nothing yet. |
 
 Form-line **presets** on Process options (these *are* used by the map program): **Off** (formline 0), **Normal** (default: formline 2, steepness 0.37), **Extra in flat areas** (steepness 0.55).
 
 ### Vegetation
 
-Shows a vegetation preview from the points. **Important in 1.5.6:** the density and canopy sliders, the **402** tick, and **Isolated trees** redraw the **Preview square** / **Compare** only. They do not retune the vegetation in the saved map (open yellow there is 403, not 402). One exception: **Add Fight / no-go as ISOM 411 on the map**, when ticked, is written into the saved `.omap` (the darkest band is saved as 411 instead of 410).
+Shows a vegetation picture from the points. **In 1.5.8**, forest density and the open-land edge change the vegetation the map program draws and the darker vegetation bands in the `.omap`. The **402** tick and the forest-start canopy limit are still **preview only** (open yellow on the saved map is 403, not 402). **Isolated trees** is grey with the tip **Coming in a later version**. **Add Fight / no-go as ISOM 411 on the map**, when ticked, is written into the saved `.omap` (the darkest band is saved as 411 instead of 410).
 
 | Setting | Default | Range / meaning | Preview or saved map? |
 |---|---|---|---|
-| Forest density handles | **30** and **60** | 0–100. Bands: 405 (runnable), **406 slow running**, **408 walk** | Preview only |
-| Canopy / forest edge | **70** (open to the left, forest to the right) | 0–100. Bands: **401 open**, 405–408 forest | Preview only |
-| **Open land with scattered trees (402)** | Off | On / off | Preview / Compare only. Not written to the saved `.omap` (open yellow there is 403). |
+| Forest density handles | **30** and **60** | 0–100. Bands: 405 (runnable), **406 slow running**, **408 walk** | **Saved** (1.5.8): changes the vegetation drawn and the darker bands in the `.omap` |
+| Canopy / forest edge | **70** (open to the left, forest to the right) | 0–100. Bands: **401 open**, 405–408 forest | The **open-land edge** is **saved** (1.5.8); the forest-start canopy limit is **preview only** |
+| **Open land with scattered trees (402)** | Off | On / off | **Preview / Compare only.** Not written to the saved `.omap` (open yellow there is 403). |
 | Fight threshold | **85** | 0–100 | Preview unless 411 is on |
 | **Add Fight / no-go as ISOM 411 on the map** | Off | On / off | **Written to the saved map** when on |
 | Vegetation threshold (Advanced Vegetation) | (same 0–100 slider) | 0–100 | Preview |
-| **Isolated trees** | Off | On / off | Preview / Compare only in 1.5.6. Not written to the saved `.omap`. |
+| **Isolated trees** | Off | On / off | **Grey: Coming in a later version.** Does nothing yet. |
 | **Show vegetation** | On | On / off | Layer visibility |
 | **Keep small vegetation** | Off | On / off | Export option — keeps small vegetation areas in the map file |
 
@@ -186,10 +186,12 @@ Two views side by side. **Linked** (default on in the usual use) keeps pan and z
 
 ### Coming in a later version (greyed)
 
-These widgets are shown but disabled, with the tip **Coming in a later version**. They have no engine in 1.5.6:
+These widgets are shown but disabled, with the tip **Coming in a later version**. They have no engine in 1.5.8:
 
 | Control | Shown default (unused) |
 |---|---|
+| **Isolated trees** | Tick off |
+| **Form line position** | Slider 50 (0–100) |
 | **Extra contours** (template, not ISOM) + interval | Tick on, interval **0.2** m |
 | **Boulder detection**, small boulders, boulder sensitivity / size | Tick off, sensitivity 50 (0–100), size **0.8** m |
 | **Add the roofs found in the points to OpenStreetMap's buildings** | Off |
@@ -210,12 +212,12 @@ These widgets are shown but disabled, with the tip **Coming in a later version**
 | Chips | — | **Hillshade**, **Square**, **Vegetation**, **Water**, **Cliffs**, **No basemap** | Quick toggles |
 | **Show vegetation** | On | | |
 | **Show water** | Off | | Water / streams preview |
-| **Streams: area draining to where they start** (Expert; Simple: **Area draining to where a stream starts**) | **1 ha** (10,000 m²) | **1,000 m² (0.1 ha)–50 ha**, log scale. Hint: “Larger catchment → fewer streams”. Higher draws fewer streams. | Preview (the square / Compare) and Advanced **Streams & drainage**. Does not retune water already in the saved map. Map types still set the smallest mapped water area (500 m² forest, 100 m² sprint). |
-| **Marsh sensitivity (308)** | **6** | 0–10 | Used when lakes, ponds and LiDAR marsh patches are found during the map run; those patches can be written into the `.omap` as 308. Also used in the preview. |
+| **Streams: area draining to where they start** (Expert; Simple: **Area draining to where a stream starts**) | **1 ha** (10,000 m²) | **1,000 m² (0.1 ha)–50 ha**, log scale. Hint: “Larger catchment → fewer streams”. Higher draws fewer streams. | **Saved (1.5.8):** the Streams setting draws LiDAR streams as ISOM 306, and 305 where a larger area drains in. Also drives the preview and Advanced **Streams & drainage**. Map types still set the smallest mapped water area (500 m² forest, 100 m² sprint). OpenStreetMap water and LiDAR streams can both appear on the same map. |
+| **Marsh sensitivity (308)** | **6** | 0–10 | **Saved (1.5.8):** applied when the map is saved; **0 removes marsh from the last run**. Marsh patches can be written into the `.omap` as 308. Also used in the preview. |
 | **Show cliffs** | Off | | Cliffs preview |
 | **Cliffs sensitivity** | **50** | 0–100 | Preview |
-| **Min. slope (deg)** for cliffs | **35** | 20–60 | Preview |
-| Density limits **405 / 406 / 408** | 30 and 60 | 0–100 | Preview — see Vegetation |
+| **Min. slope (deg)** for cliffs (cliff angle) | **35** | 20–60 | **Saved (1.5.8):** how steep a slope has to be to be drawn as a cliff |
+| Density limits **405 / 406 / 408** | 30 and 60 | 0–100 | **Saved (1.5.8)** — see Vegetation |
 | Canopy **401 / 402 / 405–408** | Edge 70; 402 off | 0–100 | Preview — see Vegetation |
 
 **Shift** (default **0 m**, range **−20 to 20**, snaps to the contour interval) nudges contour height. It is shown in the preview and is synced to the map program's height offset (`zoffset`), so it is used on the next map run.

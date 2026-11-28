@@ -112,7 +112,7 @@ App data folder
   Windows:  %LOCALAPPDATA%\LasGuide\
   macOS:    ~/Library/Application Support/LasGuide\
   Linux:    ~/.local/share/LasGuide\
-  (older Mac and Linux builds still use the name KarttapullautinGUI)
+  (older Mac and Linux builds still use an older folder name)
     logs/lasguide.log                        run log (rotated at 1 MB, 3 old copies)
     tile_cache/                              map background tiles
     osm/                                     OpenStreetMap download cache (7 days)

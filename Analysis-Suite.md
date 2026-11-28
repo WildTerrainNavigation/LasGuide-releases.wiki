@@ -4,7 +4,7 @@ The Analysis Suite is an **Expert mode** set of tools for building a DEM and ext
 
 In **Expert mode: Off**, **Analysis ▾** has one item: **Switch to Expert for analysis tools**. Everyday mapping still uses the default templates (hillshade, map image, 0.2 m contours, field check notes) when you reach **③ Make map** / **⑤ Output**. There is no checklist in that mode, and the ticks are not remembered from it.
 
-These pages describe LasGuide **1.5.5**.
+This page describes LasGuide **1.5.8**. The screenshots are from **1.5.5**, so a few labels differ; the newer behaviour is in [What changes the saved map in 1.5.8](#what-changes-the-saved-map-in-158).
 
 ![The Analysis row, Expert step bar and Layers / adjusters panel](images/panel-analysis-bar.png)
 *CREATE tools on the left of the Analysis row, **Compare ◧** under ANALYSE on the right. The Layers panel holds the Vegetation sliders, **Add Fight / no-go as ISOM 411 on the map**, Map layers and Contours controls.*
@@ -99,9 +99,32 @@ Before **④ Build map file**, check the template ticks on the analysis panel (E
 
 These templates are added to the `.omap` / `.ocd` as background pictures. The `.omap` and `.ocd` still need those PNG + world files beside them — do not throw the pictures away if you want the templates to open in the right place.
 
-**Add Fight / no-go as ISOM 411 on the map** is an Expert option and is **off** by default. When you tick it, the darkest vegetation band is written as ISOM 411. Isolated trees have no symbol number until they are checked in the field.
+**Add Fight / no-go as ISOM 411 on the map** is an Expert option and is **off** by default. When you tick it, the darkest vegetation band is written as ISOM 411. Isolated trees have no symbol number until they are checked in the field. In 1.5.8 the **Isolated trees** box is grey with the tip **Coming in a later version**; it does nothing yet.
 
 Then run **④ Build map file**. Unless you turn off **Also save .ocd (OCAD)** in [Layers](Layers#build-map-options), LasGuide writes both the `.omap` and the `.ocd`. If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Symbol Set Conversion**: pick your ISOM 2017 symbol set and the ISOM 2000 to ISOM 2017 CRT, then click **OK**. → [Using LasGuide maps in OCAD: symbols](OCAD‐symbols)
+
+## What changes the saved map in 1.5.8
+
+Up to 1.5.6, the sliders and ticks in the analysis pane changed only the **Preview square** and **Compare**. **From 1.5.8, most of them also change the map file you save.** Run **④ Build map file** after you move them. If you reopen a project or a run, every analysis setting comes back as you left it (marsh, cliffs, form lines, knolls, boulders and templates), not only a short list.
+
+| Control (Expert, analysis pane) | What it does in 1.5.8 |
+|---|---|
+| **Forest density** (the two pink limits, 405 / 406 / 408) | **Saved.** Changes the vegetation the map program draws, and the darker vegetation bands in the `.omap`. |
+| **Open-land edge** | **Saved.** Changes the vegetation the map program draws. |
+| **Cliff angle** | **Saved.** Sets how steep a slope has to be to be drawn as a cliff. The slider and the Expert field stay in step. |
+| **Marsh sensitivity** (1–10, 6 is the usual start) | **Saved.** Applied when the map is saved. Setting it to 0 removes marsh from the last run. |
+| **Knoll sensitivity** | **Saved.** Reaches the map program. |
+| **Small knolls, depressions, pits and gullies** and **Form lines** check boxes | **Saved** in the `.omap`. |
+| **Templates:** Hillshade, Map image, 0.2 m contours, Field check notes | **Saved** in the `.omap` as background pictures (see above). |
+| **Streams** setting | **Saved.** Draws LiDAR streams as ISOM **306**, and **305** where a larger area drains in. |
+| **Add Fight / no-go as ISOM 411 on the map** | **Saved** when ticked (as before). |
+| **Open land with scattered trees (402)** and the forest-start canopy limit | **Preview only.** They still change the Preview square and Compare, not the saved map. Open yellow on the saved map is 403. |
+| **Isolated trees** and **Form line position** | **Coming in a later version.** Grey and disabled in 1.5.8; they do not work yet. |
+| **Extra contours**, **boulder detection** (and its sensitivity and size), and **Add the roofs found in the points to OpenStreetMap's buildings** | **Coming in a later version.** Grey and disabled, as in 1.5.6. Buildings on the map come from OpenStreetMap. |
+
+Also new in 1.5.8: a hillshade made in the LiDAR file's own coordinate system is moved onto the map's coordinate system, so it lines up with the map.
+
+**Known issues in 1.5.8.** OpenStreetMap water and LiDAR streams can both appear on the same map. With Find LiDAR open and the text size at 125%, the Map type box is a few pixels too narrow for Sprint 1:4000 (ISSprOM), so the last letters can clip.
 
 ## What each tool helps you find
 

@@ -1,57 +1,37 @@
 # Proposed releases
 
-Roadmap as of 27 November 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits and build run numbers, and the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases) for downloads.
+Roadmap as of 28 November 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits and build run numbers, and the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases) for downloads.
 
-LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.5.5** (27 November 2026) for Windows, Mac and Linux. **1.5.6 is not published yet.** There is no `v1.5.6` release on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases). Do not expect these items in the 1.5.5 download.
+LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.5.8** (28 November 2026) for Windows, Mac and Linux. 1.5.6, 1.5.7 and 1.5.8 were all published on 28 November 2026.
 
 ## Shipped
 
-Shipped releases are listed in [Version history](Version-History). 1.5.5 includes the Analysis Suite, Compare, Simple mode's five tasks, in-app update install, Clean up old projects, the built-in elevation grid, and the other items in [Version history](Version-History#v155). 1.5.4 included Luxembourg, Czechia, Poland and Brandenburg in Find LiDAR, MapAnt Luxembourg, the OCAD symbol-loading note, merged_map.png, and the correction that LasGuide does not ship OCAD's official symbols.
+Shipped releases are listed in [Version history](Version-History). Items that used to be listed here as "committed for 1.5.6" have shipped:
 
-## Committed for 1.5.6 (not published yet)
+- **1.5.6:** the clearer workflow (③ LiDAR analysis and the pause before the map file), the LiDAR quality readout, LiDAR marsh (308), the contour-interval picker, the preview legend strip, Livelox events with a date filter, Wales and North Carolina coverage, the 1 km timing check, and the layout and stability fixes. → [Version history](Version-History#v156-2026-11-28)
+- **1.5.7:** one Files › Settings window with seven tabs. → [Version history](Version-History#v157-2026-11-28) · [Settings and options](Settings-and-Advanced-Options)
+- **1.5.8:** the analysis settings drive the saved map (vegetation, cliffs, marsh, knolls, form lines, templates and streams). → [Version history](Version-History#v158-2026-11-28) · [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158)
+- 1.5.5 and earlier: the Analysis Suite, Compare, Simple mode's five tasks, in-app update install, Clean up old projects, the built-in elevation grid, and the items in [Version history](Version-History#v155-2026-11-27).
 
-These items are in the unpublished 1.5.6 development source as of 27 November 2026 (Africa/Blantyre, UTC+2). They are **not** in the published 1.5.5 app. Order and wording can still change before a release, and nothing here is a promise that a 1.5.6 build will appear on a given date.
+## Coming in a later version
 
-**Errors and stability**
+These controls are in the 1.5.8 window but **grey, with the tip "Coming in a later version"**. They do not work yet and do not change the map.
 
-- The gap at tile joins, including a 13 px white crop margin, is filled so the tiles meet.
-- At a 1024 px-wide window in Expert mode, the step bar keeps Map files on screen past ISOM 2017-2. Vegetation percent labels no longer collide with the next caption in a narrow panel. The first Log line is fully visible. SUPPORT LASGUIDE and the Crop / Map time guess stay inside the window. The scale box keeps the "Scale: " prefix, and Declination keeps its full name. Forest density percentages sit on their own row above the band names.
-- Opening or starting a new project while a job is running shows one message, with Cancel the job or Keep waiting. The repeated "wait for the current job" message does not stack.
-- Extract map data reads points on a background thread, so the window stays responsive.
-- The Find LiDAR download-stop label says Cancelled when you stop a download, and names a real failure separately.
-- Lake and pond detection no longer skips the step when the marsh slider is read from a background thread.
-- Long side-pane labels are rewrapped in short turns, so the window stays responsive.
-- Opening a project or changing the output folder shows layer ticks for DEM, hillshade, contours, analysis and map files already on disk. A new project still hides leftover results until you run a tool.
+- **Isolated trees** (Expert, Vegetation).
+- **Form line position** (Expert, Contours).
+- **Extra contours** (template, not ISOM).
+- **Boulder detection**, its sensitivity and the small-boulder size.
+- **Add the roofs found in the points to OpenStreetMap's buildings (521)**. Buildings on a LasGuide map come from OpenStreetMap.
 
-**Preview, contours and timing**
+Two controls work only in the preview in 1.5.8 and are not written to the saved map: **Open land with scattered trees (402)** and the forest-start canopy limit.
 
-- The preview legend strip is a compact colour key for vegetation, slope and water. It sits next to the square, not in the map picture.
-- Contour pick: the Contours panel has a contour-interval picker (1, 2, 2.5, 5 or 10 m). Changing it updates the live preview square and stays in step with Process options and the saved project.
-- The 1 km timing check uses a North Carolina density (about 6.3 points/m²). Find LiDAR shows that estimate next to Use a 1 km test area.
+## Known issues in 1.5.8
 
-**Livelox and Find LiDAR coverage**
-
-- The Livelox date slider: clicking events on the map opens Events here, with a two-handle date filter, a 0.5 / 1 / 2 / 5 km radius, and the same name on the same day grouped as N parts. Event data from Livelox (livelox.com). The app never holds a Livelox API key.
-- Wales: Natural Resources Wales / Welsh Government DTM, Open Government Licence v3.0, from DataMapWales (2020–2023 1 m first, then the historic archive), added as a Raster DEM.
-- North Carolina: open NOAA/USGS COPC downloads. The signed-in Spatial Data Download site is never offered as a file.
-
-**Analysis and reports**
-
-- The preview-square lake detector draws flat class-9 and low-return lakes live in the preview, next to streams and marsh. A sloped gap is not painted as a lake.
-- LiDAR marsh (308) uses a 1 m grid and a single 1–10 sensitivity slider (6 is the usual start). OpenStreetMap wetlands stay a second 308 source, still marked for a field check.
-- The Adjust panel has a compact LiDAR quality readout (pulse and ground density, ground-under-canopy reach, a leaf-on/off hint when GPS time is present, building and water classes, and a confidence line). It stays short at a 1024 px-wide window.
-- Grouping on the problem-report page gathers similar reports (same version, operating system, and first line). Archive, delete and trim are unchanged. The public Worker that would show that grouping online has not been deployed.
-
-**Workflow and tooltips**
-
-- In Expert mode the run pauses after the LiDAR step so you can use the analysis tools. A green Make map button is pinned above the layers. Basic mode carries straight on to the map file.
-- Find LiDAR buttons read Continue to choose your data, Download the files, Retry the search and Retry the download. They are green when ready and grey when locked, and a tip says why.
-- Plain tooltips on each Find LiDAR step, the Expert toggle, Make map, and the Compare pickers. The Compare pickers say what each layer helps you find.
-- The Pan tool has an open-hand cursor (flat white palm, thick black outline) and a matching closed hand while you drag.
-
-## Still open for 1.5.6 (not in the development source yet)
-
-- England Find LiDAR still uses the Environment Agency lookup that returns **404** in 1.5.5. That endpoint has not been changed in the 1.5.6 development source.
+- With Find LiDAR open and the text size at 125%, the Map type box is a few pixels too narrow for Sprint 1:4000 (ISSprOM), so the last letters can clip. This is planned for a later design pass.
+- OpenStreetMap water and LiDAR streams can both appear on the same map.
+- The LiDAR availability legend still reads "Planned for LasGuide 1.5.7" although no regions are marked planned. The 1.5.8 release notes list it as a known issue with a fix planned for 1.5.9.
+- England Find LiDAR used an Environment Agency lookup that returned **404** in 1.5.5. None of the 1.5.6, 1.5.7 or 1.5.8 release notes lists a fix, so treat it as still open.
+- Step caching and the portable project-file format are not in 1.5.8. The 1.5.6 notes said they were planned for 1.5.7; they did not ship in 1.5.7 or 1.5.8.
 
 ## Later (not scheduled)
 

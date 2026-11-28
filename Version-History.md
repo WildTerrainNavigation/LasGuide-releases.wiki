@@ -1,6 +1,53 @@
 # Version history
 
-What changed in each release, newest first: the current release in full, older ones in short. The rest of the wiki describes the current version. Downloads are on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases).
+What changed in each release, newest first. The current release is **1.5.8** (28 November 2026). Downloads are on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases). Pages that still show 1.5.5 screenshots say so in their captions; this page and [Settings and options](Settings-and-Advanced-Options), [Analysis Suite](Analysis-Suite) and [Vegetation analysis](Vegetation-analysis) describe 1.5.8.
+
+LasGuide is free for non-commercial use. Greyed controls marked **Coming in a later version** are not working features yet.
+
+## v1.5.8 (2026-11-28)
+*What's new in 1.5.8: the analysis settings now drive the saved map. Published 28 November 2026 for Windows, Mac and Linux. Built from commit `145f86b`.*
+
+- **Analysis drives the saved map.** The settings in the analysis pane change the `.omap`, not only the Preview square and Compare. → [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158) · [Vegetation analysis](Vegetation-analysis#what-changes-the-saved-map-in-158)
+- **Vegetation:** forest density and the open-land edge change the vegetation the map program draws, and the darker vegetation bands in the `.omap`.
+- **Cliffs:** Cliff angle sets how steep a slope has to be to be drawn as a cliff. The slider and the Expert field stay in step.
+- **Marsh:** sensitivity is applied when the map is saved. Setting it to 0 removes marsh from the last run.
+- **Knolls, form lines and templates:** Knoll sensitivity reaches the map program. The **Small knolls** and **Form lines** check boxes, and the **Templates** choices (hillshade, map image, 0.2 m contours, field-check notes), are saved in the `.omap`.
+- **Streams:** the Streams setting draws LiDAR streams as ISOM **306**, and **305** where a larger area drains in.
+- **Saved settings:** reopening a run restores every analysis setting (marsh, cliffs, form lines, knolls, boulders and templates), not only a short list.
+- **Hillshade:** a hillshade made in the LiDAR file's own coordinate system is moved onto the map's coordinate system, so it lines up with the map.
+- **Coming in a later version (grey, not working yet):** **Isolated trees** and **Form line position**. **Extra contours**, **boulder detection** and **roofs** stay grey as in 1.5.6. **Open land with scattered trees (402)** and the forest-start canopy limit still change the preview only, not the saved map.
+- **Known issues:** with Find LiDAR open and the text size at 125%, the Map type box is a few pixels too narrow for Sprint 1:4000 (ISSprOM), so the last letters can clip. OpenStreetMap water and LiDAR streams can both appear on the same map. The LiDAR availability legend still reads "Planned for LasGuide 1.5.7" (no regions are marked planned); the release notes list this for a later fix.
+- About, the status bar and the Windows setup say 1.5.8.
+
+## v1.5.7 (2026-11-28)
+*What's new in 1.5.7: one Settings window. Published 28 November 2026 for Windows, Mac and Linux. Built from commit `a07fc76`.*
+
+- **Files › Settings is one window** for program settings, save locations and defaults, with seven tabs: **General**, **Folders & saving**, **Map defaults**, **Processing**, **Tools**, **Network & data** and **Advanced**. **OK**, **Apply**, **Cancel** and **Reset to defaults** sit together at the top and stay visible when the window is short; only the settings scroll. → [Settings and options](Settings-and-Advanced-Options)
+- **Default output folder** (Settings › Folders & saving): a new project starts with this output folder. When it is empty, the last project's folder stays, as before.
+- **Tools tab:** says whether WhiteboxTools and the map program are found, with the version and the path, and has **Set up…**, **Locate a copy…** and **Download latest**.
+- **Reset to defaults** fills in LasGuide's defaults and saves nothing until you press OK or Apply. Your language and the usage-count choice stay as they are.
+- **Advanced tab** can show the tips and questions again, and can clear the learned run timings.
+- The Settings category list takes its colours from the theme palette, so the selected row stays readable in light and dark mode.
+- **Map defaults:** **Paint building blocks on the map image (experimental, Expert mode only)** paints the blocks onto the map image in Expert mode. It is not saved in the `.omap`; buildings in the `.omap` come from OpenStreetMap. In the narrow Process options panel the same box reads **Paint building blocks (experimental)**, with the Expert-only wording in its tooltip.
+- **Processing:** **Forced zone** and **Hemisphere** stay grey unless **UTM zone** is **Force zone**. The **Processor cores** label greys with its field when cores are chosen automatically.
+- **Release tools** (not something you see in the app): a clip-guard test checks that labels and buttons stay fully visible at the usual window sizes and text sizes; a screenshot tool packs the release screens in one command; a publish script prepares the GitHub release from a checked folder.
+- **Known issue:** the 125% text-size Map type clip described under 1.5.8.
+- About, the status bar and the Windows setup say 1.5.7.
+
+## v1.5.6 (2026-11-28)
+*What's new in 1.5.6: a clearer workflow (③ LiDAR analysis, a pause before the map file), a compact LiDAR quality readout, LiDAR marsh (308), a contour-interval picker, Livelox events with a date filter, Wales and North Carolina coverage, and many layout and stability fixes. Published 28 November 2026 for Windows, Mac and Linux. Built from commit `bd7f468`. A 1.5.6 cheat sheet (PDF) is attached to that release.*
+
+- **Window and layout:** a 1024 px-wide Expert window keeps the top bar on screen (SUPPORT LASGUIDE, Map files, Declination…, and the scale box). **ISOM 2017-2** and **ISSprOM 2019-2** stay whole at 1024 px; if the symbol name does not fit, the step names shorten and the Crop / Map time guess moves onto its own row. Forest density percentages sit on their own row. Opening a project or changing the output folder shows layer ticks for DEM, hillshade, contours, analysis and map files already on disk. Opacity, the Preview square Style box and the preview legend were rearranged so they stay on screen at 1024 px. Main action buttons sit high in the pane or pinned outside the scrolling list.
+- **Workflow and button states:** the step that preps the data is named **③ LiDAR analysis** (short label **③ LiDAR**). **Make map** stays grey until LiDAR analysis has finished successfully for the current files and area. After ③ finishes, Expert mode pauses on the Adjust / analysis-suite panel with a green **Make map** button, so you can review quality, marsh, lakes and contours first; without that pause the run goes from LiDAR to the map file in one click. **Extract map data** is green only when there are LiDAR files and an area. → [The workflow](Workflow)
+- **Adjust and preview:** a compact **LiDAR quality readout** (pulse and ground density, ground-under-canopy reach, a leaf-on/off hint when GPS time is present, whether class 6 buildings and class 9 water exist, and a High / Medium / Low confidence line). **LiDAR marsh (308)** from a 1 m grid with one 1–10 sensitivity slider (6 is the usual start); OpenStreetMap wetlands stay a second 308 source, still marked for a field check. A compact **preview legend strip**. A **contour-interval picker** (1, 2, 2.5, 5 or 10 m). The preview-square lake detector draws flat class-9 and low-return lakes. Contours on a feet-unit DEM no longer fail because rasterio is missing. In 1.5.6 the analysis sliders changed the preview square and Compare only; that changed in 1.5.8.
+- **Tooltips and Pan:** plain tooltips for each Find LiDAR step and button (and why it is grey), the Make map button, and the Compare pickers. A tooltip that cannot sit below-right of the pointer flips to the left. The Pan tool has an open-hand cursor and a matching closed hand while you drag. Controls with no engine yet (boulder detection, Extra contours every, roofs) stay grey with the tip **Coming in a later version**; the Extra contours interval field is hidden.
+- **Livelox:** clicking events on the map opens **Events here**, with a two-handle date filter, a 0.5 / 1 / 2 / 5 km radius, and the same name on the same day grouped as N parts. Find LiDAR no longer freezes while Livelox events load. The app never holds a Livelox API key.
+- **Find LiDAR and coverage:** **Wales** as a Raster DEM (Natural Resources Wales / Welsh Government DTM, Open Government Licence v3.0, from DataMapWales). **North Carolina** open NOAA/USGS COPC downloads. The 1 km timing check uses a North Carolina density (about 6.3 points/m²; Simple mode on one core is about 4 minutes). Continue and Download say what happens next and are green when usable. Alaska and Hawaii: the "heights may be ellipsoidal" note no longer shows when the file names its vertical datum, a USGS dataset with no coordinate system listed is no longer guessed as US-feet State Plane, and Alaska datasets with an ESRI index code show their units and a working coordinate-system sidecar.
+- **Stability:** opening or starting a project while a job runs shows one message (Cancel the job or Keep waiting); Extract map data reads points on a background thread; the gap at tile joins, including a 13 px white crop margin, is filled; the Find LiDAR download-stop label says Cancelled; Generate DEM only asks to replace results this project's own files made; the edge trim keeps a `.laz` compressed; a Windows system colour no longer crashes the Layers legend at start-up.
+- **Dark mode:** the No basemap chip, the preview legend and "Done – shown on map" use dark-theme colours.
+- **Problem reports:** similar reports are grouped on the problem-report page (same version, operating system and first line). That release did not deploy the report Worker.
+- **Not in 1.5.6:** step caching and the portable project-file format (the 1.5.6 notes said they were planned for 1.5.7; they are not in the 1.5.7 or 1.5.8 notes either).
+- About, the status bar and the Windows setup say 1.5.6.
 
 ## v1.5.5 (2026-11-27)
 *What's new in 1.5.5: an in-app update install, tighter Find LiDAR search and cancel, the Analysis Suite and Compare, Simple mode's five tasks, project template ticks, Fight / no-go as ISOM 411, and Files › Clean up old projects…. Published 27 November 2026 for Windows, Mac and Linux. Built from commit 5bc88e5. Downloads on [v1.5.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.5).*

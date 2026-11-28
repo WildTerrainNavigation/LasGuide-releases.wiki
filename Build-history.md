@@ -8,7 +8,34 @@ This page lists the builds that were published. The source repository is private
 
 Times are in Europe/Athens (UTC+2).
 
-### 1.5.5 (Windows, Mac and Linux) — current latest
+### 1.5.8 (Windows, Mac and Linux) — current latest
+
+[Download v1.5.8](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.8)
+
+- Released 28 November 2026, 18:30 (UTC+2)
+- Platforms: Windows (installer and portable zip), macOS (Apple Silicon and Intel, dmg and zip), Linux x86_64
+- Commit `145f86bf87aafcc457382618018e0f16d0fbe517` (`145f86b`)
+- Build run number: not recorded on this page
+
+### 1.5.7 (Windows, Mac and Linux)
+
+[Download v1.5.7](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.7)
+
+- Released 28 November 2026, 18:10 (UTC+2)
+- Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
+- Commit `a07fc761349d28cc463e9ae49c55089d016f724a` (`a07fc76`)
+- Build run number: not recorded on this page
+
+### 1.5.6 (Windows, Mac and Linux)
+
+[Download v1.5.6](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.6)
+
+- Released 28 November 2026, 11:14 (UTC+2)
+- Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64. A 1.5.6 cheat sheet (PDF) is attached.
+- Commit `bd7f468abeec544fa94dfc7e45d4b60fac6028a5` (`bd7f468`)
+- Build run number: not recorded on this page
+
+### 1.5.5 (Windows, Mac and Linux)
 
 [Download v1.5.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.5)
 

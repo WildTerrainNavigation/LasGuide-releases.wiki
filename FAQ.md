@@ -29,7 +29,7 @@ Pick a **Map type** on the Map tab: new maps start at **Forest 1:7500** (5 m con
 Look next to **▶ Start** before you press it: the app shows a rough estimate such as *~10 min*. It's based on the number of points, the steps you've turned on and the cores in use. The first estimates on a new PC can be well off (in our test, ~2 s for a run that took 10 s), but the app learns from every run on your PC. After a run, the Finished window shows the actual time next to the estimate. → [Getting started](Getting-Started#steps)
 
 ### How many CPU cores does it use?
-The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less than your CPU cores, and fewer if memory is short (about 2 GB per pullauta process). To change it, open **▸ Show advanced options** on the Map tab and set **CPU cores to use:**. → [Map generation](Map-Generation#options)
+The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less than your CPU cores, and fewer if memory is short (about 2 GB per pullauta process). To change it, open **Files › Settings… › Processing** (1.5.7 and later; untick **Choose processor cores automatically**), or **▸ Show advanced options** on the Map tab and set **CPU cores to use:**. → [Map generation](Map-Generation#options)
 
 ### How do I see the results of an earlier run again?
 **Files › Open recent › your project › Show results…** reopens the Finished window with the list of output files, without running anything. → [Settings and options](Settings-and-Advanced-Options#steps)
@@ -51,6 +51,21 @@ LasGuide makes the orienteering base map from LiDAR; OOM and OCAD are where you 
 
 ### What's the difference between a DEM and the orienteering map?
 A DEM is a grid of heights, good for contours, hillshade and slope. LasGuide also builds the orienteering map from the raw LiDAR points, including vegetation. → [DEMs and pullauta](DEMs-and-pullauta#faq-dem-vs-pullauta).
+
+### Where are the settings?
+**Files › Settings…** opens one window with seven tabs: General, Folders & saving, Map defaults, Processing, Tools, Network & data and Advanced (LasGuide 1.5.7 and later). OK, Apply, Cancel and Reset to defaults are at the top. Nothing is saved until you press OK or Apply. → [Settings and options](Settings-and-Advanced-Options#the-settings-window-157-and-later)
+
+### I moved a vegetation, cliff, knoll or marsh slider. Does it change my map?
+In LasGuide 1.5.8, yes: most analysis settings are now written into the saved map when you press **Make map** / **④ Build map file**. In 1.5.6 and earlier they changed only the Preview square and Compare. Two controls are still preview only: **Open land with scattered trees (402)** and the forest-start canopy limit. → [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158)
+
+### Why are Isolated trees, Form line position, Extra contours, boulders and roofs grey?
+They are not working features yet. They are shown greyed, with the tip **Coming in a later version**, and they do not change the map. → [Proposed releases](Proposed-releases#coming-in-a-later-version)
+
+### Why are Forced zone and Hemisphere grey in Settings?
+They only apply when **UTM zone** is set to **Force zone**. With **Auto – one zone for batch** LasGuide picks the zone for you. The **Processor cores** number is grey while **Choose processor cores automatically** is ticked. → [Settings and options](Settings-and-Advanced-Options#forced-zone-hemisphere-and-processor-cores)
+
+### Does LasGuide find buildings from the LiDAR?
+No. Buildings on the saved map come from OpenStreetMap (ISOM 521). Settings › Map defaults has an experimental, Expert-only box, **Paint building blocks on the map image**, that paints blocks on the map picture; it is not saved in the `.omap`. → [Glossary](Glossary)
 
 ### Does LasGuide replace field checking?
 No. LasGuide gets you a base map faster, so you spend less time preparing at your desk and more time in the field. LiDAR shows the shape of the ground and the vegetation height, but it can't tell how runnable a forest is, how visible a feature is, or whether a boulder or pit is prominent enough to map. Use the LasGuide map as a starting point, then walk the area to check each feature's position, its prominence and how well it can be seen, and add or remove features as needed.
@@ -81,7 +96,7 @@ No. It works on links or copies in its `work` folder and writes new files to you
 | "no ground… lowest point per cell" warning | The tile has no class 2 points | Use a classified tile. Check with **Count point classes**. → [File info and CRS](File-Info-and-CRS) |
 | Wrong state or zone in Info / CRS for good files | **Override file CRS** is still on | Click **Turn off** in the yellow bar under the file list |
 | Basemap is blank | No internet | The map switches to *Blank (offline)* and keeps working. Tiles are cached. |
-| pullauta download fails on first Start | No internet or a firewall | Connect and press **Download latest** on the Map tab |
+| pullauta download fails on first Start | No internet or a firewall | Connect and press **Download latest** on the Map tab, or in **Files › Settings… › Tools** |
 | "Something went wrong" message | Unexpected error | **Help › Copy diagnostics** and include it in your report |
 | A LiDAR search or download fails or hangs | The download service may be down, or your network blocks it | **Files › Check data sources…** shows which services this computer can reach. → [Help menu](Help-Menu#check-data-sources) |
 

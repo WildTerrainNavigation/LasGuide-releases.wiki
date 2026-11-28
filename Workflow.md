@@ -109,7 +109,7 @@ Look at the layer for the thing it is good at. Check against the ground in the f
 | **Vegetation** | How thick the forest is. Tune it to see runnability, and which way runners will flow through the forest: along open lanes, around thick patches |
 | **Water** | Where the land drains: streams, marsh and lakes. Tune it to see whether a stream or marsh is real |
 
-In 1.5.6, moving the vegetation, water or cliff sliders redraws the **Preview square** and Compare. That is a preview only: it does not change the saved map file. Vegetation tuning moves the two limits that split runnable, slow running and walk, and the canopy limit where open ground becomes forest. Use **Compare** to watch the change. Details: [Vegetation analysis](Vegetation-analysis) and [Analysis Suite](Analysis-Suite).
+Up to 1.5.6, moving the vegetation, water or cliff sliders redrew only the **Preview square** and Compare. **From 1.5.8 most analysis settings also change the saved map** when you press **Make map** (forest density, open-land edge, cliff angle, marsh, knolls, form lines, templates and streams); the **402** tick and the forest-start canopy limit are still preview only, and **Isolated trees** and **Form line position** are grey, **Coming in a later version**. Vegetation tuning moves the two limits that split runnable, slow running and walk, and the canopy limit where open ground becomes forest. Use **Compare** to watch the change. Details: [Vegetation analysis](Vegetation-analysis) and [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158).
 
 ## Make map and save
 
