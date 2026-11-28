@@ -29,7 +29,7 @@ LasGuide is free for non-commercial use. It is not for sale and has no subscript
 ## Quick start
 New to the app? Start here:
 1. [Installation](Installation): Windows installer or portable, macOS, Linux.
-2. [Getting started](Getting-Started): your first map in Simple mode.
+2. [Getting started](Getting-Started): your first map in Simple mode. [The workflow](Workflow) explains each step, the green button and the analysis tools.
 3. No data yet? [Find LiDAR for an area](Finding-LiDAR) (US, Canada, parts of Europe and the UK).
 4. Using US data? Read [Working with US State Plane data](US-State-Plane-Data) first.
 

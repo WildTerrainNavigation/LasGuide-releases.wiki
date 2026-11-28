@@ -42,6 +42,13 @@ These items are in the unpublished 1.5.6 development source as of 27 November 20
 - The Adjust panel has a compact LiDAR quality readout (pulse and ground density, ground-under-canopy reach, a leaf-on/off hint when GPS time is present, building and water classes, and a confidence line). It stays short at a 1024 px-wide window.
 - Grouping on the problem-report page gathers similar reports (same version, operating system, and first line). Archive, delete and trim are unchanged. The public Worker that would show that grouping online has not been deployed.
 
+**Workflow and tooltips**
+
+- In Expert mode the run pauses after the LiDAR step so you can use the analysis tools. A green Make map button is pinned above the layers. Basic mode carries straight on to the map file.
+- Find LiDAR buttons read Continue to choose your data, Download the files, Retry the search and Retry the download. They are green when ready and grey when locked, and a tip says why.
+- Plain tooltips on each Find LiDAR step, the Expert toggle, Make map, and the Compare pickers. The Compare pickers say what each layer helps you find.
+- The Pan tool has an open-hand cursor (white glove, black outline) and a closed hand while you drag.
+
 ## Still open for 1.5.6 (not in the development source yet)
 
 - England Find LiDAR still uses the Environment Agency lookup that returns **404** in 1.5.5. That endpoint has not been changed in the 1.5.6 development source.

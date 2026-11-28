@@ -81,7 +81,7 @@ The finder docks beside the map, so you can still see and draw on the map. On a 
 Search for a place, draw an area on the map, or enter the box corners. If the place is a park or reserve with an OpenStreetMap outline, you can pick **Use park outline + 100 m buffer**. The buffer can be changed; the label is **Add a buffer around the area**. A crop area you already drew is used as the search area.
 
 1. The steps across the top: **1 Search or select › 2 Choose your data › 3 Download**. Done steps are green and take you back. The current step is marked. A gray step says what to do first (for example "Set an area first"). After you draw or set an area, the hint says "Press Continue to choose your data."
-2. **Draw area** and **Clear** sit on one row. **Continue** (green when an area is set) and **Cancel** / **Close** sit in the footer. The next action you can run is green when it is ready; unavailable actions stay gray ("Set an area first").
+2. **Draw area** and **Clear** sit on one row. **Continue to choose your data** (green when an area is set) and **Cancel** / **Close** sit in the action row just under the steps, so a scroll never hides them. Hover over a grey button and the tip says why. The next action you can run is green when it is ready; unavailable actions stay gray ("Set an area first").
 3. One **Draw area** button. In Merge/Crop it is **Change area…** and uses the same drawing on the main map (box or polygon).
 4. **Box corners (degrees)** fold away under an arrow and open when you draw or type a box.
 5. **Looking for LiDAR outside the US or Canada?** The country list is ready once an area is set ("Country: choose an area first" until then).
@@ -91,6 +91,7 @@ Search for a place, draw an area on the map, or enter the box corners. If the pl
 
 **2. Choose your data.**
 
+0. **Download the files** is green once a dataset is chosen. It is grey with a tip when nothing is chosen, no tile is ticked, or the set has no direct download.
 1. **‹ Back** returns to Search or select with your area kept, so you can change it and search again.
 2. The summary says how many tiles and how much data will be downloaded, and to which folder. Each source's credit and licence is shown in the results and in [About](About).
 3. The dataset list. **★** marks the recommended one: the newest set you can download directly, with the best density, that covers your whole area. It is picked already, so **Download** is ready straight away. Sheets that only touch the edge of the area are left out, and LasGuide warns when most of the area has no LiDAR.
@@ -99,7 +100,7 @@ Search for a place, draw an area on the map, or enter the box corners. If the pl
 
 **3. Download.**
 
-Each tile shows its speed and time left. Cancel keeps the finished tiles, and **Retry** downloads only the rest. **Cancel** while downloading is the same big button as in the other steps. ZIP tiles are unpacked after download. When it's done, LiDAR tiles are added to the file list and left in the **Save to** folder; an elevation grid goes to the Raster DEM list instead. Then continue with **② Extract map data**, and **③ Make map** or **③ Create & analyse**.
+Each tile shows its speed and time left. Cancel keeps the finished tiles, and **Retry the download** downloads only the rest. If a download stops, the row offers **Close**, **Retry the download**, **‹ Back** (to the dataset step) and **‹ Change area** (to step 1). If a search fails, **Retry the search** searches again. **Cancel** while downloading is the same big button as in the other steps. ZIP tiles are unpacked after download. When it's done, LiDAR tiles are added to the file list and left in the **Save to** folder; an elevation grid goes to the Raster DEM list instead. Then continue with **② Extract map data**, and **③ Make map** or **③ Create & analyse**.
 
 A search always ends with a visible result: the data, **"No LiDAR found for this area in …"** with a hint to try a bigger box or your own files, or **"Couldn't reach …"** with **Try again**. Searches time out if a source does not answer.
 

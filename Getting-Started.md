@@ -2,7 +2,7 @@
 
 Make a first orienteering base map from LiDAR in a few minutes. Leave **Expert mode** **Off** for the everyday path. LasGuide is free for non-commercial use.
 
-These pages describe LasGuide **1.5.5**.
+These pages describe LasGuide **1.5.5**. The step-by-step logic in 1.5.6 (the Find LiDAR buttons, the pause after LiDAR in Expert mode, and what each analysis tool helps you find) is on [The workflow](Workflow).
 
 ![The main window on first launch, Expert mode Off: Files, View, Analysis and Help, the everyday step bar, and the How to start? card on the map](images/menu-main-simple-howto.png)
 *OpenStreetMap loads behind the How to start card. New maps start at Forest 1:7500 (ISOM).*
@@ -51,6 +51,8 @@ The **ⓘ** button (**Info / CRS…**) shows each file's coordinate system and u
 
 **Cancel** on the bottom bar stops the run. Finished tiles are kept.
 
+*1.5.6:* in **Expert mode: On**, the run pauses after the LiDAR step so you can use the analysis tools. A green **Make map** button is pinned above the layers. Expert mode Off carries straight on to the map file. → [The workflow](Workflow#the-pause-after-lidar-expert-mode)
+
 **4. Read the Finished window, then open the map file.** **⑤ Output** / **Map files** opens the finished `.omap` (and `.ocd`, unless you turned that off). To see the Finished window again later, use **Files › Open recent › your project › Show results…**.
 
 If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Symbol Set Conversion**: pick your ISOM 2017 symbol set and the ISOM 2000 to ISOM 2017 CRT, then click **OK**. → [Using LasGuide maps in OCAD: symbols](OCAD‐symbols)
@@ -61,7 +63,7 @@ The top step bar and the **Run progress** chips use color differently: a green b
 
 **The step bar** (in Expert mode Off: **① Find LiDAR › ② Extract map data › ③ Make map › ④ Adjust map › ⑤ Output**; in Expert mode On: **① Select area › ② Extract map data › ③ Create & analyse › ④ Build map file**), and the action buttons:
 
-- **Green** on an action you can run (**Start**, **Continue**, **③ Make map**, **Download**) means that action is ready. While a step is running, that running step is also shown in green.
+- **Green** on an action you can run (**Start**, **Continue to choose your data**, **③ Make map**, **Download the files**) means that action is ready. Hover over a grey one and the tip says why it is grey. While a step is running, that running step is also shown in green.
 - **Blue** on **Map files** and other open actions means that action is ready (for example a finished run you can open). **① Select area** / **① Find LiDAR** is a map or finder tool: when it is on and nothing else is running, it can look highlighted in blue.
 - **Gray** means the step or button is not available right now, not that it is finished. ② is gray when **Work offline** is on, or when no area is selected. ③ is gray when no files are ticked, and while another step is running. **Map files** and **Declination…** stay gray until a map has been made.
 - After OpenStreetMap data for the area is already downloaded, ② also shows a check mark.

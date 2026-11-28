@@ -44,7 +44,7 @@ WhiteboxTools is not a CREATE button. **Contours** (contours from the DEM) is th
 1. Turn **Expert mode** on (or choose **Analysis › Switch to Expert for analysis tools**).
 2. **① Select area** — draw or load an area, or use [Find LiDAR](Finding-LiDAR).
 3. **② Extract map data** — OpenStreetMap for the area, if you want those layers in the map.
-4. Run **③ Create & analyse** far enough that **④ Build map file** is the green step, so the Analysis row and adjusters appear.
+4. Run **③ Create & analyse** far enough that **④ Build map file** is the green step, so the Analysis row and adjusters appear. In 1.5.6 the run stops there on purpose: a green **Make map** button is pinned above the layers, and nothing is saved until you press it. → [The workflow](Workflow#the-pause-after-lidar-expert-mode)
 
 ### 2. CREATE tools
 
@@ -102,6 +102,10 @@ These templates are added to the `.omap` / `.ocd` as background pictures. The `.
 **Add Fight / no-go as ISOM 411 on the map** is an Expert option and is **off** by default. When you tick it, the darkest vegetation band is written as ISOM 411. Isolated trees have no symbol number until they are checked in the field.
 
 Then run **④ Build map file**. Unless you turn off **Also save .ocd (OCAD)** in [Layers](Layers#build-map-options), LasGuide writes both the `.omap` and the `.ocd`. If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Symbol Set Conversion**: pick your ISOM 2017 symbol set and the ISOM 2000 to ISOM 2017 CRT, then click **OK**. → [Using LasGuide maps in OCAD: symbols](OCAD‐symbols)
+
+## What each tool helps you find
+
+Hillshade shows trails, paths, small knolls, ditches and earthbanks. Vegetation shows runnability and which way runners will flow. Slope points to cliffs and bank edges, Depressions to pits and gullies, Contours to the shape of the ground, Water to streams and marsh. The full list, with a use case for each, is in [The workflow](Workflow#what-each-analysis-tool-helps-you-find). In Compare mode, hover over a side picker for the same hint.
 
 ## See also
 

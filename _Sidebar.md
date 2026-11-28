@@ -3,6 +3,7 @@
 **Get started**
 - [Installation](Installation)
 - [Getting started](Getting-Started)
+- [The workflow: LiDAR to map](Workflow)
 - [Project files and folders](Project-Files-and-Folders)
 - [Simple mode](Simple-Mode)
 - [Expert mode](Advanced-Mode)

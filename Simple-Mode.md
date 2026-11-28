@@ -32,7 +32,7 @@ Only the **Map** step chip and the **Map** tab are shown in the left panel.
 6. **Download latest** gets the newest pullauta release.
 7. **▸ Show advanced options** opens the rest of the settings: CPU cores, **Also keep DXF files**, **Keep working files**, **Detect lakes and ponds**, **Add OpenStreetMap roads and water (ISOM)**, **0.2 m detail contours**, **Edit ini…**, **Reset ini**, **Work folder**, and similar. Most people never need them.
 
-Then add files or use Find LiDAR, and press **③ Make map**. See [Getting started](Getting-Started) for the walkthrough.
+Then add files or use Find LiDAR, and press **③ Make map**. In 1.5.6 Basic mode carries straight on from the LiDAR step to the map file; only Expert mode pauses for the analysis tools. → [The workflow](Workflow). See [Getting started](Getting-Started) for the walkthrough.
 
 ## What Simple mode does for you
 
