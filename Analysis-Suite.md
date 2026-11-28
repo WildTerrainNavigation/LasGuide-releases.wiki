@@ -20,7 +20,7 @@ flowchart TD
     mode -->|Off| simple[Everyday steps: Find LiDAR, Extract map data, Make map, Adjust map, Output]
     simple --> simpleTpl[Make map uses the default templates]
     simpleTpl --> export[Output: .omap and .ocd]
-    mode -->|On| steps[Select area → Extract map data → Create and analyse → Build map file]
+    mode -->|On| steps[Select area → Extract map data → LiDAR analysis → Build map file]
     steps --> green{Build map file is the green step, and the window is tall enough?}
     green -->|No: short window| menu[Use Analysis menu — the row stays hidden so the map has room]
     green -->|Yes| row[Analysis row appears under the steps]
@@ -44,7 +44,7 @@ WhiteboxTools is not a CREATE button. **Contours** (contours from the DEM) is th
 1. Turn **Expert mode** on (or choose **Analysis › Switch to Expert for analysis tools**).
 2. **① Select area** — draw or load an area, or use [Find LiDAR](Finding-LiDAR).
 3. **② Extract map data** — OpenStreetMap for the area, if you want those layers in the map.
-4. Run **③ Create & analyse** far enough that **④ Build map file** is the green step, so the Analysis row and adjusters appear. In 1.5.6 the run stops there on purpose: a green **Make map** button is pinned above the layers, and nothing is saved until you press it. → [The workflow](Workflow#the-pause-after-lidar-expert-mode)
+4. Run **③ LiDAR analysis** far enough that **④ Build map file** is the green step, so the Analysis row and adjusters appear. In 1.5.6 the run stops there on purpose: a green **Make map** button is pinned above the layers, and nothing is saved until you press it. → [The workflow](Workflow#the-pause-after-lidar-expert-mode)
 
 ### 2. CREATE tools
 

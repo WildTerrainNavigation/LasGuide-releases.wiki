@@ -34,7 +34,7 @@ flowchart TD
     step3 --> kind{What arrived?}
     kind -->|Point cloud .laz / .las| files[Tiles are added to the file list and left in Save to]
     kind -->|National elevation grid| dem[Grid is added to the Raster DEM list]
-    files --> nextStep[Continue with Extract map data, then Make map or Create and analyse]
+    files --> nextStep[Continue with Extract map data, then Make map or LiDAR analysis]
     dem --> nextStep
 ```
 
@@ -100,7 +100,7 @@ Search for a place, draw an area on the map, or enter the box corners. If the pl
 
 **3. Download.**
 
-Each tile shows its speed and time left. Cancel keeps the finished tiles, and **Retry the download** downloads only the rest. If a download stops, the row offers **Close**, **Retry the download**, **‹ Back** (to the dataset step) and **‹ Change area** (to step 1). If a search fails, **Retry the search** searches again. **Cancel** while downloading is the same big button as in the other steps. ZIP tiles are unpacked after download. When it's done, LiDAR tiles are added to the file list and left in the **Save to** folder; an elevation grid goes to the Raster DEM list instead. Then continue with **② Extract map data**, and **③ Make map** or **③ Create & analyse**.
+Each tile shows its speed and time left. Cancel keeps the finished tiles, and **Retry the download** downloads only the rest. If a download stops, the row offers **Close**, **Retry the download**, **‹ Back** (to the dataset step) and **‹ Change area** (to step 1). If a search fails, **Retry the search** searches again. **Cancel** while downloading is the same big button as in the other steps. ZIP tiles are unpacked after download. When it's done, LiDAR tiles are added to the file list and left in the **Save to** folder; an elevation grid goes to the Raster DEM list instead. Then continue with **② Extract map data**, and **③ Make map** or **③ LiDAR analysis**.
 
 A search always ends with a visible result: the data, **"No LiDAR found for this area in …"** with a hint to try a bigger box or your own files, or **"Couldn't reach …"** with **Try again**. Searches time out if a source does not answer.
 

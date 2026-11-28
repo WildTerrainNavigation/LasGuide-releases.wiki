@@ -8,7 +8,7 @@ These pages describe LasGuide **1.5.6**. Hover over any button in the app for a 
 
 1. **Find LiDAR** (or add your own `.laz` / `.las` files).
 2. **Extract map data** (optional): roads, paths, buildings and water from OpenStreetMap.
-3. **Analyse the LiDAR.** Basic mode goes straight on to the map. Expert mode **pauses** here so you can use the analysis tools.
+3. **LiDAR analysis.** This step prepares the data for the analysis tools and for Make map. Basic mode goes straight on to the map. Expert mode **pauses** here so you can use the analysis tools.
 4. **Make map**: save the map file (`.omap`, and `.ocd` unless you turned it off).
 5. **Open the result** in OpenOrienteering Mapper, or OCAD.
 
@@ -17,7 +17,7 @@ flowchart TD
     start[Open LasGuide] --> find[1 Find LiDAR: area, data, download]
     own[Or add your own .laz / .las files] --> osm
     find --> osm[2 Extract map data: optional, needs internet]
-    osm --> lidar[3 Make map in Basic / Create and analyse in Expert: the LiDAR is analysed]
+    osm --> lidar[3 LiDAR analysis: prepares the data for the analysis tools and Make map]
     lidar --> mode{Expert mode?}
     mode -->|Basic: Off| auto[The map file is saved straight away]
     mode -->|Expert: On| pause[Pause: use the analysis tools. Green Make map is pinned above the layers]
@@ -32,7 +32,7 @@ flowchart TD
 
 | | **Basic** (Expert mode: Off) | **Expert** (Expert mode: On) |
 |---|---|---|
-| Step bar | ① Find LiDAR › ② Extract map data › ③ Make map › ④ Adjust map › ⑤ Output | ① Select area › ② Extract map data › ③ Create & analyse › ④ Build map file |
+| Step bar | ① Find LiDAR › ② Extract map data › ③ Make map › ④ Adjust map › ⑤ Output | ① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file |
 | After the LiDAR step | Carries on and saves the map file for you | **Stops and waits.** Nothing is saved yet |
 | Analysis tools | Hidden. **Analysis ▾** has one item that switches Expert on | Shown: Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation, Compare |
 | Templates | The four defaults every time | You tick which ones go in the map file |
@@ -74,7 +74,7 @@ More on colours: [Getting started](Getting-Started#what-the-colors-mean).
 
 ## The pause after LiDAR (Expert mode)
 
-In Expert mode, after ③ **Create & analyse** finishes, LasGuide stops. The Layers pane on the right shows a green **Make map** button above the layers, with the note "LiDAR analysis is done. Review the layers, then make the map." It stays pinned there, so you never scroll to find it.
+In Expert mode, after ③ **LiDAR analysis** finishes, LasGuide stops. The Layers pane on the right shows a green **Make map** button above the layers, with the note "LiDAR analysis is done. Review the layers, then make the map." It stays pinned there, so you never scroll to find it.
 
 While paused you can:
 

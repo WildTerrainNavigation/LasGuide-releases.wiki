@@ -10,7 +10,7 @@ These pages describe LasGuide **1.5.5**.
 *Empty window, Expert mode Off, on Linux. The same menus appear on Windows and macOS. The How to start card sits on the live basemap; × or Esc dismisses it.*
 
 ![The main window in Expert mode On](images/menu-main-expert.png)
-*Expert mode On: the step bar becomes Select area → Extract map data → Create & analyse → Build map file, and the left-hand process steps appear.*
+*Expert mode On: the step bar becomes Select area → Extract map data → LiDAR analysis → Build map file, and the left-hand process steps appear.*
 
 ## Toolbar
 
@@ -33,7 +33,7 @@ The numbered steps, plus **Declination…** and **Map files**, sit on the [step 
 
 **Expert mode On** uses four expert steps:
 
-**① Select area** → **② Extract map data** → **③ Create & analyse** → **④ Build map file**, then **Scale**, **Declination…**, the **symbol set** list, and **Map files**.
+**① Select area** → **② Extract map data** → **③ LiDAR analysis** → **④ Build map file**, then **Scale**, **Declination…**, the **symbol set** list, and **Map files**.
 
 | Control | What it does |
 |---|---|
@@ -246,7 +246,7 @@ Opens at the end of a run (if **Show the Finished window after a run** is on), o
 
 ## On macOS
 
-The app window still has **Files / View / Analysis / Help**. macOS also shows its own menu bar at the top of the screen, including **About LasGuide**. Pullauta is **not** bundled on Mac: the first **③ Create & analyse** / **Make map** downloads it (needs network once), unless `pullauta` is already on your PATH or next to the app. Builds are unsigned or ad-hoc signed, so Gatekeeper warns the first time — right-click → **Open**, or **System Settings → Privacy & Security → Open Anyway**. → [Installation](Installation#macos)
+The app window still has **Files / View / Analysis / Help**. macOS also shows its own menu bar at the top of the screen, including **About LasGuide**. Pullauta is **not** bundled on Mac: the first **③ LiDAR analysis** / **Make map** downloads it (needs network once), unless `pullauta` is already on your PATH or next to the app. Builds are unsigned or ad-hoc signed, so Gatekeeper warns the first time — right-click → **Open**, or **System Settings → Privacy & Security → Open Anyway**. → [Installation](Installation#macos)
 
 ## See also
 

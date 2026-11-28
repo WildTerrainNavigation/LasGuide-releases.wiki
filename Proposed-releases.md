@@ -47,7 +47,7 @@ These items are in the unpublished 1.5.6 development source as of 27 November 20
 - In Expert mode the run pauses after the LiDAR step so you can use the analysis tools. A green Make map button is pinned above the layers. Basic mode carries straight on to the map file.
 - Find LiDAR buttons read Continue to choose your data, Download the files, Retry the search and Retry the download. They are green when ready and grey when locked, and a tip says why.
 - Plain tooltips on each Find LiDAR step, the Expert toggle, Make map, and the Compare pickers. The Compare pickers say what each layer helps you find.
-- The Pan tool has an open-hand cursor (white glove, black outline) and a closed hand while you drag.
+- The Pan tool has an open-hand cursor (flat white palm, thick black outline) and a matching closed hand while you drag.
 
 ## Still open for 1.5.6 (not in the development source yet)
 

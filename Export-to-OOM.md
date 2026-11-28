@@ -6,7 +6,7 @@ These pages describe LasGuide **1.5.5**.
 
 ```mermaid
 flowchart TD
-    run[Make map / Create and analyse finishes] --> ticks[Template ticks: hillshade, map image, 0.2 m contours, field check notes]
+    run[Make map / LiDAR analysis finishes] --> ticks[Template ticks: hillshade, map image, 0.2 m contours, field check notes]
     ticks --> opts[Build map options: north lines, small vegetation, cliffs, curves, title block, paper, Also save .ocd]
     opts --> build["4 Build map file / 5 Output / Save as .omap"]
     build --> omap["LasGuide ....omap"]

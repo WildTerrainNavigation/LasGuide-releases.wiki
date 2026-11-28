@@ -6,7 +6,7 @@ These pages describe LasGuide **1.5.5**.
 
 ```mermaid
 flowchart TD
-    on[Expert mode: On] --> bar[Select area → Extract map data → Create and analyse → Build map file]
+    on[Expert mode: On] --> bar[Select area → Extract map data → LiDAR analysis → Build map file]
     bar --> prep[Left panel: Info, Reproject, Merge/Crop, Hillshade, Raster DEM, Map]
     bar --> analysis[Analysis menu and Analysis row: Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation, Compare]
     analysis --> templates[Template ticks and Fight 411]
@@ -26,12 +26,12 @@ Turning Expert mode on can show a **Faster Expert runs** tip if slower options (
 
 ## Steps
 
-The step bar is **① Select area** → **② Extract map data** → **③ Create & analyse** → **④ Build map file**, then **Scale**, **Declination…**, the **symbol set** list, and **Map files**.
+The step bar is **① Select area** → **② Extract map data** → **③ LiDAR analysis** → **④ Build map file**, then **Scale**, **Declination…**, the **symbol set** list, and **Map files**.
 
 1. The **Run progress** chips in the left panel show each step's state. Click a chip to jump to its tab. What each color means is in [Getting started](Getting-Started#what-the-colors-mean).
 2. The process tabs: **Map**, **Reproject**, **Merge/Crop**, **Hillshade**, and **Raster DEM**.
 3. **Crop** / **Change area…** in the map toolbar or Merge/Crop tab lets you draw a crop box or polygon on the map, once tiles are selected with **① Select area**. → [Crop and map types](Crop-and-Map-Types)
-4. **③ Create & analyse** runs the switched-on preparation steps and the map engine. The [Analysis Suite](Analysis-Suite) tools appear once **④ Build map file** is the green step (the Analysis row needs a tall enough window; the **Analysis** menu always works).
+4. **③ LiDAR analysis** runs the switched-on preparation steps and the map engine. The [Analysis Suite](Analysis-Suite) tools appear once **④ Build map file** is the green step (the Analysis row needs a tall enough window; the **Analysis** menu always works).
 4a. **New in 1.5.6: the pause.** When ③ finishes, LasGuide stops so you can use the analysis tools. A green **Make map** button is pinned above the layers and does the same as ④ Build map file. Nothing is saved until you press it. Expert mode Off does not pause. → [The workflow](Workflow#the-pause-after-lidar-expert-mode)
 5. **④ Build map file** writes the `.omap` and, unless you turn it off, the `.ocd`.
 

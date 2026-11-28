@@ -61,7 +61,7 @@ If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Sym
 
 The top step bar and the **Run progress** chips use color differently: a green button and a green chip do not mean the same thing.
 
-**The step bar** (in Expert mode Off: **① Find LiDAR › ② Extract map data › ③ Make map › ④ Adjust map › ⑤ Output**; in Expert mode On: **① Select area › ② Extract map data › ③ Create & analyse › ④ Build map file**), and the action buttons:
+**The step bar** (in Expert mode Off: **① Find LiDAR › ② Extract map data › ③ Make map › ④ Adjust map › ⑤ Output**; in Expert mode On: **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**), and the action buttons:
 
 - **Green** on an action you can run (**Start**, **Continue to choose your data**, **③ Make map**, **Download the files**) means that action is ready. Hover over a grey one and the tip says why it is grey. While a step is running, that running step is also shown in green.
 - **Blue** on **Map files** and other open actions means that action is ready (for example a finished run you can open). **① Select area** / **① Find LiDAR** is a map or finder tool: when it is on and nothing else is running, it can look highlighted in blue.
