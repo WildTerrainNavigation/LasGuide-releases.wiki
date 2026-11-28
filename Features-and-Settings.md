@@ -6,7 +6,7 @@ LasGuide is a **free** desktop app for making orienteering base maps from LiDAR.
 
 **Three rules that are easy to miss**
 
-1. In 1.5.6, **many sliders only change the preview** — the **Preview square** and **Compare** — not the saved `.omap` / `.ocd`. That includes the forest **density** and **canopy** sliders, **402**, isolated trees, and the **cliffs** preview sliders. A few controls *are* used when you next **Make map** / **④ Build map file**: **form-line sensitivity** (synced to the map program's form-line steepness), **shift** (contour height offset), **marsh sensitivity** (when lakes/ponds and LiDAR marsh are found during the run), **Add Fight / no-go as ISOM 411**, **Keep small vegetation**, and the **form-line presets** in Process options. When only the square was regenerated, the status says the whole map changes when you make it again.
+1. In 1.5.6, **many sliders only change the preview** — the **Preview square** and **Compare** — not the saved `.omap` / `.ocd`. That includes the forest **density** and **canopy** sliders, the **knoll / landform** slider, **402**, isolated trees, and the **cliffs** preview sliders. A few controls *are* used when you next **Make map** / **④ Build map file**: **form-line sensitivity** (synced to the map program's form-line steepness), **shift** (contour height offset), **marsh sensitivity** (when lakes/ponds and LiDAR marsh are found during the run), **Add Fight / no-go as ISOM 411**, **Keep small vegetation**, and the **form-line presets** in Process options. When only the square was regenerated, the status says the whole map changes when you make it again.
 2. Controls that have no engine yet are greyed and tip **Coming in a later version**: **Extra contours**, **boulder** detection / sensitivity / size, and **Add the roofs found in the points to OpenStreetMap's buildings**.
 3. **Buildings come from OpenStreetMap**, from **② Extract map data**. LasGuide 1.5.6 does not pick buildings out of the LiDAR points.
 
@@ -112,7 +112,7 @@ This chip is the **DEM** step, labelled **Map terrain**. **Default: off.** When 
 
 These sit on the analysis bar (Expert mode; the window needs enough height, about 780 px). Simple mode's **Analysis ▾** says **Switch to Expert for analysis tools**.
 
-Most tools write a layer you can turn on in **Layers**. They help you **read** the ground; they do not, by themselves, retune the saved map.
+Most tools write a layer you can turn on in **Layers**. They help you **read** the ground; they do not, by themselves, retune the saved map. **Advanced ▾** Whitebox parameters (smoothing iterations, the contours interval, the cliff threshold, and the streams catchment) write tool output files. They do not change symbols in the saved `.omap`.
 
 ### Generate DEM
 
@@ -152,12 +152,12 @@ A slope layer from the DEM, for finding steep ground, cliffs and earthbanks. **C
 
 ### Depressions
 
-Highlights pits, knolls and small hollows. Pairs with the landform sliders:
+Highlights pits, knolls and small hollows. Pairs with the landform sliders. In 1.5.6 the knoll slider and the small-knolls tick redraw the **Preview square** / **Compare** only. Knolls 109/111 in the saved `.omap` come from the map program (pullauta) at a fixed sensitivity (0.6).
 
 | Setting | Default | Range | Written to the saved map? |
 |---|---|---|---|
-| **Small knolls, depressions, pits and gullies** (on) | On | On / off | Preview (the square). Not separately confirmed as a map-program switch. |
-| Knoll / landform slider | **50** | 0–100 | Preview (the square). |
+| **Small knolls, depressions, pits and gullies** (on) | On | On / off | Preview / Compare only. Does not change knolls 109/111 in the saved map. |
+| Knoll / landform slider | **50** | 0–100 | Preview / Compare only. Saved knolls 109/111 come from pullauta at a fixed sensitivity (0.6). |
 | **Form lines** on | On | On / off | Preview (the square). To turn form lines off in the saved map, use the Process options preset **Off**. |
 | Form sensitivity | **37** (matches form-line steepness 0.37) | 0–100 | **Yes, on the next map run** — synced to the map program's `formlinesteepness`. |
 | Form position | **50** | 0–100 | Preview (the square). Not separately confirmed as a pullauta key. |
@@ -166,17 +166,17 @@ Form-line **presets** on Process options (these *are* used by the map program): 
 
 ### Vegetation
 
-Shows a vegetation preview from the points. **Important in 1.5.6:** the density and canopy sliders redraw the **Preview square** / **Compare** only. They do not retune the vegetation in the saved map. One exception: **Add Fight / no-go as ISOM 411 on the map**, when ticked, is written into the saved `.omap` (the darkest band is saved as 411 instead of 410).
+Shows a vegetation preview from the points. **Important in 1.5.6:** the density and canopy sliders, the **402** tick, and **Isolated trees** redraw the **Preview square** / **Compare** only. They do not retune the vegetation in the saved map (open yellow there is 403, not 402). One exception: **Add Fight / no-go as ISOM 411 on the map**, when ticked, is written into the saved `.omap` (the darkest band is saved as 411 instead of 410).
 
 | Setting | Default | Range / meaning | Preview or saved map? |
 |---|---|---|---|
 | Forest density handles | **30** and **60** | 0–100. Bands: 405 (runnable), **406 slow running**, **408 walk** | Preview only |
 | Canopy / forest edge | **70** (open to the left, forest to the right) | 0–100. Bands: **401 open**, 405–408 forest | Preview only |
-| **Open land with scattered trees (402)** | Off | On / off | Preview classification |
+| **Open land with scattered trees (402)** | Off | On / off | Preview / Compare only. Not written to the saved `.omap` (open yellow there is 403). |
 | Fight threshold | **85** | 0–100 | Preview unless 411 is on |
 | **Add Fight / no-go as ISOM 411 on the map** | Off | On / off | **Written to the saved map** when on |
 | Vegetation threshold (Advanced Vegetation) | (same 0–100 slider) | 0–100 | Preview |
-| **Isolated trees** | Off | On / off | Display; no ISOM number until checked in the field |
+| **Isolated trees** | Off | On / off | Preview / Compare only in 1.5.6. Not written to the saved `.omap`. |
 | **Show vegetation** | On | On / off | Layer visibility |
 | **Keep small vegetation** | Off | On / off | Export option — keeps small vegetation areas in the map file |
 

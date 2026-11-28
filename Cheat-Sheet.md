@@ -125,7 +125,7 @@ flowchart LR
     make --> file[Map file saved]
 ```
 
-In 1.5.6, moving the vegetation, water or cliff sliders redraws the **Preview square** and Compare. That is a **preview only**: it does not change the saved map file. Press **Make map** when you are ready to save.
+In 1.5.6, moving the vegetation, knoll, water or cliff sliders, or the **402** and isolated-trees ticks, redraws the **Preview square** and Compare. That is a **preview only**: it does not change the saved map file. Knolls 109/111 in the saved map come from the map program (pullauta) at a fixed sensitivity. **Advanced ▾** Whitebox parameters write tool output files, not symbols in the saved `.omap`. Press **Make map** when you are ready to save.
 
 ## Key controls
 
