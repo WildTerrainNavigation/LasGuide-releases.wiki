@@ -23,7 +23,7 @@ Short definitions used in LasGuide 1.5.6. The app is free for non-commercial use
 | **CHM / canopy height** | Canopy height model: DSM minus DTM, or a similar measure of how tall the vegetation is. The Advanced menu has **Canopy height** (needs a DEM and WhiteboxTools). |
 | **GeoTIFF** | A TIFF image that carries its map coordinates, used for DEMs and some analysis layers. |
 | **Hillshade** | A shaded relief picture made from a DEM, as if lit by the sun. Useful for seeing trails, knolls, ditches and earthbanks. |
-| **The map program (pullauta, karttapullautin)** | The program LasGuide runs to build the orienteering map (contours, vegetation, cliffs) from LiDAR. The credit is in [About](About). The first run may download it (needs internet once). |
+| **The map program (pullauta)** | The program LasGuide runs to build the orienteering map (contours, vegetation, cliffs) from LiDAR. It is a separate program under GPL-3.0. The credit is in [About](About). The first run may download it (needs internet once). |
 | **WhiteboxTools** | A separate tools package (from whiteboxgeo.com) used for some analysis, notably **Contours** and the **Advanced ▾** items. It is not bundled; **Whitebox setup** / **Download WhiteboxTools…** fetches it once. **Contours** shows a small **WBT** mark. In 1.5.6, Advanced Whitebox parameters write tool output files; they do not change symbols in the saved `.omap`. |
 | **Tile (block)** | A 2×2 km square of LiDAR. **① Select area** brings in the tiles your box touches; big single files are cut into tiles of the same size. LasGuide maps them one by one and merges them. |
 | **Contour interval** | The height step between contour lines. 5 m is the usual interval for ISOM forest maps; sprint types use 2.5 m. |
