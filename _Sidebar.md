@@ -5,6 +5,7 @@
 - [Getting started](Getting-Started)
 - [The workflow: LiDAR to map](Workflow)
 - [Cheat sheet (1.5.6)](Cheat-Sheet)
+- [Features and settings](Features-and-Settings)
 - [Project files and folders](Project-Files-and-Folders)
 - [Simple mode](Simple-Mode)
 - [Expert mode](Advanced-Mode)

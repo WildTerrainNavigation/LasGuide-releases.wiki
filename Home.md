@@ -29,7 +29,7 @@ LasGuide is free for non-commercial use. It is not for sale and has no subscript
 ## Quick start
 New to the app? Start here:
 1. [Installation](Installation): Windows installer or portable, macOS, Linux.
-2. [Getting started](Getting-Started): your first map in Simple mode. [The workflow](Workflow) explains each step, the green button and the analysis tools. Keep the [1.5.6 cheat sheet](Cheat-Sheet) to hand for the step names, Find LiDAR, scale and symbol set, and common fixes.
+2. [Getting started](Getting-Started): your first map in Simple mode. [The workflow](Workflow) explains each step, the green button and the analysis tools. Keep the [1.5.6 cheat sheet](Cheat-Sheet) to hand for the step names, Find LiDAR, scale and symbol set, and common fixes. For every control, default and range, see [Features and settings](Features-and-Settings). Terms are in the [glossary](Glossary).
 3. No data yet? [Find LiDAR for an area](Finding-LiDAR) (US, Canada, parts of Europe and the UK).
 4. Using US data? Read [Working with US State Plane data](US-State-Plane-Data) first.
 
@@ -38,7 +38,7 @@ New to the app? Start here:
 | Get started | Prepare the data | Make the map | Help |
 |---|---|---|---|
 | [Installation](Installation) | [File info and CRS](File-Info-and-CRS) | [Map generation](Map-Generation) | [FAQ and troubleshooting](FAQ) |
-| [Getting started](Getting-Started) · [Cheat sheet (1.5.6)](Cheat-Sheet) | [Reproject to UTM](Reproject-to-UTM) | [Analysis Suite](Analysis-Suite) | [Log and diagnostics](Log-and-Diagnostics) |
+| [Getting started](Getting-Started) · [Cheat sheet (1.5.6)](Cheat-Sheet) · [Features and settings](Features-and-Settings) | [Reproject to UTM](Reproject-to-UTM) | [Analysis Suite](Analysis-Suite) | [Log and diagnostics](Log-and-Diagnostics) |
 | [Simple mode](Simple-Mode) | [Merge and crop](Merge-and-Crop) | [Hillshade](Hillshade) | [Glossary](Glossary) |
 | [Expert mode](Advanced-Mode) | [US State Plane data](US-State-Plane-Data) | [Large areas](Large-Areas) | [Version history](Version-History) |
 | [Finding LiDAR](Finding-LiDAR) | [Crop and map types](Crop-and-Map-Types) | [Export to OOM (.omap)](Export-to-OOM) · [OCAD symbols](OCAD‐symbols) | [Menus](Menus) · [Help menu](Help-Menu) |

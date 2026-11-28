@@ -165,4 +165,4 @@ The sure way to open the logs is **Help › Open logs folder** (also in **Help �
 
 ## See also
 
-[The workflow](Workflow) · [Getting started](Getting-Started) · [Finding LiDAR](Finding-LiDAR) · [Simple mode](Simple-Mode) · [Expert mode](Advanced-Mode) · [Analysis Suite](Analysis-Suite) · [Menus](Menus) · [FAQ](FAQ) · [Log and diagnostics](Log-and-Diagnostics)
+[Features and settings](Features-and-Settings) · [Glossary](Glossary) · [The workflow](Workflow) · [Getting started](Getting-Started) · [Finding LiDAR](Finding-LiDAR) · [Simple mode](Simple-Mode) · [Expert mode](Advanced-Mode) · [Analysis Suite](Analysis-Suite) · [Menus](Menus) · [FAQ](FAQ) · [Log and diagnostics](Log-and-Diagnostics)
