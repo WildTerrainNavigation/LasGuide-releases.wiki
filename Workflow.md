@@ -109,10 +109,7 @@ Look at the layer for the thing it is good at. Check against the ground in the f
 | **Vegetation** | How thick the forest is. Tune it to see runnability, and which way runners will flow through the forest: along open lanes, around thick patches |
 | **Water** | Where the land drains: streams, marsh and lakes. Tune it to see whether a stream or marsh is real |
 
-<!-- TODO before publishing: confirm with the Analysis Suite save test whether a tuned vegetation or water setting changes the saved map file, then say so here. Until then this page only says what the tools help you see. -->
-<!-- TODO before publishing: confirm with the Analysis Suite save test whether a tuned vegetation or water setting changes the saved map file, then say so here. Until then this page only says what the tools help you see. -->
-
-Vegetation tuning moves the two limits that split runnable, slow running and walk, and the canopy limit where open ground becomes forest. Use **Compare** to watch the change. Details: [Vegetation analysis](Vegetation-analysis) and [Analysis Suite](Analysis-Suite).
+In 1.5.6, moving the vegetation, water or cliff sliders redraws the **Preview square** and Compare. That is a preview only: it does not change the saved map file. Vegetation tuning moves the two limits that split runnable, slow running and walk, and the canopy limit where open ground becomes forest. Use **Compare** to watch the change. Details: [Vegetation analysis](Vegetation-analysis) and [Analysis Suite](Analysis-Suite).
 
 ## Make map and save
 
@@ -128,4 +125,4 @@ More: [Export to OOM](Export-to-OOM).
 
 ## See also
 
-[Getting started](Getting-Started) · [Simple mode](Simple-Mode) · [Expert mode](Advanced-Mode) · [Finding LiDAR](Finding-LiDAR) · [Analysis Suite](Analysis-Suite) · [Layers](Layers) · [Vegetation analysis](Vegetation-analysis) · [Hillshade](Hillshade) · [Menus](Menus)
+[Cheat sheet](Cheat-Sheet) · [Getting started](Getting-Started) · [Simple mode](Simple-Mode) · [Expert mode](Advanced-Mode) · [Finding LiDAR](Finding-LiDAR) · [Analysis Suite](Analysis-Suite) · [Layers](Layers) · [Vegetation analysis](Vegetation-analysis) · [Hillshade](Hillshade) · [Menus](Menus)
