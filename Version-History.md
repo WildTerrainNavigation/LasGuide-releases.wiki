@@ -1,8 +1,32 @@
 # Version history
 
-What changed in each release, newest first. The current release is **1.5.8** (28 November 2026). Downloads are on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases). Pages that still show 1.5.5 screenshots say so in their captions; this page and [Settings and options](Settings-and-Advanced-Options), [Analysis Suite](Analysis-Suite) and [Vegetation analysis](Vegetation-analysis) describe 1.5.8.
+What changed in each release, newest first. The current release is **1.6.1** (29 November 2026). Downloads are on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases). Pages that still show 1.5.5 screenshots say so in their captions; [The workflow](Workflow), the [Help Guide](Help-Guide), [Analysis Suite](Analysis-Suite) and [Vegetation analysis](Vegetation-analysis) describe 1.6.1.
 
 LasGuide is free for non-commercial use. Greyed controls marked **Coming in a later version** are not working features yet.
+
+## v1.6.1 (2026-11-29)
+*What's new in 1.6.1: Compare is easier to read and to trust, Vegetation runs from a DEM already in the folder, and the progress bar finishes on every task. Published 29 November 2026 for Windows, Mac and Linux. Built from commit `7aa66cb`.*
+
+- **Compare defaults.** When both exist, including after a project is opened, the left pane starts as **Original (pullautin)** and the right pane as **Changed**. Those names are the dropdowns (a narrow pane may show only **Original** or **Changed**). → [The workflow](Workflow#8-read-compare) · [Help Guide](Help-Guide)
+- **Swap** exchanges the two layers, their pictures, captions and dropdowns.
+- Each dropdown shows the layer it names, or a short “isn't made yet — press …” note, instead of a blank tile grid. A Vegetation picture that only covers a preview square is not used as the whole-area layer on a multi-tile map. After a restore, leftover pictures from the previous project are not kept under a new name.
+- **Tune.** Vegetation and Slope sliders, with **Update** and **Revert**, sit in a reserved row under CREATE / ANALYSE and no longer cover Generate DEM. In a Compare header, **Tune…** is a gear icon at 1024 and 1280 px. The Tune Vegetation slider moves the two forest-density markers and leaves the canopy-cover marker alone. **Revert** restores the sliders from when Tune was opened, or from the last Update, and refreshes the markers and the preview.
+- **Vegetation after a restore.** Opening a project adopts the DEM already in the folder, so Vegetation can run without making contours from the DEM again.
+- **Progress and save.** The bottom progress bar reaches 100 % when a step finishes successfully. Cancel or a failed step clears the bar, the busy status and the locked controls. A failed `.omap` save no longer leaves the window looking frozen on **Saving the .omap…**.
+- Large LasGuide-generated images can still be opened for export, Compare and preview (the pixel cap is only raised inside a scoped helper). Very large background images copied into an `.omap` are downscaled, with a note in the log.
+- At 1024 px, Compare keeps zoom, link and Exit Compare off the maps; “marker”, “the interval” and “Extracted map data – not extracted” wrap instead of clipping mid-word. Dropdowns keep whole words (**Analysis**, **Original**).
+- About, the status bar and the Windows setup say 1.6.1.
+- **Not in this release:** boulder detection is still marked “Coming in a later version”. The optional false-stream filter was not started.
+
+## v1.6.0 (2026-11-29)
+*What's new in 1.6.0: one folder per project, reused outputs, and Find LiDAR fixes for England and parts of Spain. Published 29 November 2026 for Windows, Mac and Linux. Built from commit `6b354c8`.*
+
+- **Project folders.** Each new project gets its own folder, named from the area and the date (for example `devils-lake_2026-11-29`). Map files sit at the top; LiDAR, working files and logs go in `las/`, `work/` and `logs/` beside them. In a 1.6.0 folder, the DEM and hillshade are written under `work/dem` and `work/hillshade`. Opening an older project, or a `LasGuide YYYY-MM-DD HHMM` folder, leaves its files where they are. → [Project files and folders](Project-Files-and-Folders)
+- If the output folder is Downloads, Desktop, Documents or the home folder, new projects go under a LasGuide folder there.
+- **Reused outputs.** A rerun of the same files and crop skips files that are still valid and rebuilds only missing or stale ones.
+- **Find LiDAR.** England uses the current Defra survey catalogue (the previous lookup returned 404). Castilla y León in Spain can auto-download PNOA-LiDAR 2×2 km tiles; elsewhere in Spain, Find LiDAR opens the CNIG Centro de Descargas. → [Finding LiDAR](Finding-LiDAR)
+- Vegetation and the map-program clip check stream dense clouds, so a large tile no longer peaks at several gigabytes of RAM just to draw the analysis.
+- About, the status bar and the Windows setup say 1.6.0.
 
 ## v1.5.8 (2026-11-28)
 *What's new in 1.5.8: the analysis settings now drive the saved map. Published 28 November 2026 for Windows, Mac and Linux. Built from commit `145f86b`.*

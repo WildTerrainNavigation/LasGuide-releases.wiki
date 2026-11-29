@@ -4,7 +4,7 @@ The Analysis Suite is an **Expert mode** set of tools for building a DEM and ext
 
 In **Expert mode: Off**, **Analysis ▾** has one item: **Switch to Expert for analysis tools**. Everyday mapping still uses the default templates (hillshade, map image, 0.2 m contours, field check notes) when you reach **③ Make map** / **⑤ Output**. There is no checklist in that mode, and the ticks are not remembered from it.
 
-This page describes LasGuide **1.5.8**. The screenshots are from **1.5.5**, so a few labels differ; the newer behaviour is in [What changes the saved map in 1.5.8](#what-changes-the-saved-map-in-158).
+This page describes LasGuide **1.6.1**. The screenshots are from **1.5.5**, so a few labels differ; Compare, Tune and the right order after a restore are described below and in [The workflow](Workflow). Which settings reach the saved map is in [What changes the saved map](#what-changes-the-saved-map-in-158).
 
 ![The Analysis row, Expert step bar and Layers / adjusters panel](images/panel-analysis-bar.png)
 *CREATE tools on the left of the Analysis row, **Compare ◧** under ANALYSE on the right. The Layers panel holds the Vegetation sliders, **Add Fight / no-go as ISOM 411 on the map**, Map layers and Contours controls.*
@@ -57,7 +57,7 @@ Run **Generate DEM** first. The others stay grey until they have what they need.
 | **Contours** | Contour vectors from the DEM | The only CREATE tool that launches WhiteboxTools (`ContoursFromRaster`). |
 | **Slope** | `analysis/slope.png` (and world file) | Gentle green to steep red. Toggle it from the Layers panel too. |
 | **Depressions** | `analysis/depressions.png` | Low spots in the DEM. Toggle it from the Layers panel too. |
-| **Vegetation** | `analysis/vegetation.png` | Tune forest density and canopy cover with the sliders in the Layers panel, then Update. |
+| **Vegetation** | `analysis/vegetation.png` (or `work/…/vegetation.png` in a 1.6.0 folder) | Needs the DEM, not Contours. Opening a project adopts the DEM already in the folder. Tune forest density and canopy cover with the markers in Layers or the Tune row, then Update. |
 
 Each tool can be cancelled. Finished tiles are kept. Run a tool again to replace its own files only — the map file, your LiDAR, and other analysis pictures stay.
 
@@ -71,20 +71,21 @@ Results also appear in the Layers panel under "Results appear here after you run
 
 ### 4. Compare
 
-**Compare ◧** on the Analysis row opens a split view **inside the main window**, not a separate window. (This is the 1.5.5 design: Compare does not open a second window.)
+**Compare ◧** on the Analysis row opens a split view **inside the main window**, not a separate window.
 
-- The **left** side is labelled **Saved**, or **Before last change** when an earlier map already exists.
-- The **right** side is labelled **Live (your settings)**.
-- Each side has a list of pictures that already exist. The choices in 1.5.5 are **Analysis (unsaved)**, **Original map**, **Map**, **Hillshade**, **Slope**, **Depressions**, **Vegetation**, and **Map before last setting change** (only after a real earlier map exists). Layers that are still running, queued, failed or blocked are omitted.
-- Each side draws what **its own** list names. Vegetation on one side is not replaced by the other side's picture.
-- Pan and zoom stay **Linked** until you turn the link off. A divider handle resizes the split (the fraction is remembered). A swap button exchanges the two sides.
+- When both exist, including after a project is opened, the **left** dropdown starts as **Original (pullautin)** (the untouched pullauta map) and the **right** dropdown starts as **Changed** (your current settings). A narrow pane may show only **Original** or **Changed**. These names replace the earlier default wording (**Saved** / **Live (your settings)**, and the older list names **Original map** and **Analysis (unsaved)**).
+- Each side’s dropdown lists the layers that already exist. Typical names are **Original (pullautin)**, **Changed**, **Vegetation**, **Map**, **Hillshade**, **Slope**, **Depressions**, **DEM**, **Contours**, and **Before last change** (only after a real earlier map). Layers that are still running, queued, failed or blocked are omitted. If a chosen layer has no picture yet, the pane says it isn’t made yet and which button to press, instead of a blank tile grid.
+- Each side draws what **its own** dropdown names. After a restore, leftover pictures from the previous project are not kept under a new name.
+- Pan and zoom stay **Linked** until you turn the link off. A small handle on the divider resizes the split. **⇄** swaps the two sides: pictures, captions and dropdowns go together.
+- **Linked**, swap and **✕ Exit Compare** sit on a shared row above both panes, off the maps, including at 1024 px.
+- In a Compare header, **Tune…** is a gear icon; click it to show the Tune row (Vegetation and Slope sliders, **Update** and **Revert**) under CREATE / ANALYSE. Those sliders no longer cover **Generate DEM**.
 - The preview square hides while Compare is on: both sides already show the whole area.
 - The basemap dropdown is hidden while Compare is on. Each pane header chooses its source.
 - Leave Compare with **✕ Exit Compare**, **View › Close Compare**, or **Esc** (Esc does not close it while you are in the middle of drawing a box or a polygon). You can also leave from a short window, from step 3, and from Expert mode Off.
 
-**MapAnt** (Spain, Finland, Switzerland, Luxembourg) is a [basemap](Layers#basemaps) on the main map preview, drawn over OpenStreetMap at the Opacity slider. Compare itself lists finished analysis and map pictures, not MapAnt as a layer of its own.
+A 1.6.1 layout shot of the Original / Changed dropdowns is on the [Help Guide](Help-Guide).
 
-A dedicated Compare screenshot is not in this set: Compare needs a created analysis picture, which this 1.5.5 capture did not run. The Analysis row and **View › Close Compare** are shown in the menu shots.
+**MapAnt** (Spain, Finland, Switzerland, Luxembourg) is a [basemap](Layers#basemaps) on the main map preview, drawn over OpenStreetMap at the Opacity slider. Compare itself lists finished analysis and map pictures, not MapAnt as a layer of its own.
 
 ### 5. Templates, Fight 411, and export
 
@@ -103,7 +104,7 @@ These templates are added to the `.omap` / `.ocd` as background pictures. The `.
 
 Then run **④ Build map file**. Unless you turn off **Also save .ocd (OCAD)** in [Layers](Layers#build-map-options), LasGuide writes both the `.omap` and the `.ocd`. If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Symbol Set Conversion**: pick your ISOM 2017 symbol set and the ISOM 2000 to ISOM 2017 CRT, then click **OK**. → [Using LasGuide maps in OCAD: symbols](OCAD‐symbols)
 
-## What changes the saved map in 1.5.8
+## What changes the saved map in 1.5.8 (still true in 1.6.1)
 
 Up to 1.5.6, the sliders and ticks in the analysis pane changed only the **Preview square** and **Compare**. **From 1.5.8, most of them also change the map file you save.** Run **④ Build map file** after you move them. If you reopen a project or a run, every analysis setting comes back as you left it (marsh, cliffs, form lines, knolls, boulders and templates), not only a short list.
 
@@ -118,13 +119,16 @@ Up to 1.5.6, the sliders and ticks in the analysis pane changed only the **Previ
 | **Templates:** Hillshade, Map image, 0.2 m contours, Field check notes | **Saved** in the `.omap` as background pictures (see above). |
 | **Streams** setting | **Saved.** Draws LiDAR streams as ISOM **306**, and **305** where a larger area drains in. |
 | **Add Fight / no-go as ISOM 411 on the map** | **Saved** when ticked (as before). |
-| **Open land with scattered trees (402)** and the forest-start canopy limit | **Preview only.** They still change the Preview square and Compare, not the saved map. Open yellow on the saved map is 403. |
+| **Canopy cover** (the marker where forest starts) | **Saved.** The marker you drag also drives the open-land edge the map program uses. |
+| **Open land with scattered trees (402)** | **Preview only.** It still changes the Preview square and Compare, not the saved map. Open yellow on the saved map is 403. |
 | **Isolated trees** and **Form line position** | **Coming in a later version.** Grey and disabled in 1.5.8; they do not work yet. |
 | **Extra contours**, **boulder detection** (and its sensitivity and size), and **Add the roofs found in the points to OpenStreetMap's buildings** | **Coming in a later version.** Grey and disabled, as in 1.5.6. Buildings on the map come from OpenStreetMap. |
 
 Also new in 1.5.8: a hillshade made in the LiDAR file's own coordinate system is moved onto the map's coordinate system, so it lines up with the map.
 
-**Known issues in 1.5.8.** OpenStreetMap water and LiDAR streams can both appear on the same map. With Find LiDAR open and the text size at 125%, the Map type box is a few pixels too narrow for Sprint 1:4000 (ISSprOM), so the last letters can clip.
+**Also in 1.6.1:** the bottom progress bar reaches 100 % when a step finishes; a failed `.omap` save no longer leaves the window looking frozen on **Saving the .omap…**. Vegetation does not need the CREATE **Contours** tool.
+
+**Known issues.** OpenStreetMap water and LiDAR streams can both appear on the same map. With Find LiDAR open and the text size at 125%, the Map type box can be a few pixels too narrow for Sprint 1:4000 (ISSprOM), so the last letters can clip.
 
 ## What each tool helps you find
 

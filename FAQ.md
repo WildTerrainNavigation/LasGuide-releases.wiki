@@ -56,7 +56,7 @@ A DEM is a grid of heights, good for contours, hillshade and slope. LasGuide als
 **Files › Settings…** opens one window with seven tabs: General, Folders & saving, Map defaults, Processing, Tools, Network & data and Advanced (LasGuide 1.5.7 and later). OK, Apply, Cancel and Reset to defaults are at the top. Nothing is saved until you press OK or Apply. → [Settings and options](Settings-and-Advanced-Options#the-settings-window-157-and-later)
 
 ### I moved a vegetation, cliff, knoll or marsh slider. Does it change my map?
-In LasGuide 1.5.8, yes: most analysis settings are now written into the saved map when you press **Make map** / **④ Build map file**. In 1.5.6 and earlier they changed only the Preview square and Compare. Two controls are still preview only: **Open land with scattered trees (402)** and the forest-start canopy limit. → [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158)
+Yes: most analysis settings are written into the saved map when you press **Make map** / **④ Build map file** (from 1.5.8). In 1.6.1, **Forest density** and **Canopy cover** (the marker where forest starts) reach the saved map; **Open land with scattered trees (402)** is still preview and Compare only (open yellow on the saved map is 403). → [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158) · [The workflow](Workflow#7-tune-the-layers)
 
 ### Why are Isolated trees, Form line position, Extra contours, boulders and roofs grey?
 They are not working features yet. They are shown greyed, with the tip **Coming in a later version**, and they do not change the map. → [Proposed releases](Proposed-releases#coming-in-a-later-version)
@@ -101,6 +101,14 @@ No. It works on links or copies in its `work` folder and writes new files to you
 | A LiDAR search or download fails or hangs | The download service may be down, or your network blocks it | **Files › Check data sources…** shows which services this computer can reach. → [Help menu](Help-Menu#check-data-sources) |
 
 Still stuck? Use **Help › Report a problem…**. It opens a bug form with the app version, Windows and the last step and last error filled in (with file names, names and coordinates taken out), and you add what you did. Paste **Help › Copy diagnostics** into it too. → [Help menu](Help-Menu#report-a-problem)
+
+### Vegetation is grey after I reopen a project, or I had to remake contours to get vegetation
+
+In 1.6.1, opening a project adopts the DEM already in the folder. Press **Vegetation** on its own; you do not need the CREATE **Contours** tool. If the button is still grey, hover it — it stays grey only until a DEM is ready. → [The workflow](Workflow#6-generate-the-dem-then-the-analysis-pictures-expert)
+
+### The window looked frozen on “Saving the .omap…” or the progress bar never finished
+
+In 1.6.1 the bottom progress bar reaches 100 % when a step finishes successfully. Cancel or a failed step clears the bar, the busy status and the locked controls. A failed `.omap` save no longer leaves the window looking frozen on that status. Check **Help › Open logs folder**, then try **Make map** again. Prefer **Cancel**, then retry, over force-quitting. → [If it seems frozen](Workflow#if-it-seems-frozen)
 
 ## See also
 [Getting started](Getting-Started) · [Log and diagnostics](Log-and-Diagnostics) · [Glossary](Glossary)

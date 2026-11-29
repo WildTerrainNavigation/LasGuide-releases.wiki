@@ -1,16 +1,16 @@
-# Features and settings (1.5.8)
+# Features and settings (1.6.1)
 
-A reference for every main feature in LasGuide: what it does, how the app handles it, and the settings (default and range). Defaults and ranges were taken from the 1.5.6 source. The 1.5.8 release changed which analysis settings reach the saved map, and those rows are updated below; other defaults were not re-checked for 1.5.8.
+A reference for every main feature in LasGuide: what it does, how the app handles it, and the settings (default and range). Defaults and ranges were taken from the 1.5.6 source. The 1.5.8 release changed which analysis settings reach the saved map; 1.6.1 changed Compare, Tune and Vegetation-after-restore. Those rows are updated below; other defaults were not re-checked for 1.6.1.
 
 LasGuide is a desktop app for making orienteering base maps from LiDAR, free for non-commercial use. Site: [lasguide.app](https://lasguide.app).
 
 **Three rules that are easy to miss**
 
-1. **In 1.5.8, most analysis settings are written into the saved map** (`.omap` / `.ocd`) when you next **Make map** / **④ Build map file**: forest **density**, the **open-land edge**, **cliff angle**, **marsh sensitivity** (0 removes marsh from the last run), **knoll sensitivity**, the **Small knolls** and **Form lines** check boxes, the **Templates** choices, the **Streams** setting (ISOM 306, and 305 for large catchments), **Add Fight / no-go as ISOM 411**, and **Keep small vegetation**. Two are still **preview only** (the Preview square and Compare): **Open land with scattered trees (402)** and the forest-start canopy limit. In 1.5.6 and earlier, these sliders were preview only. Details: [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158).
+1. **Most analysis settings are written into the saved map** (`.omap` / `.ocd`) when you next **Make map** / **④ Build map file**: forest **density**, **Canopy cover** (the marker where forest starts, which also drives the open-land edge), **cliff angle**, **marsh sensitivity** (0 removes marsh from the last run), **knoll sensitivity**, the **Small knolls** and **Form lines** check boxes, the **Templates** choices, the **Streams** setting (ISOM 306, and 305 for large catchments), **Add Fight / no-go as ISOM 411**, and **Keep small vegetation**. **Open land with scattered trees (402)** is still **preview only** (the Preview square and Compare). Open yellow on the saved map is 403. Details: [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158) · [The workflow](Workflow#7-tune-the-layers).
 2. Controls that have no engine yet are greyed and tip **Coming in a later version**: **Isolated trees**, **Form line position**, **Extra contours**, **boulder** detection / sensitivity / size, and **Add the roofs found in the points to OpenStreetMap's buildings**. They do not work yet.
 3. **Buildings come from OpenStreetMap**, from **② Extract map data**. LasGuide does not pick buildings out of the LiDAR points. (Settings › Map defaults has an experimental, Expert-only box that paints building blocks onto the map image; it is not saved in the `.omap`.)
 
-For a short walk-through, see the [cheat sheet](Cheat-Sheet) and [the workflow](Workflow). Terms are in the [glossary](Glossary).
+For a short walk-through, see the [Help Guide](Help-Guide) and [the workflow](Workflow). Terms are in the [glossary](Glossary).
 
 ---
 
@@ -166,12 +166,12 @@ Form-line **presets** on Process options (these *are* used by the map program): 
 
 ### Vegetation
 
-Shows a vegetation picture from the points. **In 1.5.8**, forest density and the open-land edge change the vegetation the map program draws and the darker vegetation bands in the `.omap`. The **402** tick and the forest-start canopy limit are still **preview only** (open yellow on the saved map is 403, not 402). **Isolated trees** is grey with the tip **Coming in a later version**. **Add Fight / no-go as ISOM 411 on the map**, when ticked, is written into the saved `.omap` (the darkest band is saved as 411 instead of 410).
+Shows a vegetation picture from the points. Needs a DEM, not the CREATE **Contours** tool; opening a project adopts the DEM already in the folder. Forest density and the **Canopy cover** marker (where forest starts) change the vegetation the map program draws and the darker vegetation bands in the `.omap`. The **402** tick is still **preview only** (open yellow on the saved map is 403, not 402). **Isolated trees** is grey with the tip **Coming in a later version**. **Add Fight / no-go as ISOM 411 on the map**, when ticked, is written into the saved `.omap` (the darkest band is saved as 411 instead of 410). The Vegetation picture itself still draws brown guide contours as part of its own render; that is not the CREATE Contours tool.
 
 | Setting | Default | Range / meaning | Preview or saved map? |
 |---|---|---|---|
 | Forest density handles | **30** and **60** | 0–100. Bands: 405 (runnable), **406 slow running**, **408 walk** | **Saved** (1.5.8): changes the vegetation drawn and the darker bands in the `.omap` |
-| Canopy / forest edge | **70** (open to the left, forest to the right) | 0–100. Bands: **401 open**, 405–408 forest | The **open-land edge** is **saved** (1.5.8); the forest-start canopy limit is **preview only** |
+| **Canopy cover:** drag the marker where forest starts | **70** (open to the left, forest to the right) | 0–100. Bands: **401 open**, 405–408 forest | **Saved.** The marker you drag also drives the open-land edge the map program uses. |
 | **Open land with scattered trees (402)** | Off | On / off | **Preview / Compare only.** Not written to the saved `.omap` (open yellow there is 403). |
 | Fight threshold | **85** | 0–100 | Preview unless 411 is on |
 | **Add Fight / no-go as ISOM 411 on the map** | Off | On / off | **Written to the saved map** when on |
@@ -182,11 +182,11 @@ Shows a vegetation picture from the points. **In 1.5.8**, forest density and the
 
 ### Compare ◧
 
-Two views side by side. **Linked** (default on in the usual use) keeps pan and zoom together. **A ▾** / **B ▾** pick Hillshade, Square, Vegetation, Water, Cliffs, the map, or **No basemap**. **Tune…** opens the Vegetation and Slope bars so you can adjust the preview while you compare. This is a viewing tool; it does not write a map file.
+Two views side by side. When both exist, including after a restore, the left dropdown starts as **Original (pullautin)** and the right as **Changed**. **Linked** keeps pan and zoom together. **⇄** swaps the pictures, captions and dropdowns. Each dropdown lists layers that already exist (**Vegetation**, **Hillshade**, **Map**, and so on). In the Compare header, **Tune…** is a gear icon; the Vegetation and Slope sliders, with **Update** and **Revert**, sit in a reserved row under CREATE / ANALYSE and do not cover Generate DEM. The Tune Vegetation slider moves the forest-density markers only. This is a viewing tool; it does not write a map file until you press **Make map**. → [The workflow](Workflow#8-read-compare)
 
 ### Coming in a later version (greyed)
 
-These widgets are shown but disabled, with the tip **Coming in a later version**. They have no engine in 1.5.8:
+These widgets are shown but disabled, with the tip **Coming in a later version**. They have no engine in 1.6.1:
 
 | Control | Shown default (unused) |
 |---|---|
@@ -323,4 +323,4 @@ Settings you change are remembered in the app's settings for the next session (E
 
 ## See also
 
-[Cheat sheet](Cheat-Sheet) · [The workflow](Workflow) · [Glossary](Glossary) · [Analysis tools](Analysis-Suite) · [Layers](Layers) · [Settings and advanced options](Settings-and-Advanced-Options) · [Menus](Menus)
+[Help Guide](Help-Guide) · [The workflow](Workflow) · [Glossary](Glossary) · [Analysis tools](Analysis-Suite) · [Layers](Layers) · [Settings and advanced options](Settings-and-Advanced-Options) · [Menus](Menus)

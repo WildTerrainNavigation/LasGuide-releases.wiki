@@ -4,7 +4,7 @@
 
 LasGuide walks you from raw LiDAR to a finished orienteering map, step by step.
 
-**LasGuide** is a desktop app for Windows, Mac and Linux, free for non-commercial use. The current release is **1.5.8** (28 November 2026): the analysis settings now drive the saved map. What's in each release: [Version history](Version-History). It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map. You don't need LAStools or the command line. The app can also reproject, merge, crop and hillshade your data first, and it shows every tile on a live map. (The map engine credit is in [About](About).)
+**LasGuide** is a desktop app for Windows, Mac and Linux, free for non-commercial use. The current release is **1.6.1** (29 November 2026): Compare opens with Original (pullautin) next to Changed, Vegetation runs from a DEM already in the folder, and the progress bar finishes on every task. What's in each release: [Version history](Version-History). It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map. You don't need LAStools or the command line. The app can also reproject, merge, crop and hillshade your data first, and it shows every tile on a live map. (The map engine credit is in [About](About).)
 
 It's for orienteering mappers, course setters and clubs who have LiDAR data and want a usable contour and vegetation base map to finish in OCAD or OpenOrienteering Mapper.
 
@@ -29,7 +29,7 @@ LasGuide is free for non-commercial use. It is not for sale and has no subscript
 ## Quick start
 New to the app? Start here:
 1. [Installation](Installation): Windows installer or portable, macOS, Linux.
-2. [Getting started](Getting-Started): your first map in Simple mode. [The workflow](Workflow) explains each step, the green button and the analysis tools. Keep the [1.5.6 cheat sheet](Cheat-Sheet) to hand for the step names, Find LiDAR, scale and symbol set, and common fixes. For every control, default and range, see [Features and settings](Features-and-Settings). Terms are in the [glossary](Glossary).
+2. [Getting started](Getting-Started): your first map in Simple mode. [The workflow](Workflow) explains each step, the green button and the analysis tools. Keep the [Help Guide](Help-Guide) to hand for the step names, the right order after LiDAR analysis, Tune, Compare and common fixes. For every control, default and range, see [Features and settings](Features-and-Settings). Terms are in the [glossary](Glossary).
 3. No data yet? [Find LiDAR for an area](Finding-LiDAR) (US, Canada, parts of Europe and the UK).
 4. Using US data? Read [Working with US State Plane data](US-State-Plane-Data) first.
 
@@ -38,7 +38,7 @@ New to the app? Start here:
 | Get started | Prepare the data | Make the map | Help |
 |---|---|---|---|
 | [Installation](Installation) | [File info and CRS](File-Info-and-CRS) | [Map generation](Map-Generation) | [FAQ and troubleshooting](FAQ) |
-| [Getting started](Getting-Started) · [Cheat sheet (1.5.6)](Cheat-Sheet) · [Features and settings](Features-and-Settings) | [Reproject to UTM](Reproject-to-UTM) | [Analysis Suite](Analysis-Suite) | [Log and diagnostics](Log-and-Diagnostics) |
+| [Getting started](Getting-Started) · [Help Guide](Help-Guide) · [Features and settings](Features-and-Settings) | [Reproject to UTM](Reproject-to-UTM) | [Analysis Suite](Analysis-Suite) | [Log and diagnostics](Log-and-Diagnostics) |
 | [Simple mode](Simple-Mode) | [Merge and crop](Merge-and-Crop) | [Hillshade](Hillshade) | [Glossary](Glossary) |
 | [Expert mode](Advanced-Mode) | [US State Plane data](US-State-Plane-Data) | [Large areas](Large-Areas) | [Version history](Version-History) |
 | [Finding LiDAR](Finding-LiDAR) | [Crop and map types](Crop-and-Map-Types) | [Export to OOM (.omap)](Export-to-OOM) · [OCAD symbols](OCAD‐symbols) | [Menus](Menus) · [Help menu](Help-Menu) |
@@ -51,8 +51,8 @@ Need help with one part of the window? Each step on the step bar, each Run progr
 Also: [Accuracy checks](Accuracy-Checks) · [MapAnt maps](MapAnt) · [How US LiDAR download works](Finding-and-Downloading-US-LiDAR) · [Feedback and license](Feedback-and-License) · [Privacy](Privacy) · [About LasGuide](About)
 
 ## Downloads
-The current release is **v1.5.8**. Ready-to-run builds for Windows, Mac and Linux are on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest): `LasGuide-Setup-x64.exe`, `LasGuide-windows-x64.zip`, `LasGuide-macos-arm64.dmg` and `.zip`, `LasGuide-macos-x86_64.dmg` and `.zip`, `LasGuide-linux-x86_64`, and `SHA256SUMS.txt`. How to install: [Installation](Installation). What changed: [Version history](Version-History). What's next: [Proposed releases](Proposed-releases). For analysis tools, Compare, templates and Fight 411, see [Analysis Suite](Analysis-Suite). Background: [Vegetation analysis](Vegetation-analysis).
+The current release is **v1.6.1**. Ready-to-run builds for Windows, Mac and Linux are on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest): `LasGuide-Setup-x64.exe`, `LasGuide-windows-x64.zip`, `LasGuide-macos-arm64.dmg` and `.zip`, `LasGuide-macos-x86_64.dmg` and `.zip`, `LasGuide-linux-x86_64`, and `SHA256SUMS.txt`. How to install: [Installation](Installation). What changed: [Version history](Version-History). What's next: [Proposed releases](Proposed-releases). For analysis tools, Compare, templates and Fight 411, see [Analysis Suite](Analysis-Suite). Background: [Vegetation analysis](Vegetation-analysis).
 
 **Android companion (preview):** LasGuide maps on your phone, with GPS and field notes. See [Android companion](Android-companion).
 
-*The main window, menus, Find LiDAR, Analysis Suite, Layers, project-file dialogs and About screenshots on this wiki are mostly from **1.5.5**; the text describes **1.5.8**, and the Settings window (new in 1.5.7) has no screenshot on the wiki yet. Some older step-page shots remain (for example Crop, Raster DEM, MapAnt Spain, Vegetation preview, and the Windows installer); captions say so, and labels there may differ from the app.*
+*The main window, menus, Find LiDAR, Analysis Suite, Layers, project-file dialogs and About screenshots on this wiki are mostly from **1.5.5**; the text describes **1.6.1**. The Settings window (new in 1.5.7) has no screenshot on the wiki yet. New 1.6.1 layout shots are on the [Help Guide](Help-Guide) and [the workflow](Workflow). Some older step-page shots remain (for example Crop, Raster DEM, MapAnt Spain, Vegetation preview, and the Windows installer); captions say so, and labels there may differ from the app.*

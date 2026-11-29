@@ -109,15 +109,20 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 
 | Term | Meaning |
 |---|---|
-| **Simple / Expert mode** | The **Expert mode** switch. Off (Simple) goes from LiDAR to a map with safe defaults, in five tasks. On shows every step, pauses after LiDAR analysis, and shows the analysis tools. |
-| **Step bar** | The row under the top menus. Simple: **Find LiDAR** › **Extract map data** › **Make map** › **Adjust map** › **Output**, then **Declination…** and **Map files**. Expert: **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…** and **Map files**. |
+| **Basic / Expert mode** | The **Expert mode** switch. Off (**Basic**, also called **Simple** on older pages) goes from LiDAR to a map with safe defaults, in five tasks. On shows every step, pauses after LiDAR analysis, and shows the analysis tools. |
+| **Step bar** | The row under the top menus. Basic: **Find LiDAR** › **Extract map data** › **Make map** › **Adjust map** › **Output**, then **Declination…** and **Map files**. Expert: **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…** and **Map files**. |
 | **LiDAR analysis (③)** | The step that prepares the data (reproject, merge, crop, hillshade, terrain). In Expert mode it pauses afterwards so you can use the analysis tools before **Make map**. |
 | **Make map** | The button that builds the map file. It stays grey until LiDAR analysis has finished successfully for the current files and area. |
 | **Run progress** | The chips in the left panel (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map terrain**, **Map**) that show each preparation step's state. **Map terrain** is the DEM step. |
 | **Process options** | The panel with the Map tab and the Expert tabs (Reproject, Merge / Crop, Hillshade, Raster DEM). |
 | **Analysis Suite** | The Expert set of tools (Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation, Compare) and the sliders that drive the saved map. See [Analysis Suite](Analysis-Suite). |
 | **Preview square** | The adjustable square on the map that redraws as you move sliders. Sizes: 200, 400, 600 (default) or 800 m. In 1.5.8 most settings also change the saved map when you make it; the 402 tick and the forest-start canopy limit are preview only. |
-| **Compare ◧** | Side-by-side views of two layers. **Linked** keeps pan and zoom together. **Tune…** opens the Vegetation and Slope bars. |
+| **Compare ◧** | Side-by-side views of two layers, inside the main window. When both exist, the left dropdown starts as **Original (pullautin)** and the right as **Changed**. **Linked** keeps pan and zoom together. **⇄** swaps the pictures, captions and dropdowns. |
+| **Original (pullautin)** | The first map picture, as the map engine (pullauta) made it, before you changed vegetation, streams or other settings. Compare's default left pane. A narrow dropdown may show only **Original**. |
+| **Changed** | Compare's default right pane: your current settings (the Vegetation picture). |
+| **Tune…** | Vegetation and Slope sliders, with **Update** and **Revert**, on a reserved row under CREATE / ANALYSE. In a Compare header this control is a gear icon. The Tune Vegetation slider moves the forest-density markers only. |
+| **Revert** | Restores the sliders from when Tune was opened, or from the last **Update**, and refreshes the markers and the preview. **Nothing to revert** means there is nothing to go back to. |
+| **Help Guide** | The short reminder of the workflow. A longer walkthrough is [The workflow](Workflow). |
 | **Layers** | The right-hand panel with the layer ticks, opacity sliders and the analysis controls. |
 | **Settings window** | **Files › Settings…** (1.5.7 and later): seven tabs, with OK, Apply, Cancel and Reset to defaults pinned at the top. See [Settings and options](Settings-and-Advanced-Options). |
 | **Default output folder** | The folder a new project starts with (Settings › Folders & saving). |
@@ -130,4 +135,4 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **SmartScreen** | The Windows check that warns about unsigned programs (**More info → Run anyway**). |
 
 ## See also
-[Cheat sheet](Cheat-Sheet) · [Features and settings](Features-and-Settings) · [The workflow](Workflow) · [Analysis Suite](Analysis-Suite) · [Settings and options](Settings-and-Advanced-Options) · [US State Plane data](US-State-Plane-Data) · [FAQ](FAQ)
+[Help Guide](Help-Guide) · [Features and settings](Features-and-Settings) · [The workflow](Workflow) · [Analysis Suite](Analysis-Suite) · [Settings and options](Settings-and-Advanced-Options) · [US State Plane data](US-State-Plane-Data) · [FAQ](FAQ)

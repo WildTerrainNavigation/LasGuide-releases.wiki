@@ -1,8 +1,8 @@
 # Proposed releases
 
-Roadmap as of 28 November 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits and build run numbers, and the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases) for downloads.
+Roadmap as of 29 November 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits and build run numbers, and the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases) for downloads.
 
-LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.5.8** (28 November 2026) for Windows, Mac and Linux. 1.5.6, 1.5.7 and 1.5.8 were all published on 28 November 2026.
+LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.6.1** (29 November 2026) for Windows, Mac and Linux. 1.6.0 and 1.6.1 were published on 29 November 2026. 1.5.6, 1.5.7 and 1.5.8 were published on 28 November 2026.
 
 ## Shipped
 
@@ -11,11 +11,13 @@ Shipped releases are listed in [Version history](Version-History). Items that us
 - **1.5.6:** the clearer workflow (③ LiDAR analysis and the pause before the map file), the LiDAR quality readout, LiDAR marsh (308), the contour-interval picker, the preview legend strip, Livelox events with a date filter, Wales and North Carolina coverage, the 1 km timing check, and the layout and stability fixes. → [Version history](Version-History#v156-2026-11-28)
 - **1.5.7:** one Files › Settings window with seven tabs. → [Version history](Version-History#v157-2026-11-28) · [Settings and options](Settings-and-Advanced-Options)
 - **1.5.8:** the analysis settings drive the saved map (vegetation, cliffs, marsh, knolls, form lines, templates and streams). → [Version history](Version-History#v158-2026-11-28) · [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158)
+- **1.6.0:** one folder per project (`las/`, `work/`, `logs/`), reused outputs, England Defra catalogue, Castilla y León PNOA-LiDAR auto-download. → [Version history](Version-History#v160-2026-11-29) · [Project files and folders](Project-Files-and-Folders)
+- **1.6.1:** Compare defaults to Original (pullautin) and Changed, Tune sliders on a reserved row, Revert, Vegetation from an adopted DEM, the progress bar finishes on every task, and a failed save no longer looks frozen. → [Version history](Version-History#v161-2026-11-29) · [The workflow](Workflow) · [Help Guide](Help-Guide)
 - 1.5.5 and earlier: the Analysis Suite, Compare, Simple mode's five tasks, in-app update install, Clean up old projects, the built-in elevation grid, and the items in [Version history](Version-History#v155-2026-11-27).
 
 ## Coming in a later version
 
-These controls are in the 1.5.8 window but **grey, with the tip "Coming in a later version"**. They do not work yet and do not change the map.
+These controls are in the 1.6.1 window but **grey, with the tip "Coming in a later version"**. They do not work yet and do not change the map.
 
 - **Isolated trees** (Expert, Vegetation).
 - **Form line position** (Expert, Contours).
@@ -23,15 +25,14 @@ These controls are in the 1.5.8 window but **grey, with the tip "Coming in a lat
 - **Boulder detection**, its sensitivity and the small-boulder size.
 - **Add the roofs found in the points to OpenStreetMap's buildings (521)**. Buildings on a LasGuide map come from OpenStreetMap.
 
-Two controls work only in the preview in 1.5.8 and are not written to the saved map: **Open land with scattered trees (402)** and the forest-start canopy limit.
+One control still works only in the preview and Compare, and is not written to the saved map: **Open land with scattered trees (402)**. The **Canopy cover** marker (where forest starts) drives the open-land edge that is written into the saved map.
 
-## Known issues in 1.5.8
+## Known issues
 
 - With Find LiDAR open and the text size at 125%, the Map type box is a few pixels too narrow for Sprint 1:4000 (ISSprOM), so the last letters can clip. This is planned for a later design pass.
 - OpenStreetMap water and LiDAR streams can both appear on the same map.
 - The LiDAR availability legend still reads "Planned for LasGuide 1.5.7" although no regions are marked planned. The 1.5.8 release notes list it as a known issue with a fix planned for 1.5.9.
-- England Find LiDAR used an Environment Agency lookup that returned **404** in 1.5.5. None of the 1.5.6, 1.5.7 or 1.5.8 release notes lists a fix, so treat it as still open.
-- Step caching and the portable project-file format are not in 1.5.8. The 1.5.6 notes said they were planned for 1.5.7; they did not ship in 1.5.7 or 1.5.8.
+- Step caching and the portable project-file format are not in 1.6.1. The 1.5.6 notes said they were planned for 1.5.7; they did not ship in 1.5.7, 1.5.8, 1.6.0 or 1.6.1.
 
 ## Later (not scheduled)
 

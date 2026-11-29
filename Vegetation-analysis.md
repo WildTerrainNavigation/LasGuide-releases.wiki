@@ -1,6 +1,6 @@
 # Vegetation analysis
 
-In LasGuide 1.5.8 (and 1.5.5 and later), **Vegetation** is a tool in the [Analysis Suite](Analysis-Suite), next to **Slope** and **Depressions**. It writes a georeferenced picture in `analysis/vegetation.png`. The Vegetation sliders can recolour that picture, and the preview square rebuilds vegetation in the map's own colours from the project files. **Add Fight / no-go as ISOM 411 on the map** (Expert, off by default) writes the darkest band as ISOM 411. Isolated trees have no symbol number until they are checked in the field.
+In LasGuide 1.6.1, **Vegetation** is a tool in the [Analysis Suite](Analysis-Suite), next to **Slope** and **Depressions**. It needs a DEM, not the CREATE **Contours** tool. Opening a project adopts the DEM already in the folder, so you can press **Vegetation** without making contours from the DEM again. It writes a georeferenced picture in `analysis/vegetation.png`. The Vegetation sliders can recolour that picture, and the preview square rebuilds vegetation in the map's own colours from the project files. **Add Fight / no-go as ISOM 411 on the map** (Expert, off by default) writes the darkest band as ISOM 411. Isolated trees have no symbol number until they are checked in the field.
 
 The screenshots below are the **Vegetation preview** from 1.5.2–1.5.3 (**Results ▾ › Vegetation preview…**). That earlier preview did not change the saved `.omap`. A 1.5.5 screenshot of the Vegetation tool on the analysis row has not been captured yet; use [Analysis Suite](Analysis-Suite) for the current tool placement.
 
@@ -16,11 +16,11 @@ LasGuide looks at how *dense* the vegetation is in the first 3 meters above the 
 
 The Vegetation tool runs **offline**, from the LiDAR file already on your computer.
 
-## What changes the saved map in 1.5.8
+## What changes the saved map (1.5.8 and later)
 
-Before 1.5.8, the vegetation sliders recoloured the picture and the Preview square only. **In 1.5.8, forest density and the open-land edge change the vegetation the map program draws**, and the darker vegetation bands in the `.omap`. So moving the two pink density limits (405 / 406 / 408) and then running **④ Build map file** gives a different saved map. Reopening a run restores your vegetation settings.
+Before 1.5.8, the vegetation sliders recoloured the picture and the Preview square only. **From 1.5.8, forest density and the open-land edge change the vegetation the map program draws**, and the darker vegetation bands in the `.omap`. In 1.6.1 the control you drag for that edge is **Canopy cover: drag the marker where forest starts**; it also drives the open-land edge written into the saved map. Moving the two **Forest density** markers (runnable / slow running / walk) and then running **④ Build map file** gives a different saved map. Reopening a run restores your vegetation settings.
 
-Still **preview only** in 1.5.8: **Open land with scattered trees (402)** and the forest-start canopy limit. Open yellow on the saved map is 403. **Isolated trees** is grey with the tip **Coming in a later version**; it does not work yet. **Add Fight / no-go as ISOM 411 on the map** is saved when ticked.
+Still **preview only**: **Open land with scattered trees (402)**. Open yellow on the saved map is 403. **Isolated trees** is grey with the tip **Coming in a later version**; it does not work yet. **Add Fight / no-go as ISOM 411 on the map** is saved when ticked. The Tune row’s Vegetation slider moves the two forest-density markers and leaves the canopy-cover marker alone.
 
 Full table: [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158).
 

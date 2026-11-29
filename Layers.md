@@ -2,6 +2,8 @@
 
 The right-hand **Layers** panel (**View › Layers panel**) controls what you see on the map preview, which OpenStreetMap groups are imported, and what is written into the `.omap` / `.ocd` when you build the map file. The map toolbar above the preview holds the **basemap** list, **Opacity**, and chips for Hillshade, Vegetation, Water, Cliffs and Zoom to your area.
 
+In 1.6.1, **Vegetation** and **Water** stay open at the top of the pane in Expert mode (in Basic the water heading is **Streams**). Everything else sits under **More layers**. The pinned bar has **Undo**, **Redo**, **Export as template**, and the state line (**No analysis yet**, **Updating…**, **Applied ✓ saved for Make map**, or **Saved to map ✓** only after Make map). A 1.6.1 layout shot is on the [Help Guide](Help-Guide). The right order for tuning, Revert and Compare is on [The workflow](Workflow#7-tune-the-layers).
+
 Preview ticks change **what you see here**, not files already saved. A note at the top of the ISOM list says so.
 
 These pages describe LasGuide **1.5.5**.
