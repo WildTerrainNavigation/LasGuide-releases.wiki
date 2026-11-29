@@ -119,7 +119,29 @@ The same **Open in Organic Maps** action is also in the bar under the map, for y
 - The Android app is still a preview. A full release is planned; see [Proposed releases](Proposed-releases).
 - Elevation, slope or a height profile from a DEM is not in this preview. That idea is described on [DEMs and pullauta](DEMs-and-pullauta#lighter-analysis-on-the-android-app).
 
-Planned work for later builds is listed under [What's coming](#whats-coming-planned-not-in-the-current-preview) below.
+Planned work for later builds is listed under [What's coming](#whats-coming-planned-not-in-the-current-preview) below. Some further work is already in test builds that are not released yet; see [In test builds](#in-test-builds-not-released-yet).
+
+## In test builds (not released yet)
+
+These features are in test builds that are not released yet. They are not in the 1.4.9 preview you can download today, and they are not a published Android release.
+
+**World view.** Pinch out past the project and the map switches to a world map, drawn from OpenStreetMap tiles in Web Mercator. In **Layers**, under **World view**, you can turn on:
+
+- **LiDAR coverage** — a rough country-level guide, with grades Excellent, Good, Fair, Poor, Unknown and Not assessed. Country outlines are from Natural Earth.
+- **MapAnt coverage** — extents for Spain, Luxembourg, France, Finland and Switzerland. Live MapAnt tiles are only for Spain, Luxembourg and France, and only once you have zoomed in. Finland and Switzerland show as outlines.
+- **LasGuide maps** — pins and footprints of projects saved on this phone. Tap a pin to open it.
+
+Search accepts a place name, decimal or DMS coordinates, or a UTM reference (zone and hemisphere, for example `34S 412345 6123456`). Place-name search uses Nominatim, and only when you tap **Search** — there is no search-as-you-type, and requests are limited to one per second. Zoom back in over the project and you return to the usual UTM map.
+
+Known limits in these test builds: you have to zoom in on the project before you can capture an area, and the **World view** chip sits under the search bar.
+
+**Vegetation sliders.** Test builds can open a mid-story vegetation-density PNG and its `.pgw` world file (**Open vegetation density…**). Sliders recolour it on the phone: **Open / 406**, **406 / 408** and **408 / 410**, plus **Opacity**. The default cuts are 30, 60 and 85 percent, with opacity at 70 percent. **Reset to defaults** puts those values back.
+
+**Larger zoom and oversize areas.** On the project map you can pinch out to about 8,000 km (the previous floor stopped at about 45 km). Past that, the world view takes over. If a captured area is over 2.1 km on a side, **Extract map data** (and Preview) is blocked. A dialog offers **Shrink to 2.1 km**, which shrinks the box around its centre, or **Draw a smaller area**. Downloading OpenStreetMap data times out after 90 seconds, and the **Downloading OpenStreetMap…** dialog has a **Cancel** button.
+
+**In-app update.** Test builds can check GitHub Releases about once a day when the phone is online. If a newer version is found, an **Update available** prompt can download it, check a SHA-256 checksum when the release notes include one, and install it. You can choose **Later**. This prompt is not in the 1.4.9 preview, and it is not turned on in a published Android release.
+
+**Credits** in these test builds: MapAnt; OpenTopoMap (when that basemap is showing); Natural Earth (LiDAR coverage outlines); and © OpenStreetMap contributors.
 
 ## What's coming (planned, not in the current preview)
 
