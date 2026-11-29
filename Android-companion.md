@@ -1,8 +1,12 @@
 # Android companion
 
-**Preview available.** The LasGuide 1.4.9 Android companion is a sideload preview. It puts a LasGuide map on your phone, shows your GPS position, and lets you drop field notes. Desktop **1.5.8** is out for Windows, Mac and Linux. The Android app is still the 1.4.9 preview 2.
+The LasGuide Android companion is free for non-commercial use. It puts a LasGuide map on your phone, shows your GPS position, and lets you drop field notes.
 
-This preview is not in the Play Store. Nothing syncs to a server, and you do not need an account.
+**The published Android download is still the 1.4.9 preview 2.** It is a sideload preview, not in the Play Store. Desktop **1.5.8** is out for Windows, Mac and Linux. Nothing syncs to a server, and you do not need an account.
+
+Test builds that are not released yet go further: they open on a world map, let you capture an area, extract OpenStreetMap data, and save a project for the desktop app. Those builds are described [below](#in-test-builds-not-released-yet). They are not a published Android release.
+
+Website: [lasguide.app](https://lasguide.app).
 
 ## Download
 
@@ -30,11 +34,15 @@ After the file has downloaded, Brave may show an **Install and create shortcut**
 
 **Install unknown apps.** Allow **Install unknown apps** for the app you open the APK from (My Files, or the browser you used). Then go back and tap **Install**.
 
-**Play Protect.** If Play Protect warns you, tap **More details**, then **Install anyway**. This is a test build, so it is not in the Play Store.
+**Play Protect.** If Play Protect warns you, tap **More details**, then **Install anyway**. This is a sideload preview, so it is not in the Play Store.
 
 **"This file type can't be previewed."** Some chat or file apps cannot preview an APK. Tap **Open in another app**, then pick **Package installer**.
 
-## What it does
+## The 1.4.9 preview
+
+This is what the published preview does. The screens below are from that preview. Test builds use a different layout, described later on this page.
+
+### What it does
 
 - Opens a LasGuide map export: the PNG or JPG plus its world file (for example `.pgw`). An optional `.prj` file sets the coordinate system; if it is missing, you can type the UTM zone.
 - Shows your live GPS position on the map.
@@ -46,11 +54,11 @@ It works offline. Once the map — and any OpenStreetMap tiles you have already 
 
 Map data © OpenStreetMap contributors.
 
-## The screens
+### The screens
 
-These shots are from the preview, on a test phone, with a sample Autzen Stadium map. The numbered labels match the list under each picture.
+These shots are from the 1.4.9 preview, on a test phone, with a sample Autzen Stadium map. The numbered labels match the list under each picture. In this preview the buttons at the bottom are **Open map**, **My location** and **Export notes**.
 
-### Open a map
+#### Open a map
 
 ![The opening screen, with numbered callouts: 1 the hint to open a map folder, 2 Open a LasGuide map to begin, 3 Open map, 4 My location, 5 Export notes](images/android/01-open-annotated.jpg)
 
@@ -60,7 +68,7 @@ These shots are from the preview, on a test phone, with a sample Autzen Stadium 
 4. **My location** — turn on the GPS position.
 5. **Export notes** — save your field notes as GPX or CSV.
 
-### A LasGuide map on the phone
+#### A LasGuide map on the phone
 
 ![A LasGuide map loaded, with callouts: 1 map file and CRS, 2 long-press to drop a field note, 3 the map export, 4 Open map, 5 My location, 6 Export notes](images/android/02-map-loaded-annotated.jpg)
 
@@ -71,7 +79,7 @@ These shots are from the preview, on a test phone, with a sample Autzen Stadium 
 5. **My location**
 6. **Export notes**
 
-### Your GPS and a field note
+#### Your GPS and a field note
 
 ![The map with a blue GPS dot west of the stadium and a red field-note pin inside the stadium oval, plus the file and accuracy line and the three bottom buttons](images/android/03-gps-and-note-annotated.jpg)
 
@@ -82,7 +90,7 @@ These shots are from the preview, on a test phone, with a sample Autzen Stadium 
 5. **My location**
 6. **Export notes**
 
-### OpenStreetMap under the map
+#### OpenStreetMap under the map
 
 ![The LasGuide map drawn over an OpenStreetMap base layer, with callouts on the file and CRS line, the GPS dot, the field-note pin inside the stadium, the OpenStreetMap credit, the OSM Map toggle, the opacity slider, Open in Organic Maps, and the Open map, My location and Export notes buttons](images/android/04-osm-base-annotated.jpg)
 
@@ -101,7 +109,7 @@ This is the same Autzen map with the OpenStreetMap layer turned on. The stadium 
 
 Tiles you have already viewed are stored on the phone, so this layer still appears when you have no signal. The rest of the app works offline with the layer turned off, or with only those cached tiles.
 
-### Open a note in Organic Maps
+#### Open a note in Organic Maps
 
 ![The field-note dialog for West stadium entrance, with callouts: 1 Field note, 2 the note text, 3 Open in Organic Maps, 4 Delete, Cancel and Save](images/android/05-organic-maps-action-annotated.jpg)
 
@@ -112,20 +120,50 @@ Tiles you have already viewed are stored on the phone, so this layer still appea
 
 The same **Open in Organic Maps** action is also in the bar under the map, for your current GPS position.
 
-## What this preview does not include
+### What the 1.4.9 preview does not include
 
 - It is not in the Play Store. You sideload the APK yourself.
 - There is no account and no sync between the phone and the desktop app. Copy the map folder to the phone, and export notes when you want them on the computer.
-- The Android app is still a preview. A full release is planned; see [Proposed releases](Proposed-releases).
-- Elevation, slope or a height profile from a DEM is not in this preview. That idea is described on [DEMs and pullauta](DEMs-and-pullauta#lighter-analysis-on-the-android-app).
-
-Planned work for later builds is listed under [What's coming](#whats-coming-planned-not-in-the-current-preview) below. Some further work is already in test builds that are not released yet; see [In test builds](#in-test-builds-not-released-yet).
+- It does not open on a world map, capture an area, extract OpenStreetMap data, or save a `.lgd` or `.omap`. Those are in [test builds](#in-test-builds-not-released-yet) that are not released yet.
+- Elevation, slope or a height profile from a DEM is not in this preview. Expert mode in the test builds can load a DEM (`.asc`) and show those. LiDAR analysis still runs in the desktop app; see [DEMs and pullauta](DEMs-and-pullauta#lighter-analysis-on-the-android-app).
 
 ## In test builds (not released yet)
 
-These features are in test builds that are not released yet. They are not in the 1.4.9 preview you can download today, and they are not a published Android release.
+These features are in test builds that are not released yet. They are not in the 1.4.9 preview you can download today, and they are not a published Android release. The layout is different: a step bar at the top, **Save / Export** in the title bar, and **Map**, **Notes**, **GPS** and **Layers** at the bottom (plus **Draw** in Expert mode). Dark mode follows the system setting; the map itself stays light.
 
-**World view.** Pinch out past the project and the map switches to a world map, drawn from OpenStreetMap tiles in Web Mercator. In **Layers**, under **World view**, you can turn on:
+**It starts on the map.** The app opens on the OpenStreetMap view, centred on the last known position. You can start a new project without a map file. Everything saves as you go, and the last project reopens when you start the app.
+
+**The steps** sit at the top, in this order: **① Select area** › **② Extract map data** › **③ Analysis** › **④ Build map file**. The next step is highlighted; done steps get a ✓. **Scale** and the symbol set (ISOM 2017-2 or ISSprOM 2019-2) sit on that bar.
+
+**① Select area.** Drag a rectangle on the map (pan is off while you do; pinch still zooms), or use the visible or printable area. The box stays on top of every layer. **Preview** shows the OpenStreetMap features it will capture, with topo and MapAnt, before you extract or save.
+
+**② Extract map data.** Downloads OpenStreetMap roads, paths, water, buildings and open land for the area once, and draws them as ISOM or ISSprOM symbols at 1:4 000, 1:5 000, 1:7 500, 1:10 000 or 1:15 000. The converted map is saved in the project and then works offline. You can skip this step, run Extract again, or rescale the symbols only. If a side of the box is over 2.1 km, Extract and Preview are blocked. A dialog offers **Shrink to 2.1 km**, which shrinks the box around its centre, or **Draw a smaller area**. Downloading OpenStreetMap data times out after 90 seconds, and the **Downloading OpenStreetMap…** dialog has a **Cancel** button.
+
+**③ Analysis.** Opens after ②, or after **Skip this step**. Use it for layers, field notes and checks. LiDAR analysis itself runs in the LasGuide desktop app on the `.lgd` from ④.
+
+**④ Build map file** opens **Save / Export**:
+
+- **Save .lgd to a folder** or **Share .lgd…** — a LasGuide project for the desktop app and for another phone (**Map › Open map › Open a LasGuide project (.lgd)**).
+- **Save as .omap (Mapper)** — an OpenOrienteering Mapper file. If a MapAnt basemap is showing, you can also save the `.omap` with that picture as a `.zip`.
+- **Export field notes (GPX / CSV / ZIP)** — notes, and a ZIP that can include the track and photos.
+
+On the desktop (1.5.1 and later), opening a project made on the phone shows the area so you can pick LiDAR. The desktop does not show drawings or notes from that file; save as `.omap` if you want the drawings in Mapper.
+
+**Map, Notes, GPS and Layers.** Tap a group to open its menu. Long-press repeats that group's last-used tool.
+
+- **Map** — **Basemap: OpenStreetMap or MapAnt…** (OpenStreetMap, or MapAnt Spain, Luxembourg or France drawn on top of it; MapAnt is a visual reference, not LiDAR). **Open map** can open a folder, a PNG or JPG with its world file, a new project, a `.lgd`, or a recent project, and can attach a LasGuide map to the project you already have. **Export field notes**.
+- **Notes** — point, line or freehand notes. **Photo note at my position** stores the direction the camera faced (true and magnetic). **Vegetation check at my position** uses the three runner-blocking greens (ISOM 406 slow run, 408 walk and 410 fight), marked as map correct or map wrong. You can still long-press the map to drop a pin.
+- **GPS** — **My location**, **Record GPX track**, **Compass** (true and magnetic bearing to a note), and **Open in Organic Maps**.
+- **Layers** — show, hide, fade and reorder layers. **Mode: Basic → Expert** (Basic is the default). **Open vegetation density…**, and the world-view toggles below.
+
+**Expert mode** (Layers › Mode) adds:
+
+- **Draw** (once ③ Analysis is open): pick an ISOM symbol, then Point, Line, Area, Rectangle or Freehand. Select, Undo, Redo, Finish, Delete and Done stay on the lower row. Drawings save with the project and go into the `.omap`.
+- **Measure distance and area**.
+- **Load DEM (.asc)**, which can show elevation and slope at your GPS position, and **Height profile along a line**.
+- **Add template…** — a PNG or JPG with its world file, or a DEM `.asc`. GeoTIFF is not supported on the phone.
+
+**World view.** Pinch out past the project (about 8,000 km on the project map; the 1.4.9 preview stopped at about 45 km) and the map switches to a world map, drawn from OpenStreetMap tiles in Web Mercator. In **Layers**, under **World view**, you can turn on:
 
 - **LiDAR coverage** — a rough country-level guide, with grades Excellent, Good, Fair, Poor, Unknown and Not assessed. Country outlines are from Natural Earth.
 - **MapAnt coverage** — extents for Spain, Luxembourg, France, Finland and Switzerland. Live MapAnt tiles are only for Spain, Luxembourg and France, and only once you have zoomed in. Finland and Switzerland show as outlines.
@@ -133,46 +171,18 @@ These features are in test builds that are not released yet. They are not in the
 
 Search accepts a place name, decimal or DMS coordinates, or a UTM reference (zone and hemisphere, for example `34S 412345 6123456`). Place-name search uses Nominatim, and only when you tap **Search** — there is no search-as-you-type, and requests are limited to one per second. Zoom back in over the project and you return to the usual UTM map.
 
-Known limits in these test builds: you have to zoom in on the project before you can capture an area, and the **World view** chip sits under the search bar.
-
-**Vegetation sliders.** Test builds can open a mid-story vegetation-density PNG and its `.pgw` world file (**Open vegetation density…**). Sliders recolour it on the phone: **Open / 406**, **406 / 408** and **408 / 410**, plus **Opacity**. The default cuts are 30, 60 and 85 percent, with opacity at 70 percent. **Reset to defaults** puts those values back.
-
-**Larger zoom and oversize areas.** On the project map you can pinch out to about 8,000 km (the previous floor stopped at about 45 km). Past that, the world view takes over. If a captured area is over 2.1 km on a side, **Extract map data** (and Preview) is blocked. A dialog offers **Shrink to 2.1 km**, which shrinks the box around its centre, or **Draw a smaller area**. Downloading OpenStreetMap data times out after 90 seconds, and the **Downloading OpenStreetMap…** dialog has a **Cancel** button.
+**Vegetation sliders.** **Open vegetation density…** opens a mid-story vegetation-density PNG and its `.pgw` world file. Sliders recolour it on the phone: **Open / 406**, **406 / 408** and **408 / 410**, plus **Opacity**. The default cuts are 30, 60 and 85 percent, with opacity at 70 percent. **Reset to defaults** puts those values back.
 
 **In-app update.** Test builds can check GitHub Releases about once a day when the phone is online. If a newer version is found, an **Update available** prompt can download it, check a SHA-256 checksum when the release notes include one, and install it. You can choose **Later**. This prompt is not in the 1.4.9 preview, and it is not turned on in a published Android release.
 
-**Credits** in these test builds: MapAnt; OpenTopoMap (when that basemap is showing); Natural Earth (LiDAR coverage outlines); and © OpenStreetMap contributors.
+**Known limits** in these test builds: you have to zoom in on the project before you can capture an area, and the **World view** chip sits under the search bar.
 
-## What's coming (planned, not in the current preview)
+**Credits** in these test builds: MapAnt; OpenTopoMap (when that basemap, or the topo layer in Preview, is showing); Natural Earth (LiDAR coverage outlines); and © OpenStreetMap contributors.
 
-These are plans for later Android builds. They are not in the preview you can download today, and nothing here is a promised date.
+## Still being worked on
 
-**The next build starts on the map.** The app will open straight on the OpenStreetMap view. You can start a new project without a map file. Projects save automatically as you work, and the last one reopens when you start the app.
-
-**Field tools in the next build**
-
-- GPS track recording, saved as GPX
-- Compass with true and magnetic bearing to a note
-- Distance and area measuring
-- Photo notes with direction
-- Vegetation check notes for the three runner-blocking greens (ISOM 406 slow run, 408 walk and 410 fight), marked as map correct or map wrong
-- Export all of the above as a ZIP
-
-**Basic mode** (the default) is a simple three-step flow, plus your location, notes, track recording and the compass:
-
-1. **Capture area** — mark an area on the map.
-2. **Convert to orienteering** — OpenStreetMap roads, paths, water, buildings and open land are drawn as ISOM orienteering symbols, sized for the map scale you choose (1:10,000 or 1:15,000). The converted map is saved in the project and works offline. Tap Convert again to update the area you are looking at.
-3. **Save for desktop** — a small area file that the LasGuide desktop app will open so you can pick LiDAR for that area.
-
-**Expert mode** adds more control:
-
-- Multiple template layers (a LasGuide map, a DEM, a GeoTIFF, OpenStreetMap, and the converted orienteering layer). Each layer has show/hide, a transparency slider, and reorder, and those settings are saved with the project.
-- DEM height, slope and a height profile. See [DEMs and pullauta](DEMs-and-pullauta#lighter-analysis-on-the-android-app).
-- Measuring.
-- Later: drawing and editing orienteering symbols, in a similar way to OpenOrienteering Mapper's Android app.
-
-**On the desktop.** LasGuide is planned to get an **Open area from phone** option, so you can load the area file and pick LiDAR for that area.
+A preview of the `.ocd` (OCAD) file, before you save it, is being worked on. It is not in the 1.4.9 preview, and it is not in the test builds yet.
 
 OpenStreetMap data © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/copyright)). Contours are not part of the OSM conversion; they come from LiDAR in the desktop app.
 
-See also [Proposed releases](Proposed-releases), the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases), and [DEMs and pullauta](DEMs-and-pullauta).
+See also [Proposed releases](Proposed-releases), the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases), [DEMs and pullauta](DEMs-and-pullauta), and [MapAnt maps](MapAnt).
