@@ -133,21 +133,14 @@ These features are in test builds that are not released yet. They are not in the
 
 **It starts on the map.** The app opens on the OpenStreetMap view, centred on the last known position. You can start a new project without a map file. Everything saves as you go, and the last project reopens when you start the app.
 
-**The steps** sit at the top, in this order: **① Select area** › **② Extract map data** › **③ Analysis** › **④ Build map file**. The next step is highlighted; done steps get a ✓. **Scale** and the symbol set (ISOM 2017-2 or ISSprOM 2019-2) sit on that bar.
+**The steps** sit at the top. The next step is highlighted; done steps get a ✓. **Scale** and the symbol set (ISOM 2017-2 or ISSprOM 2019-2) sit on that bar. The four names match the desktop Expert bar in [The workflow](Workflow) (① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file), except that ③ is called **Analysis** on the phone:
 
-**① Select area.** Drag a rectangle on the map (pan is off while you do; pinch still zooms), or use the visible or printable area. The box stays on top of every layer. **Preview** shows the OpenStreetMap features it will capture, with topo and MapAnt, before you extract or save.
+1. **Select area** — Drag a rectangle on the map (pan is off; pinch still zooms), or use the visible or printable area. **Preview** shows OpenStreetMap, topo and MapAnt inside the box. On the desktop, ① **Select area** is the same step: you mark the area for the map.
+2. **Extract map data** — Optional. Downloads OpenStreetMap roads, paths, buildings and water, drawn as ISOM or ISSprOM symbols at 1:4 000, 1:5 000, 1:7 500, 1:10 000 or 1:15 000, then works offline. You can skip it, run it again, or rescale only. This is the same as desktop ② **Extract map data**.
+3. **Analysis** — Opens after ②, or after **Skip this step**. Layers, field notes and checks; Expert mode adds Draw and Measure. This sits where desktop ③ **LiDAR analysis** does; the LiDAR work itself runs in the desktop app on the `.lgd` from ④.
+4. **Build map file** — **Save / Export** a `.lgd` for LasGuide desktop (and for another phone), an `.omap` for Mapper (optionally zipped with a MapAnt picture), and field notes as GPX, CSV or ZIP. Same name as desktop ④ **Build map file** (the green **Make map** button after the pause).
 
-**② Extract map data.** Downloads OpenStreetMap roads, paths, water, buildings and open land for the area once, and draws them as ISOM or ISSprOM symbols at 1:4 000, 1:5 000, 1:7 500, 1:10 000 or 1:15 000. The converted map is saved in the project and then works offline. You can skip this step, run Extract again, or rescale the symbols only. If a side of the box is over 2.1 km, Extract and Preview are blocked. A dialog offers **Shrink to 2.1 km**, which shrinks the box around its centre, or **Draw a smaller area**. Downloading OpenStreetMap data times out after 90 seconds, and the **Downloading OpenStreetMap…** dialog has a **Cancel** button.
-
-**③ Analysis.** Opens after ②, or after **Skip this step**. Use it for layers, field notes and checks. LiDAR analysis itself runs in the LasGuide desktop app on the `.lgd` from ④.
-
-**④ Build map file** opens **Save / Export**:
-
-- **Save .lgd to a folder** or **Share .lgd…** — a LasGuide project for the desktop app and for another phone (**Map › Open map › Open a LasGuide project (.lgd)**).
-- **Save as .omap (Mapper)** — an OpenOrienteering Mapper file. If a MapAnt basemap is showing, you can also save the `.omap` with that picture as a `.zip`.
-- **Export field notes (GPX / CSV / ZIP)** — notes, and a ZIP that can include the track and photos.
-
-On the desktop (1.5.1 and later), opening a project made on the phone shows the area so you can pick LiDAR. The desktop does not show drawings or notes from that file; save as `.omap` if you want the drawings in Mapper.
+On the desktop (1.5.1 and later), opening a project made on the phone shows the area so you can pick LiDAR. The desktop does not show drawings or notes from that file; save as `.omap` if you want the drawings in Mapper. On another phone, use **Map › Open map › Open a LasGuide project (.lgd)**.
 
 **Map, Notes, GPS and Layers.** Tap a group to open its menu. Long-press repeats that group's last-used tool.
 
@@ -173,9 +166,9 @@ Search accepts a place name, decimal or DMS coordinates, or a UTM reference (zon
 
 **Vegetation sliders.** **Open vegetation density…** opens a mid-story vegetation-density PNG and its `.pgw` world file. Sliders recolour it on the phone: **Open / 406**, **406 / 408** and **408 / 410**, plus **Opacity**. The default cuts are 30, 60 and 85 percent, with opacity at 70 percent. **Reset to defaults** puts those values back.
 
-**In-app update.** Test builds can check GitHub Releases about once a day when the phone is online. If a newer version is found, an **Update available** prompt can download it, check a SHA-256 checksum when the release notes include one, and install it. You can choose **Later**. This prompt is not in the 1.4.9 preview, and it is not turned on in a published Android release.
+**In-app update.** Auto-update is not live yet, because no Android release has been published. The prompt exists in test builds — not in the 1.4.9 preview — and can check GitHub Releases about once a day when the phone is online, then download an update, check a SHA-256 checksum when the release notes include one, and install it. You can choose **Later**.
 
-**Known limits** in these test builds: you have to zoom in on the project before you can capture an area, and the **World view** chip sits under the search bar.
+**Known limits** in these test builds: you have to zoom in on the project before you can capture an area; the **World view** chip sits under the search bar; and Extract and Preview refuse a box over 2.1 km on a side (you can **Shrink to 2.1 km** around the centre, or draw a smaller one). The OpenStreetMap download times out after 90 seconds and has **Cancel**.
 
 **Credits** in these test builds: MapAnt; OpenTopoMap (when that basemap, or the topo layer in Preview, is showing); Natural Earth (LiDAR coverage outlines); and © OpenStreetMap contributors.
 
