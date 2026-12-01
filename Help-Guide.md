@@ -1,6 +1,12 @@
-# LasGuide 1.6.1 Help Guide
+# LasGuide 1.6.2 Help Guide
 
-A short reminder of the 1.6.1 workflow. LasGuide is **free** for non-commercial use. Site: [lasguide.app](https://lasguide.app). Hover any button in the app for a short tip; a grey button's tip says what is missing. Full walkthrough: [The workflow](Workflow).
+A short reminder of the 1.6.2 workflow. LasGuide is **free** for non-commercial use. Site: [lasguide.app](https://lasguide.app). Hover any button in the app for a short tip; a grey button's tip says what is missing. Full walkthrough: [The workflow](Workflow).
+
+## What's new in 1.6.2
+
+The Tune vegetation legend is fixed to four columns, with two rows of two on a narrow panel so every word stays whole. Before an `.omap` is saved, a preview shows a **Save to:** line with the folder and file name, and has bigger **Save** and **Cancel** buttons at the top. The live greens now update while you drag the Tune sliders. Compare uses the names **Original** and **Your changes**. The Help menu item is **Help Guide**.
+
+The rest of this page is the walkthrough first written for 1.6.1 (the Tune row and gear, Compare, Vegetation after a restore). Layout shots below were taken in 1.6.1, so some labels differ (Compare may still show **Changed**).
 
 ## The four steps (Expert mode: On)
 

@@ -4,7 +4,7 @@ The Analysis Suite is an **Expert mode** set of tools for building a DEM and ext
 
 In **Expert mode: Off**, **Analysis ▾** has one item: **Switch to Expert for analysis tools**. Everyday mapping still uses the default templates (hillshade, map image, 0.2 m contours, field check notes) when you reach **③ Make map** / **⑤ Output**. There is no checklist in that mode, and the ticks are not remembered from it.
 
-This page describes LasGuide **1.6.1**. The screenshots are from **1.5.5**, so a few labels differ; Compare, Tune and the right order after a restore are described below and in [The workflow](Workflow). Which settings reach the saved map is in [What changes the saved map](#what-changes-the-saved-map-in-158).
+This page describes LasGuide **1.6.2**. The screenshots are from **1.5.5**, so a few labels differ; Compare, Tune and the right order after a restore are described below and in [The workflow](Workflow). In 1.6.2, Compare uses the names **Original** and **Your changes**, the Tune vegetation legend is fixed to four columns (two rows of two on a narrow panel), and the live greens update while you drag the Tune sliders. Which settings reach the saved map is in [What changes the saved map](#what-changes-the-saved-map-in-158).
 
 ![The Analysis row, Expert step bar and Layers / adjusters panel](images/panel-analysis-bar.png)
 *CREATE tools on the left of the Analysis row, **Compare ◧** under ANALYSE on the right. The Layers panel holds the Vegetation sliders, **Add Fight / no-go as ISOM 411 on the map**, Map layers and Contours controls.*
@@ -83,7 +83,7 @@ Results also appear in the Layers panel under "Results appear here after you run
 - The basemap dropdown is hidden while Compare is on. Each pane header chooses its source.
 - Leave Compare with **✕ Exit Compare**, **View › Close Compare**, or **Esc** (Esc does not close it while you are in the middle of drawing a box or a polygon). You can also leave from a short window, from step 3, and from Expert mode Off.
 
-A 1.6.1 layout shot of the Original / Changed dropdowns is on the [Help Guide](Help-Guide).
+A 1.6.1 layout shot of the Compare dropdowns is on the [Help Guide](Help-Guide) (the 1.6.2 names are **Original** and **Your changes**).
 
 **MapAnt** (Spain, Finland, Switzerland, Luxembourg) is a [basemap](Layers#basemaps) on the main map preview, drawn over OpenStreetMap at the Opacity slider. Compare itself lists finished analysis and map pictures, not MapAnt as a layer of its own.
 
@@ -104,7 +104,7 @@ These templates are added to the `.omap` / `.ocd` as background pictures. The `.
 
 Then run **④ Build map file**. Unless you turn off **Also save .ocd (OCAD)** in [Layers](Layers#build-map-options), LasGuide writes both the `.omap` and the `.ocd`. If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Symbol Set Conversion**: pick your ISOM 2017 symbol set and the ISOM 2000 to ISOM 2017 CRT, then click **OK**. → [Using LasGuide maps in OCAD: symbols](OCAD‐symbols)
 
-## What changes the saved map in 1.5.8 (still true in 1.6.1)
+## What changes the saved map in 1.5.8 (still true in 1.6.2)
 
 Up to 1.5.6, the sliders and ticks in the analysis pane changed only the **Preview square** and **Compare**. **From 1.5.8, most of them also change the map file you save.** Run **④ Build map file** after you move them. If you reopen a project or a run, every analysis setting comes back as you left it (marsh, cliffs, form lines, knolls, boulders and templates), not only a short list.
 
@@ -126,7 +126,9 @@ Up to 1.5.6, the sliders and ticks in the analysis pane changed only the **Previ
 
 Also new in 1.5.8: a hillshade made in the LiDAR file's own coordinate system is moved onto the map's coordinate system, so it lines up with the map.
 
-**Also in 1.6.1:** the bottom progress bar reaches 100 % when a step finishes; a failed `.omap` save no longer leaves the window looking frozen on **Saving the .omap…**. Vegetation does not need the CREATE **Contours** tool.
+**Also from 1.6.1:** the bottom progress bar reaches 100 % when a step finishes; a failed `.omap` save no longer leaves the window looking frozen on **Saving the .omap…**. Vegetation does not need the CREATE **Contours** tool.
+
+**Also in 1.6.2:** the Tune vegetation legend stays four columns, or two rows of two on a narrow panel, so every word stays whole; the live greens now update while you drag the Tune sliders; before an `.omap` is saved, a preview shows a **Save to:** line and has bigger Save and Cancel buttons.
 
 **Known issues.** OpenStreetMap water and LiDAR streams can both appear on the same map. With Find LiDAR open and the text size at 125%, the Map type box can be a few pixels too narrow for Sprint 1:4000 (ISSprOM), so the last letters can clip.
 

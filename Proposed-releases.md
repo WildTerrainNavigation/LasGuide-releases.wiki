@@ -1,8 +1,8 @@
 # Proposed releases
 
-Roadmap as of 29 November 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits and build run numbers, and the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases) for downloads.
+Roadmap as of 1 December 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits and build run numbers, and the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) for downloads.
 
-LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.6.1** (29 November 2026) for Windows, Mac and Linux. 1.6.0 and 1.6.1 were published on 29 November 2026. 1.5.6, 1.5.7 and 1.5.8 were published on 28 November 2026.
+LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.6.2** (30 November 2026) for Windows, Mac and Linux. 1.6.2 was published on 30 November 2026. 1.6.0 and 1.6.1 were published on 29 November 2026. 1.5.6, 1.5.7 and 1.5.8 were published on 28 November 2026.
 
 ## Shipped
 
@@ -13,11 +13,12 @@ Shipped releases are listed in [Version history](Version-History). Items that us
 - **1.5.8:** the analysis settings drive the saved map (vegetation, cliffs, marsh, knolls, form lines, templates and streams). → [Version history](Version-History#v158-2026-11-28) · [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158)
 - **1.6.0:** one folder per project (`las/`, `work/`, `logs/`), reused outputs, England Defra catalogue, Castilla y León PNOA-LiDAR auto-download. → [Version history](Version-History#v160-2026-11-29) · [Project files and folders](Project-Files-and-Folders)
 - **1.6.1:** Compare defaults to Original (pullautin) and Changed, Tune sliders on a reserved row, Revert, Vegetation from an adopted DEM, the progress bar finishes on every task, and a failed save no longer looks frozen. → [Version history](Version-History#v161-2026-11-29) · [The workflow](Workflow) · [Help Guide](Help-Guide)
+- **1.6.2:** the Tune vegetation legend is fixed to four columns, with two rows of two on a narrow panel; the save preview shows **Save to:** and has bigger Save and Cancel buttons; the live greens now update while you drag the Tune sliders. Projects are format 2, and a finished step is not run again when nothing it depends on changed. Compare uses the names Original and Your changes. → [Version history](Version-History#v162-2026-11-30) · [The workflow](Workflow) · [Help Guide](Help-Guide)
 - 1.5.5 and earlier: the Analysis Suite, Compare, Simple mode's five tasks, in-app update install, Clean up old projects, the built-in elevation grid, and the items in [Version history](Version-History#v155-2026-11-27).
 
 ## Coming in a later version
 
-These controls are in the 1.6.1 window but **grey, with the tip "Coming in a later version"**. They do not work yet and do not change the map.
+These controls are in the 1.6.2 window but **grey, with the tip "Coming in a later version"**. They do not work yet and do not change the map.
 
 - **Isolated trees** (Expert, Vegetation).
 - **Form line position** (Expert, Contours).
@@ -32,7 +33,7 @@ One control still works only in the preview and Compare, and is not written to t
 - With Find LiDAR open and the text size at 125%, the Map type box is a few pixels too narrow for Sprint 1:4000 (ISSprOM), so the last letters can clip. This is planned for a later design pass.
 - OpenStreetMap water and LiDAR streams can both appear on the same map.
 - The LiDAR availability legend still reads "Planned for LasGuide 1.5.7" although no regions are marked planned. The 1.5.8 release notes list it as a known issue with a fix planned for 1.5.9.
-- Step caching and the portable project-file format are not in 1.6.1. The 1.5.6 notes said they were planned for 1.5.7; they did not ship in 1.5.7, 1.5.8, 1.6.0 or 1.6.1.
+- Step caching and the portable project-file format shipped in **1.6.2** (projects are format 2; a finished LiDAR analysis, LiDAR preparation or map file is not run again when nothing it depends on changed). They were not in 1.5.7, 1.5.8, 1.6.0 or 1.6.1.
 
 ## Later (not scheduled)
 
@@ -54,4 +55,4 @@ Paid Apple code signing, NOAA or state "order then download" flows as the defaul
 
 ## After each release
 
-Shipped work moves into [Version history](Version-History). Plans on this page are updated so deferred items and the later list stay honest. A proposal is not shipped until it appears in the published release notes and on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases).
+Shipped work moves into [Version history](Version-History). Plans on this page are updated so deferred items and the later list stay honest. A proposal is not shipped until it appears in the published release notes and on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest).

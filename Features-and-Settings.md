@@ -1,6 +1,6 @@
-# Features and settings (1.6.1)
+# Features and settings (1.6.2)
 
-A reference for every main feature in LasGuide: what it does, how the app handles it, and the settings (default and range). Defaults and ranges were taken from the 1.5.6 source. The 1.5.8 release changed which analysis settings reach the saved map; 1.6.1 changed Compare, Tune and Vegetation-after-restore. Those rows are updated below; other defaults were not re-checked for 1.6.1.
+A reference for every main feature in LasGuide: what it does, how the app handles it, and the settings (default and range). Defaults and ranges were taken from the 1.5.6 source. The 1.5.8 release changed which analysis settings reach the saved map; 1.6.1 changed Compare, Tune and Vegetation-after-restore; 1.6.2 changed the Tune vegetation legend and density cuts, live greens while you drag, the save preview, and Compare's names. Those rows are updated below; other defaults were not re-checked for 1.6.2.
 
 LasGuide is a desktop app for making orienteering base maps from LiDAR, free for non-commercial use. Site: [lasguide.app](https://lasguide.app).
 
@@ -170,7 +170,8 @@ Shows a vegetation picture from the points. Needs a DEM, not the CREATE **Contou
 
 | Setting | Default | Range / meaning | Preview or saved map? |
 |---|---|---|---|
-| Forest density handles | **30** and **60** | 0–100. Bands: 405 (runnable), **406 slow running**, **408 walk** | **Saved** (1.5.8): changes the vegetation drawn and the darker bands in the `.omap` |
+| Forest density cuts | **30 / 60 / 85** | Runnable forest (405), Slow running (406), Walk (408) and Fight (410). The Default, More runnable and Less runnable presets set all three. A fixed legend above the bar shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. | **Saved** (from 1.5.8): changes the vegetation drawn and the darker bands in the `.omap`. In 1.6.2 the live greens update while you drag the cuts. |
+| **Green opacity** | **70 %** | Sets how strongly the greens cover the map. | The live greens update while you drag, including over the Vegetation preview and in a Compare pane showing Vegetation. |
 | **Canopy cover:** drag the marker where forest starts | **70** (open to the left, forest to the right) | 0–100. Bands: **401 open**, 405–408 forest | **Saved.** The marker you drag also drives the open-land edge the map program uses. |
 | **Open land with scattered trees (402)** | Off | On / off | **Preview / Compare only.** Not written to the saved `.omap` (open yellow there is 403). |
 | Fight threshold | **85** | 0–100 | Preview unless 411 is on |
@@ -182,11 +183,11 @@ Shows a vegetation picture from the points. Needs a DEM, not the CREATE **Contou
 
 ### Compare ◧
 
-Two views side by side. When both exist, including after a restore, the left dropdown starts as **Original (pullautin)** and the right as **Changed**. **Linked** keeps pan and zoom together. **⇄** swaps the pictures, captions and dropdowns. Each dropdown lists layers that already exist (**Vegetation**, **Hillshade**, **Map**, and so on). In the Compare header, **Tune…** is a gear icon; the Vegetation and Slope sliders, with **Update** and **Revert**, sit in a reserved row under CREATE / ANALYSE and do not cover Generate DEM. The Tune Vegetation slider moves the forest-density markers only. This is a viewing tool; it does not write a map file until you press **Make map**. → [The workflow](Workflow#8-read-compare)
+Two views side by side. When both exist, including after a restore, the left dropdown starts as **Original** and the right as **Your changes** (the source file name is a hover tip). **Linked** keeps pan and zoom together. **⇄** swaps the pictures, captions and dropdowns. Each dropdown lists layers that already exist (**Vegetation**, **Hillshade**, **Map**, and so on). In the Compare header, **Tune…** is a gear icon; the Vegetation and Slope sliders, with **Update** and **Revert**, sit in a reserved row under CREATE / ANALYSE and do not cover Generate DEM. The Tune Vegetation slider moves the forest-density cuts. In 1.6.2 the live greens update while you drag. This is a viewing tool; it does not write a map file until you press **Make map**. → [The workflow](Workflow#8-read-compare)
 
 ### Coming in a later version (greyed)
 
-These widgets are shown but disabled, with the tip **Coming in a later version**. They have no engine in 1.6.1:
+These widgets are shown but disabled, with the tip **Coming in a later version**. They have no engine in 1.6.2:
 
 | Control | Shown default (unused) |
 |---|---|
@@ -232,7 +233,7 @@ Map toolbar (not the same as the Expert step **① Select area**): **Zoom to you
 
 **What it does.** Writes the orienteering map file into the run folder: a `.omap` for OpenOrienteering Mapper, and usually a `.ocd` for OCAD 12, plus the printed PNG and world file.
 
-**How it is handled.** After the map program has built the tile images (and you have pressed **④ Build map file** in Expert mode, or after **Make map** in Simple mode), LasGuide packs contours, vegetation, OSM roads/buildings/water, and the layout into `.omap`. **Declination…** stays grey until that file exists. **Map files ▾** then offers the results folder, logs folder, and **Vegetation preview…**.
+**How it is handled.** After the map program has built the tile images (and you have pressed **④ Build map file** in Expert mode, or after **Make map** in Basic mode), LasGuide packs contours, vegetation, OSM roads/buildings/water, and the layout into `.omap`. In 1.6.2, before an `.omap` is saved, a preview shows exactly what Save writes: the objects inside the capture-area frame, the scale, symbol set, coordinate system, object count, approximate size, and a **Save to:** line with the folder and file name. **Save** and **Cancel** sit at the top and are bigger than before. Cancel writes nothing. The automatic save with Expert mode off skips the preview. **Declination…** stays grey until that file exists. **Map files ▾** then offers the results folder, logs folder, and **Vegetation preview…**.
 
 | Setting | Default | Notes |
 |---|---|---|

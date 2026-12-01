@@ -2,13 +2,40 @@
 
 Public releases of LasGuide and the commits they were built from. LasGuide is free for personal, club, school and other non-commercial use.
 
-This page lists the builds that were published. The source repository is private, so GitHub Actions run numbers are given as plain text (a link would not open for everyone). See [Version history](Version-History) for what changed in each release, [Proposed releases](Proposed-releases) for what is planned, and the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases) for downloads.
+This page lists the builds that were published. The source repository is private, so GitHub Actions run numbers are given as plain text (a link would not open for everyone). See [Version history](Version-History) for what changed in each release, [Proposed releases](Proposed-releases) for what is planned, and the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) for current downloads.
 
 ## Published builds
 
 Times are in Europe/Athens (UTC+2).
 
-### 1.5.8 (Windows, Mac and Linux) — current latest
+### 1.6.2 (Windows, Mac and Linux) — current latest
+
+[Download the latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest)
+
+- Released 30 November 2026
+- Platforms: Windows (installer and portable zip), macOS (Apple Silicon and Intel, dmg and zip), Linux x86_64
+- Commit `97a8425f0eb976c54f6fd9b458911e1822619400` (`97a8425`)
+- Build run number: not recorded on this page
+
+### 1.6.1 (Windows, Mac and Linux)
+
+[Download v1.6.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.1)
+
+- Released 29 November 2026
+- Platforms: Windows (installer and portable zip), macOS (Apple Silicon and Intel, dmg and zip), Linux x86_64
+- Commit `7aa66cb65c53e89fb20a480d8feca6d02c9dc28a` (`7aa66cb`)
+- Build run number: not recorded on this page
+
+### 1.6.0 (Windows, Mac and Linux)
+
+[Download v1.6.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.0)
+
+- Released 29 November 2026
+- Platforms: Windows (installer and portable zip), macOS (Apple Silicon and Intel, dmg and zip), Linux x86_64
+- Commit `6b354c8b82754f97c4ddd0e47e13b27a2a3fbca4` (`6b354c8`)
+- Build run number: not recorded on this page
+
+### 1.5.8 (Windows, Mac and Linux)
 
 [Download v1.5.8](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.8)
 

@@ -2,9 +2,11 @@
 
 How a map is made in LasGuide, in the right order, and what to wait for so the app stays responsive. LasGuide is **free** for non-commercial use. Site: [lasguide.app](https://lasguide.app).
 
-These pages describe LasGuide **1.6.1**. Hover over any button in the app for a short tip. A grey button's tip says what is missing.
+These pages describe LasGuide **1.6.2**. Hover over any button in the app for a short tip. A grey button's tip says what is missing.
 
-A shorter reminder of the same path is the [Help Guide](Help-Guide). This page is the thorough walkthrough: the order of the steps, how long they usually take, how to use **Tune**, **Update**, **Revert** and **Compare**, and what to do if something seems stuck.
+**What's new in 1.6.2.** The Tune vegetation legend is fixed to four columns, with two rows of two on a narrow panel so every word stays whole. Before an `.omap` is saved, a preview shows a **Save to:** line with the folder and file name, and has bigger **Save** and **Cancel** buttons at the top. The live greens now update while you drag the Tune sliders. Compare uses the names **Original** and **Your changes**. In Expert mode, **Start** prepares the LiDAR and then pauses so you can tune the layers; the right panel becomes **Tune**, and **Make map** starts the map program the first time, then writes the map file. With Expert mode off, **Start** is still one click.
+
+A shorter reminder of the same path is the [Help Guide](Help-Guide). This page is the thorough walkthrough: the order of the steps, how long they usually take, how to use **Tune**, **Update**, **Revert** and **Compare**, and what to do if something seems stuck. The step detail below was first written for 1.6.1; layout shots were taken then, so Compare may still show **Changed** rather than **Your changes**.
 
 ## Overview
 

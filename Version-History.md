@@ -1,8 +1,21 @@
 # Version history
 
-What changed in each release, newest first. The current release is **1.6.1** (29 November 2026). Downloads are on the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases). Pages that still show 1.5.5 screenshots say so in their captions; [The workflow](Workflow), the [Help Guide](Help-Guide), [Analysis Suite](Analysis-Suite) and [Vegetation analysis](Vegetation-analysis) describe 1.6.1.
+What changed in each release, newest first. The current release is **1.6.2** (30 November 2026). Downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). Pages that still show 1.5.5 screenshots say so in their captions; [The workflow](Workflow), the [Help Guide](Help-Guide), [Analysis Suite](Analysis-Suite) and [Vegetation analysis](Vegetation-analysis) describe 1.6.2, with a short note of what changed after 1.6.1.
 
 LasGuide is free for non-commercial use. Greyed controls marked **Coming in a later version** are not working features yet.
+
+## v1.6.2 (2026-11-30)
+*What's new in 1.6.2: the Tune vegetation legend is fixed to four columns, with two rows of two on a narrow panel so every word stays whole; the save preview shows a **Save to:** line and has bigger Save and Cancel buttons; the live greens now update while you drag the Tune sliders. Published 30 November 2026 for Windows, Mac and Linux. Built from commit `97a8425`.*
+
+- In Expert mode, **Start** prepares the LiDAR and then pauses so you can tune the layers. The right panel becomes **Tune**, and **Make map** starts the map program the first time, then writes the map file. With Expert mode off, **Start** is still one click.
+- Tune vegetation has three density cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. The Default, More runnable and Less runnable presets set all three. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey, at any width. When the panel is too narrow for four columns, the legend switches to two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. Dragging a cut or the opacity redraws the map at once, including over the Vegetation preview and in a Compare pane showing Vegetation. After Vegetation, a line shows how much of the area is each of the four classes; the shares add up to 100.
+- Before an `.omap` is saved, a preview shows exactly what Save writes: the objects inside the capture-area frame, the scale, symbol set, coordinate system, object count, approximate size, and a **Save to:** line with the folder and file name. **Save** and **Cancel** sit at the top. Cancel writes nothing. The automatic save with Expert mode off skips the preview.
+- Projects are format 2. A finished LiDAR analysis, LiDAR preparation or map file is not run again when nothing it depends on changed, so a project can be saved, closed, opened and continued. **File > Save** (Ctrl+S) overwrites the current project; **Save As** always asks where to put it. Old `.lgd` files open and are upgraded on the next save.
+- Compare uses the names **Original** and **Your changes**, and the source file name is a hover tip. The Help menu item is **Help Guide**. **Analysis > Export vegetation density…** writes the density PNG with a world file.
+- About, the status bar and the Windows setup say 1.6.2.
+- **Not in this release:** Boulder detection is still marked "Coming in a later version". Isolated trees is stored only.
+
+Downloads: the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest).
 
 ## v1.6.1 (2026-11-29)
 *What's new in 1.6.1: Compare is easier to read and to trust, Vegetation runs from a DEM already in the folder, and the progress bar finishes on every task. Published 29 November 2026 for Windows, Mac and Linux. Built from commit `7aa66cb`.*
