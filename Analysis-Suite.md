@@ -73,8 +73,8 @@ Results also appear in the Layers panel under "Results appear here after you run
 
 **Compare ◧** on the Analysis row opens a split view **inside the main window**, not a separate window.
 
-- When both exist, including after a project is opened, the **left** dropdown starts as **Original (pullautin)** (the untouched pullauta map) and the **right** dropdown starts as **Changed** (your current settings). A narrow pane may show only **Original** or **Changed**. These names replace the earlier default wording (**Saved** / **Live (your settings)**, and the older list names **Original map** and **Analysis (unsaved)**).
-- Each side’s dropdown lists the layers that already exist. Typical names are **Original (pullautin)**, **Changed**, **Vegetation**, **Map**, **Hillshade**, **Slope**, **Depressions**, **DEM**, **Contours**, and **Before last change** (only after a real earlier map). Layers that are still running, queued, failed or blocked are omitted. If a chosen layer has no picture yet, the pane says it isn’t made yet and which button to press, instead of a blank tile grid.
+- When both exist, including after a project is opened, the **left** dropdown starts as **Original** (the untouched pullauta map) and the **right** dropdown starts as **Your changes** (your current settings). The source file name is a hover tip. These names replace the earlier default wording (**Saved** / **Live (your settings)**, and the older list names **Original map** and **Analysis (unsaved)**).
+- Each side’s dropdown lists the layers that already exist. Typical names are **Original**, **Your changes**, **Vegetation**, **Map**, **Hillshade**, **Slope**, **Depressions**, **DEM**, **Contours**, and **Before last change** (only after a real earlier map). Layers that are still running, queued, failed or blocked are omitted. If a chosen layer has no picture yet, the pane says it isn’t made yet and which button to press, instead of a blank tile grid.
 - Each side draws what **its own** dropdown names. After a restore, leftover pictures from the previous project are not kept under a new name.
 - Pan and zoom stay **Linked** until you turn the link off. A small handle on the divider resizes the split. **⇄** swaps the two sides: pictures, captions and dropdowns go together.
 - **Linked**, swap and **✕ Exit Compare** sit on a shared row above both panes, off the maps, including at 1024 px.
@@ -110,7 +110,7 @@ Up to 1.5.6, the sliders and ticks in the analysis pane changed only the **Previ
 
 | Control (Expert, analysis pane) | What it does in 1.5.8 |
 |---|---|
-| **Forest density** (the two pink limits, 405 / 406 / 408) | **Saved.** Changes the vegetation the map program draws, and the darker vegetation bands in the `.omap`. |
+| **Forest density** (three cuts, default 30 / 60 / 85: Runnable forest 405, Slow running 406, Walk 408 and Fight 410) | **Saved.** Changes the vegetation the map program draws, and the darker vegetation bands in the `.omap`. A fixed legend above the bar shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on. |
 | **Open-land edge** | **Saved.** Changes the vegetation the map program draws. |
 | **Cliff angle** | **Saved.** Sets how steep a slope has to be to be drawn as a cliff. The slider and the Expert field stay in step. |
 | **Marsh sensitivity** (1–10, 6 is the usual start) | **Saved.** Applied when the map is saved. Setting it to 0 removes marsh from the last run. |

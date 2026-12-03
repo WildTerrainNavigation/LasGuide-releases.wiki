@@ -68,7 +68,7 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | Term | Meaning |
 |---|---|
 | **Vegetation classes** | ISOM / ISSprOM sort ground cover by how much it slows you down. **401** open land; **402** open land with scattered trees; **403** rough open land; **405** forest, runnable; **406** slow running; **407** slow running, good visibility; **408** walk; **409** walk, good visibility; **410** fight; **411** fight / no-go (the Expert tick **Add Fight / no-go as ISOM 411 on the map** writes the darkest band as 411). |
-| **Forest density** | How thick the lower vegetation is to run through. The two pink limits split ISOM 405, 406 (slow running) and 408 (walk). Defaults: 30 and 60. In 1.5.8 they change the saved map. |
+| **Forest density** | How thick the lower vegetation is to run through. In 1.6.2 there are three density cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on. From 1.5.8 the density cuts change the saved map. |
 | **Canopy** | The tree crowns. The canopy slider sets where open ground (ISOM 401) becomes forest (405–408). Default edge: 70. In 1.5.8 the **open-land edge** is saved; the forest-start canopy limit still changes only the preview. |
 | **Open land with scattered trees (402)** | An official ISOM sign. The **402** tick is **preview only**: it is not written to the saved `.omap`. Open yellow on the saved map is 403. |
 | **Isolated trees** | A single tree worth checking in the field. It has no symbol number until it is field-checked. The **Isolated trees** tick is greyed: **Coming in a later version**. |
@@ -117,9 +117,11 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **Process options** | The panel with the Map tab and the Expert tabs (Reproject, Merge / Crop, Hillshade, Raster DEM). |
 | **Analysis Suite** | The Expert set of tools (Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation, Compare) and the sliders that drive the saved map. See [Analysis Suite](Analysis-Suite). |
 | **Preview square** | The adjustable square on the map that redraws as you move sliders. Sizes: 200, 400, 600 (default) or 800 m. In 1.5.8 most settings also change the saved map when you make it; the 402 tick and the forest-start canopy limit are preview only. |
-| **Compare ◧** | Side-by-side views of two layers, inside the main window. When both exist, the left dropdown starts as **Original (pullautin)** and the right as **Changed**. **Linked** keeps pan and zoom together. **⇄** swaps the pictures, captions and dropdowns. |
-| **Original (pullautin)** | The first map picture, as the map engine (pullauta) made it, before you changed vegetation, streams or other settings. Compare's default left pane. A narrow dropdown may show only **Original**. |
-| **Changed** | Compare's default right pane: your current settings (the Vegetation picture). |
+| **Compare ◧** | Side-by-side views of two layers, inside the main window. When both exist, the left dropdown starts as **Original** and the right as **Your changes**. The source file name is a hover tip. **Linked** keeps pan and zoom together. **⇄** swaps the pictures, captions and dropdowns. |
+| **Original** | The first map picture, as the map engine (pullauta) made it, before you changed vegetation, streams or other settings. Compare's default left pane. |
+| **Your changes** | Compare's default right pane: your current settings. The source file name is a hover tip. |
+| **Original (pullautin)** | 1.6.1 name for Compare's default left pane. In 1.6.2 the dropdown is **Original**. |
+| **Changed** | 1.6.1 name for Compare's default right pane. In 1.6.2 the dropdown is **Your changes**. |
 | **Tune…** | Vegetation and Slope sliders, with **Update** and **Revert**, on a reserved row under CREATE / ANALYSE. In a Compare header this control is a gear icon. The Tune Vegetation slider moves the forest-density markers only. |
 | **Revert** | Restores the sliders from when Tune was opened, or from the last **Update**, and refreshes the markers and the preview. **Nothing to revert** means there is nothing to go back to. |
 | **Help Guide** | The short reminder of the workflow. A longer walkthrough is [The workflow](Workflow). |

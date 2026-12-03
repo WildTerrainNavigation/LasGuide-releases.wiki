@@ -86,7 +86,8 @@ The four **export** template ticks (Hillshade, Map image, 0.2 m contours, Field 
 
 When analysis tools are available, the top of the Layers panel shows:
 
-- **Forest density** — drag the two pink limits (ISOM 405 / 406 / 408).
+- **Forest density** — drag the three cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on.
+- **Green opacity** (default 70 %) — sets how strongly the greens cover the map. Dragging a cut or the opacity redraws the map at once.
 - **Open land with scattered trees (402)**
 - **Canopy cover** — the pink limit where forest starts (401 open / 405–408 forest)
 - **Isolated trees**

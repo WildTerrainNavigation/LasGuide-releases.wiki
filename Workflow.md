@@ -124,7 +124,7 @@ Press this **before** **③ LiDAR analysis** if you want those features in the m
 
 ### 5. LiDAR analysis (and, in Basic, Make map)
 
-This is the main processing step. It prepares the files and builds the first orienteering map picture — the untouched pullauta render that Compare later calls **Original (pullautin)**.
+This is the main processing step. It prepares the files and builds the first orienteering map picture — the untouched pullauta render that Compare later calls **Original**.
 
 - In **Basic**, press **Make map**. The run carries on and saves the map file when it finishes.
 - In **Expert**, press **③ LiDAR analysis**. When it finishes, LasGuide **stops**. A green **Make map** button is pinned above the Layers pane, with the note *LiDAR analysis is done. Review the layers, then make the map.* Nothing is saved until you press that button (or **④ Build map file**, which is the same action).
@@ -175,11 +175,12 @@ The **Layers** pane on the right is where you adjust the map. **Vegetation** and
 
 **Undo**, **Redo** and **Export as template** sit in a bar pinned at the top, above the scroll, with the state line (**Updating…** / **Applied ✓ saved for Make map** / **Saved to map ✓**).
 
-#### Vegetation markers
+#### Vegetation cuts
 
 These are the limits that matter. They are the coloured handles on the bars, not the older “pink limits” wording.
 
-- **Forest density: drag the two markers** — splits **runnable**, **slow running** and **walk**. Hover a marker to see what that limit sets (runnable to slow running, or slow running to walk).
+- **Forest density: drag the three cuts** — Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey. When the panel is too narrow for four columns, the legend switches to two rows of two so every word stays whole. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on.
+- **Green opacity** (default 70 %) — sets how strongly the greens cover the map. Dragging a cut or the opacity redraws the map at once.
 - **Canopy cover: drag the marker where forest starts** — the limit between open ground and forest. Hover it for the same kind of tip. This marker also drives the open-land edge written into the saved map.
 
 Optional ticks: **Open land with scattered trees (402)** (preview and Compare only — see below); in Expert, **Add Fight / no-go as ISOM 411 on the map** (off by default; saved when ticked). **Isolated trees**, **Form line position**, **Extra contours**, boulder detection and roofs from LiDAR are grey, with the tip **Coming in a later version** — they do not change the map yet.
@@ -188,11 +189,11 @@ Optional ticks: **Open land with scattered trees (402)** (preview and Compare on
 
 A drag previews the change in **Compare**. That preview is **not** the saved map file. Press **Update** (see below) to keep the settings for the next **Make map**. The map file itself changes only when you press **Make map**.
 
-Which controls reach the saved `.omap` in 1.6.1:
+Which controls reach the saved `.omap` in 1.6.2:
 
 | Control | On **Make map** |
 |---|---|
-| **Forest density** (the two markers) | **Saved.** Changes the vegetation the map program draws, and the 406 / 408 / 410 split in the `.omap`. |
+| **Forest density** (three cuts, default 30 / 60 / 85: Runnable forest 405, Slow running 406, Walk 408 and Fight 410) | **Saved.** Changes the vegetation the map program draws, and the darker vegetation bands in the `.omap`. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on. |
 | **Canopy cover** (the marker where forest starts) | **Saved.** The marker you drag also drives the open-land edge the map program uses. |
 | **Streams**, cliff angle, marsh, knolls, form lines, templates | **Saved.** |
 | **Add Fight / no-go as ISOM 411 on the map** | **Saved** when ticked. |
@@ -206,7 +207,7 @@ Which controls reach the saved `.omap` in 1.6.1:
 - **Update** keeps what the bars show now. Compare redraws the changed side. The Layers bar then says **Applied ✓ saved for Make map**. This still does not rewrite the `.omap` — press **Make map** when you are ready to save.
 - **Revert** restores the sliders from when Tune was opened, or from the last **Update**, and refreshes the Forest density and Canopy cover markers, related thresholds (including Streams), and the map preview (including Compare). If there is nothing to go back to, the status says **Nothing to revert**. This is a 1.6.1 fix; in 1.6.0 Revert could appear to do nothing.
 
-The Tune row’s **Vegetation** slider moves the two **Forest density** markers (runnable / slow running / walk) and leaves the **Canopy cover** marker alone. Drag the Canopy cover marker in Layers to set where forest starts.
+The Tune row’s **Vegetation** slider moves the three **Forest density** cuts (Runnable forest 405, Slow running 406, Walk 408 and Fight 410) and leaves the **Canopy cover** marker alone. Drag the Canopy cover marker in Layers to set where forest starts. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map; the live greens update while you drag.
 
 After **Update**, you can keep tuning, or go to Compare and then **Make map**.
 
@@ -214,12 +215,12 @@ After **Update**, you can keep tuning, or go to Compare and then **Make map**.
 
 **Compare ◧** (under ANALYSE, or from the Analysis menu) splits the map in two, inside the main window. It is the best way to see what a setting change did.
 
-In 1.6.1 each pane has a dropdown that names the layer it shows:
+Each pane has a dropdown that names the layer it shows:
 
-- When both exist, including after you reopen a project, the **left** dropdown starts as **Original (pullautin)** — the untouched map as the map engine (pullauta) first made it — and the **right** dropdown starts as **Changed** — your current settings (the Vegetation picture). A narrow pane may show only the first word, **Original** or **Changed**.
+- When both exist, including after you reopen a project, the **left** dropdown starts as **Original** — the untouched map as the map engine (pullauta) first made it — and the **right** dropdown starts as **Your changes** — your current settings. The source file name is a hover tip.
 - Those names are the dropdown values. They replace the earlier default wording (**Saved** / **Live (your settings)**, and the older list names **Original map** and **Analysis (unsaved)**).
 
-Each side’s dropdown lists the layers that already exist. Typical names are **Original (pullautin)**, **Changed**, **Vegetation**, **Map**, **Hillshade**, **Slope**, **Depressions**, **DEM**, **Contours**, and **Before last change** (only after a real earlier map). Hover a picker for a one-line reminder of what that layer helps you find. You can still put, for example, Hillshade on one side and Vegetation on the other. If a chosen layer has no picture yet, the pane says it isn’t made yet and which button to press, instead of a blank tile grid. A Vegetation picture that only covers a preview square is not used as the whole-area layer on a multi-tile map.
+Each side’s dropdown lists the layers that already exist. Typical names are **Original**, **Your changes**, **Vegetation**, **Map**, **Hillshade**, **Slope**, **Depressions**, **DEM**, **Contours**, and **Before last change** (only after a real earlier map). Hover a picker for a one-line reminder of what that layer helps you find. You can still put, for example, Hillshade on one side and Vegetation on the other. If a chosen layer has no picture yet, the pane says it isn’t made yet and which button to press, instead of a blank tile grid. A Vegetation picture that only covers a preview square is not used as the whole-area layer on a multi-tile map.
 
 Other Compare controls, on the shared row above both panes:
 
@@ -283,7 +284,7 @@ Things that used to lock the window, and should not in 1.6.1:
 | A button is grey | Hover it. The tip says what is missing (no area, no files, no DEM yet, LiDAR analysis not finished, and so on). |
 | **Continue to choose your data** is grey | Set an area first: **Draw area**, search a place, or pick a park. |
 | **Vegetation** (or Slope, Depressions, Hillshade, Contours) is grey | Run **Generate DEM** first, or reopen the project so the DEM already in the folder is adopted. Vegetation does **not** need **Contours**. |
-| Vegetation looks like contours, or Compare shows the wrong picture | In 1.6.1, after a restore, each pane should match its dropdown. Exit Compare and open it again, or pick the layer once more from the dropdown. Check the dropdowns so you know which side is **Original (pullautin)** and which is **Changed**. |
+| Vegetation looks like contours, or Compare shows the wrong picture | In 1.6.1, after a restore, each pane should match its dropdown. Exit Compare and open it again, or pick the layer once more from the dropdown. Check the dropdowns so you know which side is **Original** and which is **Your changes**. |
 | I ran **Contours** because I thought vegetation needed it | You can skip that. **Contours** is an optional Whitebox layer. Press **Vegetation** on its own after the DEM is ready. |
 | The Tune Vegetation slider seemed to move the forest edge | In 1.6.1 it moves only the two **Forest density** markers. Drag the **Canopy cover** marker in Layers to set where forest starts. |
 | **Revert** did nothing | In 1.6.1 it should restore the previous settings and redraw. If you have not pressed **Update** yet and you have not moved the sliders since Tune opened, there may be nothing to revert (**Nothing to revert**). |
@@ -313,9 +314,9 @@ No. Basic (Expert mode: Off) takes you from files to a saved map with the defaul
 
 So you can look at the layers and tune them before anything is saved. The green **Make map** button stays pinned above Layers until you press it. Basic does not pause.
 
-### What is “Original (pullautin)”?
+### What is “Original”?
 
-The first map picture, as the map engine (pullauta) made it, before you changed vegetation, streams or other settings. When both pictures exist, Compare opens with **Original (pullautin)** on the left and **Changed** on the right, including after you reopen a project, so you always have a fair baseline. Those names are the dropdowns on each pane (a narrow pane may show only **Original** or **Changed**).
+The first map picture, as the map engine (pullauta) made it, before you changed vegetation, streams or other settings. When both pictures exist, Compare opens with **Original** on the left and **Your changes** on the right, including after you reopen a project, so you always have a fair baseline. Those names are the dropdowns on each pane, and the source file name is a hover tip.
 
 ### Can I compare two layers that are not the original and the changed map?
 

@@ -39,7 +39,7 @@ In **Basic** (Expert mode: Off) the step names are **Find LiDAR**, **Extract map
 1. **Generate DEM** first. The other CREATE tools stay grey until they have that elevation grid (**Needs a DEM. Run Generate DEM first**).
 2. Press **Vegetation** on its own when you want the vegetation picture. **You do not need to run Contours first**, and you do not need to run Contours again after a restore or a vegetation change. Opening a project adopts the DEM already in the folder.
 3. Tune with the **Forest density** and **Canopy cover** markers in Layers, or with the Tune row, then **Update** or **Revert**.
-4. Use **Compare** to see **Original (pullautin)** next to **Changed**.
+4. Use **Compare** to see **Original** next to **Your changes**.
 5. Press **Make map** when you are ready. Wait for the bottom progress bar to reach 100 % and for the Layers bar to say **Saved to map ✓**.
 
 The Vegetation picture itself still draws brown guide contours as part of its own render. That is not the CREATE **Contours** tool (the optional Whitebox layer).
@@ -53,11 +53,11 @@ The Vegetation picture itself still draws brown guide contours as part of its ow
 - In a Compare header, **Tune…** is a gear icon (at 1024 and 1280 px) so the word is not clipped. Click it to show the Tune row.
 - **Update** keeps the current slider values for the next **Make map**. It does not rewrite the `.omap`.
 - **Revert** restores the sliders from when Tune was opened, or from the last Update, and refreshes the markers and the preview. If there is nothing to go back to, the status says **Nothing to revert**.
-- The Tune **Vegetation** slider moves the two **Forest density** markers only. Drag the **Canopy cover** marker in Layers to set where forest starts.
+- The Tune **Vegetation** slider moves the three **Forest density** cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. Drag the **Canopy cover** marker in Layers to set where forest starts. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on.
 
 ## Compare
 
-When both pictures exist, including after you reopen a project, Compare opens with **Original (pullautin)** on the left and **Changed** on the right. Those names are the dropdowns (a narrow pane may show only **Original** or **Changed**).
+When both pictures exist, including after you reopen a project, Compare opens with **Original** on the left and **Your changes** on the right. Those names are the dropdowns, and the source file name is a hover tip.
 
 ![Compare with Original on the left and Changed on the right, Linked, swap, the Tune gear and Exit Compare on the shared row above the panes](images/v161-compare-original-changed.png)
 *1.6.1 Compare layout: **Original** (short for **Original (pullautin)**) and **Changed**, with **Linked**, swap, the Tune gear and **✕ Exit Compare** on the shared row. The panes in this shot are placeholders, not a finished map.*
