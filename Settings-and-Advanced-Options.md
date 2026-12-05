@@ -66,7 +66,7 @@ Settings › Map defaults has **Paint building blocks on the map image (experime
 
 **5. Edit the pullauta ini (experts).** Map tab → advanced options → **Edit ini…** opens pullauta's settings file. **Reset ini** restores the app's own short default ini. **pullauta defaults** resets only the elevation and form line fields.
 
-**6. WhiteboxTools.** **Files › Settings… › Tools** or the hint on the Analysis row. Needed for **Analysis › Contours** (contours from a DEM). A download is about 24 MB (v2.4.0).
+**6. WhiteboxTools.** **Files › Settings… › Tools** or the hint on the Analysis row. Needed for **Analysis › Contours** (contours from a DEM) and the **Advanced ▾** tools. Generate DEM and the CREATE **Slope** button do not need it. A download is about 24 MB (v2.4.0).
 
 ## Where files live
 

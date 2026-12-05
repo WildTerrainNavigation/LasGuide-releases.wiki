@@ -16,15 +16,15 @@ These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versi
 
 ```mermaid
 flowchart TD
-    pane[View > Layers panel] --> osm[OSM options and import]
+    pane[Layers pane, Expert mode off] --> osm[OSM options and import]
     osm --> symbols[Map symbols ISOM — preview toggles]
     symbols --> templates[Templates: finished map image, hillshade, tile outlines, water]
-    templates --> analysis[Expert: Slope, Depressions, Vegetation sliders, Fight 411]
-    analysis --> build[Build map options]
+    templates --> build[Build map options]
     build --> omap[Save as .omap]
     build --> ocd[Also save .ocd — on by default]
     omap --> files["PNG + world file templates written next to the map file"]
     ocd --> files
+    tune[Tune pane, Expert mode on] --> analysis[Vegetation sliders, Fight 411]
     mapToolbar[Map toolbar] --> basemap[Basemap: OSM, Satellite, OpenTopoMap, Topo, LiDAR availability, Livelox, MapAnt, Blank]
     mapToolbar --> opacity[Opacity 0-100]
     mapToolbar --> chips[Hillshade / Vegetation / Water / Cliffs chips]
@@ -118,6 +118,8 @@ The list is on the **map toolbar**, not inside the Layers panel.
 In 1.6.2, MapAnt is only this basemap switch. Find LiDAR does not offer MapAnt as a substitute for building a map from LiDAR.
 
 ## Build map options
+
+This section sits at the bottom of the Layers pane shown with **Expert mode off** (for example at **① Find LiDAR**). In Expert mode the right-hand pane is **Tune**, so these options are not on screen; turn Expert mode off to change the ticks. The ticks still apply when you write the file in Expert with **Make map** or **④ Build map file**. **Save as .omap…** is the same action as **④ Build map file** / **⑤ Output**, and **Map files** can open the folder once a map exists.
 
 Click the **Build map options** heading to fold the section open or shut (open by default).
 

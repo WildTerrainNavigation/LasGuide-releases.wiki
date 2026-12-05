@@ -5,7 +5,8 @@
 ![Two LiDAR tiles in v1.5.3, not yet run (dark gray file outlines). The crop is the dashed blue line; the ground outside it is dimmed](images/v153-select-vs-crop-map.png)
 *Dashed blue (#1e6fd9) = crop area. Selected 2×2 km tiles are solid red (#d32f2f). Tiles not run yet are dark gray, a running tile is purple, a finished tile is green and a failed tile is magenta. The Output path in the full window is from the test capture.*
 
-![The same view in the v1.5.3 main window, with Crop on in Expert mode](images/v153-select-vs-crop.png)
+![The same view in the v1.5.3 main window, with Crop on in Expert mode. Taken from an earlier version (1.5.3); today's window looks different.](images/v153-select-vs-crop.png)
+*Taken from an earlier version (1.5.3); today's window looks different.*
 
 ## Where downloads are saved
 
@@ -65,7 +66,8 @@ Process options › **Map type**. New maps start at **Forest 1:7500 (ISOM)**. If
 
 Under Map type is **Symbol set**: **Automatic** (the default) follows the map type — ISOM 2017-2 for forest maps, ISSprOM 2019-2 for Sprint 1:4000. You can also pick ISOM 2017-2 or ISSprOM 2019-2 for any map type; scale and contours stay as the map type sets them. LasGuide writes its own IOF symbol sets (not OpenOrienteering Mapper's bundled files). The set used is shown in the log, the Finished window and the map info file.
 
-![Process options in v1.5.3, with Map type Forest 1:7500 (ISOM) and the Symbol set list open: Automatic (ISOM 2017-2), ISOM 2017-2 and ISSprOM 2019-2](images/v152-process-options.png)
+![Process options in v1.5.3, with Map type Forest 1:7500 (ISOM) and the Symbol set list open: Automatic (ISOM 2017-2), ISOM 2017-2 and ISSprOM 2019-2. Taken from an earlier version (1.5.3); today's window looks different.](images/v152-process-options.png)
+*Taken from an earlier version (1.5.3); today's window looks different.*
 
 
 | Map type | Contour interval | Symbols |

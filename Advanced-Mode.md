@@ -2,7 +2,7 @@
 
 Shows the full LiDAR preparation workflow: **Info → Reproject → Merge → Crop → Hillshade → DEM (optional) → Map**, plus the [Analysis Suite](Analysis-Suite). You can turn each preparation step on or off.
 
-These pages describe LasGuide **1.5.5**.
+These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
 
 ```mermaid
 flowchart TD

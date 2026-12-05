@@ -43,7 +43,7 @@ The numbered steps, plus **Declination…** and **Map files**, sit on the [step 
 | **Map files** | Opens the finished map files from the last run (grey until a map exists). The **▾** next to it opens a short menu: **Results folder**, **Logs folder**, and **Vegetation preview…**. |
 
 ![Map files ▾](images/menu-map-files-1-6-2.png)
-*Map files ▾: **Results folder**, **Logs folder** and **Vegetation preview…**. In 1.6.2 all three stay grey until a map has been made in the project, and **Vegetation preview…** also needs the vegetation picture from that run. Taken from LasGuide 1.6.2 on a Linux test machine.*
+*Map files ▾: **Results folder**, **Logs folder** and **Vegetation preview…**. **Logs folder** can be opened before a map is made; **Results folder** and **Vegetation preview…** stay grey until a map has been made, and Vegetation preview also needs the vegetation picture from that run. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
 ## Files
 
@@ -69,7 +69,7 @@ The numbered steps, plus **Declination…** and **Map files**, sit on the [step 
 | **Clean up working files automatically** | When on, LasGuide clears leftover working files after a run without asking. **Clean up working files** is still there to clear them now. | ✓ | ✓ |
 | **Work offline** | Turns off online requests (height check, OpenStreetMap download, Find LiDAR, language packs, update check, and similar). Basemap tiles already on disk still show. | ✓ | ✓ |
 | **Free up space…** | Deletes leftover intermediates (unmerged tiles after a successful merge, and work-folder scratch). The DEM, hillshade, analysis, the merged map, map files and your LiDAR files are kept. If there is nothing to delete, only the status line says so. | ✓ | ✓ |
-| **Settings…** | Opens Settings, a window with seven pages in a list on the left: **General** (theme, text size, language, Expert mode, updates and privacy, Work offline), **Folders & saving**, **Map defaults**, **Processing**, **Tools** (**WhiteboxTools** — set up, locate or check the free terrain tool behind Generate DEM, Slope and the other analysis steps — and the map program download), **Network & data** and **Advanced**. → [Settings and options](Settings-and-Advanced-Options) | ✓ | ✓ |
+| **Settings…** | Opens Settings, a window with seven pages in a list on the left: **General** (theme, text size, language, Expert mode, updates and privacy, Work offline), **Folders & saving**, **Map defaults**, **Processing**, **Tools** (**WhiteboxTools** — set up, locate or check the free terrain tool used for Contours and the Advanced tools — and the map program download), **Network & data** and **Advanced**. → [Settings and options](Settings-and-Advanced-Options) | ✓ | ✓ |
 | **Exit** | Closes this LasGuide window. | ✓ | ✓ |
 | **Check file origin…** | Says whether an `.omap` was made by LasGuide and whether it has been edited since. → [Help menu](Help-Menu#check-file-origin) | — | ✓ |
 | **Check data sources…** | Which LiDAR download services this computer can reach. → [Help menu](Help-Menu#check-data-sources) | — | ✓ |
@@ -81,7 +81,7 @@ The numbered steps, plus **Declination…** and **Map files**, sit on the [step 
 ***Files › Settings…** in 1.6.2 is a window with seven pages in a list on the left: **General**, **Folders & saving**, **Map defaults**, **Processing**, **Tools**, **Network & data** and **Advanced**. **General** is shown: theme, text size, language, Expert mode, updates and privacy, and **Work offline**. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
 ![Settings, Tools page: WhiteboxTools and the map program](images/dialog-settings-tools-1-6-2.png)
-*The **Tools** page: **WhiteboxTools** (**Set up…**, **Locate a copy…**, **Check again**) and the **Map program** download, which LasGuide also runs by itself on the first run. WhiteboxTools setup lives here, not on the Analysis row. Taken from LasGuide 1.6.2 on a Linux test machine.*
+*The **Tools** page: **WhiteboxTools** (**Set up…**, **Locate a copy…**, **Check again**) and the **Map program** download, which LasGuide also runs by itself on the first run. WhiteboxTools is used for **Contours** and the **Advanced** tools, not for Generate DEM or the CREATE **Slope** button. Setup lives here, not on the Analysis row. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
 ![Clean up old projects](images/dialog-cleanup-old.png)
 *Files › Clean up old projects…. The default threshold is 1 GB; this capture lowered it so a small example folder would appear. Tick a folder, then **Delete…** sends it to the Trash.*
@@ -145,7 +145,7 @@ The **Analysis** menu is new in the 1.5.x Expert workflow. The same tools also s
 **Compare ◧**, the template ticks (Hillshade, Map image, 0.2 m contours, Field check notes) and **Add Fight / no-go as ISOM 411 on the map** are not in this menu: they live on the Analysis row and the right-hand panel. Full walk-through: [Analysis Suite](Analysis-Suite).
 
 ![Expert mode with Compare open](images/analysis-row-compare-light.png)
-*Expert mode with Compare open. The CREATE tools sit on the left of the row (**Generate DEM, Hillshade, Contours, Advanced, Slope, Depressions, Vegetation**); **Exit Compare** sits under ANALYSE. The panes are **Original** (left) and **Your changes** (right); here they show test fills, not a finished map. The Layers bar says **Saved for Make map**. The hint **Whitebox not found – Set up** means WhiteboxTools is not installed on this machine; only **Contours** needs it. The project name, Output field and log line are from the test machine. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). *
+*Expert mode with Compare open. The CREATE tools sit on the left of the row (**Generate DEM, Hillshade, Contours, Advanced, Slope, Depressions, Vegetation**); **Exit Compare** sits under ANALYSE. The panes are **Original** (left) and **Your changes** (right); here they show test fills, not a finished map. The Layers bar says **Saved for Make map**. The hint **Whitebox not found – Set up** means WhiteboxTools is not installed on this machine; only **Contours** and the **Advanced** tools need it (Generate DEM and the CREATE **Slope** button do not). The project name, Output field and log line are from the test machine. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). *
 
 ## Help
 
@@ -208,11 +208,11 @@ Useful buttons on the tabs:
 | **Fill from data** | Merge/Crop | Sets the crop box to the combined extent of the ticked tiles. |
 | **Generate DEM** | Raster DEM | Makes one GeoTIFF elevation grid and one hillshade in the results folder, and adds it to the Raster DEM list. Same idea as **Analysis › Generate DEM**. → [DEM generation](DEM-Generation) |
 | **Open folder** | Raster DEM, after Generate DEM | Opens the folder with those DEM files. |
-| **WhiteboxTools…** | Process options › …, and **Files › Settings…** | Set up, update or locate WhiteboxTools. Needed for **Analysis › Contours**. |
+| **WhiteboxTools…** | Process options › …, and **Files › Settings…** | Set up, update or locate WhiteboxTools. Needed for **Analysis › Contours** and the **Advanced ▾** tools. |
 
 ## Layers panel
 
-The right-hand **Layers** panel (**View › Layers panel**) shows OpenStreetMap import, ISOM map-symbol toggles, templates, analysis adjusters (in Expert mode), and **Build map options** (including **Save as .omap…** and **Also save .ocd (OCAD)**). Full description: [Layers](Layers). The main **Save as .omap…** button is the same action as **④ Build map file** / **⑤ Output**.
+The right-hand pane changes with the mode. With **Expert mode off**, the **Layers** pane (**View › Layers panel**) shows OpenStreetMap import, ISOM map-symbol toggles, templates, and **Build map options** (including **Save as .omap…** and **Also save .ocd (OCAD)**). In Expert mode the right-hand pane is **Tune** (the analysis adjusters), not Build map options; turn Expert mode off to change those ticks. To write the map file in Expert, press **Make map** or **④ Build map file**, or use **Map files** once a map exists. **Save as .omap…** is the same action as **④ Build map file** / **⑤ Output**. Full description: [Layers](Layers).
 
 The map toolbar above the preview has the **basemap** list (OpenStreetMap, Satellite (Esri), OpenTopoMap, Topo (Esri), LiDAR availability, Livelox events (world), MapAnt for Spain, Finland, Switzerland and Luxembourg, and Blank (offline)), an **Opacity** slider, and chips for Hillshade, Square, Vegetation, Water, Cliffs, and **Zoom to your area**.
 

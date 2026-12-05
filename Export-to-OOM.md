@@ -2,7 +2,7 @@
 
 LasGuide writes the finished map as an [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) file with real, editable objects, not a picture. Unless you turn off **Also save .ocd (OCAD)**, it also writes an OCAD 12 `.ocd` next to it.
 
-These pages describe LasGuide **1.5.5**.
+These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
 
 ```mermaid
 flowchart TD
@@ -18,7 +18,7 @@ flowchart TD
     crt -->|Yes| conv[Map > Symbol Set Conversion: ISOM 2017 set + ISOM 2000 to ISOM 2017 CRT > OK]
 ```
 
-The map file is written in the dated run folder (a `LasGuide YYYY-MM-DD HHMM` folder in your output folder). **④ Build map file** on the Expert step bar, **⑤ Output** in Expert mode Off, **Map files**, and **Save as .omap…** in the Layers panel all write the same kind of file from the last run, without running pullauta again. Before the first run, **Save as .omap…** is grey and its tooltip says to run the map first.
+The map file is written in the dated run folder (a `LasGuide YYYY-MM-DD HHMM` folder in your output folder). **④ Build map file** on the Expert step bar, **Make map** on the Tune pane, **⑤ Output** in Expert mode Off, **Map files**, and **Save as .omap…** in the Layers pane (shown with Expert mode off) all write the same kind of file from the last run, without running pullauta again. Before the first run, **Save as .omap…** is grey and its tooltip says to run the map first. In Expert mode the right-hand pane is **Tune**, not Build map options; turn Expert mode off to change those ticks.
 
 Full option list for the right-hand panel, including title block and paper size: [Layers](Layers#build-map-options).
 

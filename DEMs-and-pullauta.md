@@ -189,7 +189,7 @@ A CHM (canopy height model) is DSM minus DTM: how tall the surface is above the 
 
 ### Do I need WhiteboxTools or PDAL?
 
-No, not for the usual map or for hillshade. Those are built in. WhiteboxTools is optional, and only for writing contours from a GeoTIFF DEM. An optional PDAL engine is used if PDAL is installed; you will not have to install it.
+No, not for the usual map or for hillshade. Those are built in. WhiteboxTools is optional, and is used for writing contours from a GeoTIFF DEM and for the Expert **Advanced ▾** tools. An optional PDAL engine is used if PDAL is installed; you will not have to install it.
 
 ## Sources
 

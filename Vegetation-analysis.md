@@ -10,7 +10,7 @@ The first screenshot below is the Tune pane in 1.6.2; the second is the **Vegeta
 *The **Less runnable** preset: markers at 18 %, 40 % and 70 %, **Green opacity** 45 %, and a line under the sliders that says how much of the area falls in each class (here about 30 % Walk). The three markers set where Slow running, Walk and Fight start. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). *
 
 ![The Vegetation preview with the Custom ramp option](images/vegetation-preview-ramp-1-6-2.png)
-*The Vegetation preview with the **Custom ramp** option: **Light…** and **Dark…** set the two ends of the colour ramp, and **ISOM classes** is the other choice. The line at the bottom says the preview is only a picture; the saved map keeps its own splits. Shown here on a sample vegetation picture. Taken from LasGuide 1.6.2 on a Linux test machine.*
+*The Vegetation preview with the **Custom ramp** option: **Light…** and **Dark…** set the two ends of the colour ramp, and **ISOM classes** is the other choice. The line at the bottom says the preview is only a picture; the saved map keeps its own splits. This preview window has its own two sliders; the three density cuts are in the Tune pane. Shown here on a sample vegetation picture. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
 The rest of this page is background on the three ISOM greens (runnability) and how a density-from-LiDAR analysis is meant to work. The Vegetation tool, the sliders and the four-word legend are in 1.6.2 (the legend since 1.5.6). Still not working: Isolated trees and Open land with scattered trees (402) on the saved map. See [Analysis Suite](Analysis-Suite) and [Proposed releases](Proposed-releases).
 

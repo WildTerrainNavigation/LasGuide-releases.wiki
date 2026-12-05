@@ -7,7 +7,7 @@ In **Expert mode: Off**, **Analysis ▾** has one item: **Switch to Expert for a
 This page describes LasGuide **1.6.2**. The screenshots are from **1.6.2**; Compare, Tune and the right order after a restore are described below and in [The workflow](Workflow). In 1.6.2, Compare uses the names **Original** and **Your changes**, the Tune vegetation legend is fixed to four columns (two rows of two on a narrow panel), and the live greens update while you drag the Tune sliders. Which settings reach the saved map is in [What changes the saved map](#what-changes-the-saved-map-in-158).
 
 ![Expert mode with Compare open](images/analysis-row-compare-light.png)
-*Expert mode with Compare open. The CREATE tools sit on the left of the row (**Generate DEM, Hillshade, Contours, Advanced, Slope, Depressions, Vegetation**); **Exit Compare** sits under ANALYSE. The panes are **Original** (left) and **Your changes** (right); here they show test fills, not a finished map. The Layers bar says **Saved for Make map**. The hint **Whitebox not found – Set up** means the optional WhiteboxTools add-on is not installed on this machine; **Set up** downloads it (Files › Settings… › Tools). The project name, Output field and log line are from the test machine. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg).*
+*Expert mode with Compare open. The CREATE tools sit on the left of the row (**Generate DEM, Hillshade, Contours, Advanced, Slope, Depressions, Vegetation**); **Exit Compare** sits under ANALYSE. The panes are **Original** (left) and **Your changes** (right); here they show test fills, not a finished map. The Layers bar says **Saved for Make map**. The hint **Whitebox not found – Set up** means WhiteboxTools is not installed on this machine; only **Contours** and the **Advanced** tools need it (Generate DEM and the CREATE **Slope** button do not). The project name, Output field and log line are from the test machine. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg).*
 
 ![Analysis menu, Expert mode on](images/menu-analysis-expert-1-6-2.png)
 *Analysis menu, Expert mode on: **Generate DEM**, **Hillshade**, **Contours**, **Slope**, **Depressions**, **Vegetation** and **Export vegetation density…**. Items stay grey until each tool can run. Taken from LasGuide 1.6.2 on a Linux test machine.*
@@ -35,7 +35,7 @@ flowchart TD
 
 The Analysis row is shown only while **④ Build map file** is the green step **and** the window is at least about 780 px tall. Compare can stay open in a shorter window, and from Simple mode, so you can still leave it. The **Analysis** menu always has the CREATE tools in Expert mode.
 
-WhiteboxTools is not a CREATE button. **Contours** (contours from the DEM) is the tool that needs it. Set it up from **Files › Settings…** (or the "Whitebox not found – Set up" hint on the Analysis row).
+WhiteboxTools is not a CREATE button. **Contours** (contours from the DEM) and the **Advanced ▾** tools are the ones that need it. Set it up from **Files › Settings…** (or the "Whitebox not found – Set up" hint on the Analysis row).
 
 ## Step by step
 
