@@ -4,13 +4,13 @@ The Analysis Suite is an **Expert mode** set of tools for building a DEM and ext
 
 In **Expert mode: Off**, **Analysis ▾** has one item: **Switch to Expert for analysis tools**. Everyday mapping still uses the default templates (hillshade, map image, 0.2 m contours, field check notes) when you reach **③ Make map** / **⑤ Output**. There is no checklist in that mode, and the ticks are not remembered from it.
 
-This page describes LasGuide **1.6.2**. The screenshots are from **1.5.5**, so a few labels differ; Compare, Tune and the right order after a restore are described below and in [The workflow](Workflow). In 1.6.2, Compare uses the names **Original** and **Your changes**, the Tune vegetation legend is fixed to four columns (two rows of two on a narrow panel), and the live greens update while you drag the Tune sliders. Which settings reach the saved map is in [What changes the saved map](#what-changes-the-saved-map-in-158).
+This page describes LasGuide **1.6.2**. The screenshots are from **1.6.2**; Compare, Tune and the right order after a restore are described below and in [The workflow](Workflow). In 1.6.2, Compare uses the names **Original** and **Your changes**, the Tune vegetation legend is fixed to four columns (two rows of two on a narrow panel), and the live greens update while you drag the Tune sliders. Which settings reach the saved map is in [What changes the saved map](#what-changes-the-saved-map-in-158).
 
-![The Analysis row, Expert step bar and Layers / adjusters panel](images/panel-analysis-bar.png)
-*CREATE tools on the left of the Analysis row, **Compare ◧** under ANALYSE on the right. The Layers panel holds the Vegetation sliders, **Add Fight / no-go as ISOM 411 on the map**, Map layers and Contours controls.*
+![Expert mode with Compare open](images/analysis-row-compare-light.png)
+*Expert mode with Compare open. The CREATE tools sit on the left of the row (**Generate DEM, Hillshade, Contours, Advanced, Slope, Depressions, Vegetation**); **Exit Compare** sits under ANALYSE. The panes are **Original** (left) and **Your changes** (right); here they show test fills, not a finished map. The Layers bar says **Saved for Make map**. The hint **Whitebox not found – Set up** means the optional WhiteboxTools add-on is not installed on this machine; **Set up** downloads it (Files › Settings… › Tools). The project name, Output field and log line are from the test machine. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg).*
 
-![Analysis menu in Expert mode](images/menu-analysis-expert.png)
-*The same CREATE tools as the row. Items stay grey until each one can run — the status line says why (for example "Needs a DEM – press Generate DEM").*
+![Analysis menu, Expert mode on](images/menu-analysis-expert-1-6-2.png)
+*Analysis menu, Expert mode on: **Generate DEM**, **Hillshade**, **Contours**, **Slope**, **Depressions**, **Vegetation** and **Export vegetation density…**. Items stay grey until each tool can run. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
 ## How the flow works
 
@@ -83,7 +83,7 @@ Results also appear in the Layers panel under "Results appear here after you run
 - The basemap dropdown is hidden while Compare is on. Each pane header chooses its source.
 - Leave Compare with **✕ Exit Compare**, **View › Close Compare**, or **Esc** (Esc does not close it while you are in the middle of drawing a box or a polygon). You can also leave from a short window, from step 3, and from Expert mode Off.
 
-A 1.6.1 layout shot of the Compare dropdowns is on the [Help Guide](Help-Guide) (the 1.6.2 names are **Original** and **Your changes**).
+A 1.6.2 shot of Compare is on the [Help Guide](Help-Guide).
 
 **MapAnt** (Spain, Finland, Switzerland, Luxembourg) is a [basemap](Layers#basemaps) on the main map preview, drawn over OpenStreetMap at the Opacity slider. Compare itself lists finished analysis and map pictures, not MapAnt as a layer of its own.
 

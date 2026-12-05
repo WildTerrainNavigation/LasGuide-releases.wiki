@@ -2,7 +2,7 @@
 
 The everyday path: from LiDAR files or Find LiDAR to a map, with safe defaults. The map engine is **pullauta**. Use this for your first maps. Analysis tools, reproject, merge/crop, hillshade and Raster DEM stay hidden until you turn Expert mode on.
 
-These pages describe LasGuide **1.5.5**.
+These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
 
 ```mermaid
 flowchart TD
@@ -12,7 +12,8 @@ flowchart TD
     off --> analysis[Analysis menu: Switch to Expert for analysis tools]
 ```
 
-![Expert mode Off, How to start card and Layers panel](images/menu-main-simple-howto.png)
+![LasGuide 1.6.2 on first launch with Expert mode off](images/main-start-card-light.png)
+*LasGuide 1.6.2 on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). The window looks the same on Windows and Mac.*
 
 ## Where to find it
 
@@ -57,7 +58,7 @@ Then add files or use Find LiDAR, and press **③ Make map**. In 1.5.6 Basic mod
 | Rotation popup after saving .omap | Shows the map rotation (declination) after the `.omap` is saved. | On |
 | Detect lakes and ponds (blue water) | Finds water in the LiDAR and shows it in blue. | On |
 | Add OpenStreetMap roads and water (ISOM) | Adds OSM roads, paths, buildings and water as ISOM layers. Needs internet. | On |
-| 0.2 m detail contours (template PNG) | Makes an extra detail-contour template. | On as a default export template in 1.5.5 everyday builds |
+| 0.2 m detail contours (template PNG) | Makes an extra detail-contour template. | On as a default export template in 1.6.2 everyday builds |
 | Open output folder when done | Opens the folder after a run. | Off |
 | Detailed log | Shows pullauta's own messages. | Off |
 
@@ -65,7 +66,8 @@ Then add files or use Find LiDAR, and press **③ Make map**. In 1.5.6 Basic mod
 
 The top menus are **Files / View / Analysis / Help**. They show the everyday entries, including **Files › Work offline**, **Files › Clean up working files**, **View › Find LiDAR…**, **Analysis › Switch to Expert for analysis tools**, **Help › User guide** and the usage-count items. Expert mode adds the file checks, New window / Windows, the CREATE analysis tools, and diagnostics. **Open logs folder** also sits on **Map files ▾**. Full list: [Menus](Menus).
 
-![Files menu in Expert mode Off](images/menu-files-simple.png)
+![Files menu, Expert mode off](images/menu-files-simple-1-6-2.png)
+*Files menu, Expert mode off: includes **Save** (Ctrl+S) and **Save As…**; the file checks are hidden.*
 
 ## Notes and tips
 

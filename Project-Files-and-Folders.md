@@ -4,7 +4,7 @@ What a **LasGuide project** (`.lgd`) file remembers, where files are written on 
 
 LasGuide is free for personal, club, school and other non-commercial use.
 
-These pages describe LasGuide **1.5.5**.
+These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
 
 ```mermaid
 flowchart TD

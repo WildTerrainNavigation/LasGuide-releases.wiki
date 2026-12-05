@@ -218,7 +218,7 @@ These widgets are shown but disabled, with the tip **Coming in a later version**
 | **Show cliffs** | Off | | Cliffs preview |
 | **Cliffs sensitivity** | **50** | 0–100 | Preview |
 | **Min. slope (deg)** for cliffs (cliff angle) | **35** | 20–60 | **Saved (1.5.8):** how steep a slope has to be to be drawn as a cliff |
-| Density limits **405 / 406 / 408** | 30 and 60 | 0–100 | **Saved (1.5.8)** — see Vegetation |
+| Density cuts (Runnable forest **405**, Slow running **406**, Walk **408**, Fight **410**) | 30 / 60 / 85 | 0–100 | **Saved (1.5.8)** — see Vegetation |
 | Canopy **401 / 402 / 405–408** | Edge 70; 402 off | 0–100 | Preview — see Vegetation |
 
 **Shift** (default **0 m**, range **−20 to 20**, snaps to the contour interval) nudges contour height. It is shown in the preview and is synced to the map program's height offset (`zoffset`), so it is used on the next map run.

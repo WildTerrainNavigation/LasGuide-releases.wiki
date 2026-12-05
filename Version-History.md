@@ -7,6 +7,9 @@ LasGuide is free for non-commercial use. Greyed controls marked **Coming in a la
 ## v1.6.2 (2026-11-30)
 *What's new in 1.6.2: the Tune vegetation legend is fixed to four columns, with two rows of two on a narrow panel so every word stays whole; the save preview shows a **Save to:** line and has bigger Save and Cancel buttons; the live greens now update while you drag the Tune sliders. Published 30 November 2026 for Windows, Mac and Linux. Built from commit `97a8425`.*
 
+![What's new in 1.6.2 window](images/whats-new-1-6-2-light.png)
+*The What's new in 1.6.2 window lists the changes in plain words: Expert Start pauses so you can tune, Make map starts the map program the first time, Compare uses the names Original and Your changes, three density cuts, and the Save preview. Taken from LasGuide 1.6.2 on a Linux test machine.*
+
 - In Expert mode, **Start** prepares the LiDAR and then pauses so you can tune the layers. The right panel becomes **Tune**, and **Make map** starts the map program the first time, then writes the map file. With Expert mode off, **Start** is still one click.
 - Tune vegetation has three density cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. The Default, More runnable and Less runnable presets set all three. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey, at any width. When the panel is too narrow for four columns, the legend switches to two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. Dragging a cut or the opacity redraws the map at once, including over the Vegetation preview and in a Compare pane showing Vegetation. After Vegetation, a line shows how much of the area is each of the four classes; the shares add up to 100.
 - Before an `.omap` is saved, a preview shows exactly what Save writes: the objects inside the capture-area frame, the scale, symbol set, coordinate system, object count, approximate size, and a **Save to:** line with the folder and file name. **Save** and **Cancel** sit at the top. Cancel writes nothing. The automatic save with Expert mode off skips the preview.
@@ -199,7 +202,7 @@ Built from commit 07c5ea6.
 *What's new in 1.4.6: DEM contours, slope map, legend and title block, park outlines on the main map, and a language menu. Windows download; Mac and Linux builds are on [v1.4.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.4.5).*
 
 - **DEM contours:** when WhiteboxTools is set up and a GeoTIFF DEM is listed, **Make contours from DEM…** writes a shapefile next to the DEM. DEM files stay separate from LiDAR.
-- **Support (optional):** quiet **Support LasGuide…** in Help and About opens paypal.me/wildterrainnav. Donations are optional; LasGuide stays free.
+- **Support (optional):** quiet **Support LasGuide…** in Help and About opens paypal.me/wildterrainnav. Donations are optional; LasGuide stays free for non-commercial use.
 - **Slope map:** Hillshade tab option **Also make slope map** writes a steepness PNG with a degrees color key (purple at/above the cliff threshold).
 - **Legend and title block:** **Files → Save legend & title block…** writes a margin card (title, scale, bar, contour interval, magnetic north, symbols, credits).
 - **Crop undo:** **Undo crop** on the map toolbar; shorter **Crop** / **Clear all** / **Align** labels.

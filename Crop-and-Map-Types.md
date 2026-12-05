@@ -14,18 +14,21 @@ LiDAR from **Find LiDAR…** (USGS, NOAA, Kentucky, Pennsylvania, New York, NRCa
 ## Crop area
 First pick your tiles with **① Select area**. Then map toolbar › **② Crop area (optional)** (grayed out until tiles are selected), then **Box** (drag) or **Polygon** (click corners; double-click, Enter or click the first corner to finish).
 
-![Drawing a crop polygon](images/v133-crop-draw.jpg)
+![Drawing a crop polygon. Taken from an earlier version (1.3.3); today's window looks different.](images/v133-crop-draw.jpg)
+*Taken from an earlier version (1.3.3); today's window looks different.*
 
 - Only points inside are kept. The map and contours are blank outside the crop and outside your data.
 - Your drawn crop always wins over the finder's search area. **Clear crop** clears both.
 - **Clear crop and selection** drops everything picked at once: the polygon being drawn, the crop and the selected tiles. It's there in Simple mode too.
 - **Files › New project…** starts over after asking. Nothing is deleted from disk.
 
-![New project asks first; Cancel is the default](images/v133-new-project-warning.jpg)
+![New project asks first; Cancel is the default. Taken from an earlier version (1.3.3); today's window looks different.](images/v133-new-project-warning.jpg)
+*Taken from an earlier version (1.3.3); today's window looks different.*
 
 
 ### Step by step
-![The map toolbar in v1.5.3: basemap list, Opacity at 70 %, hillshade toggle, Check alignment, Project, Box, Crop, Clear crop, Undo crop, Clear all, and the hint line under it](images/v153-map-toolbar.png)
+![The map toolbar in 1.6.2, Expert mode on](images/map-toolbar-light.png)
+*The map toolbar in 1.6.2, Expert mode on: basemap list and **Opacity** (70 %), the **Hillshade, Vegetation, Water** and **Cliffs** toggles, **No basemap**, the alignment check, **Zoom to your area**, **Pan**, **Box** / Polygon, **Crop**, **Clear crop**, **Undo crop** and **Clear all**. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). *
 
 **1. Select your tiles with ① Select area, then press ② Crop area (optional) and pick Box or Polygon.** The map zooms to your files first. A note at the bottom of the map says what to do.
 
@@ -34,7 +37,8 @@ First pick your tiles with **① Select area**. Then map toolbar › **② Crop 
 - **Polygon:** click to add corners. A dashed line follows the pointer. Finish with a double-click, **Enter**, or a click on the first corner. **Backspace** removes the last corner. **Esc** or right-click cancels.
 - **A polygon that crosses itself** keeps its corners: the crossing edges are drawn black with a yellow edge and the label reads "area: – (crosses itself)". Fix the corners and double-click to finish.
 
-  ![A self-crossing crop polygon: the crossing edges black with a yellow edge, and "area: – (crosses itself)"](images/v144-bowtie-area-label.jpg)
+  ![A self-crossing crop polygon: the crossing edges black with a yellow edge, and "area: – (crosses itself)". Taken from an earlier version (1.4.4); today's window looks different.](images/v144-bowtie-area-label.jpg)
+*Taken from an earlier version (1.4.4); today's window looks different.*
 
 
 The area shows in m² or ha. A polygon needs at least 3 corners and its edges can't cross.

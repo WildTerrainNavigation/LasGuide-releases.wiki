@@ -4,10 +4,10 @@
 
 In **Expert mode: Off**, the first everyday step is **① Find LiDAR**, and the **How to start?** card has the same **Find LiDAR for an area** button. In **Expert mode: On**, use **View › Find LiDAR…** (or How to start, if the card is still open). The finder itself is the same in both modes.
 
-These pages describe LasGuide **1.5.5**.
+These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
 
-![Find LiDAR docked beside the map, at step 1 Search or select](images/dialog-find-lidar.png)
-*The finder in 1.5.5, Expert mode On. The three steps sit at the top. **Show parks**, **Draw area**, **Add a buffer around the area** (default 100 m), country (after an area is set) and **Livelox events in this area** are all on step 1. The Analysis row above is the Expert CREATE tools — it is not part of the finder.*
+![Find LiDAR beside the map in Expert mode, at step 1 Search or select](images/find-lidar-step1-light.png)
+*Find LiDAR beside the map in Expert mode, at step 1 **Search or select**: place search, **Show parks**, **Draw area**, country, **Box corners (degrees)**, **Add a buffer around the area** (100 m) and **Livelox events in this area**. Steps **2 Choose your data** and **3 Download** follow. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). The Map type reads ISSprOM 2019-2 because of the test setup.*
 
 ```mermaid
 flowchart TD
@@ -38,7 +38,7 @@ flowchart TD
     dem --> nextStep
 ```
 
-**MapAnt** (Spain, Finland, Switzerland, Luxembourg) is **not** a choice inside Find LiDAR in 1.5.5. It is a comparison [basemap](Layers#basemaps) on the main map. If your area is in one of those countries, you can switch the basemap to MapAnt after (or while) you search, to compare the orienteering map with the LiDAR area. Find LiDAR still downloads LiDAR or a national elevation grid; it does not ask “use MapAnt instead of building from LiDAR.”
+**MapAnt** (Spain, Finland, Switzerland, Luxembourg) is **not** a choice inside Find LiDAR in 1.6.2. It is a comparison [basemap](Layers#basemaps) on the main map. If your area is in one of those countries, you can switch the basemap to MapAnt after (or while) you search, to compare the orienteering map with the LiDAR area. Find LiDAR still downloads LiDAR or a national elevation grid; it does not ask “use MapAnt instead of building from LiDAR.”
 
 In the United States and Canada the finder searches seven sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada.
 
@@ -87,7 +87,7 @@ Search for a place, draw an area on the map, or enter the box corners. If the pl
 5. **Looking for LiDAR outside the US or Canada?** The country list is ready once an area is set ("Country: choose an area first" until then).
 6. **Livelox events in this area** is always on step 1, for any search area (not only a park with Show parks on). Before you set an area it says "Pick or draw an area to see Livelox events here." After that it lists published events in the area, including the buffer if it is on, with **View on Livelox** links. While the events file loads it says "Loading Livelox events…"; offline with no cache it says "Livelox events unavailable offline."
 
-**2. Choose your data** and **3. Download** were not re-captured in this 1.5.5 screenshot set (they need a live search). The behaviour is unchanged from the description below: the recommended dataset is already picked, **Download** starts step 3, Cancel keeps finished tiles, and **Retry** downloads only the rest.
+**2. Choose your data** and **3. Download** were not re-captured in this 1.6.2 screenshot set (they need a live search). The behaviour is unchanged from the description below: the recommended dataset is already picked, **Download** starts step 3, Cancel keeps finished tiles, and **Retry** downloads only the rest.
 
 **2. Choose your data.**
 
@@ -159,11 +159,13 @@ The finder also lists US **national forests** near cities (149 forests, in piece
 
 **Livelox events:** step 1 lists [Livelox](https://www.livelox.com/) orienteering events for any search area, not only a picked park. Events are grouped by year with a count. Every event has a **View on Livelox** link. Past events are grayed. The list is refreshed daily and a copy comes with the app, so it also works offline. Orienteering events: Livelox (livelox.com). The map's basemap list also has **Livelox events (world)**. → [MapAnt maps](MapAnt#also-in-the-basemap-list)
 
-![Find a park with Livelox events near William B. Umstead State Park listed below the park, and the Livelox credit](images/v144-park-finder-livelox.jpg)
+![Find a park with Livelox events near William B. Umstead State Park listed below the park, and the Livelox credit. Taken from an earlier version (1.4.4); today's window looks different.](images/v144-park-finder-livelox.jpg)
+*Taken from an earlier version (1.4.4); today's window looks different.*
 
 Find LiDAR then shows the **box area** (North/South/East/West) around the park, which is larger than the park area itself.
 
-![Find LiDAR with the Umstead outline on the map; the box corners in two rows and the box area below](images/v143-park-area-in-find-lidar.jpg)
+![Find LiDAR with the Umstead outline on the map; the box corners in two rows and the box area below. Taken from an earlier version (1.4.3); today's window looks different.](images/v143-park-area-in-find-lidar.jpg)
+*Taken from an earlier version (1.4.3); today's window looks different.*
 
 ## Options
 | Label | What it does | Default |
@@ -183,7 +185,8 @@ Find LiDAR then shows the **box area** (North/South/East/West) around the park, 
 - **US states.** Kentucky and Pennsylvania tiles are in state plane feet; the app converts state data to UTM meters (NAD83(2011) / UTM of your area, NAVD88 heights in meters).
 - **Old US data.** If the newest USGS data is from before 2010, the finder also links to the **NOAA Digital Coast** viewer, which may have newer LiDAR.
 - **Website-only data.** When a newer set is only on a website (for example a NOAA set you have to order), the finder still picks the newest set it can download directly, shows the newer one grayed out as *Website only*, and gives a plain link to it above the list.
-  ![Find LiDAR: a newer NOAA set grayed out as Website only, with a plain link above the list; the newest set you can download directly is picked](images/v139-finder-website-only-row.jpg)
+  ![Find LiDAR: a newer NOAA set grayed out as Website only, with a plain link above the list; the newest set you can download directly is picked. Taken from an earlier version (1.3.9); today's window looks different.](images/v139-finder-website-only-row.jpg)
+*Taken from an earlier version (1.3.9); today's window looks different.*
 - **Every download is checked** before mapping: the coordinate system, the units, and whether the heights look like feet. → [Accuracy checks](Accuracy-Checks)
 - **Search area vs crop area.** The search area is a thin gray outline with its own **Clear**. A crop area you draw on the map is also used as the search area. See [Crop and map types](Crop-and-Map-Types).
 

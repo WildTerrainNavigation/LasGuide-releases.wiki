@@ -122,7 +122,7 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **Your changes** | Compare's default right pane: your current settings. The source file name is a hover tip. |
 | **Original (pullautin)** | 1.6.1 name for Compare's default left pane. In 1.6.2 the dropdown is **Original**. |
 | **Changed** | 1.6.1 name for Compare's default right pane. In 1.6.2 the dropdown is **Your changes**. |
-| **Tune…** | Vegetation and Slope sliders, with **Update** and **Revert**, on a reserved row under CREATE / ANALYSE. In a Compare header this control is a gear icon. The Tune Vegetation slider moves the forest-density markers only. |
+| **Tune…** | Vegetation and Slope sliders, with **Update** and **Revert**, on a reserved row under CREATE / ANALYSE. In a Compare header this control is a gear icon. The Tune Vegetation slider moves the three Forest density cuts. |
 | **Revert** | Restores the sliders from when Tune was opened, or from the last **Update**, and refreshes the markers and the preview. **Nothing to revert** means there is nothing to go back to. |
 | **Help Guide** | The short reminder of the workflow. A longer walkthrough is [The workflow](Workflow). |
 | **Layers** | The right-hand panel with the layer ticks, opacity sliders and the analysis controls. |

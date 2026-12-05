@@ -13,11 +13,12 @@ Will Dickinson created LasGuide because he saw a need for it in the orienteering
 
 LasGuide is free for non-commercial use. It is not for sale and has no subscription. It uses the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), so commercial use needs Will's written permission (see [Feedback and license](Feedback-and-License)). Will also runs [Wild Terrain Navigation](https://wildterrainnav.com), the company that designs and supports LasGuide.
 
-![The main window in Simple mode in 1.5.5, with the How to start card over OpenStreetMap](images/menu-main-simple-howto.png)
-*The main window in **1.5.5** Simple mode (Expert mode Off): **Files / View / Help** at the top, **Expert mode** Off and **SUPPORT LASGUIDE**, the five-task step bar (**Find LiDAR**, **Extract map data**, **Make map**, **Adjust map**, **Output**), then **Declination…** and **Map files**. On an empty window OpenStreetMap loads behind the **How to start?** card (**Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area**). New maps start at Forest 1:7500. Full menu list: [Menus](Menus).*
+![LasGuide 1.6.2 on first launch with Expert mode off](images/main-start-card-light.png#gh-light-mode-only)
+![LasGuide 1.6.2 on first launch with Expert mode off, dark theme](images/main-start-card-dark.png#gh-dark-mode-only)
+*LasGuide 1.6.2 on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). The window looks the same on Windows and Mac.*
 
-![The main window in Simple mode in 1.5.5, after the How to start card is closed](images/menu-main-simple.png)
-*The same window with the start card closed. Input files and settings are on the left, a live map in the middle, and **Layers** on the right. The step bar shows the scale, for example **Scale: Forest (1:7,500)**.*
+![The same window with the start card closed, Expert mode off](images/menu-main-simple-1-6-2.png)
+*The same window with the start card closed, Expert mode off: input files and settings on the left, the map in the middle and the Layers pane on the right. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
 ## Find the data. Draw your desired area. Let LasGuide make the map.
 1. **Find the data:** [Finding LiDAR](Finding-LiDAR), or add your own `.laz` / `.las` files.
@@ -55,4 +56,4 @@ The current release is **v1.6.2**. Ready-to-run builds for Windows, Mac and Linu
 
 **Android companion (preview):** LasGuide maps on your phone, with GPS and field notes. See [Android companion](Android-companion).
 
-*The main window, menus, Find LiDAR, Analysis Suite, Layers, project-file dialogs and About screenshots on this wiki are mostly from **1.5.5**; the text describes **1.6.2**. The Settings window (new in 1.5.7) has no screenshot on the wiki yet. Layout shots from 1.6.1 are on the [Help Guide](Help-Guide) and [the workflow](Workflow); captions say so, and a few labels differ (Compare in 1.6.2 says **Your changes**, not **Changed**). Some older step-page shots remain (for example Crop, Raster DEM, MapAnt Spain, Vegetation preview, and the Windows installer); captions say so, and labels there may differ from the app.*
+*Most screenshots on this wiki are from **1.6.2** on a Linux test machine with sample data; the text describes **1.6.2**. A shot from an earlier version says so in its caption, and its labels may differ from the app (older step-page shots remain for Crop, MapAnt Spain and the Windows installer). The same window looks the same on Windows and Mac.*

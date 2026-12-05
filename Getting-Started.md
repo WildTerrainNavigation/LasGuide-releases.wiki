@@ -2,10 +2,10 @@
 
 Make a first orienteering base map from LiDAR in a few minutes. Leave **Expert mode** **Off** for the everyday path. LasGuide is free for non-commercial use.
 
-These pages describe the first-map path. The screenshots are from **1.5.5**, so a few labels differ. The step-by-step logic for LasGuide **1.6.2** (the right order after LiDAR analysis, Tune, Compare, and what to wait for) is on [The workflow](Workflow). A short reminder is the [Help Guide](Help-Guide).
+These pages describe the first-map path. The screenshot is from **1.6.2**. The step-by-step logic for LasGuide **1.6.2** (the right order after LiDAR analysis, Tune, Compare, and what to wait for) is on [The workflow](Workflow). A short reminder is the [Help Guide](Help-Guide).
 
-![The main window on first launch, Expert mode Off: Files, View, Analysis and Help, the everyday step bar, and the How to start? card on the map](images/menu-main-simple-howto.png)
-*OpenStreetMap loads behind the How to start card. New maps start at Forest 1:7500 (ISOM).*
+![LasGuide 1.6.2 on first launch with Expert mode off](images/main-start-card-light.png)
+*LasGuide 1.6.2 on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). The window looks the same on Windows and Mac.*
 
 ```mermaid
 flowchart TD

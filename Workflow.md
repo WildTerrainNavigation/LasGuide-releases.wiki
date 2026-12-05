@@ -6,7 +6,7 @@ These pages describe LasGuide **1.6.2**. Hover over any button in the app for a 
 
 **What's new in 1.6.2.** The Tune vegetation legend is fixed to four columns, with two rows of two on a narrow panel so every word stays whole. Before an `.omap` is saved, a preview shows a **Save to:** line with the folder and file name, and has bigger **Save** and **Cancel** buttons at the top. The live greens now update while you drag the Tune sliders. Compare uses the names **Original** and **Your changes**. In Expert mode, **Start** prepares the LiDAR and then pauses so you can tune the layers; the right panel becomes **Tune**, and **Make map** starts the map program the first time, then writes the map file. With Expert mode off, **Start** is still one click.
 
-A shorter reminder of the same path is the [Help Guide](Help-Guide). This page is the thorough walkthrough: the order of the steps, how long they usually take, how to use **Tune**, **Update**, **Revert** and **Compare**, and what to do if something seems stuck. The step detail below was first written for 1.6.1; layout shots were taken then, so Compare may still show **Changed** rather than **Your changes**.
+A shorter reminder of the same path is the [Help Guide](Help-Guide). This page is the thorough walkthrough: the order of the steps, how long they usually take, how to use **Tune**, **Update**, **Revert** and **Compare**, and what to do if something seems stuck. The step detail below was first written for 1.6.1 and checked against 1.6.2; Compare shows **Original** and **Your changes**.
 
 ## Overview
 
@@ -59,7 +59,7 @@ While a step runs:
 
 - The bottom **progress bar** moves, and a status line names the step (for example **Vegetation: computing… 42 %**, or **Updating Vegetation… 42 %** in the Layers bar). In 1.6.1 the bar **reaches 100 %** when the step finishes successfully — including Generate DEM, merge, hillshade, staging and the `.omap` save. **Cancel** or a failed step clears the bar, the busy status and the locked controls.
 - In **Compare**, a small **Updating…** badge sits over the last good picture while a new one is prepared. In 1.6.1 that badge **clears** when the picture is ready, if the render fails, or when a newer picture replaces it. The last picture stays on screen in the meantime — the pane should not go blank.
-- In **Layers**, the pinned bar at the top says **Updating…**, then **Applied ✓ saved for Make map** with the time. **Saved to map ✓** (with the file name and time) appears only after **Make map** has rewritten the map file with those settings. A new project says **No analysis yet**. If a tune fails, the bar says **Couldn't update** and offers **Add a LiDAR file…** or **Run again**.
+- In **Layers**, the pinned bar at the top says **Updating…**, then **Saved for Make map** with the time. **Saved to map ✓** (with the file name and time) appears only after **Make map** has rewritten the map file with those settings. A new project says **No analysis yet**. If a tune fails, the bar says **Couldn't update** and offers **Add a LiDAR file…** or **Run again**.
 
 ### What not to click while a step is running
 
@@ -173,7 +173,11 @@ Each tool can be cancelled. Run a tool again only if you want to replace its own
 
 The **Layers** pane on the right is where you adjust the map. **Vegetation** and **Water** stay open at the top in Expert mode (in Basic the water heading is **Streams**). Everything else — slope, depressions, terrain, contours, cliffs, buildings, templates and so on — sits under one **More layers** heading. The project remembers whether that heading is open.
 
-**Undo**, **Redo** and **Export as template** sit in a bar pinned at the top, above the scroll, with the state line (**Updating…** / **Applied ✓ saved for Make map** / **Saved to map ✓**).
+![Tune pause and Compare on a real LiDAR map, light theme](images/compare-tune-real-map-1-6-2-light.png#gh-light-mode-only)
+![Tune pause and Compare on a real LiDAR map, dark theme](images/compare-tune-real-map-1-6-2-dark.png#gh-dark-mode-only)
+*The Tune pause on a real map, in LasGuide 1.6.2 with Expert mode on. After **Start**, LasGuide prepared the LiDAR and paused: the right-hand pane is **Tune** ("LiDAR analysis is done. Tune the layers, then press Make map.") with the green **Make map** button, **Undo**, **Redo**, **Export as template** and the Vegetation presets. Compare opened by itself, with **Vegetation** on the left and **Your changes** on the right. The map is a real LiDAR tile (Big Arm, Montana, 11 MB), not a test fill. The Output folder name is from the test machine. Taken from LasGuide 1.6.2 on a Linux test machine. Shown in the light and the dark theme.*
+
+**Undo**, **Redo** and **Export as template** sit in a bar pinned at the top, above the scroll, with the state line (**Updating…** / **Saved for Make map** / **Saved to map ✓**).
 
 #### Vegetation cuts
 
@@ -204,7 +208,7 @@ Which controls reach the saved `.omap` in 1.6.2:
 
 **Vegetation** and **Slope** sliders, with **Update** and **Revert**, sit in a reserved row under the CREATE / ANALYSE tools. They do not cover **Generate DEM**. In a Compare header, **Tune…** shrinks to a gear icon (at both 1024 and 1280 px) so the word is not clipped; click the gear to show the Tune row.
 
-- **Update** keeps what the bars show now. Compare redraws the changed side. The Layers bar then says **Applied ✓ saved for Make map**. This still does not rewrite the `.omap` — press **Make map** when you are ready to save.
+- **Update** keeps what the bars show now. Compare redraws the changed side. The Layers bar then says **Saved for Make map**. This still does not rewrite the `.omap` — press **Make map** when you are ready to save.
 - **Revert** restores the sliders from when Tune was opened, or from the last **Update**, and refreshes the Forest density and Canopy cover markers, related thresholds (including Streams), and the map preview (including Compare). If there is nothing to go back to, the status says **Nothing to revert**. This is a 1.6.1 fix; in 1.6.0 Revert could appear to do nothing.
 
 The Tune row’s **Vegetation** slider moves the three **Forest density** cuts (Runnable forest 405, Slow running 406, Walk 408 and Fight 410) and leaves the **Canopy cover** marker alone. Drag the Canopy cover marker in Layers to set where forest starts. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map; the live greens update while you drag.
@@ -236,6 +240,9 @@ After you reopen a project, each pane shows the layer its dropdown names — not
 ### 9. Save the map
 
 When you are happy with the layers, press the green **Make map** button (or **④ Build map file**, or **③ Make map** in Basic). This writes the map file into the project folder: the `.omap`, and the `.ocd` unless you turned **Also save .ocd (OCAD)** off. The ticked templates (hillshade, map image, 0.2 m contours, field check notes) go in as georeferenced pictures beside it. **Keep those pictures next to the map file**, or the templates will not open in the right place.
+
+![Preview before save: scale, symbol set, coordinates, size, a picture of the map, and a Save to line](images/save-preview-dialog-light.png)
+*Preview before save: the scale, symbol set, coordinates and size of the map, a picture of what will be written, and a **Save to:** line with the folder and file name. **Save** and **Cancel** are large. The folder name shown is from a test run. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
 In Expert mode you can change the template ticks under **More layers**. In Basic the four defaults are always used.
 
@@ -328,7 +335,7 @@ Yes. Use each pane’s dropdown (Hillshade, Vegetation, Slope, and the other lay
 
 ### I moved a vegetation marker. Has my map file changed?
 
-Not yet. The preview and Compare update, and after **Update** the settings are kept for the next **Make map**. The `.omap` changes only when you press **Make map**. The Layers bar says **Applied ✓ saved for Make map** until then, and **Saved to map ✓** afterwards.
+Not yet. The preview and Compare update, and after **Update** the settings are kept for the next **Make map**. The `.omap` changes only when you press **Make map**. The Layers bar says **Saved for Make map** until then, and **Saved to map ✓** afterwards.
 
 ### How long will this take?
 

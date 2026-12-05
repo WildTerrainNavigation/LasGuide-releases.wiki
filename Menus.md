@@ -4,13 +4,13 @@ The top bar has four menus — **Files**, **View**, **Analysis** and **Help** �
 
 With **Expert mode: Off** some Expert-only items are hidden. They come back when you turn Expert mode on. LasGuide remembers your choice.
 
-These pages describe LasGuide **1.5.5**.
+These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
 
-![The main window in Expert mode Off: Files, View, Analysis and Help, the everyday step bar, the How to start card, and the Layers panel](images/menu-main-simple-howto.png)
-*Empty window, Expert mode Off, on Linux. The same menus appear on Windows and macOS. The How to start card sits on the live basemap; × or Esc dismisses it.*
+![LasGuide 1.6.2 on first launch with Expert mode off](images/main-start-card-light.png)
+*LasGuide 1.6.2 on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). The window looks the same on Windows and Mac.*
 
-![The main window in Expert mode On](images/menu-main-expert.png)
-*Expert mode On: the step bar becomes Select area → Extract map data → LiDAR analysis → Build map file, and the left-hand process steps appear.*
+![Expert mode on, after a vegetation analysis](images/main-expert-tune-light.png)
+*Expert mode on, after a vegetation analysis. The step bar reads **Select area, Extract map data, LiDAR analysis, Build map file**. The Layers pane on the right holds **Undo**, **Redo**, **Export as template**, the state line (**Changed, not saved**) and the Tune controls. The log line at the bottom shows a test folder. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). *
 
 ## Toolbar
 
@@ -42,16 +42,16 @@ The numbered steps, plus **Declination…** and **Map files**, sit on the [step 
 | **Symbol set** (Expert) | The symbol set written into the map file. It follows the scale until you pick one. |
 | **Map files** | Opens the finished map files from the last run (grey until a map exists). The **▾** next to it opens a short menu: **Results folder**, **Logs folder**, and **Vegetation preview…**. |
 
-![The Map files split menu](images/menu-map-files.png)
-*Map files ▾: Results folder, Logs folder and Vegetation preview… — the last two work before a map is made; Vegetation preview needs a finished run.*
+![Map files ▾](images/menu-map-files-1-6-2.png)
+*Map files ▾: **Results folder**, **Logs folder** and **Vegetation preview…**. In 1.6.2 all three stay grey until a map has been made in the project, and **Vegetation preview…** also needs the vegetation picture from that run. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
 ## Files
 
-![Files menu in Expert mode Off](images/menu-files-simple.png)
-*Expert mode Off. The menu stops after **Exit** — the file checks are hidden.*
+![Files menu, Expert mode off](images/menu-files-simple-1-6-2.png)
+*Files menu, Expert mode off: includes **Save** (Ctrl+S) and **Save As…**; the file checks are hidden.*
 
-![Files menu in Expert mode On](images/menu-files-expert.png)
-*Expert mode On, with **Check file origin…** and **Check data sources…** at the end.*
+![Files menu, Expert mode on](images/menu-files-expert-1-6-2.png)
+*Files menu, Expert mode on: the same items plus **Check file origin…** and **Check data sources…** at the end.*
 
 | Item | What it does | Off | On |
 |---|---|---|---|
@@ -69,7 +69,7 @@ The numbered steps, plus **Declination…** and **Map files**, sit on the [step 
 | **Clean up working files automatically** | When on, LasGuide clears leftover working files after a run without asking. **Clean up working files** is still there to clear them now. | ✓ | ✓ |
 | **Work offline** | Turns off online requests (height check, OpenStreetMap download, Find LiDAR, language packs, update check, and similar). Basemap tiles already on disk still show. | ✓ | ✓ |
 | **Free up space…** | Deletes leftover intermediates (unmerged tiles after a successful merge, and work-folder scratch). The DEM, hillshade, analysis, the merged map, map files and your LiDAR files are kept. If there is nothing to delete, only the status line says so. | ✓ | ✓ |
-| **Settings…** | Opens Settings. In 1.5.5 this window holds **WhiteboxTools…** (download, locate or update the tool used for Contours from a DEM). Other options live under View, Files, Process options and Layers. → [Settings and options](Settings-and-Advanced-Options) | ✓ | ✓ |
+| **Settings…** | Opens Settings, a window with seven pages in a list on the left: **General** (theme, text size, language, Expert mode, updates and privacy, Work offline), **Folders & saving**, **Map defaults**, **Processing**, **Tools** (**WhiteboxTools** — set up, locate or check the free terrain tool behind Generate DEM, Slope and the other analysis steps — and the map program download), **Network & data** and **Advanced**. → [Settings and options](Settings-and-Advanced-Options) | ✓ | ✓ |
 | **Exit** | Closes this LasGuide window. | ✓ | ✓ |
 | **Check file origin…** | Says whether an `.omap` was made by LasGuide and whether it has been edited since. → [Help menu](Help-Menu#check-file-origin) | — | ✓ |
 | **Check data sources…** | Which LiDAR download services this computer can reach. → [Help menu](Help-Menu#check-data-sources) | — | ✓ |
@@ -77,8 +77,11 @@ The numbered steps, plus **Declination…** and **Map files**, sit on the [step 
 ![New project confirmation](images/dialog-new-project.png)
 *New project asks first. Cancel is the default. Nothing is deleted from disk.*
 
-![Settings: WhiteboxTools](images/dialog-settings.png)
-*Files › Settings… in 1.5.5 — WhiteboxTools setup lives here, not on the Analysis row.*
+![Files › Settings… in 1.6.2 is a window with seven pages in a list on the left](images/dialog-settings-1-6-2.png)
+***Files › Settings…** in 1.6.2 is a window with seven pages in a list on the left: **General**, **Folders & saving**, **Map defaults**, **Processing**, **Tools**, **Network & data** and **Advanced**. **General** is shown: theme, text size, language, Expert mode, updates and privacy, and **Work offline**. Taken from LasGuide 1.6.2 on a Linux test machine.*
+
+![Settings, Tools page: WhiteboxTools and the map program](images/dialog-settings-tools-1-6-2.png)
+*The **Tools** page: **WhiteboxTools** (**Set up…**, **Locate a copy…**, **Check again**) and the **Map program** download, which LasGuide also runs by itself on the first run. WhiteboxTools setup lives here, not on the Analysis row. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
 ![Clean up old projects](images/dialog-cleanup-old.png)
 *Files › Clean up old projects…. The default threshold is 1 GB; this capture lowered it so a small example folder would appear. Tick a folder, then **Delete…** sends it to the Trash.*
@@ -93,11 +96,11 @@ On an empty window, **How to start? › Use my own LiDAR files** is the same as 
 
 ## View
 
-![View menu in Expert mode Off](images/menu-view-simple.png)
-*Expert mode Off includes **Find LiDAR…**, but not New window / Windows. Ctrl+N still opens a new window.*
+![View menu, Expert mode off](images/menu-view-simple-1-6-2.png)
+*View menu, Expert mode off: includes **Find LiDAR…**, but not New window / Windows.*
 
-![View menu in Expert mode On](images/menu-view-expert.png)
-*Expert mode On adds **New window** (Ctrl+N) and **Windows** at the end.*
+![View menu, Expert mode on](images/menu-view-expert-1-6-2.png)
+*View menu, Expert mode on: adds **New window** (Ctrl+N) and **Windows** at the end.*
 
 | Item | What it does | Off | On |
 |---|---|---|---|
@@ -116,18 +119,18 @@ On an empty window, **How to start? › Use my own LiDAR files** is the same as 
 | **New window** (Ctrl+N) | Opens another LasGuide window. | — | ✓ |
 | **Windows** | Lists open windows by project and brings one to the front. An unsaved project is listed as *Untitled project (window N)*. The app asks first when you open a 4th window, because each run uses a lot of memory. | — | ✓ |
 
-![View › Theme](images/menu-view-theme.png)
-*Theme: Same as system, Light or Dark.*
+![View › Theme](images/menu-view-theme-1-6-2.png)
+*View › Theme: **Same as system**, **Light** or **Dark**.*
 
 ## Analysis
 
 The **Analysis** menu is new in the 1.5.x Expert workflow. The same tools also sit on the Analysis row under the step bar, once **④ Build map file** is the green step and the window is tall enough (about 780 px or more). On a short window the row is hidden so the map keeps room; the menu still opens the same tools.
 
-![Analysis menu in Expert mode Off](images/menu-analysis-simple.png)
-*Expert mode Off: one item, **Switch to Expert for analysis tools**.*
+![Analysis menu, Expert mode off](images/menu-analysis-simple-1-6-2.png)
+*Analysis menu, Expert mode off: **Switch to Expert for analysis tools**.*
 
-![Analysis menu in Expert mode On](images/menu-analysis-expert.png)
-*Expert mode On. Items stay grey until each tool can run (Generate DEM is the usual first step; Slope, Depressions and Vegetation need a DEM).*
+![Analysis menu, Expert mode on](images/menu-analysis-expert-1-6-2.png)
+*Analysis menu, Expert mode on: **Generate DEM**, **Hillshade**, **Contours**, **Slope**, **Depressions**, **Vegetation** and **Export vegetation density…**. Items stay grey until each tool can run (Generate DEM is the usual first step; Slope, Depressions and Vegetation need a DEM).*
 
 | Item | What it does | Off | On |
 |---|---|---|---|
@@ -141,15 +144,15 @@ The **Analysis** menu is new in the 1.5.x Expert workflow. The same tools also s
 
 **Compare ◧**, the template ticks (Hillshade, Map image, 0.2 m contours, Field check notes) and **Add Fight / no-go as ISOM 411 on the map** are not in this menu: they live on the Analysis row and the right-hand panel. Full walk-through: [Analysis Suite](Analysis-Suite).
 
-![The Analysis row and the Layers / adjusters panel in Expert mode](images/panel-analysis-bar.png)
-*CREATE tools on the left of the row, **ANALYSE** (Compare) on the right. Whitebox setup is a hint on this row and a command in Settings, not a CREATE button.*
+![Expert mode with Compare open](images/analysis-row-compare-light.png)
+*Expert mode with Compare open. The CREATE tools sit on the left of the row (**Generate DEM, Hillshade, Contours, Advanced, Slope, Depressions, Vegetation**); **Exit Compare** sits under ANALYSE. The panes are **Original** (left) and **Your changes** (right); here they show test fills, not a finished map. The Layers bar says **Saved for Make map**. The hint **Whitebox not found – Set up** means WhiteboxTools is not installed on this machine; only **Contours** needs it. The project name, Output field and log line are from the test machine. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). *
 
 ## Help
 
 → Full page: [Help menu](Help-Menu)
 
-![Help menu in Expert mode On](images/menu-help-expert.png)
-*Expert mode On adds **Copy diagnostics** and **Open logs folder**. Those two also live in About and on the log's **…** menu.*
+![The Help menu in 1.6.2 with Expert mode on adds Copy diagnostics and Open logs folder](images/menu-help-expert-1-6-2.png)
+*The Help menu in 1.6.2 with Expert mode on adds **Copy diagnostics** and **Open logs folder**. Those two also live in About and on the log's **…** menu.*
 
 | Item | What it does | Off | On |
 |---|---|---|---|
@@ -186,8 +189,8 @@ What each color and mark means: [Getting started](Getting-Started#what-the-color
 
 The **Process options** section has a **…** menu with **Optimize for speed…**, which suggests turning off slower options (for example a multidirectional hillshade or a very small contour interval). The same advice can appear once when you first turn **Expert mode** on.
 
-![Faster Expert runs advice](images/dialog-faster-expert-runs-only.png)
-*Shown when entering Expert mode with slower options already on. **Keep them** leaves your settings; **Turn these off** switches the listed options off for a quicker first try. **Don't advise again** remembers that choice. **Process options › … › Optimize for speed…** opens the same advice on demand.*
+![Faster Expert runs, shown when you switch Expert mode on with slower options already on (multidirectional hillshade, 0.2 m detail contours)](images/faster-expert-runs-dialog-light.png)
+***Faster Expert runs**, shown when you switch Expert mode on with slower options already on (multidirectional hillshade, 0.2 m detail contours). **Turn these off** gives a quicker first run; **Keep them** leaves your choices. **Don't advise again** stops the message.*
 
 Each tab has **▸ Show advanced options** / **▾ Hide advanced options**, and **Next ▸** at the bottom (on the last visible tab this becomes **▶ Start**).
 
@@ -213,14 +216,15 @@ The right-hand **Layers** panel (**View › Layers panel**) shows OpenStreetMap 
 
 The map toolbar above the preview has the **basemap** list (OpenStreetMap, Satellite (Esri), OpenTopoMap, Topo (Esri), LiDAR availability, Livelox events (world), MapAnt for Spain, Finland, Switzerland and Luxembourg, and Blank (offline)), an **Opacity** slider, and chips for Hillshade, Square, Vegetation, Water, Cliffs, and **Zoom to your area**.
 
-![Basemap list on the map toolbar](images/menu-basemap.png)
-*MapAnt entries are comparison basemaps, not LiDAR sources. They sit on OpenStreetMap at the Opacity slider. In 1.5.5 Find LiDAR does not ask you to pick MapAnt instead of LiDAR — switch the basemap here if you want to compare.*
+![The basemap list on the map toolbar](images/menu-basemap-1-6-2.png)
+*The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland and Luxembourg. MapAnt entries are comparison basemaps, not LiDAR sources. They sit on OpenStreetMap at the Opacity slider. In 1.6.2 Find LiDAR does not ask you to pick MapAnt instead of LiDAR — switch the basemap here if you want to compare.*
 
 ## Log section
 
 The **▾ Log** section has a **…** menu: **Copy diagnostics**, **Save log…** and **Clear log**. → [Log and diagnostics](Log-and-Diagnostics)
 
-![Log drawer open](images/panel-log.png)
+![The Log drawer open at the bottom of the window in 1.6.2, Expert mode on](images/panel-log-1-6-2.png)
+*The Log drawer open at the bottom of the window in 1.6.2, Expert mode on. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
 ## Bottom bar
 

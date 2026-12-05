@@ -75,7 +75,8 @@ LasGuide converts your data to UTM in meters with PROJ.
 ### 4. The report after the run
 The **Finished** window shows one line: **Accuracy checks: PASS** (or **FAIL**) *(limit 0.5 m per step, goal a few cm)*. Press **Details ▸** to see each check with PASS or FAIL and its figure in cm (mm when under 1 cm). *LasGuide map info.txt* has the same lines in the same words.
 
-![The Finished window: Accuracy checks: PASS (limit 0.5 m per step, goal a few cm) with Details ▸](images/v141-finished-accuracy-checks.jpg)
+![The Finished window: Accuracy checks: PASS (limit 0.5 m per step, goal a few cm) with Details ▸. Taken from an earlier version (1.4.1); today's window looks different.](images/v141-finished-accuracy-checks.jpg)
+*Taken from an earlier version (1.4.1); today's window looks different.*
 
 When the .omap is saved, LasGuide writes a short report in the log. It starts like this:
 

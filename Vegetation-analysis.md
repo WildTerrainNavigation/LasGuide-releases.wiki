@@ -4,15 +4,15 @@ In LasGuide 1.6.2, **Vegetation** is a tool in the [Analysis Suite](Analysis-Sui
 
 In 1.6.2, Tune vegetation has three density cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey. When the panel is too narrow for four columns, the legend switches to two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. The live greens now update while you drag the Tune sliders, including over the Vegetation preview and in a Compare pane showing Vegetation. After Vegetation, a line shows how much of the area is each of the four classes; the shares add up to 100.
 
-The screenshots below are the **Vegetation preview** from 1.5.2–1.5.3 (**Results ▾ › Vegetation preview…**). That earlier preview did not change the saved `.omap`. A 1.5.5 screenshot of the Vegetation tool on the analysis row has not been captured yet; use [Analysis Suite](Analysis-Suite) for the current tool placement.
+The first screenshot below is the Tune pane in 1.6.2; the second is the **Vegetation preview** (**Map files ▾ › Vegetation preview…**). The preview does not change the saved `.omap`. For the current tool placement see [Analysis Suite](Analysis-Suite).
 
-![Vegetation preview with ISOM classes and sliders for the slow-run / walk and walk / fight splits](images/v152-vege-preview-classes.png)
-*Vegetation preview, ISOM classes. The line at the bottom reminds you that the saved map keeps the usual splits.*
+![The Less runnable preset](images/panel-layers-less-runnable-light.png)
+*The **Less runnable** preset: markers at 18 %, 40 % and 70 %, **Green opacity** 45 %, and a line under the sliders that says how much of the area falls in each class (here about 30 % Walk). The three markers set where Slow running, Walk and Fight start. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). *
 
-![The same preview with a custom color ramp](images/v152-vege-preview-ramp.png)
-*The same preview with a custom color ramp.*
+![The Vegetation preview with the Custom ramp option](images/vegetation-preview-ramp-1-6-2.png)
+*The Vegetation preview with the **Custom ramp** option: **Light…** and **Dark…** set the two ends of the colour ramp, and **ISOM classes** is the other choice. The line at the bottom says the preview is only a picture; the saved map keeps its own splits. Shown here on a sample vegetation picture. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
-The rest of this page is background on the three ISOM greens (runnability) and how a density-from-LiDAR analysis is meant to work. Some of that design is now in 1.5.5 (the Vegetation tool, sliders, and the Fight 411 option). Other items, including the preview legend strip, are still listed for 1.5.6. See [Analysis Suite](Analysis-Suite) and [Proposed releases](Proposed-releases).
+The rest of this page is background on the three ISOM greens (runnability) and how a density-from-LiDAR analysis is meant to work. The Vegetation tool, the sliders and the four-word legend are in 1.6.2 (the legend since 1.5.6). Still not working: Isolated trees and Open land with scattered trees (402) on the saved map. See [Analysis Suite](Analysis-Suite) and [Proposed releases](Proposed-releases).
 
 LasGuide looks at how *dense* the vegetation is in the first 3 meters above the ground — the layer that actually gets in a runner’s way — and turn that into the three familiar greens on an orienteering map. The official rules do not set a height cut-off. The 3 m split is common mapping practice, not an IOF rule. [1][3][4][6][7]
 
@@ -66,7 +66,7 @@ What matters is how many LiDAR pulses hit something in the 0.3–3 m band, compa
 
 There is no universal table that says “this many points equals 60 % running speed.” Scan density, overlapping flight lines, tree species and whether the leaves were on all change the numbers. A study that compared pullauta greens with a field-checked map found that even after local tuning, exact class agreement stayed modest, and settings that worked in one forest did not transfer cleanly to another. [8]
 
-LasGuide 1.5.5 ships the Vegetation tool with conservative starting thresholds and sliders, so you can recolour the analysis picture for your forest and your LiDAR. The sliders are not ISOM percentages; they are a starting point you adjust. **Add Fight / no-go as ISOM 411 on the map** (Expert, off by default) can write the darkest band onto the map. The preview legend strip is still listed for 1.5.6.
+LasGuide 1.6.2 ships the Vegetation tool with conservative starting thresholds and sliders, so you can recolour the analysis picture for your forest and your LiDAR. The sliders are not ISOM percentages; they are a starting point you adjust. **Add Fight / no-go as ISOM 411 on the map** (Expert, off by default) can write the darkest band onto the map.
 
 A lower split inside the band (about 0.3–1.3 m, knee to chest) can hint at 407 / 409 stripes — undergrowth that slows you but does not block the view. That follows mapper practice, not a rule in the specification. [6]
 

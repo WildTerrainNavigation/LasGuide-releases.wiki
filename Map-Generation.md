@@ -2,7 +2,7 @@
 
 Runs pullauta in batch mode on the prepared tiles. It writes a map PNG, vegetation images and DXF vectors for each tile. The engine is credited in [About](About) as pullauta (GPL-3.0).
 
-These pages describe LasGuide **1.5.5**.
+These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
 
 ```mermaid
 flowchart TD

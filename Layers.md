@@ -2,17 +2,17 @@
 
 The right-hand **Layers** panel (**View › Layers panel**) controls what you see on the map preview, which OpenStreetMap groups are imported, and what is written into the `.omap` / `.ocd` when you build the map file. The map toolbar above the preview holds the **basemap** list, **Opacity**, and chips for Hillshade, Vegetation, Water, Cliffs and Zoom to your area.
 
-In 1.6.1, **Vegetation** and **Water** stay open at the top of the pane in Expert mode (in Basic the water heading is **Streams**). Everything else sits under **More layers**. The pinned bar has **Undo**, **Redo**, **Export as template**, and the state line (**No analysis yet**, **Updating…**, **Applied ✓ saved for Make map**, or **Saved to map ✓** only after Make map). A 1.6.1 layout shot is on the [Help Guide](Help-Guide). The right order for tuning, Revert and Compare is on [The workflow](Workflow#7-tune-the-layers).
+In 1.6.2, **Vegetation** and **Water** stay open at the top of the pane in Expert mode (in Basic the water heading is **Streams**). Everything else sits under **More layers**. The pinned bar has **Undo**, **Redo**, **Export as template**, and the state line (**No analysis yet**, **Updating…**, **Saved for Make map**, or **Saved to map ✓** only after Make map). A 1.6.2 shot is on the [Help Guide](Help-Guide). The right order for tuning, Revert and Compare is on [The workflow](Workflow#7-tune-the-layers).
 
 Preview ticks change **what you see here**, not files already saved. A note at the top of the ISOM list says so.
 
-These pages describe LasGuide **1.5.5**.
+These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
 
-![Layers panel in Expert mode Off](images/panel-layers-simple.png)
-*OSM options and import, then Map symbols (ISOM) with colour swatches and ISOM 2017 codes. Add OSM layers is grey until an area is selected.*
+![The Layers pane with Expert mode off and no LiDAR loaded](images/panel-layers-simple-light.png)
+*The Layers pane with Expert mode off and no LiDAR loaded: **OSM options and import**, then **Map symbols (ISOM)** with a colour swatch and the ISOM code for each symbol (Contours 101, Index contours 102, Form lines 103, Slow run 406, Walk 408, Fight 410, Undergrowth 407, Rough open land 403). The tick boxes are preview only: they change what you see here, not your saved files.*
 
-![Layers / adjusters panel in Expert mode On](images/panel-layers-expert.png)
-*After analysis tools are available: Vegetation sliders, **Add Fight / no-go as ISOM 411 on the map** (off by default), Map layers, Contours and Cliffs adjusters. Scroll for the ISOM list, templates and Build map options.*
+![The Layers pane in Expert mode after a vegetation analysis](images/panel-layers-tune-light.png)
+*The Layers pane in Expert mode after a vegetation analysis. At the top: **Undo**, **Redo**, **Export as template** and the state line (**Changed, not saved**). Below: the **Default**, **More runnable** and **Less runnable** presets, the **Forest density** bar with three markers (30 %, 60 %, 85 %) over the four words **Runnable forest 405, Slow running 406, Walk 408, Fight 410**, then **Green opacity** (70 %).*
 
 ```mermaid
 flowchart TD
@@ -89,7 +89,7 @@ When analysis tools are available, the top of the Layers panel shows:
 - **Forest density** — drag the three cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on.
 - **Green opacity** (default 70 %) — sets how strongly the greens cover the map. Dragging a cut or the opacity redraws the map at once.
 - **Open land with scattered trees (402)**
-- **Canopy cover** — the pink limit where forest starts (401 open / 405–408 forest)
+- **Canopy cover** — the marker where forest starts (401 open / 405–408 forest)
 - **Isolated trees**
 - **Add Fight / no-go as ISOM 411 on the map** — Expert option, **off** by default. When on, the darkest vegetation band is written as ISOM 411.
 
@@ -99,7 +99,8 @@ When analysis tools are available, the top of the Layers panel shows:
 
 The list is on the **map toolbar**, not inside the Layers panel.
 
-![Basemap dropdown](images/menu-basemap.png)
+![The basemap list on the map toolbar](images/menu-basemap-1-6-2.png)
+*The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland and Luxembourg. MapAnt entries are comparison basemaps, not LiDAR sources. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
 | Basemap | What it is |
 |---|---|
@@ -114,7 +115,7 @@ The list is on the **map toolbar**, not inside the Layers panel.
 
 **Opacity** (default 70 %) fades the basemap so contours and tiles stay readable. **No basemap** on the toolbar hides the tiles without changing the list.
 
-In 1.5.5, MapAnt is only this basemap switch. Find LiDAR does not offer MapAnt as a substitute for building a map from LiDAR.
+In 1.6.2, MapAnt is only this basemap switch. Find LiDAR does not offer MapAnt as a substitute for building a map from LiDAR.
 
 ## Build map options
 

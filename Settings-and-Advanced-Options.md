@@ -11,9 +11,11 @@ This page describes LasGuide **1.5.8**. The Settings window below is new in **1.
 - **▸ Show advanced options** at the bottom of each tab (Map, and in Expert: Reproject, Merge/Crop, Hillshade, and Raster DEM).
 - The top bar is **Files ▾**, **View ▾**, **Analysis ▾**, **Help ▾**, the **Expert mode** On/Off switch and **SUPPORT LASGUIDE**. **Map files** and **Declination…** are on the step bar. The arrow beside **Map files** has **Results folder**, **Logs folder** and **Vegetation preview…**. Full list: [Menus](Menus).
 
-![Files menu in Expert mode](images/menu-files-expert.png)
+![Files menu, Expert mode on](images/menu-files-expert-1-6-2.png)
+*Files menu, Expert mode on: the same items plus **Check file origin…** and **Check data sources…** at the end.*
 
-![View menu in Expert mode Off](images/menu-view-simple.png)
+![View menu, Expert mode off](images/menu-view-simple-1-6-2.png)
+*View menu, Expert mode off: includes **Find LiDAR…**, but not New window / Windows.*
 
 ## The Settings window (1.5.7 and later)
 
@@ -23,7 +25,7 @@ This page describes LasGuide **1.5.8**. The Settings window below is new in **1.
 
 **Reset to defaults** asks first, then fills in LasGuide's defaults and saves nothing until you press **OK** or **Apply**. Your **language** and your **usage-count choice** stay as they are.
 
-*(There is no screenshot of the Settings window on the wiki yet; the list below is from the 1.5.8 app.)*
+*(The Settings window is shown on the [Menus](Menus) page; the list below is from the 1.5.8 app.)*
 
 | Tab | What is on it |
 |---|---|

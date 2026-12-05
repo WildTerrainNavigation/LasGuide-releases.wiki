@@ -14,7 +14,8 @@ flowchart TD
     on --> advice[Faster Expert runs tip if slower options are already on]
 ```
 
-![Expert mode On](images/menu-main-expert.png)
+![Expert mode on, after a vegetation analysis](images/main-expert-tune-light.png)
+*Expert mode on, after a vegetation analysis. The step bar reads **Select area, Extract map data, LiDAR analysis, Build map file**. The Layers pane on the right holds **Undo**, **Redo**, **Export as template**, the state line (**Changed, not saved**) and the Tune controls. The log line at the bottom is from the test machine. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg).*
 
 ## Where to find it
 
@@ -22,7 +23,8 @@ Set **Expert mode** to **On** in the top bar, or choose **Analysis › Switch to
 
 Turning Expert mode on can show a **Faster Expert runs** tip if slower options (for example a multidirectional hillshade or 0.2 m detail contours) are already on. You can keep them, or turn these off. The same advice is available any time from **Process options › … › Optimize for speed…**.
 
-![Faster Expert runs](images/dialog-faster-expert-runs-only.png)
+![Faster Expert runs, shown when you switch Expert mode on with slower options already on (multidirectional hillshade, 0.2 m detail contours)](images/faster-expert-runs-dialog-light.png)
+***Faster Expert runs**, shown when you switch Expert mode on with slower options already on (multidirectional hillshade, 0.2 m detail contours). **Turn these off** gives a quicker first run; **Keep them** leaves your choices. **Don't advise again** stops the message.*
 
 ## Steps
 
