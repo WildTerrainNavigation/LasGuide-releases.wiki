@@ -2,11 +2,32 @@
 
 Public releases of LasGuide and the commits they were built from. LasGuide is free for personal, club, school and other non-commercial use.
 
-This page lists the builds that were published. The source repository is private, so GitHub Actions run numbers are given as plain text (a link would not open for everyone). See [Version history](Version-History) for what changed in each release, [Proposed releases](Proposed-releases) for what is planned, and the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) for current downloads.
+This page lists the builds that were published, and the draft or private test builds that are not public downloads. The source repository is private, so GitHub Actions run numbers are given as plain text (a link would not open for everyone). See [Version history](Version-History) for what changed in each public release, [Proposed releases](Proposed-releases) for what is planned, and the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) for current downloads. Draft and private test builds have no download links on this page.
+
+## Draft and private test builds
+
+Times are in Europe/Bucharest (UTC+2). These are not public releases. There are no download links, file names or hashes here.
+
+- Android 1.5.1 test, `ba71a29`, 6 December 2026, 12:45 — Map › Livelox events near the area, saved in the `.lgd`. Also includes the MapAnt Spain bounds, tappable done steps, Back, Paper, and LiDAR file sizes in step ②.
+- Android 1.5.1 test, `c114445`, 6 December 2026, 12:37 — MapAnt Spain bounds include Menorca, Melilla and Ceuta; done steps stay tappable; Back goes to the previous step; Paper works in every step; step ② lists file names and sizes.
+- Android 1.5.1 test, `bb6a72c`, 6 December 2026, 12:12 — Step ② lists the area's LiDAR files (Switzerland, France, Finland, US) and saves the chosen ones in the `.lgd`.
+- Android 1.5.1 test, `30f8a66`, 6 December 2026, 12:01 — Step ② keeps the camera; the base map stays lined up with LiDAR outlines when zoomed out. Version name set to 1.5.1.
+- Android 1.5.1 test, `08a6fae`, 6 December 2026, 11:49 — Two-finger pan while drawing in ①, 20 km area cap, clearer offline and timeout messages, unsaved New area. Version name still 1.5.0.
+- Desktop v1.6.3-dev, `06c46e6`, 5 December 2026, 15:13 — Draft test build, not published. Tighter Tune and Compare, streams on the map with seasonal and solid sliders, Merge/Crop/DEM as steps, and Find LiDAR asks you to save the project first. (The draft is still tagged as a v1.5.6-dev test build; the notes and commit are v1.6.3-dev.)
+- Desktop v1.5.5-dev, `5baad1a`, 27 November 2026, 10:36 — Draft test build, not published. Fixes for the preview and Find LiDAR blockers.
 
 ## Published builds
 
-Times are in Europe/Athens (UTC+2).
+Times are in Europe/Bucharest (UTC+2).
+
+### 1.5.0 (Android) — current latest Android
+
+[Download android-v1.5.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.0)
+
+- Released 5 December 2026, 15:23 (UTC+2)
+- Platforms: Android 7 or later (sideload, not in the Play Store)
+- Commit `6f95a1d663f446d746976f1bd9c879b4b2f098fa` (`6f95a1d`)
+- Build run number: not recorded on this page
 
 ### 1.6.2 (Windows, Mac and Linux) — current latest
 

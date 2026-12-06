@@ -1,8 +1,21 @@
 # Version history
 
-What changed in each release, newest first. The current release is **1.6.2** (30 November 2026). Downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). Pages that still show 1.5.5 screenshots say so in their captions; [The workflow](Workflow), the [Help Guide](Help-Guide), [Analysis Suite](Analysis-Suite) and [Vegetation analysis](Vegetation-analysis) describe 1.6.2, with a short note of what changed after 1.6.1.
+What changed in each release, newest first. The current desktop release is **1.6.2** (30 November 2026). The current Android companion is **1.5.0** (5 December 2026). Downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.0). Pages that still show 1.5.5 screenshots say so in their captions; [The workflow](Workflow), the [Help Guide](Help-Guide), [Analysis Suite](Analysis-Suite) and [Vegetation analysis](Vegetation-analysis) describe 1.6.2, with a short note of what changed after 1.6.1.
 
 LasGuide is free for non-commercial use. Greyed controls marked **Coming in a later version** are not working features yet.
+
+## Android 1.5.0 (2026-12-05)
+*What's new in Android 1.5.0: a four-step path (Area, Find LiDAR, Map data, Send to desktop), a world view and place search, MapAnt as a visual basemap, and a `.lgd` that carries the crop to LasGuide desktop. Published 5 December 2026 as a sideload (not in the Play Store). Built from commit `6f95a1d`. Downloads on [android-v1.5.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.0).*
+
+LasGuide Android is free for non-commercial use. The phone plans the project; [LasGuide](https://lasguide.app) on the desktop finds the LiDAR, analyses it and makes the map.
+
+- **Steps:** ① Area (drag a rectangle, or use the visible or printable area), ② Find LiDAR (a rough country-level coverage guide; the desktop finds and downloads the tiles), ③ Map data (OpenStreetMap for the whole box, then offline; you can skip this), ④ Send to desktop (save a `.lgd` for the desktop, or an `.omap` for OpenOrienteering Mapper, with a preview before it is written). Done steps get a tick; the next step is highlighted. Field notes stay as their own tab. On a narrow phone the four labels shrink to fit one row.
+- **World view and search:** pinch out to the whole world. Search a place name, coordinates, or a UTM reference. Layers has LiDAR coverage, MapAnt coverage, and pins for projects saved on this phone.
+- **MapAnt:** Spain, Luxembourg or France can be used as a basemap on top of OpenStreetMap. MapAnt is a visual reference, not LiDAR. Orange boxes on the world view mark coverage for Spain, Luxembourg, France, Finland and Switzerland; live tiles, once you zoom in, stay Spain, Luxembourg and France.
+- **Project files:** the `.lgd` writes the captured area as the crop the desktop will use. Save as `.omap` cuts everything to that area. Drawings sit under the map's paths and are included in the `.omap`.
+- **Updates:** on every open (at most once an hour) the app checks for a newer published Android release. Drafts, previews and desktop releases are ignored.
+- **Also in this release:** dark mode follows the system; hints are a banner at the top of the map; Draw and Notes toolbars keep Select, Undo, Redo, Finish, Delete and Done on a second row; Search, Close, and Map / Notes / GPS / Layers are at least 48 dp tall; the area box is a dashed blue outline with a white halo.
+- **Not in this release:** the vegetation density overlay and sliders. Vegetation codes 405, 406, 408 and 410 remain as labels on field notes.
 
 ## v1.6.2 (2026-11-30)
 *What's new in 1.6.2: the Tune vegetation legend is fixed to four columns, with two rows of two on a narrow panel so every word stays whole; the save preview shows a **Save to:** line and has bigger Save and Cancel buttons; the live greens now update while you drag the Tune sliders. Published 30 November 2026 for Windows, Mac and Linux. Built from commit `97a8425`.*
