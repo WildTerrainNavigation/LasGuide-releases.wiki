@@ -6,7 +6,7 @@ For what a DEM is, and how this differs from the orienteering map built by pulla
 
 ## What it makes
 
-On the **Raster DEM** tab (Expert mode), **Generate DEM** writes these files. **Generate DEM** and **Grid size (m)** sit at the top of the tab. This tab is a tools tab, not a run step: it has no **▶ Start**, and Next or Enter here never starts a map run. When the DEM is made, it is also added to the Raster DEM list (the same list as **Use my own DEM**).
+On the **Raster DEM** tab (Expert mode), **Generate DEM** writes these files. **Generate DEM** and **Grid size (m)** sit at the top of the tab. This tab is a tools tab, not a run step: it has no **▶ Start**, and Next or Enter here never starts a map run. When the DEM is made, it is also added to the Raster DEM list (the same list as **Use my own DEM**). The same **Generate DEM** action is also the first CREATE tool on the [Analysis](Analysis-Suite#why-generate-dem-is-in-two-places) row.
 
 | File | What it is |
 | --- | --- |
@@ -146,4 +146,4 @@ That’s expected. Generate DEM only writes the grid and the hillshade. Run the 
 
 ## See also
 
-[DEMs and pullauta](DEMs-and-pullauta) · [Hillshade](Hillshade) · [Map generation](Map-Generation) · [Project files and folders](Project-Files-and-Folders) · [Expert mode](Advanced-Mode)
+[DEMs and pullauta](DEMs-and-pullauta) · [Analysis Suite](Analysis-Suite#why-generate-dem-is-in-two-places) · [Hillshade](Hillshade) · [Map generation](Map-Generation) · [Project files and folders](Project-Files-and-Folders) · [Expert mode](Advanced-Mode)

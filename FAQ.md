@@ -102,6 +102,10 @@ No. It works on links or copies in its `work` folder and writes new files to you
 
 Still stuck? Use **Help › Report a problem…**. It opens a bug form with the app version, Windows and the last step and last error filled in (with file names, names and coordinates taken out), and you add what you did. Paste **Help › Copy diagnostics** into it too. → [Help menu](Help-Menu#report-a-problem)
 
+### Why is Generate DEM on the Raster DEM tab and on the Analysis row?
+
+They are the same action. The left **Raster DEM** tab is the tools path, with **Grid size** and **Open folder**. The Analysis row puts **Generate DEM** first because the other CREATE tools need its grid. **Contours** and **Advanced** also need WhiteboxTools, which read that GeoTIFF. → [Why Generate DEM is in two places](Analysis-Suite#why-generate-dem-is-in-two-places)
+
 ### Vegetation is grey after I reopen a project, or I had to remake contours to get vegetation
 
 From 1.6.1, opening a project adopts the DEM already in the folder. Press **Vegetation** on its own; you do not need the CREATE **Contours** tool. If the button is still grey, hover it — it stays grey only until a DEM is ready. → [The workflow](Workflow#6-generate-the-dem-then-the-analysis-pictures-expert)

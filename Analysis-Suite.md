@@ -52,7 +52,7 @@ Run **Generate DEM** first. The others stay grey until they have what they need.
 
 | Tool | What it writes | Notes |
 |---|---|---|
-| **Generate DEM** | A ground-model grid under the run's `dem/` folder | Built-in; does not need WhiteboxTools. |
+| **Generate DEM** | A bare-earth GeoTIFF and hillshade under the run's `dem/` and `hillshade/` folders | Built-in; does not need WhiteboxTools. Same action as the **Raster DEM** tab; see [below](#why-generate-dem-is-in-two-places). |
 | **Hillshade** | A shaded-relief PNG + world file under `hillshade/` | From the DEM. Also a template tick for the map file. |
 | **Contours** | Contour vectors from the DEM | The only CREATE tool that launches WhiteboxTools (`ContoursFromRaster`). |
 | **Slope** | `analysis/slope.png` (and world file) | Gentle green to steep red. Toggle it from the Layers panel too. |
@@ -62,6 +62,16 @@ Run **Generate DEM** first. The others stay grey until they have what they need.
 Each tool can be cancelled. Finished tiles are kept. Run a tool again to replace its own files only — the map file, your LiDAR, and other analysis pictures stay.
 
 **Advanced ▾** on the Analysis row is the WhiteboxTools entry (grey until Whitebox is installed). Further Whitebox tools stay behind **Files › Settings…** / **Whitebox setup**. In 1.5.5 the Analysis menu itself lists the six CREATE tools above, not a separate Advanced or Compare item.
+
+## Why Generate DEM is in two places
+
+**Generate DEM** appears in two places in Expert mode: on the left **Raster DEM** tab, and as the first CREATE button on the Analysis row (and in the **Analysis** menu). Both buttons run the same action. They write one bare-earth GeoTIFF and one hillshade into the run's `dem/` and `hillshade/` folders (`work/dem` and `work/hillshade` in a 1.6.0 folder). If you have drawn a crop, they grid that crop, not the whole tile. The **Raster DEM** tab also has **Grid size** (the same setting as Hillshade › Advanced) and **Open folder**.
+
+It sits first on the CREATE row because **Hillshade**, **Contours**, **Slope**, **Depressions** and **Vegetation** stay grey until they have that grid (tip: **Needs a DEM. Run Generate DEM first**). The Vegetation picture also draws brown guide contours and blue streams from the same DEM as part of its own render. After Vegetation has run, moving a vegetation or stream marker redraws from data already in memory.
+
+**WhiteboxTools** is needed only for **Contours** and the **Advanced ▾** tools, which read the DEM GeoTIFF. **Generate DEM**, **Hillshade**, **Slope**, **Depressions** and **Vegetation** are built in. Set WhiteboxTools up from **Files › Settings…** or the "Whitebox not found – Set up" hint on the Analysis row.
+
+File names, folders and the crop: [DEM generation](DEM-Generation).
 
 ### 3. Running, cancelling and running again
 
