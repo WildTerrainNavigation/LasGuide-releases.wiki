@@ -1,8 +1,20 @@
 # Version history
 
-What changed in each release, newest first. The current desktop release is **1.6.2** (30 November 2026). The current Android companion is **1.5.0** (5 December 2026). Downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.0). Pages that still show 1.5.5 screenshots say so in their captions; [The workflow](Workflow), the [Help Guide](Help-Guide), [Analysis Suite](Analysis-Suite) and [Vegetation analysis](Vegetation-analysis) describe 1.6.2, with a short note of what changed after 1.6.1.
+What changed in each release, newest first. The current desktop release is **1.6.2** (30 November 2026). The current Android companion is **1.5.1 beta** (6 December 2026). Downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.1). Pages that still show 1.5.5 screenshots say so in their captions; [The workflow](Workflow), the [Help Guide](Help-Guide), [Analysis Suite](Analysis-Suite) and [Vegetation analysis](Vegetation-analysis) describe 1.6.2, with a short note of what changed after 1.6.1.
 
 LasGuide is free for non-commercial use. Greyed controls marked **Coming in a later version** are not working features yet.
+
+## Android 1.5.1 beta (2026-12-06)
+*What's new in Android 1.5.1 beta: the LiDAR file list in step ②, nearby Livelox events, areas capped at 20 km, and the desktop look. Published 6 December 2026 as a sideload (not in the Play Store). Built from commit `4847410`. Downloads on [android-v1.5.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.1).*
+
+LasGuide Android is free for non-commercial use. This beta is signed with a new key, so it does not install over 1.5.0: export your `.lgd` projects, uninstall 1.5.0, install 1.5.1, then use **Map › Open map**.
+
+- **② Find LiDAR:** lists the files that cover the area, with names and sizes, for Switzerland, France, Finland and the United States. Tick the files to keep; the `.lgd` carries them to desktop.
+- **Livelox:** **Map › Livelox events near this area** keeps nearby public events with the project.
+- **① Area and ③ Map data:** drag a box with handles or draw a polygon; two-finger pan; areas are capped at 20 km; map data is cut to the drawn shape. **Redraw area**, **Get map data** and a **Paper** action are on the map.
+- **Offline:** notes and export need no GPS fix or location permission.
+- **Look:** launcher icon, splash and header logo match LasGuide desktop; Export, Help, About and the step chips have icons.
+- **On a phone:** at 360 dp, Export, Help and About move into a ⋮ menu if they would clip; Help and About scroll; status wraps to two lines; targets stay at least 48 dp.
 
 ## Android 1.5.0 (2026-12-05)
 *What's new in Android 1.5.0: a four-step path (Area, Find LiDAR, Map data, Send to desktop), a world view and place search, MapAnt as a visual basemap, and a `.lgd` that carries the crop to LasGuide desktop. Published 5 December 2026 as a sideload (not in the Play Store). Built from commit `6f95a1d`. Downloads on [android-v1.5.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.0).*

@@ -8,6 +8,9 @@ This page lists the builds that were published, and the draft or private test bu
 
 Times are in Europe/Bucharest (UTC+2). These are not public releases. There are no download links, file names or hashes here.
 
+- Android 1.5.1 test, `4847410`, 6 December 2026, 19:09 — Beta candidate: tighter step ② list spacing, kept-count titles, About in a ⋮ menu at 360 dp, centred Map and Layers labels, and the desktop icon, header and splash.
+- Android 1.5.1 test, `b5168f9`, 6 December 2026, 18:45 — Step ② LiDAR file list uses compact rows, with the file name shortened in the middle so `.laz` stays visible.
+- Android 1.5.1 test, `a09294f`, 6 December 2026, 14:28 — Fixes from the light and dark QA run: scrolling Help and About, a single 48 dp action row, two-line status, a 48 dp search field, and a LiDAR coverage legend.
 - Android 1.5.1 test, `ba71a29`, 6 December 2026, 12:45 — Map › Livelox events near the area, saved in the `.lgd`. Also includes the MapAnt Spain bounds, tappable done steps, Back, Paper, and LiDAR file sizes in step ②.
 - Android 1.5.1 test, `c114445`, 6 December 2026, 12:37 — MapAnt Spain bounds include Menorca, Melilla and Ceuta; done steps stay tappable; Back goes to the previous step; Paper works in every step; step ② lists file names and sizes.
 - Android 1.5.1 test, `bb6a72c`, 6 December 2026, 12:12 — Step ② lists the area's LiDAR files (Switzerland, France, Finland, US) and saves the chosen ones in the `.lgd`.
@@ -20,7 +23,16 @@ Times are in Europe/Bucharest (UTC+2). These are not public releases. There are 
 
 Times are in Europe/Bucharest (UTC+2).
 
-### 1.5.0 (Android) — current latest Android
+### 1.5.1 beta (Android) — current latest Android
+
+[Download android-v1.5.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.1)
+
+- Released 6 December 2026, 19:44 (UTC+2)
+- Platforms: Android 7 or later (sideload, not in the Play Store)
+- Commit `4847410002ea0f91011f1b346c0fdfc9f88adf2a` (`4847410`)
+- Build run number: not recorded on this page
+
+### 1.5.0 (Android)
 
 [Download android-v1.5.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.0)
 
