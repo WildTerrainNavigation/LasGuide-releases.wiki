@@ -1,21 +1,21 @@
 # DEM generation
 
-LasGuide is a desktop app, free for non-commercial use. **Generate DEM** turns the LiDAR files you have ticked into one bare-earth height grid and one hillshade for the whole area. It does not change your orienteering map: contours, vegetation and cliffs still come from the [Map](Map-Generation) step.
+LasGuide is a desktop app, free for non-commercial use. **Generate DEM** turns the LiDAR files you have ticked into a bare-earth height grid, a hillshade, and (if **Also make slope map** is on) a slope picture. It does not change your orienteering map: contours, vegetation and cliffs still come from the [Map](Map-Generation) step.
 
 For what a DEM is, and how this differs from the orienteering map built by pullauta, see [DEMs and pullauta](DEMs-and-pullauta).
 
 ## What it makes
 
-On the **Raster DEM** tab (Expert mode), **Generate DEM** writes these files. **Generate DEM** and **Grid size (m)** sit at the top of the tab. This tab is a tools tab, not a run step: it has no **▶ Start**, and Next or Enter here never starts a map run. When the DEM is made, it is also added to the Raster DEM list (the same list as **Use my own DEM**). The same **Generate DEM** action is also the first CREATE tool on the [Analysis](Analysis-Suite#why-generate-dem-is-in-two-places) row.
+On the **Raster DEM** tab (Expert mode), **Generate DEM** writes these files. **Generate DEM** and **Grid size (m)** sit at the top of the tab. This tab is a tools tab, not a run step: it has no **▶ Start**, and Next or Enter here never starts a map run. When the DEM is made, it is also added to the Raster DEM list (the same list as **Use my own DEM**). The same action is also the first CREATE tool on the [Analysis](Analysis-Suite#why-generate-dem-is-in-two-places) row.
 
 | File | What it is |
 | --- | --- |
 | `dem/<name>_dtm.tif` | A GeoTIFF of bare-earth heights (a DTM). The heights are already georeferenced inside the file. If the LiDAR has a coordinate system, a matching `.prj` is written next to it. If you ticked one LiDAR file, `<name>` is that file’s name. If you ticked several, the file is called `dem/merged_dtm.tif`. |
-| `hillshade/<name>_hillshade.png` | One shaded-relief picture for the same area, plus a world file (`.pgw`) and a `.prj` so it lines up in OCAD, OpenOrienteering Mapper or QGIS. |
+| `hillshade/<name>_hillshade.png` | A shaded-relief picture of that DTM, plus a world file (`.pgw`) and a `.prj` so it lines up in OCAD, OpenOrienteering Mapper or QGIS. |
+| `hillshade/<name>_slope.png` | A steepness picture (only if **Also make slope map** is on, on the Hillshade tab), with its own `.pgw` and `.prj`. |
 
-If **Also make slope map** is on (Hillshade tab), a slope picture is written next to the hillshade as well (`<name>_slope.png`, with its own `.pgw` and `.prj`).
 
-The cell size is the **Resolution** on the Hillshade tab: **1 m** by default (you can pick 0.5, 1, 2 or 3 m). Large areas **stay at that size**. The work is split into chunks, run using your **Processor cores** setting, then joined into the one grid and the one hillshade, so you do not get a coarser picture and the finished files have no tile seams. **Multidirectional (softer shadows)** is also read from the Hillshade tab (on by default).
+The cell size is the **Resolution** on the Hillshade tab: **1 m** by default (you can pick 0.5, 1, 2 or 3 m). Large areas **stay at that size**. The work is split into chunks, run using your **Processor cores** setting, then joined, so you do not get a coarser picture and the finished files have no tile seams. **Multidirectional (softer shadows)** is also read from the Hillshade tab (on by default).
 
 This is not sent to pullauta.
 
@@ -58,11 +58,11 @@ If you have drawn a crop, Generate DEM grids that crop, not the whole tile. With
 
 In Expert mode, an optional **DEM** step sits on the Run progress strip right after Hillshade (off by default). Click the chip, or tick **Make a DEM after each run (expert DEM step)** under Generate DEM. After the map is made, LasGuide makes the DEM and its hillshade from the same LiDAR into the output’s `dem` folder.
 
-![Expert mode in 1.6.2](images/expert-dem-step-1-6-2.png)
-*Expert mode in 1.6.2: **Generate DEM** is the first button on the CREATE row, and the optional DEM step shows as **Map terrain** on the Run progress strip, right after **Hillshade** (off by default). The CREATE tools are grey here because no LiDAR is loaded. Taken from LasGuide 1.6.2 on a Linux test machine.*
+![Expert mode](images/expert-dem-step-1-6-2.png)
+*Expert mode: **Generate DEM** is the first button on the CREATE row, and the optional DEM step shows as **Map terrain** on the Run progress strip, right after **Hillshade** (off by default). The CREATE tools are grey here because no LiDAR is loaded. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
-![The Raster DEM tab in 1.6.2](images/expert-dem-tab-1-6-2.png)
-*The Raster DEM tab in 1.6.2: **Generate DEM** and **Grid size** (1.0 m) at the top with no Start button on this tab, the tick **Make a DEM after each run (expert DEM step)**, and **Use my own DEM (analysis)** below. **Generate DEM** is grey because no LiDAR is loaded. Taken from LasGuide 1.6.2 on a Linux test machine.*
+![The Raster DEM tab](images/expert-dem-tab-1-6-2.png)
+*The Raster DEM tab: **Generate DEM** and **Grid size** (1.0 m) at the top with no Start button on this tab, the tick **Make a DEM after each run (expert DEM step)**, and **Use my own DEM (analysis)** below. **Generate DEM** is grey because no LiDAR is loaded. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
 ## Reusing a DEM, or loading your own
 
@@ -98,7 +98,7 @@ A progress window shows the download (for example "Downloading WhiteboxTools… 
 ![WhiteboxTools download failed, with a plain error, Retry, Open page and Cancel](images/v153-wbt-error-retry.png)
 *Error with Retry, from a test capture that mocked a failed secure connection.*
 
-In LasGuide 1.5.5, **Generate DEM** uses the built-in engine only. There is no separate engine to install, and there is no PDAL choice on the Hillshade tab. An older settings file that still names another engine is read as the built-in one.
+**Generate DEM** uses the built-in engine only. There is no separate engine to install, and there is no PDAL choice on the Hillshade tab. A settings file that still names another engine is read as the built-in one.
 
 ## How to use the results
 
@@ -113,7 +113,7 @@ To just *see* the result, you only need step 1. Loading the `.tif` into the Rast
 | | How the ground model is made |
 | --- | --- |
 | **LasGuide (built-in)** | Ground points (class 2). In each square at the chosen resolution (1 m by default) it keeps the lowest ground height, then fills empty squares from their neighbours. If a file has no ground class, it uses the lowest point in each square. It makes the ground model (DTM) only, plus a hillshade. Included with LasGuide; nothing extra to install. |
-| **PDAL** | A separate free tool, not included with LasGuide, and not used by Generate DEM in 1.5.5. It also uses ground points, and by default takes a distance-weighted average (IDW) in each square, which is a bit smoother. |
+| **PDAL** | A separate free tool, not included with LasGuide, and not used by Generate DEM. It also uses ground points, and by default takes a distance-weighted average (IDW) in each square, which is a bit smoother. |
 | **LAStools** | `blast2dem` builds a triangle mesh (TIN) from ground points and turns that into a grid. `lasground` can reclassify ground. Full use is a paid license. |
 | **OCAD** | The DEM Import Wizard makes a DTM and a DSM, and from them hill shading, slope, vegetation height, intensity, classification and feature maps. It is part of the paid OCAD program. |
 
@@ -121,7 +121,7 @@ LasGuide does not make a DSM. The map does not need one, because pullauta reads 
 
 ## Later work
 
-Generate DEM, Hillshade and Contours are already in the [Analysis Suite](Analysis-Suite) in 1.5.5, and a DEM made after a map run is written into that run folder. These items are still later work, not promises:
+Generate DEM, Hillshade and Contours are in the [Analysis Suite](Analysis-Suite), and a DEM made after a map run is written into that run folder. These items are later work, not promises:
 
 - Intensity and classification maps, with a slider for the color ramp
 - A vegetation-height view (top surface minus ground)
@@ -133,7 +133,7 @@ Generate DEM, Hillshade and Contours are already in the [Analysis Suite](Analysi
 **Generate DEM** stays gray until you have ticked at least one LiDAR file **and** chosen an Output folder, and until no other job is running. It will not run with an empty file list. If it is started with no files or no folder, a message says: “Add LiDAR files and choose a results folder first.”
 
 **“(4 tiles merged)” in the status.**  
-That is not the number of LiDAR files you added. For a large area (more than about 5 × 5 km at 1 m), LasGuide splits the work into chunks so it can keep the 1 m cell size, then joins those chunks into the one GeoTIFF and the one hillshade. “(4 tiles merged)” means four of those work chunks were joined. A few small files over a modest area will not show that line, even if you added four files. The name `merged_dtm.tif` is a different thing: that only means more than one LiDAR file was used.
+That is not the number of LiDAR files you added. For a large area (more than about 5 × 5 km at 1 m), LasGuide splits the work into chunks so it can keep the 1 m cell size, then joins those chunks into the GeoTIFF, the hillshade, and the slope picture if you asked for one. “(4 tiles merged)” means four of those work chunks were joined. A few small files over a modest area will not show that line, even if you added four files. The name `merged_dtm.tif` is a different thing: that only means more than one LiDAR file was used.
 
 **I can’t find the files.**  
 Use the **Open folder** link under the status line after it finishes. After a map run they often sit in the app data `runs` folder, not next to the `.omap`. See [Where the files go](#where-the-files-go).

@@ -1,6 +1,6 @@
 # DEMs and pullauta
 
-LasGuide is a desktop app, free for non-commercial use. For a normal orienteering base map it runs pullauta on your LiDAR points, which gives you contours, vegetation, cliffs and a map image together. It can also work from a **DEM**: a grid of heights, used for hillshade, **Generate DEM** (one GeoTIFF and one hillshade for the whole area), and optional slope or DEM contours.
+LasGuide is a desktop app, free for non-commercial use. For a normal orienteering base map it runs pullauta on your LiDAR points, which gives you contours, vegetation, cliffs and a map image together. It can also work from a **DEM**: a grid of heights, used for hillshade, **Generate DEM** (a GeoTIFF, a hillshade, and a slope picture if that option is on), and optional DEM contours.
 
 This page explains what a DEM is, how pullauta builds contours and vegetation from the raw points, how that differs from a DEM-based workflow, and the pros and cons of each. A few ideas that are not in the app yet are marked as planned. Version-by-version history is on [Version history](Version-History).
 
@@ -69,13 +69,13 @@ You can also start without a point cloud at all. Many countries publish a nation
 ### What LasGuide does
 
 - The usual map — contours, vegetation, cliffs, PNG and DXF — still comes from **pullauta**. That is the main path. See [Map generation](Map-Generation).
-- A **built-in ground DEM** is made from class-2 points (or the lowest point per cell, if there is no ground class) and used for **hillshade**. See [Hillshade](Hillshade). The built-in path can use more than one core. In 1.5.5, Generate DEM uses the built-in engine only; there is no separate engine to install.
-- **Generate DEM** (Raster DEM tab) writes one bare-earth GeoTIFF and one merged hillshade for the whole area. Where those files go, how to find them, and how to reuse or delete a DEM: [DEM generation](DEM-Generation). See also the section below.
+- A **built-in ground DEM** is made from class-2 points (or the lowest point per cell, if there is no ground class) and used for **hillshade**. See [Hillshade](Hillshade). The built-in path can use more than one core. Generate DEM uses that engine only; there is no separate engine to install.
+- **Generate DEM** (Raster DEM tab) writes a bare-earth GeoTIFF, a merged hillshade, and (if **Also make slope map** is on) a slope picture. Where those files go, how to find them, and how to reuse or delete a DEM: [DEM generation](DEM-Generation). See also the section below.
 - An optional **slope** map can be made next to the hillshade, and **contours can be written from a GeoTIFF DEM** when WhiteboxTools is set up. The Raster DEM tab keeps those elevation-grid files separate from your LiDAR.
 
 **Planned**
 
-- [Vegetation analysis](Vegetation-analysis) for the three runner-blocking greens, from point density between 0.3 and 3 m, with sliders you can tune. In 1.5.5 this is the Vegetation tool in the [Analysis Suite](Analysis-Suite). It uses the point cloud, not a DEM alone.
+- [Vegetation analysis](Vegetation-analysis) for the three runner-blocking greens, from point density between 0.3 and 3 m, with sliders you can tune. This is the Vegetation tool in the [Analysis Suite](Analysis-Suite). It uses the point cloud, not a DEM alone.
 - **Lighter DEM analysis on the Android app** — elevation at your position, slope, and a height profile. This is an idea, not in the [current preview](Android-companion).
 
 ## Hillshade on the map, the Hillshade tab, and Generate DEM
@@ -85,10 +85,10 @@ Three different things in LasGuide can look like a “hillshade.” They are not
 | | Quick hillshade on the map | Hillshade tab | Generate DEM |
 | --- | --- | --- | --- |
 | **Where** | **Align** (and then **Hillshade overlay** on the map) | Expert mode → **Hillshade** tab, or the Hillshade chip | **Raster DEM** tab → **Generate DEM** |
-| **What it is for** | A fast check that your LiDAR tiles sit in the right place on the basemap | A shaded-relief template, one picture per tile, to load in OpenOrienteering Mapper or OCAD | One elevation grid and one hillshade for the whole area, for OCAD/OOM and for later DEM work |
+| **What it is for** | A fast check that your LiDAR tiles sit in the right place on the basemap | A shaded-relief template, one picture per tile, to load in OpenOrienteering Mapper or OCAD | An elevation grid, a hillshade, and (if that option is on) a slope picture for the whole area, for OCAD/OOM and for later DEM work |
 | **Input** | Ground points (class 2); if a file has none, the lowest point in each cell | Same | Same |
 | **Cell size** | **2 m** (fixed for this quick path) | **1 m** by default (you can pick 0.5, 1, 2 or 3 m) | Same setting as the Hillshade tab, **1 m** by default. Large areas **stay at that size** and are tiled, then merged — they are not made coarser |
-| **What is kept** | A per-tile PNG in the work folder (`work/align_hillshade/`), for the map view. No GeoTIFF | One PNG per tile, plus a world file (`.pgw`) and `.prj`, in `hillshade/`. The height grid used to draw it is **not** saved as a DEM file | One GeoTIFF (`dem/<name>_dtm.tif`) **and** one hillshade PNG (`hillshade/<name>_hillshade.png` + `.pgw` + `.prj`) |
+| **What is kept** | A per-tile PNG in the work folder (`work/align_hillshade/`), for the map view. No GeoTIFF | One PNG per tile, plus a world file (`.pgw`) and `.prj`, in `hillshade/`. The height grid used to draw it is **not** saved as a DEM file | A GeoTIFF (`dem/<name>_dtm.tif`), a hillshade PNG (`hillshade/<name>_hillshade.png` + `.pgw` + `.prj`), and a slope PNG (`<name>_slope.png`) if **Also make slope map** is on |
 | **Tiles and joins** | One picture per file. Neighbouring tiles are separate | One picture per file. Loaded side by side they can show a join | Tiles are built with an overlap, then merged into **one** grid and **one** hillshade, so the finished files have no tile seams |
 | **Sent to pullauta?** | No | No | No |
 
@@ -112,19 +112,19 @@ Very large single tiles are automatically made coarser so the grid stays within 
 
 For a short how-to — what the button writes, which tools you need, and where the files go — see [DEM generation](DEM-Generation).
 
-**Generate DEM** (Raster DEM tab, Expert mode) writes one GeoTIFF of bare-earth heights and one hillshade for the whole area. It is not sent to pullauta: your contours, vegetation and cliffs still come from the Map step. A crop box does not limit the grid — it uses the full extent of the ticked LiDAR files. After a map run the files often land in the app data `runs` folder; use the **Open folder** link to find them. Where the files go, how to reuse or load your own DEM, and when the `.omap` / `.ocd` pick up that one hillshade: [DEM generation](DEM-Generation).
+**Generate DEM** (Raster DEM tab, Expert mode) writes a GeoTIFF of bare-earth heights, a hillshade, and (if **Also make slope map** is on) a slope picture. It is not sent to pullauta: your contours, vegetation and cliffs still come from the Map step. If you have drawn a crop, the grid covers that crop, not the whole tile. After a map run the files often land in the app data `runs` folder; use the **Open folder** link to find them. Where the files go, how to reuse or load your own DEM, and when the `.omap` / `.ocd` pick up that hillshade: [DEM generation](DEM-Generation).
 
 ### How this differs from pullauta's own ground model
 
 pullauta still needs the point cloud. Internally it averages ground (and default water-class) points onto its own height grid, then uses that grid for contours, knolls and cliffs. At the usual forest 1:10,000 setting that grid is **2 m** cells (the cell size is 2 × the map-type scale factor: 2 m at 1:10,000, 1.5 m at 1:7,500, 0.8 m at sprint 1:4,000). That grid is a temporary working file, not a GeoTIFF you can open later, and it is not a hillshade.
 
-So: pullauta makes the orienteering map. LasGuide’s Hillshade tab makes the shaded-relief picture. Generate DEM adds the GeoTIFF and one hillshade for the whole area. The 2 m Align picture is only a quick look on the map.
+So: pullauta makes the orienteering map. LasGuide’s Hillshade tab makes the shaded-relief picture. Generate DEM adds the GeoTIFF, the hillshade, and a slope picture if you asked for one. The 2 m Align picture is only a quick look on the map.
 
 ### Which should I use?
 
 - **To check that tiles sit in the right place:** Align, and accept the quick **2 m** hillshade if you are asked. That is enough for a position check.
 - **For a shaded template under the map, tile by tile:** turn on the **Hillshade** tab (default **1 m**) and run the map as usual.
-- **For one elevation file and one hillshade for the whole area, or for OCAD’s DEM tools:** use **Generate DEM**. The `.omap` / `.ocd` pick up that single hillshade only if `dem/` and `hillshade/` are in the same folder LasGuide is reading the run from (after a tidied map run, that is the app data `runs` folder). See [DEM generation](DEM-Generation).
+- **For an elevation file and a hillshade for the whole area, or for OCAD’s DEM tools:** use **Generate DEM**. The `.omap` / `.ocd` pick up that hillshade only if `dem/` and `hillshade/` are in the same folder LasGuide is reading the run from (after a tidied map run, that is the app data `runs` folder). See [DEM generation](DEM-Generation).
 - **For the orienteering map itself (contours, greens, cliffs):** always run the **Map** step (pullauta). A DEM or a hillshade does not replace it.
 
 ## Pros and cons
@@ -169,7 +169,7 @@ Yes, for contours, hillshade, slope and elevation. No, for pullauta itself, and 
 
 ### Which is faster?
 
-A ready-made DEM is faster for hillshade and simple contours. pullauta is slower because it reads every point and also builds vegetation and cliffs. The built-in DEM path can use more than one core. Generate DEM in 1.5.5 uses that built-in engine only.
+A ready-made DEM is faster for hillshade and simple contours. pullauta is slower because it reads every point and also builds vegetation and cliffs. The built-in DEM path can use more than one core. Generate DEM uses that engine only.
 
 ### Which gives vegetation?
 

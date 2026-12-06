@@ -1,6 +1,6 @@
 # Glossary
 
-Plain-words definitions of the terms used in LasGuide 1.5.8. LasGuide is free for non-commercial use. Site: [lasguide.app](https://lasguide.app).
+Plain-words definitions of the terms used in LasGuide. LasGuide is free for non-commercial use. Site: [lasguide.app](https://lasguide.app).
 
 Terms are grouped by topic. Items marked **Coming in a later version** are greyed in the app and do not work yet. Where a setting changes the saved map and where it only changes the preview is explained in [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158).
 
@@ -49,18 +49,18 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **DSM** | Digital surface model: a grid of the first surface the laser hits (tree tops, roofs), not bare ground. |
 | **CHM / canopy height** | Canopy height model: DSM minus DTM, or a similar measure of how tall the vegetation is. The Advanced menu has **Canopy height** (needs a DEM and WhiteboxTools). |
 | **GeoTIFF** | A TIFF image that carries its map coordinates, used for DEMs and some analysis layers. |
-| **Hillshade** | A shaded relief picture made from a DEM, as if lit by the sun. Useful for seeing trails, knolls, ditches and earthbanks. **Multidirectional hillshade** lights it from several directions. In 1.5.8 a hillshade made in the file's own coordinate system is moved onto the map's coordinate system so it lines up. |
+| **Hillshade** | A shaded relief picture made from a DEM, as if lit by the sun. Useful for seeing trails, knolls, ditches and earthbanks. **Multidirectional hillshade** lights it from several directions. A hillshade made in the file's own coordinate system is moved onto the map's coordinate system so it lines up. |
 | **Slope** | How steep the ground is. The **Slope** layer helps you find steep ground, cliffs and earthbanks. |
 | **Contours** | Lines joining points of equal height. The **Contour interval** is the height step between them: 5 m is the usual interval for ISOM forest maps; sprint types use 2.5 m. The Contours panel can pick 1, 2, 2.5, 5 or 10 m. ISOM 101. |
 | **Index contour** | A thicker contour, usually every 5th line. ISOM 102. |
-| **Form lines** | Extra dashed contours between the normal ones that show small terrain shapes. Drawn only where the slope needs them. Presets: **Off**, **Normal** (default), **Extra in flat areas**. ISOM 103. In 1.5.8 the **Form lines** check box is saved in the `.omap`. **Form line position** (where a form line sits between two contours) is **Coming in a later version**. |
-| **Knolls (109 / 111)** | Small hills drawn as knoll symbols. They come from the map program (pullauta). In 1.5.8 **Knoll sensitivity** and the **Small knolls, depressions, pits and gullies** check box reach the saved `.omap`. |
+| **Form lines** | Extra dashed contours between the normal ones that show small terrain shapes. Drawn only where the slope needs them. Presets: **Off**, **Normal** (default), **Extra in flat areas**. ISOM 103. The **Form lines** check box is saved in the `.omap`. **Form line position** (where a form line sits between two contours) is **Coming in a later version**. |
+| **Knolls (109 / 111)** | Small hills drawn as knoll symbols. They come from the map program (pullauta). **Knoll sensitivity** and the **Small knolls, depressions, pits and gullies** check box reach the saved `.omap`. |
 | **Depressions, pits and gullies** | Small hollows in the ground. The **Depressions** tool highlights them. |
-| **Cliffs** | Steep ground drawn as cliff symbols. **Cliff angle** sets how steep a slope has to be (default 35°, range 20–60). In 1.5.8 it changes the saved map. **Include cliffs** (Settings › Map defaults) turns them on or off in the map file. |
+| **Cliffs** | Steep ground drawn as cliff symbols. **Cliff angle** sets how steep a slope has to be (default 35°, range 20–60). It changes the saved map. **Include cliffs** (Settings › Map defaults) turns them on or off in the map file. |
 | **Boulders (204 / 205)** | Single boulders and boulder fields. **Boulder detection**, its sensitivity and the small-boulder size are greyed: **Coming in a later version**. |
 | **Extra contours** | A template of extra fine contours (not an ISOM symbol). Greyed: **Coming in a later version**. |
-| **Streams (305 / 306)** | Water channels found from where the land drains. The **Streams** setting is the area of land that drains in (1,000 m² to 50 ha, starting at 1 ha). In 1.5.8 it draws LiDAR streams as ISOM 306, and 305 where a larger area drains in. |
-| **Marsh (308)** | Wet open ground. **LiDAR marsh** is found from low returns and flat, low ground; one sensitivity from 1 to 10 (6 is the usual start). OpenStreetMap wetlands stay a second 308 source, still marked for a field check. In 1.5.8, 0 removes marsh from the last run. |
+| **Streams (305 / 306)** | Water channels found from where the land drains. The **Streams** setting is the area of land that drains in (1,000 m² to 50 ha, starting at 1 ha). It draws LiDAR streams as ISOM 306, and 305 where a larger area drains in. |
+| **Marsh (308)** | Wet open ground. **LiDAR marsh** is found from low returns and flat, low ground; one sensitivity from 1 to 10 (6 is the usual start). OpenStreetMap wetlands stay a second 308 source, still marked for a field check. A setting of 0 removes marsh from the last run. |
 | **Lakes and ponds (blue water)** | Flat class-9 and low-return areas drawn as water. Contours stop at the shoreline. |
 
 ## Vegetation
@@ -68,8 +68,8 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | Term | Meaning |
 |---|---|
 | **Vegetation classes** | ISOM / ISSprOM sort ground cover by how much it slows you down. **401** open land; **402** open land with scattered trees; **403** rough open land; **405** forest, runnable; **406** slow running; **407** slow running, good visibility; **408** walk; **409** walk, good visibility; **410** fight; **411** fight / no-go (the Expert tick **Add Fight / no-go as ISOM 411 on the map** writes the darkest band as 411). |
-| **Forest density** | How thick the lower vegetation is to run through. In 1.6.2 there are three density cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on. From 1.5.8 the density cuts change the saved map. |
-| **Canopy** | The tree crowns. The canopy slider sets where open ground (ISOM 401) becomes forest (405–408). Default edge: 70. In 1.5.8 the **open-land edge** is saved; the forest-start canopy limit still changes only the preview. |
+| **Forest density** | How thick the lower vegetation is to run through. Three density cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. The density cuts change the saved map. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on. |
+| **Canopy** | The tree crowns. **Canopy cover** is the marker where forest starts (default 70). It is saved, and it drives the open-land edge written into the `.omap`. **Open land with scattered trees (402)** is preview and Compare only; open yellow on the saved map is 403. |
 | **Open land with scattered trees (402)** | An official ISOM sign. The **402** tick is **preview only**: it is not written to the saved `.omap`. Open yellow on the saved map is 403. |
 | **Isolated trees** | A single tree worth checking in the field. It has no symbol number until it is field-checked. The **Isolated trees** tick is greyed: **Coming in a later version**. |
 | **Fight / no-go (411)** | The darkest vegetation band, written as ISOM 411 only if you tick **Add Fight / no-go as ISOM 411 on the map** (Expert, off by default). |
@@ -90,7 +90,7 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **OCAD** | A commercial orienteering map editor. If the Symbol Box looks empty, use **Map → Symbol Set Conversion**. |
 | **DXF** | A vector drawing format. The map program writes contours, form lines, knolls and so on as DXF to import into Mapper or OCAD. |
 | **World file (`.pgw`)** | A small text file next to a PNG that tells Mapper or OCAD where the image sits on the map. |
-| **Template** | A background picture added to the `.omap` / `.ocd`. The four **Templates** are **Hillshade**, **Map image**, **0.2 m contours** (a grey guide for fine landforms, not ISOM symbols) and **Field check notes** (a nearly blank layer for notes). The PNG and world files must stay beside the map file. In 1.5.8 the Templates choices are saved in the `.omap`. |
+| **Template** | A background picture added to the `.omap` / `.ocd`. The four **Templates** are **Hillshade**, **Map image**, **0.2 m contours** (a grey guide for fine landforms, not ISOM symbols) and **Field check notes** (a nearly blank layer for notes). The PNG and world files must stay beside the map file. The Templates choices are saved in the `.omap`. |
 | **Buildings (521)** | ISOM 521. Buildings on a LasGuide map come from OpenStreetMap, downloaded in **② Extract map data**, not from a LiDAR building finder. Adding roofs found in the points to those buildings is **Coming in a later version**. |
 | **Paint building blocks (experimental)** | An Expert-mode box (Settings › Map defaults, and shortened in Process options) that paints building blocks onto the **map image**. It is not saved in the `.omap`. |
 
@@ -116,17 +116,17 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **Run progress** | The chips in the left panel (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map terrain**, **Map**) that show each preparation step's state. **Map terrain** is the DEM step. |
 | **Process options** | The panel with the Map tab and the Expert tabs (Reproject, Merge / Crop, Hillshade, Raster DEM). |
 | **Analysis Suite** | The Expert set of tools (Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation, Compare) and the sliders that drive the saved map. See [Analysis Suite](Analysis-Suite). |
-| **Preview square** | The adjustable square on the map that redraws as you move sliders. Sizes: 200, 400, 600 (default) or 800 m. In 1.5.8 most settings also change the saved map when you make it; the 402 tick and the forest-start canopy limit are preview only. |
+| **Preview square** | The adjustable square on the map that redraws as you move sliders. Sizes: 200, 400, 600 (default) or 800 m. Most settings also change the saved map when you make it; **Open land with scattered trees (402)** is preview and Compare only. |
 | **Compare ◧** | Side-by-side views of two layers, inside the main window. When both exist, the left dropdown starts as **Original** and the right as **Your changes**. The source file name is a hover tip. **Linked** keeps pan and zoom together. **⇄** swaps the pictures, captions and dropdowns. |
 | **Original** | The first map picture, as the map engine (pullauta) made it, before you changed vegetation, streams or other settings. Compare's default left pane. |
 | **Your changes** | Compare's default right pane: your current settings. The source file name is a hover tip. |
-| **Original (pullautin)** | 1.6.1 name for Compare's default left pane. In 1.6.2 the dropdown is **Original**. |
-| **Changed** | 1.6.1 name for Compare's default right pane. In 1.6.2 the dropdown is **Your changes**. |
+| **Original** | Compare's default left pane: the last saved map. |
+| **Your changes** | Compare's default right pane: the live analysis picture. |
 | **Tune…** | Vegetation and Slope sliders, with **Update** and **Revert**, on a reserved row under CREATE / ANALYSE. In a Compare header this control is a gear icon. The Tune Vegetation slider moves the three Forest density cuts. |
 | **Revert** | Restores the sliders from when Tune was opened, or from the last **Update**, and refreshes the markers and the preview. **Nothing to revert** means there is nothing to go back to. |
 | **Help Guide** | The short reminder of the workflow. A longer walkthrough is [The workflow](Workflow). |
 | **Layers** | The right-hand panel with the layer ticks, opacity sliders and the analysis controls. |
-| **Settings window** | **Files › Settings…** (1.5.7 and later): seven tabs, with OK, Apply, Cancel and Reset to defaults pinned at the top. See [Settings and options](Settings-and-Advanced-Options). |
+| **Settings window** | **Files › Settings…**: seven tabs, with OK, Apply, Cancel and Reset to defaults pinned at the top. See [Settings and options](Settings-and-Advanced-Options). |
 | **Default output folder** | The folder a new project starts with (Settings › Folders & saving). |
 | **Work offline** | Turns off update checks and new map-data downloads. Maps can still be made from LiDAR already on your computer. |
 | **`.lgd` project** | The small file **Files › Save project…** writes: how you set the job up, not a copy of the points or the map. |

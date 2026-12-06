@@ -41,7 +41,7 @@ After the file has downloaded, Brave may show an **Install and create shortcut**
 
 The app opens on the OpenStreetMap view, centred on the last known position if you have allowed location. You can start a new project without a map file. Everything saves as you go, and the last project reopens when you start the app.
 
-The phone plans the project. LasGuide desktop downloads the LiDAR, analyses it and makes the map. On the desktop (1.5.1 and later), opening a project made on the phone shows the area so you can pick LiDAR. The desktop does not show drawings or notes from that file; save as `.omap` if you want the drawings in Mapper. On another phone, use **Map › Open map › Open a LasGuide project (.lgd)**.
+The phone plans the project. LasGuide desktop downloads the LiDAR, analyses it and makes the map. Opening a project made on the phone in the desktop app shows the area so you can pick LiDAR. The desktop does not show drawings or notes from that file; save as `.omap` if you want the drawings in Mapper. On another phone, use **Map › Open map › Open a LasGuide project (.lgd)**.
 
 It works offline once the project — and any OpenStreetMap or MapAnt tiles you have already viewed — are on the phone.
 
@@ -131,6 +131,5 @@ Map data © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/cop
 
 ## Previous preview
 
-The earlier sideload was a 1.4.9 preview. It opened a LasGuide map export (a PNG or JPG plus its world file), showed your GPS position, and let you drop field notes. It did not have the 1.5.0 step bar, world view, area capture, or saving a `.lgd`.
 
 See also the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases), [The workflow](Workflow), and [MapAnt maps](MapAnt).

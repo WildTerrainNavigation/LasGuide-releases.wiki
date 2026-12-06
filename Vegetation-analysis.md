@@ -1,10 +1,10 @@
 # Vegetation analysis
 
-In LasGuide 1.6.2, **Vegetation** is a tool in the [Analysis Suite](Analysis-Suite), next to **Slope** and **Depressions**. It needs a DEM, not the CREATE **Contours** tool. Opening a project adopts the DEM already in the folder, so you can press **Vegetation** without making contours from the DEM again. It writes a georeferenced picture in `analysis/vegetation.png`. The Vegetation sliders can recolour that picture, and the preview square rebuilds vegetation in the map's own colours from the project files. **Add Fight / no-go as ISOM 411 on the map** (Expert, off by default) writes the darkest band as ISOM 411. Isolated trees have no symbol number until they are checked in the field.
+**Vegetation** is a tool in the [Analysis Suite](Analysis-Suite), next to **Slope** and **Depressions**. It needs a DEM, not the CREATE **Contours** tool. Opening a project adopts the DEM already in the folder, so you can press **Vegetation** without making contours from the DEM again. It writes a georeferenced picture in `analysis/vegetation.png`. The Vegetation sliders can recolour that picture, and the preview square rebuilds vegetation in the map's own colours from the project files. **Add Fight / no-go as ISOM 411 on the map** (Expert, off by default) writes the darkest band as ISOM 411. Isolated trees have no symbol number until they are checked in the field.
 
-In 1.6.2, Tune vegetation has three density cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey. When the panel is too narrow for four columns, the legend switches to two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. The live greens now update while you drag the Tune sliders, including over the Vegetation preview and in a Compare pane showing Vegetation. After Vegetation, a line shows how much of the area is each of the four classes; the shares add up to 100.
+Tune vegetation has three density cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey. When the panel is too narrow for four columns, the legend switches to two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. The live greens update while you drag the Tune sliders, including over the Vegetation preview and in a Compare pane showing Vegetation. After Vegetation, a line shows how much of the area is each of the four classes; the shares add up to 100.
 
-The first screenshot below is the Tune pane in 1.6.2; the second is the **Vegetation preview** (**Map files ▾ › Vegetation preview…**). The preview does not change the saved `.omap`. For the current tool placement see [Analysis Suite](Analysis-Suite).
+The first screenshot below is the Tune pane; the second is the **Vegetation preview** (**Map files ▾ › Vegetation preview…**). The preview does not change the saved `.omap`. For the tool placement see [Analysis Suite](Analysis-Suite).
 
 ![The Less runnable preset](images/panel-layers-less-runnable-light.png)
 *The **Less runnable** preset: markers at 18 %, 40 % and 70 %, **Green opacity** 45 %, and a line under the sliders that says how much of the area falls in each class (here about 30 % Walk). The three markers set where Slow running, Walk and Fight start. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). *
@@ -12,15 +12,16 @@ The first screenshot below is the Tune pane in 1.6.2; the second is the **Vegeta
 ![The Vegetation preview with the Custom ramp option](images/vegetation-preview-ramp-1-6-2.png)
 *The Vegetation preview with the **Custom ramp** option: **Light…** and **Dark…** set the two ends of the colour ramp, and **ISOM classes** is the other choice. The line at the bottom says the preview is only a picture; the saved map keeps its own splits. This preview window has its own two sliders; the three density cuts are in the Tune pane. Shown here on a sample vegetation picture. Taken from LasGuide 1.6.2 on a Linux test machine.*
 
-The rest of this page is background on the three ISOM greens (runnability) and how a density-from-LiDAR analysis is meant to work. The Vegetation tool, the sliders and the four-word legend are in 1.6.2 (the legend since 1.5.6). Still not working: Isolated trees and Open land with scattered trees (402) on the saved map. See [Analysis Suite](Analysis-Suite) and [Proposed releases](Proposed-releases).
+The rest of this page is background on the three ISOM greens (runnability) and how a density-from-LiDAR analysis is meant to work. Still not working: Isolated trees and Open land with scattered trees (402) on the saved map. See [Analysis Suite](Analysis-Suite) and [Proposed releases](Proposed-releases).
 
 LasGuide looks at how *dense* the vegetation is in the first 3 meters above the ground — the layer that actually gets in a runner’s way — and turn that into the three familiar greens on an orienteering map. The official rules do not set a height cut-off. The 3 m split is common mapping practice, not an IOF rule. [1][3][4][6][7]
 
 The Vegetation tool runs **offline**, from the LiDAR file already on your computer.
 
-## What changes the saved map (1.5.8 and later)
+<a id="what-changes-the-saved-map-in-158"></a>
+## What changes the saved map
 
-Before 1.5.8, the vegetation sliders recoloured the picture and the Preview square only. **From 1.5.8, forest density and the open-land edge change the vegetation the map program draws**, and the darker vegetation bands in the `.omap`. In 1.6.1 the control you drag for that edge is **Canopy cover: drag the marker where forest starts**; it also drives the open-land edge written into the saved map. In 1.6.2, moving the three **Forest density** cuts — Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85 — and then running **④ Build map file** gives a different saved map. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on. Reopening a run restores your vegetation settings.
+**Forest density** and **Canopy cover** (the marker where forest starts) change the vegetation the map program draws, and the darker vegetation bands in the `.omap`. **Canopy cover** also drives the open-land edge written into the saved map. Moving the three **Forest density** cuts — Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85 — and then running **④ Build map file** gives a different saved map. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on. Reopening a run restores your vegetation settings.
 
 Still **preview only**: **Open land with scattered trees (402)**. Open yellow on the saved map is 403. **Isolated trees** is grey with the tip **Coming in a later version**; it does not work yet. **Add Fight / no-go as ISOM 411 on the map** is saved when ticked. The Tune row’s Vegetation slider moves the three forest-density cuts and leaves the canopy-cover marker alone. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map.
 
@@ -56,7 +57,7 @@ A LiDAR file is a cloud of laser returns: pulses that bounced back from leaves, 
 
 **Why 3 meters, if the rules never mention it?** It is a practical default that sits in the middle of what mapping tools already do. OCAD’s published “near-ground” range for a vegetation base map is ground to 3 m, and its documented vegetation-base-map example uses 0.3–3.0 m. [3] pullauta's default settings put almost all of their weight between about 1 and 2.65 m, with only a little above that. [4] Terje Mathisen’s method treats vegetation that affects runnability as 0.3–4 m. [6] British Orienteering guidance prefers 0.2–2 m for the undergrowth that slows a runner. [7] Every serious tool puts the runnability signal in a low band that ends around 2–4 m, and treats taller returns as canopy unless the “forest” is itself a short thicket.
 
-An optional, lightly weighted 3–5 m zone for short trees is described in the sources below. It is not a separate control in 1.5.5. [4][5][8]
+An optional, lightly weighted 3–5 m zone for short trees is described in the sources below. It is not a separate control in the app. [4][5][8]
 
 ## Why density, not height
 
@@ -66,7 +67,7 @@ What matters is how many LiDAR pulses hit something in the 0.3–3 m band, compa
 
 There is no universal table that says “this many points equals 60 % running speed.” Scan density, overlapping flight lines, tree species and whether the leaves were on all change the numbers. A study that compared pullauta greens with a field-checked map found that even after local tuning, exact class agreement stayed modest, and settings that worked in one forest did not transfer cleanly to another. [8]
 
-LasGuide 1.6.2 ships the Vegetation tool with conservative starting thresholds and sliders, so you can recolour the analysis picture for your forest and your LiDAR. The sliders are not ISOM percentages; they are a starting point you adjust. **Add Fight / no-go as ISOM 411 on the map** (Expert, off by default) can write the darkest band onto the map.
+The Vegetation tool ships with conservative starting thresholds and sliders, so you can recolour the analysis picture for your forest and your LiDAR. The sliders are not ISOM percentages; they are a starting point you adjust. **Add Fight / no-go as ISOM 411 on the map** (Expert, off by default) can write the darkest band onto the map.
 
 A lower split inside the band (about 0.3–1.3 m, knee to chest) can hint at 407 / 409 stripes — undergrowth that slows you but does not block the view. That follows mapper practice, not a rule in the specification. [6]
 
@@ -78,7 +79,7 @@ Most national programs fly **leaf-off** (winter or early spring, before the leav
 
 **Leaf-on** scans can look closer to summer runnability, but a closed leafy canopy can hide the understorey, and the ground model may be weaker. [7][14]
 
-The file’s “creation date” is only a hint, not proof of the flight date. [9] Automatically reading the survey date from point timestamps, and warning on leaf-off scans, is not a confirmed 1.5.5 control. Some national datasets also publish flight dates or a leaf-condition note:
+The file’s “creation date” is only a hint, not proof of the flight date. [9] Automatically reading the survey date from point timestamps, and warning on leaf-off scans, is not a control in the app. Some national datasets also publish flight dates or a leaf-condition note:
 
 - The US 3DEP program prefers leaf-off; leaf-on collections need prior approval. [10]
 - Denmark’s national model is flown in spring, before leaf-out. [11]

@@ -2,11 +2,9 @@
 
 Where settings are kept, how **▸ Show advanced options** works, recent projects, the theme, and where the app stores its files.
 
-This page describes LasGuide **1.5.8**. The Settings window below is new in **1.5.7**.
-
 ## Where to find it
 
-- **Files › Settings…** opens the **Settings window** (1.5.7 and later), described in the next section. In 1.5.5 and 1.5.6 this window only held the WhiteboxTools setup.
+- **Files › Settings…** opens the **Settings window**, described in the next section.
 
 - **▸ Show advanced options** at the bottom of each tab (Map, and in Expert: Reproject, Merge/Crop, Hillshade, and Raster DEM).
 - The top bar is **Files ▾**, **View ▾**, **Analysis ▾**, **Help ▾**, the **Expert mode** On/Off switch and **SUPPORT LASGUIDE**. **Map files** and **Declination…** are on the step bar. The arrow beside **Map files** has **Results folder**, **Logs folder** and **Vegetation preview…**. Full list: [Menus](Menus).
@@ -17,7 +15,9 @@ This page describes LasGuide **1.5.8**. The Settings window below is new in **1.
 ![View menu, Expert mode off](images/menu-view-simple-1-6-2.png)
 *View menu, Expert mode off: includes **Find LiDAR…**, but not New window / Windows.*
 
-## The Settings window (1.5.7 and later)
+<a id="the-settings-window-157-and-later"></a>
+<a id="the-settings-window"></a>
+## The Settings window
 
 **Files › Settings…** is one window for the program settings, save locations and defaults. A list of seven tabs is on the left and one pane on the right: **General**, **Folders & saving**, **Map defaults**, **Processing**, **Tools**, **Network & data** and **Advanced**.
 
@@ -25,12 +25,12 @@ This page describes LasGuide **1.5.8**. The Settings window below is new in **1.
 
 **Reset to defaults** asks first, then fills in LasGuide's defaults and saves nothing until you press **OK** or **Apply**. Your **language** and your **usage-count choice** stay as they are.
 
-*(The Settings window is shown on the [Menus](Menus) page; the list below is from the 1.5.8 app.)*
+*(The Settings window is shown on the [Menus](Menus) page.)*
 
 | Tab | What is on it |
 |---|---|
 | **General** | **Appearance:** Theme (Same as system, Light, Dark) and Text size. **Language and mode:** Language, and the Expert mode switch (the same one as on the toolbar). **Updates and privacy:** Check for updates when LasGuide starts; Share anonymous usage counts (off unless you turn it on; no file names, map data, locations or personal details); Show the support note when a new version opens. **Network:** Work offline. |
-| **Folders & saving** | **Default output folder:** a new project starts with this output folder; when it is empty the last project's folder stays. **After a run:** Show the Finished window; Open the output folder when done; Clean up working files automatically; Keep working files (needed to remake the map file later); Also keep DXF files; Copy prepared LAZ to the output folder. **On this computer:** the Logs folder and the App data folder (caches, language packs), each with **Open**, and Recent projects with **Clear list**. Log and cache folders are fixed in this version. Map files are named from the area and the scale, and an existing file is never overwritten. |
+| **Folders & saving** | **Default output folder:** a new project starts with this output folder; when it is empty the last project's folder stays. **After a run:** Show the Finished window; Open the output folder when done; Clean up working files automatically; Keep working files (needed to remake the map file later); Also keep DXF files; Copy prepared LAZ to the output folder. **On this computer:** the Logs folder and the App data folder (caches, language packs), each with **Open**, and Recent projects with **Clear list**. Log and cache folders cannot be moved. Map files are named from the area and the scale, and an existing file is never overwritten. |
 | **Map defaults** | **Map:** Map type, Symbol set, Form lines (Off, Normal, Extra in flat areas). **Layers:** Detect lakes and ponds (blue water); Add OpenStreetMap roads and water (ISOM); 0.2 m detail contours (template PNG); and **Paint building blocks on the map image (experimental, Expert mode only)**. **Map file:** Paper size, Keep small vegetation, Include cliffs, Field-check notes, Smooth to curves, Rotation popup after saving the .omap, and Map scale bar as 1:N too. |
 | **Processing** | **Processor cores:** Choose processor cores automatically, or a number. **Reproject:** Reproject to UTM in meters, Target datum, UTM zone, Forced zone and Hemisphere. **Merge and hillshade:** Merge all tiles into one file, Make hillshade, Multidirectional hillshade, Hillshade resolution, Slope map with the hillshade. **Map program:** Make the orienteering map, and Only run on UTM in meters (guard). |
 | **Tools** | **WhiteboxTools:** says whether it is found, with the version and the path; **Set up…**, **Locate a copy…** and **Check again**. **Map program (pullauta):** says whether it is found, with the version and the path; **Download latest**. |

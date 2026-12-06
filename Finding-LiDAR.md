@@ -4,8 +4,6 @@
 
 In **Expert mode: Off**, the first everyday step is **① Find LiDAR**, and the **How to start?** card has the same **Find LiDAR for an area** button. In **Expert mode: On**, use **View › Find LiDAR…** (or How to start, if the card is still open). The finder itself is the same in both modes.
 
-These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
-
 ![Find LiDAR beside the map in Expert mode, at step 1 Search or select](images/find-lidar-step1-light.png)
 *Find LiDAR beside the map in Expert mode, at step 1 **Search or select**: place search, **Show parks**, **Draw area**, country, **Box corners (degrees)**, **Add a buffer around the area** (100 m) and **Livelox events in this area**. Steps **2 Choose your data** and **3 Download** follow. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). The Map type reads ISSprOM 2019-2 because of the test setup.*
 
@@ -38,13 +36,13 @@ flowchart TD
     dem --> nextStep
 ```
 
-**MapAnt** (Spain, Finland, Switzerland, Luxembourg) is **not** a choice inside Find LiDAR in 1.6.2. It is a comparison [basemap](Layers#basemaps) on the main map. If your area is in one of those countries, you can switch the basemap to MapAnt after (or while) you search, to compare the orienteering map with the LiDAR area. Find LiDAR still downloads LiDAR or a national elevation grid; it does not ask “use MapAnt instead of building from LiDAR.”
+**MapAnt** (Spain, Finland, Switzerland, Luxembourg) is **not** a choice inside Find LiDAR. It is a comparison [basemap](Layers#basemaps) on the main map. If your area is in one of those countries, you can switch the basemap to MapAnt after (or while) you search, to compare the orienteering map with the LiDAR area. Find LiDAR still downloads LiDAR or a national elevation grid; it does not ask “use MapAnt instead of building from LiDAR.”
 
 In the United States and Canada the finder searches seven sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada.
 
-In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia, Bavaria and Brandenburg), **Scotland**, **England** (from 1.6.0), **Castilla y León** in Spain (from 1.6.0), **Finland**, **Latvia**, **Estonia**, **Luxembourg**, **Czechia** and **Poland**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). For the **Netherlands**, **Norway**, **New Zealand** and **Rhineland-Palatinate**, a result row opens the official download page. Wales is not covered.
+In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia, Bavaria and Brandenburg), **Scotland**, **England**, **Castilla y León** in Spain, **Finland**, **Latvia**, **Estonia**, **Luxembourg**, **Czechia** and **Poland**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). For the **Netherlands**, **Norway**, **New Zealand** and **Rhineland-Palatinate**, a result row opens the official download page. Wales is not covered.
 
-> **England from 1.6.0.** Find LiDAR uses the current Defra survey catalogue (`environment.data.gov.uk/tiles/collections/survey/search`). The previous Environment Agency lookup had returned **404**. If that search is down, tiles are listed from the National LIDAR Programme FeatureServer or WFS, and each tile still has a public ZIP download. If listing itself fails, the log gives a link to the Defra Survey Data Download. Scotland still downloads in the app; Wales is not covered. You can also add your own files with **Files › Add files…**.
+> **England.** Find LiDAR uses the current Defra survey catalogue (`environment.data.gov.uk/tiles/collections/survey/search`). If that search is down, tiles are listed from the National LIDAR Programme FeatureServer or WFS, and each tile still has a public ZIP download. If listing itself fails, the log gives a link to the Defra Survey Data Download. Scotland still downloads in the app; Wales is not covered. You can also add your own files with **Files › Add files…**.
 
 Place search works worldwide. Places where LasGuide can't download LiDAR say "(no LiDAR download here)". An area outside every supported source says "LasGuide can't download LiDAR files for this area", with the countries it covers. Or add your own LiDAR files. For a worldwide picture of where free national LiDAR is easier to get, see [LiDAR availability](LiDAR-availability).
 
@@ -87,7 +85,7 @@ Search for a place, draw an area on the map, or enter the box corners. If the pl
 5. **Looking for LiDAR outside the US or Canada?** The country list is ready once an area is set ("Country: choose an area first" until then).
 6. **Livelox events in this area** is always on step 1, for any search area (not only a park with Show parks on). Before you set an area it says "Pick or draw an area to see Livelox events here." After that it lists published events in the area, including the buffer if it is on, with **View on Livelox** links. While the events file loads it says "Loading Livelox events…"; offline with no cache it says "Livelox events unavailable offline."
 
-**2. Choose your data** and **3. Download** were not re-captured in this 1.6.2 screenshot set (they need a live search). The behaviour is unchanged from the description below: the recommended dataset is already picked, **Download** starts step 3, Cancel keeps finished tiles, and **Retry** downloads only the rest.
+**2. Choose your data** and **3. Download** were not recaptured in this screenshot set (they need a live search). The recommended dataset is already picked, **Download** starts step 3, Cancel keeps finished tiles, and **Retry** downloads only the rest.
 
 **2. Choose your data.**
 
@@ -112,9 +110,9 @@ These sources download in the app. Each source's credit and licence is shown in 
 |---|---|---|
 | Switzerland | swisstopo swissSURFACE3D point cloud (newest flight per 1 km tile), and swissALTI3D 0.5 m elevation grid | No account needed. |
 | France | IGN LiDAR HD point cloud (COPC) and its 0.5 m MNT elevation grid | No account needed. |
-| Spain | From 1.6.0, Castilla y León can auto-download PNOA-LiDAR 2×2 km tiles from the open SCAYLE / ITACyL mirror. Elsewhere in Spain, Find LiDAR opens the CNIG Centro de Descargas | No account needed for Castilla y León. MapAnt Spain is a separate comparison basemap, not this download. |
+| Spain | Castilla y León can auto-download PNOA-LiDAR 2×2 km tiles from the open SCAYLE / ITACyL mirror. Elsewhere in Spain, Find LiDAR opens the CNIG Centro de Descargas | No account needed for Castilla y León. MapAnt Spain is a separate comparison basemap, not this download. |
 | Germany | North Rhine-Westphalia (Geobasis NRW), Bavaria (Bayerische Vermessungsverwaltung) and Brandenburg | No account needed. Other German states are not in the app. |
-| United Kingdom | Scotland (Scottish Remote Sensing Portal, newest collection per 1 km square) downloads in the app. England (from 1.6.0) uses the current Defra survey catalogue; tiles have a public ZIP download | No account needed for Scotland or England. Wales is not covered. |
+| United Kingdom | Scotland (Scottish Remote Sensing Portal, newest collection per 1 km square) downloads in the app. England uses the current Defra survey catalogue; tiles have a public ZIP download | No account needed for Scotland or England. Wales is not covered. |
 | Finland | National Land Survey of Finland (NLS) laser scanning data | No account needed. The data is open. |
 | Latvia | LĢIA classified LAS (digitālā augstuma modeļa pamatdati), 1 km sheets, 2013–2019, CC BY 4.0 | No account needed. The files have no coordinate system in them, so LasGuide adds LKS-92 / Latvia TM (EPSG:3059). The files are large and uncompressed, often 200–400 MB per km². |
 | Estonia | Maa- ja Ruumiamet LAZ, 1 km sheets, L-EST97 (EPSG:3301) | No account needed. LasGuide takes the newest flight for each sheet. The credit names the data's year, as the licence asks. |

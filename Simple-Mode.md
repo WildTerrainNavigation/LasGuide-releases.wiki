@@ -2,8 +2,6 @@
 
 The everyday path: from LiDAR files or Find LiDAR to a map, with safe defaults. The map engine is **pullauta**. Use this for your first maps. Analysis tools, reproject, merge/crop, hillshade and Raster DEM stay hidden until you turn Expert mode on.
 
-These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
-
 ```mermaid
 flowchart TD
     off[Expert mode: Off] --> bar[Find LiDAR → Extract map data → Make map → Adjust map → Output]
@@ -33,7 +31,7 @@ Only the **Map** step chip and the **Map** tab are shown in the left panel.
 6. **Download latest** gets the newest pullauta release.
 7. **▸ Show advanced options** opens the rest of the settings: CPU cores, **Also keep DXF files**, **Keep working files**, **Detect lakes and ponds**, **Add OpenStreetMap roads and water (ISOM)**, **0.2 m detail contours**, **Edit ini…**, **Reset ini**, **Work folder**, and similar. Most people never need them.
 
-Then add files or use Find LiDAR, and press **③ Make map**. In 1.5.6 Basic mode carries straight on from the LiDAR step to the map file; only Expert mode pauses for the analysis tools. → [The workflow](Workflow). See [Getting started](Getting-Started) for the walkthrough.
+Then add files or use Find LiDAR, and press **③ Make map**. With Expert mode off, the run carries straight on from the LiDAR step to the map file; only Expert mode pauses for the analysis tools. → [The workflow](Workflow). See [Getting started](Getting-Started) for the walkthrough.
 
 ## What Simple mode does for you
 
@@ -58,7 +56,7 @@ Then add files or use Find LiDAR, and press **③ Make map**. In 1.5.6 Basic mod
 | Rotation popup after saving .omap | Shows the map rotation (declination) after the `.omap` is saved. | On |
 | Detect lakes and ponds (blue water) | Finds water in the LiDAR and shows it in blue. | On |
 | Add OpenStreetMap roads and water (ISOM) | Adds OSM roads, paths, buildings and water as ISOM layers. Needs internet. | On |
-| 0.2 m detail contours (template PNG) | Makes an extra detail-contour template. | On as a default export template in 1.6.2 everyday builds |
+| 0.2 m detail contours (template PNG) | Makes an extra detail-contour template. | On as a default export template in everyday builds |
 | Open output folder when done | Opens the folder after a run. | Off |
 | Detailed log | Shows pullauta's own messages. | Off |
 

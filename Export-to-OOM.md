@@ -2,8 +2,6 @@
 
 LasGuide writes the finished map as an [OpenOrienteering Mapper](https://www.openorienteering.org/apps/mapper/) file with real, editable objects, not a picture. Unless you turn off **Also save .ocd (OCAD)**, it also writes an OCAD 12 `.ocd` next to it.
 
-These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
-
 ```mermaid
 flowchart TD
     run[Make map / LiDAR analysis finishes] --> ticks[Template ticks: hillshade, map image, 0.2 m contours, field check notes]

@@ -60,7 +60,7 @@ Every .omap LasGuide saves has an origin code in its map notes (OOM: **Map › M
 - **Made by LasGuide, not edited:** the map objects still match the origin code.
 - **Made by LasGuide, edited since:** objects were moved, added or deleted. That's normal once you work on the map in OpenOrienteering Mapper.
 - **No LasGuide stamp:** it wasn't saved by LasGuide, or its map notes were removed.
-- A map file made with **LasGuide Android** is recognised, and is no longer described as "not saved by LasGuide".
+- A map file made with **LasGuide Android** is recognised as saved by LasGuide.
 
 OpenOrienteering Mapper 0.9.5 keeps the code when it saves the file again, and a re-save without changes still shows *not edited*. The code shows whether a map was edited, but it isn't a tamper-proof signature.
 

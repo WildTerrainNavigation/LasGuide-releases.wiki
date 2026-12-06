@@ -4,8 +4,6 @@ The top bar has four menus — **Files**, **View**, **Analysis** and **Help** �
 
 With **Expert mode: Off** some Expert-only items are hidden. They come back when you turn Expert mode on. LasGuide remembers your choice.
 
-These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
-
 ![LasGuide 1.6.2 on first launch with Expert mode off](images/main-start-card-light.png)
 *LasGuide 1.6.2 on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). The window looks the same on Windows and Mac.*
 
@@ -124,7 +122,7 @@ On an empty window, **How to start? › Use my own LiDAR files** is the same as 
 
 ## Analysis
 
-The **Analysis** menu is new in the 1.5.x Expert workflow. The same tools also sit on the Analysis row under the step bar, once **④ Build map file** is the green step and the window is tall enough (about 780 px or more). On a short window the row is hidden so the map keeps room; the menu still opens the same tools.
+The **Analysis** menu is part of the Expert workflow. The same tools also sit on the Analysis row under the step bar, once **④ Build map file** is the green step and the window is tall enough (about 780 px or more). On a short window the row is hidden so the map keeps room; the menu still opens the same tools.
 
 ![Analysis menu, Expert mode off](images/menu-analysis-simple-1-6-2.png)
 *Analysis menu, Expert mode off: **Switch to Expert for analysis tools**.*
@@ -206,7 +204,7 @@ Useful buttons on the tabs:
 | **Choose location…** | Reproject | Assigns a coordinate system when a file doesn't have one. |
 | **Change area…** | Merge/Crop | Draws or changes the crop on the main map (the same drawing as Find LiDAR's **Draw area**). |
 | **Fill from data** | Merge/Crop | Sets the crop box to the combined extent of the ticked tiles. |
-| **Generate DEM** | Raster DEM | Makes one GeoTIFF elevation grid and one hillshade in the results folder, and adds it to the Raster DEM list. Same idea as **Analysis › Generate DEM**. → [DEM generation](DEM-Generation) |
+| **Generate DEM** | Raster DEM | Writes a bare-earth GeoTIFF, a hillshade, and (if **Also make slope map** is on) a slope picture, and adds the DEM to the Raster DEM list. Same action as **Analysis › Generate DEM**. → [DEM generation](DEM-Generation) |
 | **Open folder** | Raster DEM, after Generate DEM | Opens the folder with those DEM files. |
 | **WhiteboxTools…** | Process options › …, and **Files › Settings…** | Set up, update or locate WhiteboxTools. Needed for **Analysis › Contours** and the **Advanced ▾** tools. |
 
@@ -217,7 +215,7 @@ The right-hand pane changes with the mode. With **Expert mode off**, the **Layer
 The map toolbar above the preview has the **basemap** list (OpenStreetMap, Satellite (Esri), OpenTopoMap, Topo (Esri), LiDAR availability, Livelox events (world), MapAnt for Spain, Finland, Switzerland and Luxembourg, and Blank (offline)), an **Opacity** slider, and chips for Hillshade, Square, Vegetation, Water, Cliffs, and **Zoom to your area**.
 
 ![The basemap list on the map toolbar](images/menu-basemap-1-6-2.png)
-*The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland and Luxembourg. MapAnt entries are comparison basemaps, not LiDAR sources. They sit on OpenStreetMap at the Opacity slider. In 1.6.2 Find LiDAR does not ask you to pick MapAnt instead of LiDAR — switch the basemap here if you want to compare.*
+*The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland and Luxembourg. MapAnt entries are comparison basemaps, not LiDAR sources. They sit on OpenStreetMap at the Opacity slider. Find LiDAR does not ask you to pick MapAnt instead of LiDAR — switch the basemap here if you want to compare.*
 
 ## Log section
 

@@ -27,7 +27,7 @@ Most MapAnt projects use pullauta, the same map engine LasGuide runs, to turn na
 | Sweden ([GoKartor](https://www.gokartor.se/licens/)) | pullauta for contours, finished in OCAD | Private non-commercial viewing; other use needs a licence |
 | Switzerland ([mapant.ch](https://mapant.ch)) | OCAD, not pullauta, from swisstopo data | Map tiles, georeferenced tiles for OCAD |
 | France ([mapant.fr](https://mapant.fr/blog/cassini-pour-les-nuls)) | Started with pullauta; now Cassini, a tool inspired by it | Map tiles |
-| Luxembourg ([mapant.orienteering.lu](https://mapant.orienteering.lu/)) | pullauta; in LasGuide the tiles come from mapant-lasguide.orienteering.lu | Map tiles. **MapAnt Luxembourg** is a basemap in LasGuide 1.5.4 and later. |
+| Luxembourg ([mapant.orienteering.lu](https://mapant.orienteering.lu/)) | pullauta; in LasGuide the tiles come from mapant-lasguide.orienteering.lu | Map tiles. **MapAnt Luxembourg** is a basemap in LasGuide. |
 | Germany ([mapant-germany](https://github.com/grst/mapant-germany)), New Zealand ([omap.nz](https://omap.nz)) | pullauta | Map tiles (Germany: vector tiles, non-commercial licence). These are not basemaps in LasGuide. |
 
 The full list of projects is on [mapant.net](https://mapant.net/).

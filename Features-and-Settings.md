@@ -1,12 +1,12 @@
-# Features and settings (1.6.2)
+# Features and settings
 
-A reference for every main feature in LasGuide: what it does, how the app handles it, and the settings (default and range). Defaults and ranges were taken from the 1.5.6 source. The 1.5.8 release changed which analysis settings reach the saved map; 1.6.1 changed Compare, Tune and Vegetation-after-restore; 1.6.2 changed the Tune vegetation legend and density cuts, live greens while you drag, the save preview, and Compare's names. Those rows are updated below; other defaults were not re-checked for 1.6.2.
+A reference for every main feature in LasGuide: what it does, how the app handles it, and the settings (default and range).
 
 LasGuide is a desktop app for making orienteering base maps from LiDAR, free for non-commercial use. Site: [lasguide.app](https://lasguide.app).
 
 **Three rules that are easy to miss**
 
-1. **Most analysis settings are written into the saved map** (`.omap` / `.ocd`) when you next **Make map** / **④ Build map file**: forest **density**, **Canopy cover** (the marker where forest starts, which also drives the open-land edge), **cliff angle**, **marsh sensitivity** (0 removes marsh from the last run), **knoll sensitivity**, the **Small knolls** and **Form lines** check boxes, the **Templates** choices, the **Streams** setting (ISOM 306, and 305 for large catchments), **Add Fight / no-go as ISOM 411**, and **Keep small vegetation**. **Open land with scattered trees (402)** is still **preview only** (the Preview square and Compare). Open yellow on the saved map is 403. Details: [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158) · [The workflow](Workflow#7-tune-the-layers).
+1. **Most analysis settings are written into the saved map** (`.omap` / `.ocd`) when you next **Make map** / **④ Build map file**: forest **density**, **Canopy cover** (the marker where forest starts, which also drives the open-land edge), **cliff angle**, **marsh sensitivity** (0 removes marsh from the last run), **knoll sensitivity**, the **Small knolls** and **Form lines** check boxes, the **Templates** choices, the **Streams** setting (ISOM 306, and 305 for large catchments), **Add Fight / no-go as ISOM 411**, and **Keep small vegetation**. **Open land with scattered trees (402)** is still **preview only** (the Preview square and Compare). Open yellow on the saved map is 403. Details: [Analysis Suite](Analysis-Suite#what-changes-the-saved-map) · [The workflow](Workflow#7-tune-the-layers).
 2. Controls that have no engine yet are greyed and tip **Coming in a later version**: **Isolated trees**, **Form line position**, **Extra contours**, **boulder** detection / sensitivity / size, and **Add the roofs found in the points to OpenStreetMap's buildings**. They do not work yet.
 3. **Buildings come from OpenStreetMap**, from **② Extract map data**. LasGuide does not pick buildings out of the LiDAR points. (Settings › Map defaults has an experimental, Expert-only box that paints building blocks onto the map image; it is not saved in the `.omap`.)
 
@@ -20,7 +20,7 @@ For a short walk-through, see the [Help Guide](Help-Guide) and [the workflow](Wo
 
 **How it is handled.** The finder has three steps: **1 Search or select**, **2 Choose your data**, **3 Download**. You search a place, draw a box (**Draw area**) or use a park outline, optionally add a buffer, then press **Continue to choose your data**. LasGuide queries the public catalogues for that box and lists matching datasets. You pick one (on US data you may also pick a quality level), then **Download the files**. Files land in a local folder and are added as input. You can also skip the finder and drop files you already have onto the window, or use **Files › Open files…**. **Files › Work offline** skips network lookups.
 
-**Sources in 1.5.6.** The in-app countries list (and the Find LiDAR tip) names:
+**Sources.** The in-app countries list (and the Find LiDAR tip) names:
 
 - **United States:** USGS
 - **Canada:** NRCan; **British Columbia:** LidarBC
@@ -148,17 +148,17 @@ Header in the app: **Whitebox tools · Expert mode**. These need a DEM first (st
 
 ### Slope
 
-A slope layer from the DEM, for finding steep ground, cliffs and earthbanks. **Cliffs sensitivity** (default 50, 0–100) and **Min. slope (deg)** (default **35**, **20–60**) control how the **Cliffs** preview is drawn. In 1.5.8 the cliff angle (the slope that counts as a cliff) is also written into the saved map; the slider and the Expert field stay in step. **Show cliffs** default is off.
+A slope layer from the DEM, for finding steep ground, cliffs and earthbanks. **Cliffs sensitivity** (default 50, 0–100) and **Min. slope (deg)** (default **35**, **20–60**) control how the **Cliffs** preview is drawn. The cliff angle (the slope that counts as a cliff) is also written into the saved map; the slider and the Expert field stay in step. **Show cliffs** default is off.
 
 ### Depressions
 
-Highlights pits, knolls and small hollows. Pairs with the landform sliders. In 1.5.8, **Knoll sensitivity** reaches the map program, and the **Small knolls** and **Form lines** check boxes are saved in the `.omap` (in 1.5.6 they redrew only the preview).
+Highlights pits, knolls and small hollows. Pairs with the landform sliders. **Knoll sensitivity** reaches the map program, and the **Small knolls** and **Form lines** check boxes are saved in the `.omap`.
 
 | Setting | Default | Range | Written to the saved map? |
 |---|---|---|---|
-| **Small knolls, depressions, pits and gullies** (on) | On | On / off | **Saved in the `.omap`** (1.5.8). |
-| **Knoll sensitivity** (landform slider) | **50** | 0–100 | **Saved:** reaches the map program (1.5.8). Before 1.5.8, saved knolls 109/111 used a fixed 0.6. |
-| **Form lines** on | On | On / off | **Saved in the `.omap`** (1.5.8). The Process options preset **Off** also turns them off. |
+| **Small knolls, depressions, pits and gullies** (on) | On | On / off | **Saved in the `.omap`**. |
+| **Knoll sensitivity** (landform slider) | **50** | 0–100 | **Saved:** reaches the map program. |
+| **Form lines** on | On | On / off | **Saved in the `.omap`**. The Process options preset **Off** also turns them off. |
 | Form sensitivity | **37** (matches form-line steepness 0.37) | 0–100 | **Yes, on the next map run** — synced to the map program's `formlinesteepness`. |
 | Form line position | **50** | 0–100 | **Grey: Coming in a later version.** Does nothing yet. |
 
@@ -170,7 +170,7 @@ Shows a vegetation picture from the points. Needs a DEM, not the CREATE **Contou
 
 | Setting | Default | Range / meaning | Preview or saved map? |
 |---|---|---|---|
-| Forest density cuts | **30 / 60 / 85** | Runnable forest (405), Slow running (406), Walk (408) and Fight (410). The Default, More runnable and Less runnable presets set all three. A fixed legend above the bar shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. | **Saved** (from 1.5.8): changes the vegetation drawn and the darker bands in the `.omap`. In 1.6.2 the live greens update while you drag the cuts. |
+| Forest density cuts | **30 / 60 / 85** | Runnable forest (405), Slow running (406), Walk (408) and Fight (410). The Default, More runnable and Less runnable presets set all three. A fixed legend above the bar shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. | **Saved:** changes the vegetation drawn and the darker bands in the `.omap`. The live greens update while you drag the cuts. |
 | **Green opacity** | **70 %** | Sets how strongly the greens cover the map. | The live greens update while you drag, including over the Vegetation preview and in a Compare pane showing Vegetation. |
 | **Canopy cover:** drag the marker where forest starts | **70** (open to the left, forest to the right) | 0–100. Bands: **401 open**, 405–408 forest | **Saved.** The marker you drag also drives the open-land edge the map program uses. |
 | **Open land with scattered trees (402)** | Off | On / off | **Preview / Compare only.** Not written to the saved `.omap` (open yellow there is 403). |
@@ -183,11 +183,11 @@ Shows a vegetation picture from the points. Needs a DEM, not the CREATE **Contou
 
 ### Compare ◧
 
-Two views side by side. When both exist, including after a restore, the left dropdown starts as **Original** and the right as **Your changes** (the source file name is a hover tip). **Linked** keeps pan and zoom together. **⇄** swaps the pictures, captions and dropdowns. Each dropdown lists layers that already exist (**Vegetation**, **Hillshade**, **Map**, and so on). In the Compare header, **Tune…** is a gear icon; the Vegetation and Slope sliders, with **Update** and **Revert**, sit in a reserved row under CREATE / ANALYSE and do not cover Generate DEM. The Tune Vegetation slider moves the forest-density cuts. In 1.6.2 the live greens update while you drag. This is a viewing tool; it does not write a map file until you press **Make map**. → [The workflow](Workflow#8-read-compare)
+Two views side by side. When both exist, including after a restore, the left dropdown starts as **Original** and the right as **Your changes** (the source file name is a hover tip). **Linked** keeps pan and zoom together. **⇄** swaps the pictures, captions and dropdowns. Each dropdown lists layers that already exist (**Vegetation**, **Hillshade**, **Map**, and so on). In the Compare header, **Tune…** is a gear icon; the Vegetation and Slope sliders, with **Update** and **Revert**, sit in a reserved row under CREATE / ANALYSE and do not cover Generate DEM. The Tune Vegetation slider moves the forest-density cuts. The live greens update while you drag. This is a viewing tool; it does not write a map file until you press **Make map**. → [The workflow](Workflow#8-read-compare)
 
 ### Coming in a later version (greyed)
 
-These widgets are shown but disabled, with the tip **Coming in a later version**. They have no engine in 1.6.2:
+These widgets are shown but disabled, with the tip **Coming in a later version**. They have no engine yet:
 
 | Control | Shown default (unused) |
 |---|---|
@@ -213,12 +213,12 @@ These widgets are shown but disabled, with the tip **Coming in a later version**
 | Chips | — | **Hillshade**, **Square**, **Vegetation**, **Water**, **Cliffs**, **No basemap** | Quick toggles |
 | **Show vegetation** | On | | |
 | **Show water** | Off | | Water / streams preview |
-| **Streams: area draining to where they start** (Expert; Simple: **Area draining to where a stream starts**) | **1 ha** (10,000 m²) | **1,000 m² (0.1 ha)–50 ha**, log scale. Hint: “Larger catchment → fewer streams”. Higher draws fewer streams. | **Saved (1.5.8):** the Streams setting draws LiDAR streams as ISOM 306, and 305 where a larger area drains in. Also drives the preview and Advanced **Streams & drainage**. Map types still set the smallest mapped water area (500 m² forest, 100 m² sprint). OpenStreetMap water and LiDAR streams can both appear on the same map. |
-| **Marsh sensitivity (308)** | **6** | 0–10 | **Saved (1.5.8):** applied when the map is saved; **0 removes marsh from the last run**. Marsh patches can be written into the `.omap` as 308. Also used in the preview. |
+| **Streams: area draining to where they start** (Expert; Simple: **Area draining to where a stream starts**) | **1 ha** (10,000 m²) | **1,000 m² (0.1 ha)–50 ha**, log scale. Hint: “Larger catchment → fewer streams”. Higher draws fewer streams. | **Saved:** the Streams setting draws LiDAR streams as ISOM 306, and 305 where a larger area drains in. Also drives the preview and Advanced **Streams & drainage**. Map types still set the smallest mapped water area (500 m² forest, 100 m² sprint). OpenStreetMap water and LiDAR streams can both appear on the same map. |
+| **Marsh sensitivity (308)** | **6** | 0–10 | **Saved:** applied when the map is saved; **0 removes marsh from the last run**. Marsh patches can be written into the `.omap` as 308. Also used in the preview. |
 | **Show cliffs** | Off | | Cliffs preview |
 | **Cliffs sensitivity** | **50** | 0–100 | Preview |
-| **Min. slope (deg)** for cliffs (cliff angle) | **35** | 20–60 | **Saved (1.5.8):** how steep a slope has to be to be drawn as a cliff |
-| Density cuts (Runnable forest **405**, Slow running **406**, Walk **408**, Fight **410**) | 30 / 60 / 85 | 0–100 | **Saved (1.5.8)** — see Vegetation |
+| **Min. slope (deg)** for cliffs (cliff angle) | **35** | 20–60 | **Saved:** how steep a slope has to be to be drawn as a cliff |
+| Density cuts (Runnable forest **405**, Slow running **406**, Walk **408**, Fight **410**) | 30 / 60 / 85 | 0–100 | **Saved** — see Vegetation |
 | Canopy **401 / 402 / 405–408** | Edge 70; 402 off | 0–100 | Preview — see Vegetation |
 
 **Shift** (default **0 m**, range **−20 to 20**, snaps to the contour interval) nudges contour height. It is shown in the preview and is synced to the map program's height offset (`zoffset`), so it is used on the next map run.
@@ -233,7 +233,7 @@ Map toolbar (not the same as the Expert step **① Select area**): **Zoom to you
 
 **What it does.** Writes the orienteering map file into the run folder: a `.omap` for OpenOrienteering Mapper, and usually a `.ocd` for OCAD 12, plus the printed PNG and world file.
 
-**How it is handled.** After the map program has built the tile images (and you have pressed **④ Build map file** in Expert mode, or after **Make map** in Basic mode), LasGuide packs contours, vegetation, OSM roads/buildings/water, and the layout into `.omap`. In 1.6.2, before an `.omap` is saved, a preview shows exactly what Save writes: the objects inside the capture-area frame, the scale, symbol set, coordinate system, object count, approximate size, and a **Save to:** line with the folder and file name. **Save** and **Cancel** sit at the top and are bigger than before. Cancel writes nothing. The automatic save with Expert mode off skips the preview. **Declination…** stays grey until that file exists. **Map files ▾** then offers the results folder, logs folder, and **Vegetation preview…**.
+**How it is handled.** After the map program has built the tile images (and you have pressed **④ Build map file** in Expert mode, or after **Make map** in Basic mode), LasGuide packs contours, vegetation, OSM roads/buildings/water, and the layout into `.omap`. Before an `.omap` is saved, a preview shows exactly what Save writes: the objects inside the capture-area frame, the scale, symbol set, coordinate system, object count, approximate size, and a **Save to:** line with the folder and file name. **Save** and **Cancel** sit at the top and are large. Cancel writes nothing. The automatic save with Expert mode off skips the preview. **Declination…** stays grey until that file exists. **Map files ▾** then offers the results folder, logs folder, and **Vegetation preview…**.
 
 | Setting | Default | Notes |
 |---|---|---|

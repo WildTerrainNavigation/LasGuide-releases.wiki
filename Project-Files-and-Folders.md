@@ -4,8 +4,6 @@ What a **LasGuide project** (`.lgd`) file remembers, where files are written on 
 
 LasGuide is free for personal, club, school and other non-commercial use.
 
-These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
-
 ```mermaid
 flowchart TD
     src["Your LiDAR .laz / .las — never changed"] --> add[Add files, Add folder, or Find LiDAR]
@@ -69,11 +67,11 @@ OpenStreetMap data is **not** saved inside the `.lgd` file, and it is **not** st
 2. **Shared cache.** Each Overpass request is also cached under the app data folder in `osm/`, as a file named `osm_` plus a short hash of the query, with a 7-day life. The same area can be reused across runs without a new download.
 3. **On the map, after a run.** The features that fall in the map are written next to that map as `<tile>_osm_isom.dxf` and `<tile>_osm_isom.geojson` (ISOM or ISSprOM symbol codes). Those are outputs, and they may later be moved with the other working files (see below). They are also built into the `.omap`.
 
-## The folder system from 1.6.0
+## The project folder
 
-From 1.6.0, each **new** project gets its own folder, named from the area and the date, in ASCII without spaces (for example `devils-lake_2026-11-29`). A rerun of the same files and crop uses that folder again.
+Each **new** project gets its own folder, named from the area and the date, in ASCII without spaces (for example `devils-lake_2026-11-29`). A rerun of the same files and crop uses that folder again.
 
-The project's main folder holds only the map files (`.omap`, `.ocd`, the map PDF), the template files the map links, the `.lgd` project file and `LasGuide map info.txt`. LiDAR, working files, logs and manifests go in `las/`, `work/` and `logs/` beside them. In a 1.6.0 folder, the ground DEM and hillshade are written to `work/dem` and `work/hillshade` from the start, so the top of the folder stays clean during a run.
+The project's main folder holds only the map files (`.omap`, `.ocd`, the map PDF), the template files the map links, the `.lgd` project file and `LasGuide map info.txt`. LiDAR, working files, logs and manifests go in `las/`, `work/` and `logs/` beside them. The ground DEM, hillshade and (if you asked for it) slope picture are written to `work/dem` and `work/hillshade`, so the top of the folder stays clean during a run.
 
 ```
 devils-lake_2026-11-29/              area and date; a rerun of the same files reuses this folder
@@ -94,14 +92,16 @@ Opening an older project, or a `LasGuide YYYY-MM-DD HHMM` folder, **leaves its f
 
 Your original `.las` / `.laz` files are never changed. A file that is still valid is skipped on a rerun; a missing or stale file is rebuilt. The log says how many were reused and how many were rebuilt.
 
-## The folder system in 1.5.x (older runs)
+## Older run folders
 
-A 1.5.x run used three places: **your output folder**, the app's hidden **work folder**, and (for downloads) a **download folder** you choose. Your original `.las` / `.laz` files are never changed.
+Opening an older project, or a `LasGuide YYYY-MM-DD HHMM` folder, **leaves its files where they are**. Those folders are not moved or rewritten. A rerun of the same files still uses them. Older run folders often use `dem/` and `hillshade/` at the top of the output folder, and they may also use the app's hidden work folder and a download folder you chose. Your original `.las` / `.laz` files are never changed.
+
+A typical older run looks like this:
 
 ```
 Your output folder/                          (the path in Output:)
   dem/                                       Generate DEM, only when no map has been made yet in this session
-  hillshade/                                 same case: one hillshade for the whole area
+  hillshade/                                 same case: hillshade for the whole area
   LasGuide 2026-11-11 0845/                  one new folder per run (time is local)
     LasGuide 2026-11-11.omap                 the map file (`.omap`), with the OCAD `.ocd` next to it
     LasGuide map info.txt
@@ -152,37 +152,28 @@ App data folder
 
 ## Recommended folder layout
 
-Yes: keep a **shared source library** of original LiDAR called `LiDAR-library`, with one subfolder per dataset (for example `LiDAR-library/NOAA-NC-2015/` and `LiDAR-library/USGS-MT-statewide/`), and put **all of this map's project files in one folder**, with clearly named subfolders for working files, templates, the `.omap` and the OCAD file.
+Keep a **shared source library** of original LiDAR called `LiDAR-library`, with one subfolder per dataset (for example `LiDAR-library/NOAA-NC-2015/` and `LiDAR-library/USGS-MT-statewide/`). Put **all of this map's project files in one folder**. New projects already do that: maps, templates and the `.lgd` at the top, with `las/`, `work/` and `logs/` beside them.
 
 That matches common practice. QGIS projects sit in a project folder and can use a shared data library (relative paths for files that travel with the project, full paths for the library). Orienteering mapping guides (OCAD and OpenOrienteering Mapper) use one folder per map, with separate places for LiDAR, templates and the finished map. LiDAR tools such as PDAL keep large point-cloud libraries in one stable place and only write project outputs beside the project — they do not copy the source tiles into every job.
 
-This is already close to how the downloader works: tiles go into a shared folder with one subfolder per dataset, and are reused. Today's default name is still `USGS-LiDAR` for US and Canada (NOAA, state and Canada downloads use that same folder), and a separate `lidar/` folder for other countries. The recommended name is `LiDAR-library`, because the files are not always from USGS — North Carolina often comes from NOAA, and European data comes from national agencies. The gap today is that the project file, temporary work, templates, `.omap` and `.ocd` do not live together in one easy-to-browse folder.
+The downloader already uses a shared folder with one subfolder per dataset, and reuses tiles that are already there. The default name is still `USGS-LiDAR` for US and Canada (NOAA, state and Canada downloads use that same folder), and a separate `lidar/` folder for other countries. The recommended name is `LiDAR-library`, because the files are not always from USGS — North Carolina often comes from NOAA, and European data comes from national agencies. You do not need to rename or move an existing library. The project folder does not duplicate a whole dataset into every map; it keeps this map's links or copies in `las/`.
 
-### What works today
+### Where files live
 
-| What | Where it lives today |
+| What | Where it lives |
 |---|---|
 | Original LiDAR | The folder you added, or the download folder: `USGS-LiDAR/<dataset>` for the US/Canada finder (default under your home folder), or `lidar/` for other countries |
-| Project file (`.lgd`) | Wherever you saved it. It stores full paths, not paths relative to itself |
-| Temporary work (reproject, crop, pullauta temps) | The app's work folder: next to the app on Windows, or in app data on a Mac |
-| Templates and pictures (vegetation, hillshade from a map run, water) | Mixed into a new dated folder inside your output folder, for example `LasGuide 2026-11-11 0845` |
-| Generate DEM (one grid and one hillshade for the whole area) | Before a map in this session: the Output folder itself (`dem/<file>_dtm.tif` or `dem/merged_dtm.tif`, and `hillshade/`). After a map run: that run’s folder. After the usual tidy, that is the app data `runs/` folder, not next to the `.omap`. Use the **Open folder** link to find them. See [DEM generation](DEM-Generation) |
-| `.omap` and map info | The same dated run folder |
-| OCAD (`.ocd`) | Saved next to the `.omap`, in that same run folder |
-| OpenStreetMap data | A shared 7-day cache in app data `osm/`, plus `osm_selection.json` in the work folder — not in the project |
-| Leftover working files after cleanup | Moved to the app data `runs/` folder, which is easy to miss |
+| Project file (`.lgd`), `.omap`, `.ocd`, map info and linked templates | The top of the project folder |
+| Temporary work (reproject, crop, pullauta temps) | `work/` in the project folder |
+| Generate DEM (the GeoTIFF, hillshade, and a slope picture if that option is on) | `work/dem` and `work/hillshade`. After a tidied map run the files may sit in the app data `runs/` folder; use the **Open folder** link to find them. See [DEM generation](DEM-Generation) |
+| OpenStreetMap data | A shared 7-day cache in app data `osm/`, plus `osm_selection.json` in the work folder |
+| Leftover working files after cleanup | May be moved to the app data `runs/` folder |
 
-Your original `.las` / `.laz` files are never copied into the run folder and are never changed.
-
-### Older notes, and the 1.6.0 folder
-
-The table above describes **1.5.x** runs (`LasGuide YYYY-MM-DD HHMM` folders, work next to the app, DEM sometimes in the output folder). **From 1.6.0** the project folder layout in the section at the top of this page is what the app writes for new projects: maps at the top, `las/`, `work/` and `logs/` beside them.
-
-A shared LiDAR library is still a good idea for original tiles (the downloader still uses `USGS-LiDAR` for the US and Canada, and `lidar/` for other countries). You do not need to rename or move an existing library. The 1.6.0 project folder does not duplicate a whole dataset into every map; it keeps this map's links or copies in `las/`.
+Your original `.las` / `.laz` files are never copied into the project and are never changed. Older `LasGuide YYYY-MM-DD HHMM` folders still look like the tree in [Older run folders](#older-run-folders).
 
 ## How files move from LiDAR to the map
 
-The steps are the same in 1.5.x and in 1.6.0. From 1.6.0 the folders they write are the project folder described above (`las/`, `work/`, `logs/`, maps at the top).
+The steps write into the project folder described above (`las/`, `work/`, `logs/`, maps at the top).
 
 ![How files move from LiDAR to the finished map](images/file-flow.png)
 

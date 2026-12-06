@@ -2,7 +2,7 @@
 
 Make a first orienteering base map from LiDAR in a few minutes. Leave **Expert mode** **Off** for the everyday path. LasGuide is free for non-commercial use.
 
-These pages describe the first-map path. The screenshot is from **1.6.2**. The step-by-step logic for LasGuide **1.6.2** (the right order after LiDAR analysis, Tune, Compare, and what to wait for) is on [The workflow](Workflow). A short reminder is the [Help Guide](Help-Guide).
+These pages describe the first-map path. The step-by-step order after LiDAR analysis — Tune, Compare, and what to wait for — is on [The workflow](Workflow). A short reminder is the [Help Guide](Help-Guide).
 
 ![LasGuide 1.6.2 on first launch with Expert mode off](images/main-start-card-light.png)
 *LasGuide 1.6.2 on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). The window looks the same on Windows and Mac.*
@@ -51,7 +51,7 @@ The **ⓘ** button (**Info / CRS…**) shows each file's coordinate system and u
 
 **Cancel** on the bottom bar stops the run. Finished tiles are kept.
 
-*1.5.6:* in **Expert mode: On**, the run pauses after the LiDAR step so you can use the analysis tools. A green **Make map** button is pinned above the layers. Expert mode Off carries straight on to the map file. → [The workflow](Workflow#the-pause-after-lidar-expert-mode)
+In **Expert mode: On**, the run pauses after the LiDAR step so you can use the analysis tools. A green **Make map** button is pinned above the layers. Expert mode Off carries straight on to the map file. → [The workflow](Workflow#the-pause-after-lidar-expert-mode)
 
 **4. Read the Finished window, then open the map file.** **⑤ Output** / **Map files** opens the finished `.omap` (and `.ocd`, unless you turned that off). To see the Finished window again later, use **Files › Open recent › your project › Show results…**.
 

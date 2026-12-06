@@ -4,7 +4,7 @@
 
 LasGuide walks you from raw LiDAR to a finished orienteering map, step by step.
 
-**LasGuide** is a desktop app for Windows, Mac and Linux, free for non-commercial use. The current release is **1.6.2** (30 November 2026): the Tune vegetation legend is fixed to four columns, with two rows of two on a narrow panel; the save preview shows **Save to:** and has bigger Save and Cancel buttons; the live greens now update while you drag the Tune sliders. What's in each release: [Version history](Version-History). It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map. You don't need LAStools or the command line. The app can also reproject, merge, crop and hillshade your data first, and it shows every tile on a live map. (The map engine credit is in [About](About).)
+**LasGuide** is a desktop app for Windows, Mac and Linux, free for non-commercial use. The current release is **1.6.2** (30 November 2026). What's in each release: [Version history](Version-History). It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map. You don't need LAStools or the command line. The app can also reproject, merge, crop and hillshade your data first, and it shows every tile on a live map. (The map engine credit is in [About](About).)
 
 It's for orienteering mappers, course setters and clubs who have LiDAR data and want a usable contour and vegetation base map to finish in OCAD or OpenOrienteering Mapper.
 
@@ -39,21 +39,23 @@ New to the app? Start here:
 | Get started | Prepare the data | Make the map | Help |
 |---|---|---|---|
 | [Installation](Installation) | [File info and CRS](File-Info-and-CRS) | [Map generation](Map-Generation) | [FAQ and troubleshooting](FAQ) |
-| [Getting started](Getting-Started) · [Help Guide](Help-Guide) · [Features and settings](Features-and-Settings) | [Reproject to UTM](Reproject-to-UTM) | [Analysis Suite](Analysis-Suite) | [Log and diagnostics](Log-and-Diagnostics) |
-| [Simple mode](Simple-Mode) | [Merge and crop](Merge-and-Crop) | [Hillshade](Hillshade) | [Glossary](Glossary) |
-| [Expert mode](Advanced-Mode) | [US State Plane data](US-State-Plane-Data) | [Large areas](Large-Areas) | [Version history](Version-History) |
-| [Finding LiDAR](Finding-LiDAR) | [Crop and map types](Crop-and-Map-Types) | [Export to OOM (.omap)](Export-to-OOM) · [OCAD symbols](OCAD‐symbols) | [Menus](Menus) · [Help menu](Help-Menu) |
+| [Getting started](Getting-Started) · [Help Guide](Help-Guide) · [Features and settings](Features-and-Settings) | [Reproject to UTM](Reproject-to-UTM) | [Export to OOM (.omap)](Export-to-OOM) · [OCAD symbols](OCAD‐symbols) | [Log and diagnostics](Log-and-Diagnostics) |
+| [Simple mode](Simple-Mode) | [Merge and crop](Merge-and-Crop) | [Large areas](Large-Areas) | [Glossary](Glossary) |
+| [Expert mode](Advanced-Mode) | [US State Plane data](US-State-Plane-Data) |  | [Version history](Version-History) |
+| [Finding LiDAR](Finding-LiDAR) | [Crop and map types](Crop-and-Map-Types) |  | [Menus](Menus) · [Help menu](Help-Menu) |
+
+**Expert Analysis Suite:** [Analysis Suite](Analysis-Suite) · [DEM generation](DEM-Generation) · [DEMs vs pullauta](DEMs-and-pullauta) · [Hillshade](Hillshade) · [Vegetation analysis](Vegetation-analysis) · [Layers](Layers) · [Accuracy checks](Accuracy-Checks) · [Stats](Stats)
 
 ## Screens and steps
 Need help with one part of the window? Each step on the step bar, each Run progress chip and each tab has its own page:
 
-**Info** → [File info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and crop](Merge-and-Crop) and [Crop and map types](Crop-and-Map-Types) · **Hillshade** → [Hillshade](Hillshade) · **Map** → [Map generation](Map-Generation) · **Analysis** → [Analysis Suite](Analysis-Suite) · **Layers** → [Layers](Layers) · **Save as .omap** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **▾ Log** → [Log and diagnostics](Log-and-Diagnostics) · **Raster DEM** → [DEM generation](DEM-Generation) · **Declination…** → [Export to OOM](Export-to-OOM#magnetic-north) · **Files / View / Help** → [Menus](Menus) · [Help menu](Help-Menu)
+**Info** → [File info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and crop](Merge-and-Crop) and [Crop and map types](Crop-and-Map-Types) · **Map** → [Map generation](Map-Generation) · **Save as .omap** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **▾ Log** → [Log and diagnostics](Log-and-Diagnostics) · **Files / View / Help** → [Menus](Menus) · [Help menu](Help-Menu). Expert analysis tools, Raster DEM, Hillshade and Layers: [Expert Analysis Suite](#expert-analysis-suite) above, or **Declination…** → [Export to OOM](Export-to-OOM#magnetic-north).
 
 Also: [Accuracy checks](Accuracy-Checks) · [MapAnt maps](MapAnt) · [How US LiDAR download works](Finding-and-Downloading-US-LiDAR) · [Feedback and license](Feedback-and-License) · [Privacy](Privacy) · [About LasGuide](About)
 
 ## Downloads
-The current release is **v1.6.2**. Ready-to-run builds for Windows, Mac and Linux are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest): `LasGuide-Setup-x64.exe`, `LasGuide-windows-x64.zip`, `LasGuide-macos-arm64.dmg` and `.zip`, `LasGuide-macos-x86_64.dmg` and `.zip`, `LasGuide-linux-x86_64`, and `SHA256SUMS.txt`. How to install: [Installation](Installation). What changed: [Version history](Version-History). What's next: [Proposed releases](Proposed-releases). For analysis tools, Compare, templates and Fight 411, see [Analysis Suite](Analysis-Suite). Background: [Vegetation analysis](Vegetation-analysis).
+The current release is **v1.6.2**. Ready-to-run builds for Windows, Mac and Linux are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest): `LasGuide-Setup-x64.exe`, `LasGuide-windows-x64.zip`, `LasGuide-macos-arm64.dmg` and `.zip`, `LasGuide-macos-x86_64.dmg` and `.zip`, `LasGuide-linux-x86_64`, and `SHA256SUMS.txt`. How to install: [Installation](Installation). What changed: [Version history](Version-History). What's next: [Proposed releases](Proposed-releases). Analysis tools: [Analysis Suite](Analysis-Suite).
 
 **Android companion (preview):** LasGuide maps on your phone, with GPS and field notes. See [Android companion](Android-companion).
 
-*Most screenshots on this wiki are from **1.6.2** on a Linux test machine with sample data; the text describes **1.6.2**. A shot from an earlier version says so in its caption, and its labels may differ from the app (older step-page shots remain for Crop, MapAnt Spain and the Windows installer). The same window looks the same on Windows and Mac.*
+*Most screenshots on this wiki are from LasGuide 1.6.2 on a Linux test machine with sample data. A shot from an earlier version says so in its caption, and its labels may differ from the app (older step-page shots remain for Crop, MapAnt Spain and the Windows installer). The same window looks the same on Windows and Mac.*

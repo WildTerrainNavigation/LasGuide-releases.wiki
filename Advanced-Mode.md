@@ -2,8 +2,6 @@
 
 Shows the full LiDAR preparation workflow: **Info → Reproject → Merge → Crop → Hillshade → DEM (optional) → Map**, plus the [Analysis Suite](Analysis-Suite). You can turn each preparation step on or off.
 
-These pages describe LasGuide **1.6.2**. Some screenshots are from earlier versions and say so.
-
 ```mermaid
 flowchart TD
     on[Expert mode: On] --> bar[Select area → Extract map data → LiDAR analysis → Build map file]
@@ -34,7 +32,7 @@ The step bar is **① Select area** → **② Extract map data** → **③ LiDAR
 2. The process tabs: **Map**, **Reproject**, **Merge/Crop**, **Hillshade**, and **Raster DEM**.
 3. **Crop** / **Change area…** in the map toolbar or Merge/Crop tab lets you draw a crop box or polygon on the map, once tiles are selected with **① Select area**. → [Crop and map types](Crop-and-Map-Types)
 4. **③ LiDAR analysis** runs the switched-on preparation steps and the map engine. The [Analysis Suite](Analysis-Suite) tools appear once **④ Build map file** is the green step (the Analysis row needs a tall enough window; the **Analysis** menu always works).
-4a. **New in 1.5.6: the pause.** When ③ finishes, LasGuide stops so you can use the analysis tools. A green **Make map** button is pinned above the layers and does the same as ④ Build map file. Nothing is saved until you press it. Expert mode Off does not pause. → [The workflow](Workflow#the-pause-after-lidar-expert-mode)
+4a. **The pause.** When ③ finishes, LasGuide stops so you can use the analysis tools. A green **Make map** button is pinned above the layers and does the same as ④ Build map file. Nothing is saved until you press it. Expert mode Off does not pause. → [The workflow](Workflow#the-pause-after-lidar-expert-mode)
 5. **④ Build map file** writes the `.omap` and, unless you turn it off, the `.ocd`.
 
 Expert-only Map options include **Make the map (pullauta)** (uncheck it to prepare data only), **Detect buildings (experimental pullauta feature)** (off), **Only run on UTM in meters (guard)**, and **Copy prepared LAZ to output folder**.
@@ -62,7 +60,7 @@ Each run-step tab has **Next ▸** at the bottom (Enter does the same), and on t
 
 ## Raster DEM
 
-In Expert mode, the left panel also has a **Raster DEM** tab. **Generate DEM** makes one GeoTIFF elevation grid and one hillshade from the LiDAR files you added. **Generate DEM** and **Grid size (m)** sit at the top of the tab; there is no Start button here. After it finishes, **Open folder** shows those files. An optional **DEM** step on the Run progress strip (off by default) makes the DEM after each map run. **Files › Settings…** / **WhiteboxTools…** can fetch WhiteboxTools if you want contours from a DEM. DEM files stay separate from LiDAR and are never sent to pullauta. Details: [DEM generation](DEM-Generation). The same **Generate DEM** action is also on the [Analysis](Analysis-Suite) row.
+In Expert mode, the left panel also has a **Raster DEM** tab. **Generate DEM** writes a bare-earth GeoTIFF, a hillshade, and (if **Also make slope map** is on) a slope picture. **Generate DEM** and **Grid size (m)** sit at the top of the tab; there is no Start button here. After it finishes, **Open folder** shows those files. An optional **DEM** step on the Run progress strip (off by default) makes the DEM after each map run. **Files › Settings…** / **WhiteboxTools…** can fetch WhiteboxTools if you want contours from a DEM. DEM files stay separate from LiDAR and are never sent to pullauta. Details: [DEM generation](DEM-Generation). The same action is also on the [Analysis](Analysis-Suite) row.
 
 ## Notes and tips
 

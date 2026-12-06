@@ -29,7 +29,7 @@ Pick a **Map type** on the Map tab: new maps start at **Forest 1:7500** (5 m con
 Look next to **▶ Start** before you press it: the app shows a rough estimate such as *~10 min*. It's based on the number of points, the steps you've turned on and the cores in use. The first estimates on a new PC can be well off (in our test, ~2 s for a run that took 10 s), but the app learns from every run on your PC. After a run, the Finished window shows the actual time next to the estimate. → [Getting started](Getting-Started#steps)
 
 ### How many CPU cores does it use?
-The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less than your CPU cores, and fewer if memory is short (about 2 GB per pullauta process). To change it, open **Files › Settings… › Processing** (1.5.7 and later; untick **Choose processor cores automatically**), or **▸ Show advanced options** on the Map tab and set **CPU cores to use:**. → [Map generation](Map-Generation#options)
+The Map tab says, for example, *Using 7 of 8 cores*. The app uses about one less than your CPU cores, and fewer if memory is short (about 2 GB per pullauta process). To change it, open **Files › Settings… › Processing** (untick **Choose processor cores automatically**), or **▸ Show advanced options** on the Map tab and set **CPU cores to use:**. → [Map generation](Map-Generation#options)
 
 ### How do I see the results of an earlier run again?
 **Files › Open recent › your project › Show results…** reopens the Finished window with the list of output files, without running anything. → [Settings and options](Settings-and-Advanced-Options#steps)
@@ -53,10 +53,10 @@ LasGuide makes the orienteering base map from LiDAR; OOM and OCAD are where you 
 A DEM is a grid of heights, good for contours, hillshade and slope. LasGuide also builds the orienteering map from the raw LiDAR points, including vegetation. → [DEMs and pullauta](DEMs-and-pullauta#faq-dem-vs-pullauta).
 
 ### Where are the settings?
-**Files › Settings…** opens one window with seven tabs: General, Folders & saving, Map defaults, Processing, Tools, Network & data and Advanced (LasGuide 1.5.7 and later). OK, Apply, Cancel and Reset to defaults are at the top. Nothing is saved until you press OK or Apply. → [Settings and options](Settings-and-Advanced-Options#the-settings-window-157-and-later)
+**Files › Settings…** opens one window with seven tabs: General, Folders & saving, Map defaults, Processing, Tools, Network & data and Advanced. OK, Apply, Cancel and Reset to defaults are at the top. Nothing is saved until you press OK or Apply. → [Settings and options](Settings-and-Advanced-Options#the-settings-window)
 
 ### I moved a vegetation, cliff, knoll or marsh slider. Does it change my map?
-Yes: most analysis settings are written into the saved map when you press **Make map** / **④ Build map file** (from 1.5.8). From 1.6.1, **Forest density** and **Canopy cover** (the marker where forest starts) reach the saved map; **Open land with scattered trees (402)** is still preview and Compare only (open yellow on the saved map is 403). In 1.6.2 the live greens update while you drag the Tune sliders. → [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158) · [The workflow](Workflow#7-tune-the-layers)
+Yes: most analysis settings are written into the saved map when you press **Make map** / **④ Build map file**. **Forest density** and **Canopy cover** (the marker where forest starts) reach the saved map; **Open land with scattered trees (402)** is preview and Compare only (open yellow on the saved map is 403). The live greens update while you drag the Tune sliders. → [Analysis Suite](Analysis-Suite#what-changes-the-saved-map) · [The workflow](Workflow#7-tune-the-layers)
 
 ### Why are Isolated trees, Form line position, Extra contours, boulders and roofs grey?
 They are not working features yet. They are shown greyed, with the tip **Coming in a later version**, and they do not change the map. → [Proposed releases](Proposed-releases#coming-in-a-later-version)
@@ -104,15 +104,15 @@ Still stuck? Use **Help › Report a problem…**. It opens a bug form with the 
 
 ### Why is Generate DEM on the Raster DEM tab and on the Analysis row?
 
-They are the same action. The left **Raster DEM** tab is the tools path, with **Grid size** and **Open folder**. The Analysis row puts **Generate DEM** first because the other CREATE tools need its grid. **Contours** and **Advanced** also need WhiteboxTools, which read that GeoTIFF. → [Why Generate DEM is in two places](Analysis-Suite#why-generate-dem-is-in-two-places)
+They are the same action. Both write a bare-earth GeoTIFF, a hillshade, and (if **Also make slope map** is on) a slope picture. The left **Raster DEM** tab is the tools path, with **Grid size** and **Open folder**. The Analysis row puts **Generate DEM** first because the other CREATE tools need its grid. **Contours** and **Advanced** also need WhiteboxTools, which read that GeoTIFF. → [Why Generate DEM is in two places](Analysis-Suite#why-generate-dem-is-in-two-places)
 
 ### Vegetation is grey after I reopen a project, or I had to remake contours to get vegetation
 
-From 1.6.1, opening a project adopts the DEM already in the folder. Press **Vegetation** on its own; you do not need the CREATE **Contours** tool. If the button is still grey, hover it — it stays grey only until a DEM is ready. → [The workflow](Workflow#6-generate-the-dem-then-the-analysis-pictures-expert)
+Opening a project adopts the DEM already in the folder. Press **Vegetation** on its own; you do not need the CREATE **Contours** tool. If the button is still grey, hover it — it stays grey only until a DEM is ready. → [The workflow](Workflow#6-generate-the-dem-then-the-analysis-pictures-expert)
 
 ### The window looked frozen on “Saving the .omap…” or the progress bar never finished
 
-From 1.6.1 the bottom progress bar reaches 100 % when a step finishes successfully. Cancel or a failed step clears the bar, the busy status and the locked controls. A failed `.omap` save no longer leaves the window looking frozen on that status. Check **Help › Open logs folder**, then try **Make map** again. Prefer **Cancel**, then retry, over force-quitting. → [If it seems frozen](Workflow#if-it-seems-frozen)
+The bottom progress bar reaches 100 % when a step finishes successfully. Cancel or a failed step clears the bar, the busy status and the locked controls. A failed `.omap` save clears the **Saving the .omap…** status. Check **Help › Open logs folder**, then try **Make map** again. Prefer **Cancel**, then retry, over force-quitting. → [If it seems frozen](Workflow#if-it-seems-frozen)
 
 ## See also
 [Getting started](Getting-Started) · [Log and diagnostics](Log-and-Diagnostics) · [Glossary](Glossary)

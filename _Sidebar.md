@@ -18,16 +18,20 @@
 **Steps (in run order)**
 - [File info and CRS](File-Info-and-CRS)
 - [Reproject to UTM](Reproject-to-UTM)
-- [Accuracy checks](Accuracy-Checks)
 - [Merge and crop](Merge-and-Crop)
-- [Hillshade](Hillshade)
-- [DEM generation](DEM-Generation)
-- [DEMs vs pullauta (background)](DEMs-and-pullauta)
 - [Map generation (pullauta)](Map-Generation)
-- [Analysis Suite](Analysis-Suite)
-- [Layers](Layers)
 - [Export to OOM (.omap)](Export-to-OOM)
 - [OCAD symbols (.ocd)](OCAD‐symbols)
+
+**Expert Analysis Suite**
+- [Analysis Suite](Analysis-Suite)
+- [DEM generation](DEM-Generation)
+- [DEMs vs pullauta (background)](DEMs-and-pullauta)
+- [Hillshade](Hillshade)
+- [Vegetation analysis](Vegetation-analysis)
+- [Layers](Layers)
+- [Accuracy checks](Accuracy-Checks)
+- [Stats](Stats)
 
 **Settings and support**
 - [Menus and toolbar](Menus)
@@ -49,11 +53,9 @@
 - [Version history](Version-History)
 - [Proposed releases](Proposed-releases)
 - [Build history](Build-history)
-- [Stats](Stats)
 
 **Background**
 - [How LasGuide compares](How-LasGuide-Compares)
-- [Vegetation analysis](Vegetation-analysis)
 - [How US LiDAR download works](Finding-and-Downloading-US-LiDAR)
 
 [Download the latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest)
