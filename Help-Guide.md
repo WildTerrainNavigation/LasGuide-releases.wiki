@@ -2,7 +2,7 @@
 
 A short reminder of the workflow. LasGuide is free for non-commercial use. Site: [lasguide.app](https://lasguide.app). Hover any button in the app for a short tip; a grey button's tip says what is missing. Full walkthrough: [The workflow](Workflow).
 
-The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the Tune sliders. Compare uses the names **Original** and **Your changes**. Before an `.omap` is saved, a preview shows a **Save to:** line and has large **Save** and **Cancel** buttons. The Help menu item is **Help Guide**.
+The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the Tune markers. Compare opens on **Before** and **Your changes**. Before an `.omap` is saved, a preview shows a **Save to:** line and has large **Save** and **Cancel** buttons. The Help menu item is **Help Guide**.
 
 ## The four steps (Expert mode: On)
 
@@ -32,14 +32,14 @@ In **Basic** (Expert mode: Off) the step names are **Find LiDAR**, **Extract map
 
 ## The right order after LiDAR analysis (Expert)
 
-1. **Generate DEM** first. The other CREATE tools stay grey until they have that elevation grid (**Needs a DEM. Run Generate DEM first**).
-2. Press **Vegetation** on its own when you want the vegetation picture. **You do not need to run Contours first**, and you do not need to run Contours again after a restore or a vegetation change. Opening a project adopts the DEM already in the folder.
-3. Tune with the **Forest density** and **Canopy cover** markers in Layers, or with the Tune row, then **Update** or **Revert**.
-4. Use **Compare** to see **Original** next to **Your changes**.
-5. Press **Make map** when you are ready. Wait for the bottom progress bar to reach 100 % and for the Layers bar to say **Saved to map ✓**.
+1. **Generate DEM** first. The other tools stay grey until they have that elevation grid (**Needs a DEM. Run Generate DEM first**). The one green button reads **Generate DEM** until a DEM exists, then **Make map**.
+2. Press **Vegetation** on its own when you want the vegetation picture. **You do not need to run Contours first**, and you do not need to run Contours again after a restore or a vegetation change. Opening a project adopts the DEM already in the folder. Each tool opens its own panel. **All layers** brings the overview back.
+3. Tune in the right-hand pane. Vegetation stays pinned (presets, density bar, area line, **Green opacity**). **Update** and **Revert** sit in the Tune bar.
+4. Use **Compare** to see **Before** next to **Your changes**.
+5. Press **Make map** when you are ready. The progress strip in the status bar names the step. The Layers bar says **Saved to map ✓** only after the map file is written.
 
 ![Preview before save: scale, symbol set, coordinates, size, a picture of the map, and a Save to line](images/save-preview-dialog-light.png)
-*Preview before save: the scale, symbol set, coordinates and size of the map, a picture of what will be written, and a **Save to:** line with the folder and file name. **Save** and **Cancel** are large. The folder name shown is from a test run. Taken from LasGuide 1.6.2 on a Linux test machine.*
+*Preview before save: the scale, symbol set, coordinates and size of the map, a picture of what will be written, and a **Save to:** line with the folder and file name. **Save** and **Cancel** are large. The folder name shown is from a test run.*
 
 The Vegetation picture itself still draws brown guide contours as part of its own render. That is not the CREATE **Contours** tool (the optional Whitebox layer).
 
@@ -47,38 +47,37 @@ The Vegetation picture itself still draws brown guide contours as part of its ow
 
 ![Tune pause and Compare on a real LiDAR map, light theme](images/compare-tune-real-map-1-6-2-light.png#gh-light-mode-only)
 ![Tune pause and Compare on a real LiDAR map, dark theme](images/compare-tune-real-map-1-6-2-dark.png#gh-dark-mode-only)
-*The Tune pause on a real map, in LasGuide 1.6.2 with Expert mode on. After **Start**, LasGuide prepared the LiDAR and paused: the right-hand pane is **Tune** ("LiDAR analysis is done. Tune the layers, then press Make map.") with the green **Make map** button, **Undo**, **Redo**, **Export as template** and the Vegetation presets. Compare is open here, with **Vegetation** on the left and **Your changes** on the right. The map is a real LiDAR tile (Big Arm, Montana, 11 MB), not a test fill. The Output folder name is from the test machine. Taken from LasGuide 1.6.2 on a Linux test machine. Shown in the light and the dark theme.*
+*The Tune pause on a real map, with Expert mode on. After **Start**, the right-hand pane is **Tune** ("LiDAR analysis is done. Tune the layers, then press Make map.") with **Undo**, **Redo**, **Export as template** and the Vegetation presets. Compare is open. The map is a real LiDAR tile (Big Arm, Montana, 11 MB), not a test fill. The Output folder name is from the test machine. The picture labels the left pane by the layer; Compare opens on **Before** and **Your changes**. The one green button is **Make map** only after a DEM exists. Shown in the light and the dark theme.*
 
-![The Tune row](images/tune-row-compare-1-6-2.png)
-*The Tune row: **Vegetation** and **Slope** sliders with **Update** and **Revert** buttons, on the reserved row under CREATE / ANALYSE. It opens from the gear in the Compare header. The hint **Whitebox not found – Set up** means the optional WhiteboxTools add-on is not installed on this machine; **Set up** downloads it (Files › Settings… › Tools). Taken from LasGuide 1.6.2 on a Linux test machine.*
+![The older Tune row](images/tune-row-compare-1-6-2.png)
+*The picture shows the older Tune row, with **Vegetation** and **Slope** sliders under the tools. Those controls are now in the Tune pane: Vegetation stays pinned at the top, and **Update** and **Revert** sit in the Tune bar. The hint **Whitebox not found – Set up** means the optional WhiteboxTools add-on is not installed; **Set up** is under Files › Settings… › Tools.*
 
-- **Vegetation** and **Slope** sliders, with **Update** and **Revert**, sit in that reserved row.
-- In a Compare header, **Tune…** is a gear icon (at 1024 and 1280 px) so the word is not clipped. Click it to show the Tune row.
-- **Update** keeps the current slider values for the next **Make map**. It does not rewrite the `.omap`.
-- **Revert** restores the sliders from when Tune was opened, or from the last Update, and refreshes the markers and the preview. If there is nothing to go back to, the status says **Nothing to revert**.
-- The Tune **Vegetation** slider moves the three **Forest density** cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. Drag the **Canopy cover** marker in Layers to set where forest starts. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on.
+- Tune is one panel on the right. There is no second slider row above the map.
+- **Update** keeps the current values for the next **Make map**. It does not rewrite the `.omap`.
+- **Revert** restores the values from when Tune was opened, or from the last Update, and refreshes the markers and the preview. If there is nothing to go back to, the status says **Nothing to revert**.
+- The density markers set Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default **30 / 60 / 85**. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. **Green opacity** (default **70 %**) sets how strongly the greens cover the map. Drag the **Canopy cover** marker to set where forest starts. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on.
 
 ## Compare
 
-When both pictures exist, including after you reopen a project, Compare opens with **Original** on the left and **Your changes** on the right. Those names are the dropdowns, and the source file name is a hover tip.
+When vegetation is ready, Compare opens with **Before** on the left (the saved vegetation picture) and **Your changes** on the right (the same picture with the greens of the current settings).
 
-![Compare](images/compare-original-your-changes-light.png)
-*Compare: **Original** on the left, **Your changes** on the right, with **Linked**, swap, the Tune gear and **Exit Compare** on the row above the panes. The Layers pane shows **Saved for Make map** and the **More runnable** preset with markers at 45 %, 75 % and 92 %. The panes here are test fills, not a finished map. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). *
+![Compare, with the older left-pane name](images/compare-original-your-changes-light.png)
+*The picture shows the older Compare names: **Original** on the left and **Your changes** on the right, with **Linked**, swap and **Exit Compare** on the row above the panes. Compare now opens on **Before** and **Your changes**, and entering Compare hides the file panels and the Log. The Layers pane shows **Saved for Make map** and the **More runnable** preset with markers at 45 %, 75 % and 92 %. The panes here are test fills, not a finished map.*
 
 - **⇄** swaps the pictures, captions and dropdowns together.
 - Each dropdown lists layers that already exist (**Vegetation**, **Map**, **Hillshade**, **Slope**, and so on). If a layer is not made yet, the pane says so instead of showing a blank grid.
-- **Linked**, swap and **Exit Compare** stay off the maps, including at 1024 px. Leave Compare with **✕ Exit Compare**, **Esc**, or **View › Close Compare**.
+- Leave Compare with **Exit Compare**, **Esc**, or **View › Close Compare**. Esc leaves **Full-screen map** (F11) first. The mouse wheel zooms the right pane about the pointer.
 
 ## Layers: Vegetation and Water
 
 ![The Layers pane in Expert mode after a vegetation analysis, with the Tune controls](images/panel-layers-tune-light.png)
-*The Layers pane in Expert mode after a vegetation analysis, with the Tune controls: presets, the **Forest density** bar with three markers, the four-word legend (**Runnable forest 405, Slow running 406, Walk 408, Fight 410**) and **Green opacity**. **Isolated trees** stays grey (**Coming in a later version**). Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). *
+*The Layers pane in Expert mode after a vegetation analysis, with the Tune controls: presets, the **Forest density** bar with three markers, the four-word legend (**Runnable forest 405, Slow running 406, Walk 408, Fight 410**) and **Green opacity**. **Isolated trees** stays grey (**Coming in a later version**). The picture shows boulder detection grey; it is off until you turn it on.*
 
 **Forest density** and **Canopy cover** are written into the saved map when you press **Make map**. **Open land with scattered trees (402)** is still preview and Compare only (open yellow on the saved map is 403). **Add Fight / no-go as ISOM 411** is saved when ticked.
 
 ## What to wait for
 
-- The bottom progress bar **reaches 100 %** when a step finishes successfully. Cancel or a failed step clears the bar, the busy status and the locked controls.
+- The progress strip in the bottom status bar names the running step and its percent, and it holds **Cancel**. When nothing is running it takes no space. Cancel or a failed step clears the strip and the locked controls.
 - Compare’s **Updating…** badge clears when the picture is ready.
 - After **Update**, the Layers bar says **Saved for Make map**. **Saved to map ✓** appears only after **Make map**.
 - If a save fails, the **Saving the .omap…** status is cleared, and the window should not look frozen. Check the log, then try again.
@@ -102,7 +101,7 @@ A new project gets its own folder named from the area and the date (for example 
 | I ran **Contours** to get vegetation | You can skip that. Press **Vegetation** on its own after the DEM is ready. |
 | **Revert** seemed to do nothing | It restores the last Update, or the sliders from when Tune opened. **Nothing to revert** means there is nothing to go back to. |
 | Compare looks blank, or the wrong picture | Pick the layer from the dropdown. After a restore, each pane should match its dropdown. |
-| The window feels stuck | Wait for the bar to fill. **Cancel**, then retry. A failed save clears **Saving the .omap…** from the screen. → [If it seems frozen](Workflow#if-it-seems-frozen) |
+| The window feels stuck | Read the progress strip in the status bar. **Cancel**, then retry. A failed save clears **Saving the .omap…** from the screen. → [If it seems frozen](Workflow#if-it-seems-frozen) |
 | A button is grey | Hover it. The tip says what is missing. |
 
 ---

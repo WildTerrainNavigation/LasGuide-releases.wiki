@@ -4,13 +4,13 @@ The Analysis Suite is an **Expert mode** set of tools for building a DEM and ext
 
 In **Expert mode: Off**, **Analysis ▾** has one item: **Switch to Expert for analysis tools**. Everyday mapping still uses the default templates (hillshade, map image, 0.2 m contours, field check notes) when you reach **③ Make map** / **⑤ Output**. There is no checklist in that mode, and the ticks are not remembered from it.
 
-Compare, Tune and the right order after a restore are described below and in [The workflow](Workflow). Compare uses the names **Original** and **Your changes**. The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the Tune sliders. Which settings reach the saved map is in [What changes the saved map](#what-changes-the-saved-map).
+Compare, Tune and the right order after a restore are described below and in [The workflow](Workflow). Compare opens on **Before** and **Your changes**. The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the markers. Tune is one panel on the right. Which settings reach the saved map is in [What changes the saved map](#what-changes-the-saved-map).
 
 ![Expert mode with Compare open](images/analysis-row-compare-light.png)
-*Expert mode with Compare open. The CREATE tools sit on the left of the row (**Generate DEM, Hillshade, Contours, Advanced, Slope, Depressions, Vegetation**); **Exit Compare** sits under ANALYSE. The panes are **Original** (left) and **Your changes** (right); here they show test fills, not a finished map. The Layers bar says **Saved for Make map**. The hint **Whitebox not found – Set up** means WhiteboxTools is not installed on this machine; only **Contours** and the **Advanced** tools need it (Generate DEM and the CREATE **Slope** button do not). The project name, Output field and log line are from the test machine. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg).*
+*The picture shows the older tool row, with CREATE headings and panes named **Original** and **Your changes**. The row now has no headings. **All layers** is at the left, **Water** sits next to Vegetation, the left pane is **Before**, and the one green button is **Generate DEM** until a DEM exists, then **Make map**. The panes here are test fills, not a finished map.*
 
 ![Analysis menu, Expert mode on](images/menu-analysis-expert-1-6-2.png)
-*Analysis menu, Expert mode on: **Generate DEM**, **Hillshade**, **Contours**, **Slope**, **Depressions**, **Vegetation** and **Export vegetation density…**. Items stay grey until each tool can run. Taken from LasGuide 1.6.2 on a Linux test machine.*
+*Analysis menu, Expert mode on. The picture does not show **Water**. **Water** sits between Depressions and Vegetation. The menu appears when **④ Build map file** is green, or the project already has a built map.*
 
 ## How the flow works
 
@@ -25,15 +25,15 @@ flowchart TD
     green -->|No: short window| menu[Use Analysis menu — the row stays hidden so the map has room]
     green -->|Yes| row[Analysis row appears under the steps]
     menu --> create
-    row --> create[CREATE: Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation]
+    row --> create[Tool row: All layers, Generate DEM, Hillshade, Contours, Slope, Depressions, Water, Vegetation]
     create --> demFirst[Generate DEM first — the other tools need that grid]
-    demFirst --> analyse[ANALYSE: Compare split view in the main window]
+    demFirst --> analyse[Compare: Before and Your changes]
     analyse --> templates[Template ticks: Hillshade, Map image, 0.2 m contours, Field check notes]
     templates --> fight[Add Fight / no-go as ISOM 411 — off by default]
     fight --> export
 ```
 
-The Analysis row is shown only while **④ Build map file** is the green step **and** the window is at least about 780 px tall. Compare can stay open in a shorter window, and from Simple mode, so you can still leave it. The **Analysis** menu always has the CREATE tools in Expert mode.
+The tool row is shown when **④ Build map file** is green, or the project already has a built map, and the window is tall enough (about 780 px). In a shorter window the row folds and **Exit Compare** comes back on the map. In Expert mode the **Analysis** menu waits for the same moment as the row. With Expert mode off, the menu stays as **Switch to Expert for analysis tools**.
 
 WhiteboxTools is not a CREATE button. **Contours** (contours from the DEM) and the **Advanced ▾** tools are the ones that need it. Set it up from **Files › Settings…** (or the "Whitebox not found – Set up" hint on the Analysis row).
 
@@ -57,7 +57,8 @@ Run **Generate DEM** first. The others stay grey until they have what they need.
 | **Contours** | Contour vectors from the DEM | The only CREATE tool that launches WhiteboxTools (`ContoursFromRaster`). |
 | **Slope** | `analysis/slope.png` (and world file) | Gentle green to steep red. Toggle it from the Layers panel too. |
 | **Depressions** | `analysis/depressions.png` | Low spots in the DEM. Toggle it from the Layers panel too. |
-| **Vegetation** | `analysis/vegetation.png` (or `work/…/vegetation.png` in a project folder) | Needs the DEM, not Contours. Opening a project adopts the DEM already in the folder. Tune forest density and canopy cover with the markers in Layers or the Tune row, then Update. |
+| **Water** | Streams, marsh and lakes on the preview and in the `.omap` | **Seasonal 306 starts at** (default 1 ha), **Solid 304 from** (default 5 ha), minimum stream length (default 20 m), marsh (default 6) and smallest lake. See [Features and settings](Features-and-Settings#water). |
+| **Vegetation** | `analysis/vegetation.png` (or `work/…/vegetation.png` in a project folder) | Needs the DEM, not Contours. Opening a project adopts the DEM already in the folder. Tune forest density and canopy cover in the Tune pane, then Update. |
 
 Each tool can be cancelled. Finished tiles are kept. Run a tool again to replace its own files only — the map file, your LiDAR, and other analysis pictures stay.
 
@@ -83,13 +84,13 @@ Results also appear in the Layers panel under "Results appear here after you run
 
 **Compare ◧** on the Analysis row opens a split view **inside the main window**, not a separate window.
 
-- When both exist, including after a project is opened, the **left** dropdown starts as **Original** (the untouched pullauta map) and the **right** dropdown starts as **Your changes** (your current settings). The source file name is a hover tip.
-- Each side’s dropdown lists the layers that already exist. Typical names are **Original**, **Your changes**, **Vegetation**, **Map**, **Hillshade**, **Slope**, **Depressions**, **DEM**, **Contours**, and **Before last change** (only after a real earlier map). Layers that are still running, queued, failed or blocked are omitted. If a chosen layer has no picture yet, the pane says it isn’t made yet and which button to press, instead of a blank tile grid.
+- When vegetation is ready, the **left** pane starts as **Before** (the saved vegetation picture) and the **right** pane as **Your changes** (the current greens).
+- Each side’s dropdown lists the layers that already exist. Typical names are **Before**, **Your changes**, **Vegetation**, **Map**, **Hillshade**, **Slope**, **Depressions**, **DEM** and **Contours**. If a chosen layer has no picture yet, the pane says it isn’t made yet and which button to press, instead of a blank tile grid.
 - Each side draws what **its own** dropdown names. After a restore, leftover pictures from the previous project are not kept under a new name.
 - Pan and zoom stay **Linked** until you turn the link off. A small handle on the divider resizes the split. **⇄** swaps the two sides: pictures, captions and dropdowns go together.
-- **Linked**, swap and **✕ Exit Compare** sit on a shared row above both panes, off the maps, including at 1024 px.
-- In a Compare header, **Tune…** is a gear icon; click it to show the Tune row (Vegetation and Slope sliders, **Update** and **Revert**) under CREATE / ANALYSE, so the sliders do not cover **Generate DEM**.
-- The preview square hides while Compare is on: both sides already show the whole area.
+- **Linked** and swap sit on the map toolbar while the tool row is up. In a short window, **Exit Compare** comes back.
+- Tune is the right-hand pane. There is no slider row under the tools. **Update** and **Revert** are in the Tune bar.
+- Both sides show the area you are mapping.
 - The basemap dropdown is hidden while Compare is on. Each pane header chooses its source.
 - Leave Compare with **✕ Exit Compare**, **View › Close Compare**, or **Esc** (Esc does not close it while you are in the middle of drawing a box or a polygon). You can also leave from a short window, from step 3, and from Expert mode Off.
 
@@ -110,7 +111,7 @@ Before **④ Build map file**, check the template ticks on the analysis panel (E
 
 These templates are added to the `.omap` / `.ocd` as background pictures. The `.omap` and `.ocd` still need those PNG + world files beside them — do not throw the pictures away if you want the templates to open in the right place.
 
-**Add Fight / no-go as ISOM 411 on the map** is an Expert option and is **off** by default. When you tick it, the darkest vegetation band is written as ISOM 411. Isolated trees have no symbol number until they are checked in the field. The **Isolated trees** box is grey with the tip **Coming in a later version**; it does nothing yet.
+**Add Fight / no-go as ISOM 411 on the map** is an Expert option and is **off** by default. When you tick it, the darkest vegetation band is written as ISOM 411. Isolated trees have no symbol number until they are checked in the field. The **Isolated trees** box is grey with the tip **Coming in a later version**; it does nothing yet. **Boulder detection** is live and off to start.
 
 Then run **④ Build map file**. Unless you turn off **Also save .ocd (OCAD)** in [Layers](Layers#build-map-options), LasGuide writes both the `.omap` and the `.ocd`. If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Symbol Set Conversion**: pick your ISOM 2017 symbol set and the ISOM 2000 to ISOM 2017 CRT, then click **OK**. → [Using LasGuide maps in OCAD: symbols](OCAD‐symbols)
 
@@ -128,14 +129,15 @@ Most sliders and ticks in the analysis pane also change the map file you save. R
 | **Knoll sensitivity** | **Saved.** Reaches the map program. |
 | **Small knolls, depressions, pits and gullies** and **Form lines** check boxes | **Saved** in the `.omap`. |
 | **Templates:** Hillshade, Map image, 0.2 m contours, Field check notes | **Saved** in the `.omap` as background pictures (see above). |
-| **Streams** setting | **Saved.** Draws LiDAR streams as ISOM **306**, and **305** where a larger area drains in. |
+| **Seasonal 306 starts at** (default 1 ha) and **Solid 304 from** (default 5 ha) | **Saved.** The preview and the `.omap` use the same streams. Minimum stream length defaults to **20 m** (5–100 m). |
 | **Add Fight / no-go as ISOM 411 on the map** | **Saved** when ticked. |
 | **Canopy cover** (the marker where forest starts) | **Saved.** The marker you drag also drives the open-land edge the map program uses. |
-| **Open land with scattered trees (402)** | **Preview only.** It still changes the Preview square and Compare, not the saved map. Open yellow on the saved map is 403. |
-| **Isolated trees** and **Form line position** | **Coming in a later version.** Grey and disabled; they do not work yet. |
-| **Extra contours**, **boulder detection** (and its sensitivity and size), and **Add the roofs found in the points to OpenStreetMap's buildings** | **Coming in a later version.** Grey and disabled. Buildings on the map come from OpenStreetMap. |
+| **Open land with scattered trees (402)** | **Preview only.** It changes Compare, not the saved map. Open yellow on the saved map is 403. |
+| **Boulder detection** | **Saved** when on. Off to start. Sensitivity **50** (0–100). Small boulders from **0.8 m**. Written as 204 and 205 (from 2 m). |
+| **Smallest lake or pond (301)** | **Saved.** Default is the map type's own minimum (Forest 500 m², Sprint 100 m²). The slider can only raise that floor, up to 2 ha. |
+| **Isolated trees**, **Form line position**, **Extra contours**, and **Add the roofs found in the points to OpenStreetMap's buildings** | **Coming in a later version.** Grey and disabled. Buildings on the map come from OpenStreetMap. |
 
-A hillshade made in the LiDAR file's own coordinate system is moved onto the map's coordinate system, so it lines up with the map. The bottom progress bar reaches 100 % when a step finishes; a failed `.omap` save clears the **Saving the .omap…** status, the bar and the locked controls. Vegetation does not need the CREATE **Contours** tool. Before an `.omap` is saved, a preview shows a **Save to:** line and has large Save and Cancel buttons.
+A hillshade made in the LiDAR file's own coordinate system is moved onto the map's coordinate system, so it lines up with the map. The progress strip in the status bar names the running step; a failed `.omap` save clears the **Saving the .omap…** status and the locked controls. Vegetation does not need the **Contours** tool. Before an `.omap` is saved, a preview shows a **Save to:** line and has large Save and Cancel buttons. A map with nothing on it is not saved.
 
 **Known issues.** OpenStreetMap water and LiDAR streams can both appear on the same map. With Find LiDAR open and the text size at 125%, the Map type box can be a few pixels too narrow for Sprint 1:4000 (ISSprOM), so the last letters can clip.
 

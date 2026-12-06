@@ -57,9 +57,9 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **Knolls (109 / 111)** | Small hills drawn as knoll symbols. They come from the map program (pullauta). **Knoll sensitivity** and the **Small knolls, depressions, pits and gullies** check box reach the saved `.omap`. |
 | **Depressions, pits and gullies** | Small hollows in the ground. The **Depressions** tool highlights them. |
 | **Cliffs** | Steep ground drawn as cliff symbols. **Cliff angle** sets how steep a slope has to be (default 35°, range 20–60). It changes the saved map. **Include cliffs** (Settings › Map defaults) turns them on or off in the map file. |
-| **Boulders (204 / 205)** | Single boulders and boulder fields. **Boulder detection**, its sensitivity and the small-boulder size are greyed: **Coming in a later version**. |
+| **Boulders (204 / 205)** | Single boulders and boulder fields. **Boulder detection** is off to start. Sensitivity is 0–100 (default 50). **Small boulders** start from 0.8 m (ISOM's own minimum is 1 m). Found boulders are written as 204 and 205 from 2 m. |
 | **Extra contours** | A template of extra fine contours (not an ISOM symbol). Greyed: **Coming in a later version**. |
-| **Streams (305 / 306)** | Water channels found from where the land drains. The **Streams** setting is the area of land that drains in (1,000 m² to 50 ha, starting at 1 ha). It draws LiDAR streams as ISOM 306, and 305 where a larger area drains in. |
+| **Streams (304 / 305 / 306)** | Water channels found from where the land drains. **Seasonal 306 starts at** is the area that drains to a dashed stream (1,000 m² to 50 ha, starting at **1 ha**). **Solid 304 from** is where that stream turns solid (default **5 ha**, never below the seasonal start). **Minimum stream length** is 5–100 m in 5 m steps, **20 m** to start. The map rule can ask for a longer line than the slider. A large stream is 304. A channel on low, flat ground is 305. A small channel high on a hill is 306. |
 | **Marsh (308)** | Wet open ground. **LiDAR marsh** is found from low returns and flat, low ground; one sensitivity from 1 to 10 (6 is the usual start). OpenStreetMap wetlands stay a second 308 source, still marked for a field check. A setting of 0 removes marsh from the last run. |
 | **Lakes and ponds (blue water)** | Flat class-9 and low-return areas drawn as water. Contours stop at the shoreline. |
 
@@ -80,9 +80,9 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | Term | Meaning |
 |---|---|
 | **ISOM** | International Specification for Orienteering Maps (forest maps). LasGuide uses **ISOM 2017-2**. |
-| **ISSprOM** | International Specification for Sprint Orienteering Maps. LasGuide uses **ISSprOM 2019-2** at 1:4,000. |
+| **ISSprOM** | International Specification for Sprint Orienteering Maps. LasGuide uses **ISSprOM 2019-2**. The official scale is 1:4,000. 1:3,000 and 1:5,000 are also map types. |
 | **ISOM / ISSprOM symbol numbers** | The official numbers for map signs, for example 101 contour, 103 form line, 109 / 111 knolls, 305 / 306 water channels, 308 marsh, 401 open land, 402 open land with scattered trees, 403 rough open land, 405–408 runnable to walk forest, 411 fight / no-go, 204 / 205 boulders, 521 buildings. |
-| **Map type** | The map scale and style: Forest 1:7500, 1:10000 or 1:15000 (ISOM, 5 m contours) or Sprint 1:4000 (ISSprOM, 2.5 m contours). New maps start at Forest 1:7500. |
+| **Map type** | The map scale and style: Forest 1:7500 (the default), 1:10000 or 1:15000 (ISOM, 5 m contours), or Sprint 1:3000, 1:4000 or 1:5000 (ISSprOM, 2.5 m contours). |
 | **Symbol set** | Which IOF symbol set is written. **Automatic** follows the map type. |
 | **`.omap`** | The OpenOrienteering Mapper map file. **Make map** / **④ Build map file** writes it into the run folder. |
 | **OOM / Mapper** | OpenOrienteering Mapper, the free editor where you finish the base map. |
@@ -116,13 +116,10 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **Run progress** | The chips in the left panel (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map terrain**, **Map**) that show each preparation step's state. **Map terrain** is the DEM step. |
 | **Process options** | The panel with the Map tab and the Expert tabs (Reproject, Merge / Crop, Hillshade, Raster DEM). |
 | **Analysis Suite** | The Expert set of tools (Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation, Compare) and the sliders that drive the saved map. See [Analysis Suite](Analysis-Suite). |
-| **Preview square** | The adjustable square on the map that redraws as you move sliders. Sizes: 200, 400, 600 (default) or 800 m. Most settings also change the saved map when you make it; **Open land with scattered trees (402)** is preview and Compare only. |
-| **Compare ◧** | Side-by-side views of two layers, inside the main window. When both exist, the left dropdown starts as **Original** and the right as **Your changes**. The source file name is a hover tip. **Linked** keeps pan and zoom together. **⇄** swaps the pictures, captions and dropdowns. |
-| **Original** | The first map picture, as the map engine (pullauta) made it, before you changed vegetation, streams or other settings. Compare's default left pane. |
-| **Your changes** | Compare's default right pane: your current settings. The source file name is a hover tip. |
-| **Original** | Compare's default left pane: the last saved map. |
-| **Your changes** | Compare's default right pane: the live analysis picture. |
-| **Tune…** | Vegetation and Slope sliders, with **Update** and **Revert**, on a reserved row under CREATE / ANALYSE. In a Compare header this control is a gear icon. The Tune Vegetation slider moves the three Forest density cuts. |
+| **Compare ◧** | Side-by-side views inside the main window. The left pane starts as **Before** (the saved vegetation picture) and the right as **Your changes**. **Linked** keeps pan and zoom together. The wheel zooms the right pane about the pointer. **⇄** swaps the pictures, captions and dropdowns. |
+| **Before** | Compare's left pane: the saved vegetation picture. |
+| **Your changes** | Compare's right pane: the same picture with the greens of the current settings. |
+| **Tune** | The right-hand pane. Vegetation stays pinned. **Update** and **Revert** sit in the Tune bar. |
 | **Revert** | Restores the sliders from when Tune was opened, or from the last **Update**, and refreshes the markers and the preview. **Nothing to revert** means there is nothing to go back to. |
 | **Help Guide** | The short reminder of the workflow. A longer walkthrough is [The workflow](Workflow). |
 | **Layers** | The right-hand panel with the layer ticks, opacity sliders and the analysis controls. |
@@ -132,7 +129,7 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **`.lgd` project** | The small file **Files › Save project…** writes: how you set the job up, not a copy of the points or the map. |
 | **Results folder (Output)** | The folder set in **Output:** where maps, DEMs and hillshades are written. **Map files** reopens the last run's finished files. |
 | **Finished window** | The window shown after a run, listing the output files. **Show results…** under Open recent reopens it. |
-| **Coming in a later version** | The tip on greyed controls (Isolated trees, Form line position, Extra contours, boulder detection, roofs). They are not working features yet. |
+| **Coming in a later version** | The tip on greyed controls that do not work yet: Isolated trees, Form line position, Extra contours and roofs. Boulder detection is not on this list. |
 | **Gatekeeper** | The macOS check that blocks unsigned apps on first open (right-click → **Open**). |
 | **SmartScreen** | The Windows check that warns about unsigned programs (**More info → Run anyway**). |
 

@@ -16,7 +16,8 @@ Times are in Europe/Bucharest (UTC+2). These are not public releases. There are 
 - Android 1.5.1 test, `bb6a72c`, 6 December 2026, 12:12 — Step ② lists the area's LiDAR files (Switzerland, France, Finland, US) and saves the chosen ones in the `.lgd`.
 - Android 1.5.1 test, `30f8a66`, 6 December 2026, 12:01 — Step ② keeps the camera; the base map stays lined up with LiDAR outlines when zoomed out. Version name set to 1.5.1.
 - Android 1.5.1 test, `08a6fae`, 6 December 2026, 11:49 — Two-finger pan while drawing in ①, 20 km area cap, clearer offline and timeout messages, unsaved New area. Version name still 1.5.0.
-- Desktop v1.6.3-dev, `06c46e6`, 5 December 2026, 15:13 — Draft test build, not published. Tighter Tune and Compare, streams on the map with seasonal and solid sliders, Merge/Crop/DEM as steps, and Find LiDAR asks you to save the project first. (The draft is still tagged as a v1.5.6-dev test build; the notes and commit are v1.6.3-dev.)
+- Desktop v1.6.3-dev, `e34d2b1`, 6 December 2026, 20:02 — Draft source for this wiki update, not published. One Tune panel, each analysis tool in its own view, Compare on Before and Your changes, live boulder detection, the Water tool, and one clean-up question. Full commit `e34d2b15c8c47f2b99b033a6b0ec0aa64a18d612`. There is no public 1.6.3 download.
+- Desktop v1.6.3-dev, `06c46e6`, 5 December 2026, 15:13 — Earlier draft test build, not published. Tighter Tune and Compare, streams on the map with seasonal and solid sliders, Merge/Crop/DEM as steps, and Find LiDAR asks you to save the project first. (That draft was still tagged as a v1.5.6-dev test build; the notes and commit are v1.6.3-dev.)
 - Desktop v1.5.5-dev, `5baad1a`, 27 November 2026, 10:36 — Draft test build, not published. Fixes for the preview and Find LiDAR blockers.
 
 ## Published builds
@@ -66,6 +67,15 @@ Times are in Europe/Bucharest (UTC+2).
 - Released 29 November 2026
 - Platforms: Windows (installer and portable zip), macOS (Apple Silicon and Intel, dmg and zip), Linux x86_64
 - Commit `6b354c8b82754f97c4ddd0e47e13b27a2a3fbca4` (`6b354c8`)
+- Build run number: not recorded on this page
+
+### 1.5.9 (Windows, Mac and Linux)
+
+[Download v1.5.9](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.5.9)
+
+- Released 29 November 2026, 06:36 (UTC+2)
+- Platforms: Windows (installer and portable zip), macOS (Apple Silicon and Intel, dmg and zip), Linux x86_64
+- Commit `9f82b6ea848627ba77788e1abe793fc249a6b45c` (`9f82b6e`)
 - Build run number: not recorded on this page
 
 ### 1.5.8 (Windows, Mac and Linux)

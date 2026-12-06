@@ -33,7 +33,7 @@ There's no separate screen. Large areas use the normal flow: [Simple mode](Simpl
 1. **Get the data.** Download tiles, or one big file. A 10 × 10 km area is about 100 one-km tiles (Montana), or about 45 tiles of 5 000 ft (North Carolina). [Finding LiDAR](Finding-LiDAR) does this for you.
 2. **Add them all with Files › Add folder…** (tick **Include subfolders** first if needed). Check the outlines on the map form one block with no gaps.
 ![Tile outlines on the map after four tiles are added (Expert mode off)](images/gs-02-file-loaded-1-6-2.png)
-*Tile outlines on the map after four tiles are added (Expert mode off). These are small synthetic test tiles near Helsingborg, used only to show the outlines. Taken from LasGuide 1.6.2 on a Linux test machine.*
+*Tile outlines on the map after four tiles are added (Expert mode off). These are small synthetic test tiles near Helsingborg, used only to show the outlines.*
    Each tile is drawn as an outline. Look for missing tiles before you start.
 3. **Crop only to the competition area**, with a margin, if you don't need the whole block ([Merge and crop](Merge-and-Crop)). You don't need **Merge**: the tiles are combined into one map at the end anyway.
 4. **Check CPU cores to use:** the Map tab shows *Using N of M cores*. The app picks about one less than your CPU cores and fewer if memory is short, so you rarely need to change it (advanced options on the Map tab).

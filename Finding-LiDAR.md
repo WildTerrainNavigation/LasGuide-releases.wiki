@@ -4,8 +4,10 @@
 
 In **Expert mode: Off**, the first everyday step is **① Find LiDAR**, and the **How to start?** card has the same **Find LiDAR for an area** button. In **Expert mode: On**, use **View › Find LiDAR…** (or How to start, if the card is still open). The finder itself is the same in both modes.
 
+**Save the project first.** On a new project, Find LiDAR shows a banner: "Save your project first so LiDAR goes into its own folder", with **Save project…** and a dismiss ×. You can dismiss it and keep working. Before any download, an unsaved project is still asked to save. There is no "download anyway". Cancel leaves everything as it was. After you save, tiles go into that project's `las/` folder. The suggested name is the area or dataset, then the date (for example `mt-statewide-p3-5-b21_2026-12-05.lgd`). If the project file is not already in its own folder, download offers to move it. A folder inside OneDrive, Dropbox, Google Drive or iCloud Drive gets a warning, at most once per project. The picture below does not show that banner.
+
 ![Find LiDAR beside the map in Expert mode, at step 1 Search or select](images/find-lidar-step1-light.png)
-*Find LiDAR beside the map in Expert mode, at step 1 **Search or select**: place search, **Show parks**, **Draw area**, country, **Box corners (degrees)**, **Add a buffer around the area** (100 m) and **Livelox events in this area**. Steps **2 Choose your data** and **3 Download** follow. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). The Map type reads ISSprOM 2019-2 because of the test setup.*
+*Find LiDAR beside the map in Expert mode, at step 1 **Search or select**: place search, **Show parks**, **Draw area**, country, **Box corners (degrees)**, **Add a buffer around the area** (100 m) and **Livelox events in this area**. Steps **2 Choose your data** and **3 Download** follow. The Map type reads ISSprOM 2019-2 because of the test setup.*
 
 ```mermaid
 flowchart TD
@@ -157,13 +159,13 @@ The finder also lists US **national forests** near cities (149 forests, in piece
 
 **Livelox events:** step 1 lists [Livelox](https://www.livelox.com/) orienteering events for any search area, not only a picked park. Events are grouped by year with a count. Every event has a **View on Livelox** link. Past events are grayed. The list is refreshed daily and a copy comes with the app, so it also works offline. Orienteering events: Livelox (livelox.com). The map's basemap list also has **Livelox events (world)**. → [MapAnt maps](MapAnt#also-in-the-basemap-list)
 
-![Find a park with Livelox events near William B. Umstead State Park listed below the park, and the Livelox credit. Taken from an earlier version (1.4.4); today's window looks different.](images/v144-park-finder-livelox.jpg)
-*Taken from an earlier version (1.4.4); today's window looks different.*
+![Find a park with Livelox events near William B. Umstead State Park listed below the park, and the Livelox credit. The picture shows an older window.](images/v144-park-finder-livelox.jpg)
+*The picture shows an older window.*
 
 Find LiDAR then shows the **box area** (North/South/East/West) around the park, which is larger than the park area itself.
 
-![Find LiDAR with the Umstead outline on the map; the box corners in two rows and the box area below. Taken from an earlier version (1.4.3); today's window looks different.](images/v143-park-area-in-find-lidar.jpg)
-*Taken from an earlier version (1.4.3); today's window looks different.*
+![Find LiDAR with the Umstead outline on the map; the box corners in two rows and the box area below. The picture shows an older window.](images/v143-park-area-in-find-lidar.jpg)
+*The picture shows an older window.*
 
 ## Options
 | Label | What it does | Default |
@@ -183,8 +185,8 @@ Find LiDAR then shows the **box area** (North/South/East/West) around the park, 
 - **US states.** Kentucky and Pennsylvania tiles are in state plane feet; the app converts state data to UTM meters (NAD83(2011) / UTM of your area, NAVD88 heights in meters).
 - **Old US data.** If the newest USGS data is from before 2010, the finder also links to the **NOAA Digital Coast** viewer, which may have newer LiDAR.
 - **Website-only data.** When a newer set is only on a website (for example a NOAA set you have to order), the finder still picks the newest set it can download directly, shows the newer one grayed out as *Website only*, and gives a plain link to it above the list.
-  ![Find LiDAR: a newer NOAA set grayed out as Website only, with a plain link above the list; the newest set you can download directly is picked. Taken from an earlier version (1.3.9); today's window looks different.](images/v139-finder-website-only-row.jpg)
-*Taken from an earlier version (1.3.9); today's window looks different.*
+  ![Find LiDAR: a newer NOAA set grayed out as Website only, with a plain link above the list; the newest set you can download directly is picked. The picture shows an older window.](images/v139-finder-website-only-row.jpg)
+*The picture shows an older window.*
 - **Every download is checked** before mapping: the coordinate system, the units, and whether the heights look like feet. → [Accuracy checks](Accuracy-Checks)
 - **Search area vs crop area.** The search area is a thin gray outline with its own **Clear**. A crop area you draw on the map is also used as the search area. See [Crop and map types](Crop-and-Map-Types).
 

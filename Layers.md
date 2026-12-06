@@ -1,6 +1,6 @@
 # Layers
 
-The right-hand **Layers** panel (**View › Layers panel**) controls what you see on the map preview, which OpenStreetMap groups are imported, and what is written into the `.omap` / `.ocd` when you build the map file. The map toolbar above the preview holds the **basemap** list, **Opacity**, and chips for Hillshade, Vegetation, Water, Cliffs and Zoom to your area.
+The right-hand **Layers** panel (**View › Layers panel**) controls what you see on the map preview, which OpenStreetMap groups are imported, and what is written into the `.omap` / `.ocd` when you build the map file. In Expert mode the panel waits until **④ Build map file** is green, or the project already has a built map. Your View › Layers choice is kept while it waits. The map toolbar holds the **basemap** list, **Opacity**, and chips for Hillshade, Vegetation, Water, Streams, Cliffs and No basemap. The chips stay hidden until a map or analysis layer exists. **Streams** stays grey until there are streams to draw. **Full-screen map** (⤢ or F11) sits beside Zoom to your area.
 
 **Vegetation** and **Water** stay open at the top of the pane in Expert mode (in Basic the water heading is **Streams**). Everything else sits under **More layers**. The pinned bar has **Undo**, **Redo**, **Export as template**, and the state line (**No analysis yet**, **Updating…**, **Saved for Make map**, or **Saved to map ✓** only after Make map). A shot of the pane is on the [Help Guide](Help-Guide). The right order for tuning, Revert and Compare is on [The workflow](Workflow#7-tune-the-layers).
 
@@ -25,7 +25,7 @@ flowchart TD
     tune[Tune pane, Expert mode on] --> analysis[Vegetation sliders, Fight 411]
     mapToolbar[Map toolbar] --> basemap[Basemap: OSM, Satellite, OpenTopoMap, Topo, LiDAR availability, Livelox, MapAnt, Blank]
     mapToolbar --> opacity[Opacity 0-100]
-    mapToolbar --> chips[Hillshade / Vegetation / Water / Cliffs chips]
+    mapToolbar --> chips[Hillshade / Vegetation / Water / Streams / Cliffs chips]
     basemap --> preview[Map preview]
     symbols --> preview
     chips --> preview
@@ -98,7 +98,7 @@ When analysis tools are available, the top of the Layers panel shows:
 The list is on the **map toolbar**, not inside the Layers panel.
 
 ![The basemap list on the map toolbar](images/menu-basemap-1-6-2.png)
-*The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland and Luxembourg. MapAnt entries are comparison basemaps, not LiDAR sources. Taken from LasGuide 1.6.2 on a Linux test machine.*
+*The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland and Luxembourg. MapAnt entries are comparison basemaps, not LiDAR sources.*
 
 | Basemap | What it is |
 |---|---|

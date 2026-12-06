@@ -2,7 +2,7 @@
 
 The LasGuide Android companion is free for non-commercial use. It runs on your phone: you mark an area, check roughly where LiDAR exists, download OpenStreetMap data, add field notes, and send a `.lgd` project to [LasGuide](https://lasguide.app) on the desktop, which finds the LiDAR, analyses it and makes the map.
 
-**The published Android download is 1.5.1 beta.** It is a sideload, not in the Play Store, and it is signed with a new key: if you have 1.5.0, export your `.lgd` projects first, uninstall 1.5.0, then install this one and open the project with **Map › Open map**. Desktop **1.6.2** is out for Windows, Mac and Linux. You do not need an account, and your project does not sync to a server.
+**The published Android download is 1.5.1 beta.** It is a sideload, not in the Play Store, and it is signed with a new key, so it does not install over the previous app: export your `.lgd` projects, uninstall the previous app, install this one, then use **Map › Open map**. You do not need an account, and your project does not sync to a server.
 
 Website: [lasguide.app](https://lasguide.app).
 
@@ -53,9 +53,9 @@ You can work offline: notes and export need no GPS fix or location permission. N
 
 The steps sit at the top. The next step is green; done steps get a ✓. **Scale** and the symbol set sit under that row. **Save / Export** is in the title bar. The four steps are **① Area › ② Find LiDAR › ③ Map data › ④ Send to desktop**. (On the desktop the Expert bar still uses ① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file; see [The workflow](Workflow).)
 
-![The 1.5.0 main screen, with the four-step bar (Area done, Find LiDAR next, Map data done, Send to desktop waiting), Scale 1:15 000 and ISOM 2017-2, the search field, a first-run tip for Find LiDAR, the LiDAR coverage legend, and Map, Notes, GPS and Layers at the bottom](images/android/01-step-bar-1-5-0.png)
+![The main screen, with the four-step bar (Area done, Find LiDAR next, Map data done, Send to desktop waiting), Scale 1:15 000 and ISOM 2017-2, the search field, a first-run tip for Find LiDAR, the LiDAR coverage legend, and Map, Notes, GPS and Layers at the bottom](images/android/01-step-bar-1-5-0.png)
 
-*Taken from LasGuide 1.5.0: the step bar and the first-run tip for ② Find LiDAR.*
+*The step bar and the first-run tip for ② Find LiDAR.*
 
 1. **① Area** — Drag a box with resize handles (pan is off while you do; pinch still zooms; two fingers pan), draw a polygon, or use the visible or printable area. Areas are capped at 20 km. **Redraw area** sits on the map, and **Paper** is on the area summary in every step. The box is a dashed blue outline. **Preview** shows OpenStreetMap, topo and MapAnt inside it. You have to zoom in on the project before you can capture an area.
 
@@ -84,7 +84,7 @@ The buttons at the bottom are **Map**, **Notes**, **GPS** and **Layers** (plus *
 
 ![The Layers dialog, with Notes, Orienteering (OSM), OpenStreetMap, and the World view toggles for LiDAR coverage, MapAnt coverage and LasGuide maps. There is no vegetation density entry](images/android/05-layers-1-5-0.png)
 
-*Taken from LasGuide 1.5.0: Layers, no vegetation density entries (that feature is not in this release).*
+*Layers. The vegetation density overlay is not on the phone.*
 
 ### Expert mode
 
@@ -123,11 +123,11 @@ The app checks for updates when it opens. If a newer Android release with an APK
 
 Credits on the map: © OpenStreetMap contributors; Livelox for event listings; swisstopo, IGN and NLS Finland where their file lists are used; MapAnt coverage when those boxes are shown; OpenTopoMap when that basemap, or the topo layer in Preview, is showing; and Natural Earth for the LiDAR coverage outlines.
 
-The **About** screen states the version (1.5.1), the commit, that the app is free for non-commercial use, and the website [lasguide.app](https://lasguide.app). **Help** in About opens this page.
+The **About** screen states the version, the commit, that the app is free for non-commercial use, and the website [lasguide.app](https://lasguide.app). **Help** in About opens this page.
 
-![The About screen: LasGuide 1.5.0 (screenshot), free for non-commercial use, website lasguide.app, and the start of the licences](images/android/06-about-1-5-0.png)
+![The About screen: free for non-commercial use, website lasguide.app, and the start of the licences](images/android/06-about-1-5-0.png)
 
-*Taken from LasGuide 1.5.0: About, with the version, the website lasguide.app, and the line that the app is free for non-commercial use.*
+*About, with the version, the website lasguide.app, and the line that the app is free for non-commercial use.*
 
 Map data © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/copyright)). Contours are not part of the OpenStreetMap conversion; they come from LiDAR in the desktop app.
 

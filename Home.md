@@ -4,7 +4,7 @@
 
 LasGuide walks you from raw LiDAR to a finished orienteering map, step by step.
 
-**LasGuide** is a desktop app for Windows, Mac and Linux, free for non-commercial use. The current release is **1.6.2** (30 November 2026). What's in each release: [Version history](Version-History). It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map. You don't need LAStools or the command line. The app can also reproject, merge, crop and hillshade your data first, and it shows every tile on a live map. (The map engine credit is in [About](About).)
+**LasGuide** is a desktop app for Windows, Mac and Linux, free for non-commercial use. What's in each release: [Version history](Version-History). It turns LiDAR point clouds (`.laz` / `.las`) into a first orienteering base map. You don't need LAStools or the command line. The app can also reproject, merge, crop and hillshade your data first, and it shows every tile on a live map. (The map engine credit is in [About](About).)
 
 It's for orienteering mappers, course setters and clubs who have LiDAR data and want a usable contour and vegetation base map to finish in OCAD or OpenOrienteering Mapper.
 
@@ -13,12 +13,12 @@ Will Dickinson created LasGuide because he saw a need for it in the orienteering
 
 LasGuide is free for non-commercial use. It is not for sale and has no subscription. It uses the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), so commercial use needs Will's written permission (see [Feedback and license](Feedback-and-License)). Will also runs [Wild Terrain Navigation](https://wildterrainnav.com), the company that designs and supports LasGuide.
 
-![LasGuide 1.6.2 on first launch with Expert mode off](images/main-start-card-light.png#gh-light-mode-only)
-![LasGuide 1.6.2 on first launch with Expert mode off, dark theme](images/main-start-card-dark.png#gh-dark-mode-only)
-*LasGuide 1.6.2 on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). The window looks the same on Windows and Mac.*
+![LasGuide on first launch with Expert mode off](images/main-start-card-light.png#gh-light-mode-only)
+![LasGuide on first launch with Expert mode off, dark theme](images/main-start-card-dark.png#gh-dark-mode-only)
+*LasGuide on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The window looks the same on Windows and Mac.*
 
 ![The same window with the start card closed, Expert mode off](images/menu-main-simple-1-6-2.png)
-*The same window with the start card closed, Expert mode off: input files and settings on the left, the map in the middle and the Layers pane on the right. Taken from LasGuide 1.6.2 on a Linux test machine.*
+*The same window with the start card closed, Expert mode off: input files and settings on the left, the map in the middle and the Layers pane on the right.*
 
 ## Find the data. Draw your desired area. Let LasGuide make the map.
 1. **Find the data:** [Finding LiDAR](Finding-LiDAR), or add your own `.laz` / `.las` files.
@@ -58,4 +58,4 @@ The current release is **v1.6.2**. Ready-to-run builds for Windows, Mac and Linu
 
 **Android companion (preview):** LasGuide maps on your phone, with GPS and field notes. See [Android companion](Android-companion).
 
-*Most screenshots on this wiki are from LasGuide 1.6.2 on a Linux test machine with sample data. A shot from an earlier version says so in its caption, and its labels may differ from the app (older step-page shots remain for Crop, MapAnt Spain and the Windows installer). The same window looks the same on Windows and Mac.*
+*Most screenshots on this wiki were taken on a Linux test machine with sample data. Where a picture is older, its caption says what the window does now. The same window looks the same on Windows and Mac.*

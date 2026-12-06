@@ -124,7 +124,7 @@ Programme links here are the ones bundled with the app, unless a note says they 
 
 **3 of 16** states download in the app (North Rhine-Westphalia, Bavaria and Brandenburg). A result row for Rhineland-Palatinate opens the official download page. Other states are not in the app.
 
-![Map of Germany drawn for LasGuide 1.5.3 planning: North Rhine-Westphalia and Bavaria already in the app, Brandenburg and Rhineland-Palatinate marked as planned for 1.5.4, other states with confirmed free official tiles in amber, and states with no free self-serve point-cloud tiles in rose](images/germany-lasguide-1.5.3.png)
+![Map of Germany: states that download in the app, states with an official page, and states with no free self-serve point-cloud tiles](images/germany-lasguide-1.5.3.png)
 *This map was drawn as a planning diagram (Brandenburg and Rhineland-Palatinate were then still marked as planned). Today, North Rhine-Westphalia, Bavaria and Brandenburg download in the app, and Rhineland-Palatinate is an official page link.*
 
 Checked 18 November 2026. State borders from [Natural Earth 1:10m Admin 1](https://www.naturalearthdata.com/) (public domain).

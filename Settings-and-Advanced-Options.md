@@ -30,7 +30,7 @@ Where settings are kept, how **▸ Show advanced options** works, recent project
 | Tab | What is on it |
 |---|---|
 | **General** | **Appearance:** Theme (Same as system, Light, Dark) and Text size. **Language and mode:** Language, and the Expert mode switch (the same one as on the toolbar). **Updates and privacy:** Check for updates when LasGuide starts; Share anonymous usage counts (off unless you turn it on; no file names, map data, locations or personal details); Show the support note when a new version opens. **Network:** Work offline. |
-| **Folders & saving** | **Default output folder:** a new project starts with this output folder; when it is empty the last project's folder stays. **After a run:** Show the Finished window; Open the output folder when done; Clean up working files automatically; Keep working files (needed to remake the map file later); Also keep DXF files; Copy prepared LAZ to the output folder. **On this computer:** the Logs folder and the App data folder (caches, language packs), each with **Open**, and Recent projects with **Clear list**. Log and cache folders cannot be moved. Map files are named from the area and the scale, and an existing file is never overwritten. |
+| **Folders & saving** | **Default output folder:** a new project starts with this output folder; when it is empty the last project's folder stays. **After a run:** Show the Finished window; Open the output folder when done; **Keep working files after a run** (needed to remake the map file later; off by default); Also keep DXF files; Copy prepared LAZ to the output folder. **On this computer:** the Logs folder and the App data folder (caches, language packs), each with **Open**, and Recent projects with **Clear list**. Log and cache folders cannot be moved. Map files are named from the area and the scale, and an existing file is never overwritten. |
 | **Map defaults** | **Map:** Map type, Symbol set, Form lines (Off, Normal, Extra in flat areas). **Layers:** Detect lakes and ponds (blue water); Add OpenStreetMap roads and water (ISOM); 0.2 m detail contours (template PNG); and **Paint building blocks on the map image (experimental, Expert mode only)**. **Map file:** Paper size, Keep small vegetation, Include cliffs, Field-check notes, Smooth to curves, Rotation popup after saving the .omap, and Map scale bar as 1:N too. |
 | **Processing** | **Processor cores:** Choose processor cores automatically, or a number. **Reproject:** Reproject to UTM in meters, Target datum, UTM zone, Forced zone and Hemisphere. **Merge and hillshade:** Merge all tiles into one file, Make hillshade, Multidirectional hillshade, Hillshade resolution, Slope map with the hillshade. **Map program:** Make the orienteering map, and Only run on UTM in meters (guard). |
 | **Tools** | **WhiteboxTools:** says whether it is found, with the version and the path; **Set up…**, **Locate a copy…** and **Check again**. **Map program (pullauta):** says whether it is found, with the version and the path; **Download latest**. |
@@ -57,10 +57,10 @@ Settings › Map defaults has **Paint building blocks on the map image (experime
 **4. Other toolbar menus.** Full tables: [Menus](Menus).
 
 - **Files › New project…** clears the file list, crop area and results. It always asks first. Nothing is deleted from disk.
-- **Files** also has **Open output folder**, **Clean up working files**, **Clean up old projects…**, **Work offline**, **Free up space…**, **Settings…**, and in Expert **Check file origin…** / **Check data sources…**. → [Project files and folders](Project-Files-and-Folders) · [Help menu](Help-Menu#check-file-origin)
+- **Files** also has **Save**, **Save As…**, **Rerun all steps**, **Open output folder**, **Clean up working files…**, **Clean up old projects…**, **Work offline** and **Settings…**, and in Expert **Check file origin…** / **Check data sources…**. → [Project files and folders](Project-Files-and-Folders) · [Help menu](Help-Menu#check-file-origin)
 - **View ▾** → the panels, **Show all panels**, **Zoom to your area**, **Theme**, **Text size**, **Language**, **Collapse / Expand all sections**, **Close Compare** and **Find LiDAR…**. In Expert: **New window** (Ctrl+N) and **Windows**.
 - **Analysis ▾** → in Expert the CREATE tools; in Expert mode Off, **Switch to Expert for analysis tools**. → [Analysis Suite](Analysis-Suite)
-- **Help ▾** → About, user guide, Support LasGuide, Report a problem…, Suggest a feature, usage counts; in Expert also Copy diagnostics and Open logs folder. → [Help menu](Help-Menu)
+- **Help ▾** → About, Help Guide, Support LasGuide, Report a problem…, Suggest a feature, usage counts; in Expert also Copy diagnostics and Open logs folder. → [Help menu](Help-Menu)
 - **Map files** (step bar) is grey until a map has been made, and stays grey while a run is in progress. When it is ready it is blue.
 - **Expert mode** On/Off. Off is the everyday view. On shows every step and option. Turning it on can show a **Faster Expert runs** tip if slower options are already on.
 
@@ -70,7 +70,7 @@ Settings › Map defaults has **Paint building blocks on the map image (experime
 
 ## Where files live
 
-The `.lgd` project file, the run folder, the app work folder, and the three cleanup commands are explained in [Project files and folders](Project-Files-and-Folders). Your original LiDAR is never changed.
+The `.lgd` project file, the run folder, the app work folder, and the cleanup commands are explained in [Project files and folders](Project-Files-and-Folders). Your original LiDAR is never changed.
 
 ## Notes and tips
 

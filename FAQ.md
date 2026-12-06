@@ -58,8 +58,8 @@ A DEM is a grid of heights, good for contours, hillshade and slope. LasGuide als
 ### I moved a vegetation, cliff, knoll or marsh slider. Does it change my map?
 Yes: most analysis settings are written into the saved map when you press **Make map** / **④ Build map file**. **Forest density** and **Canopy cover** (the marker where forest starts) reach the saved map; **Open land with scattered trees (402)** is preview and Compare only (open yellow on the saved map is 403). The live greens update while you drag the Tune sliders. → [Analysis Suite](Analysis-Suite#what-changes-the-saved-map) · [The workflow](Workflow#7-tune-the-layers)
 
-### Why are Isolated trees, Form line position, Extra contours, boulders and roofs grey?
-They are not working features yet. They are shown greyed, with the tip **Coming in a later version**, and they do not change the map. → [Proposed releases](Proposed-releases#coming-in-a-later-version)
+### Why are Isolated trees, Form line position, Extra contours and roofs grey?
+They are not working features yet. They are shown greyed, with the tip **Coming in a later version**, and they do not change the map. Boulder detection is off until you turn it on. → [Proposed releases](Proposed-releases#coming-in-a-later-version)
 
 ### Why are Forced zone and Hemisphere grey in Settings?
 They only apply when **UTM zone** is set to **Force zone**. With **Auto – one zone for batch** LasGuide picks the zone for you. The **Processor cores** number is grey while **Choose processor cores automatically** is ticked. → [Settings and options](Settings-and-Advanced-Options#forced-zone-hemisphere-and-processor-cores)

@@ -4,7 +4,7 @@ How a map is made in LasGuide, in the right order, and what to wait for so the a
 
 Hover over any button in the app for a short tip. A grey button's tip says what is missing.
 
-In Expert mode, **Start** prepares the LiDAR and then pauses so you can tune the layers; the right panel becomes **Tune**, and **Make map** starts the map program the first time, then writes the map file. With Expert mode off, **Start** is still one click. The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the Tune sliders. Compare uses the names **Original** and **Your changes**. Before an `.omap` is saved, a preview shows a **Save to:** line and has large **Save** and **Cancel** buttons.
+In Expert mode, **Start** prepares the LiDAR and then pauses so you can tune the layers; the right panel becomes **Tune**, and the one green button reads **Generate DEM** until a DEM exists, then **Make map**. With Expert mode off, **Start** is still one click. The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the markers. Compare opens on **Before** and **Your changes**. Before an `.omap` is saved, a preview shows a **Save to:** line and has large **Save** and **Cancel** buttons.
 
 A shorter reminder of the same path is the [Help Guide](Help-Guide). This page is the thorough walkthrough: the order of the steps, how long they usually take, how to use **Tune**, **Update**, **Revert** and **Compare**, and what to do if something seems stuck.
 
@@ -35,7 +35,7 @@ flowchart TD
     saved --> out[Open the files, then Declination if you want the map turned to magnetic north]
 ```
 
-The one rule that prevents most frustration: **wait until the current step has finished before you start the next one.** The bottom progress bar fills to the end when a step succeeds, and any **Updating…** badge on Compare goes away when the picture is ready. While those are showing, leave the heavy buttons alone and use **Cancel** only if you want to stop.
+The one rule that prevents most frustration: **wait until the current step has finished before you start the next one.** The progress strip in the status bar names the step, and any **Updating…** badge on Compare goes away when the picture is ready. While those are showing, leave the heavy buttons alone and use **Cancel** only if you want to stop.
 
 ## Basic and Expert
 
@@ -57,13 +57,13 @@ A **green** button is the one thing LasGuide wants you to press next, and it is 
 
 While a step runs:
 
-- The bottom **progress bar** moves, and a status line names the step (for example **Vegetation: computing… 42 %**, or **Updating Vegetation… 42 %** in the Layers bar). The bar **reaches 100 %** when the step finishes successfully — including Generate DEM, merge, hillshade, staging and the `.omap` save. **Cancel** or a failed step clears the bar, the busy status and the locked controls.
+- The progress strip in the bottom status bar names the step (for example **Updating vegetation… 42%**). It holds the clock and the only **Cancel**. When nothing is running it takes no space. The status line stays at **Ready** while a layer computes. **Cancel** or a failed step clears the strip and the locked controls.
 - In **Compare**, a small **Updating…** badge sits over the last good picture while a new one is prepared. That badge **clears** when the picture is ready, if the render fails, or when a newer picture replaces it. The last picture stays on screen in the meantime — the pane should not go blank.
 - In **Layers**, the pinned bar at the top says **Updating…**, then **Saved for Make map** with the time. **Saved to map ✓** (with the file name and time) appears only after **Make map** has rewritten the map file with those settings. A new project says **No analysis yet**. If a tune fails, the bar says **Couldn't update** and offers **Add a LiDAR file…** or **Run again**.
 
 ### What not to click while a step is running
 
-- Do not press **Make map**, **③ LiDAR analysis**, **Generate DEM**, **Vegetation**, or another CREATE tool again until the progress bar has filled and **Updating…** has gone. If you do, LasGuide may queue the click, or show **Wait for the current job to finish (or cancel it) first.** Choose **Keep waiting**, or **Cancel the job** if you really want to stop.
+- Do not press **Make map**, **③ LiDAR analysis**, **Generate DEM**, **Vegetation**, or another analysis tool again until the progress strip has cleared and **Updating…** has gone. While a layer computes, the green button waits and says so (**Wait for Vegetation (42%)**). If you start something else, LasGuide may show **Wait for the current job to finish (or cancel it) first.** Choose **Keep waiting**, or **Cancel the job** if you really want to stop.
 - Do not open or start another project, and do not quit, while a job is running. The same “job is running” message appears and offers to cancel.
 - You can still pan and zoom the map, and you can press **Cancel** on the bottom bar (or on the analysis activity strip) to stop the current job. Finished tiles and files are kept.
 - You can drag a vegetation marker to preview a change, but then **wait for Updating… to clear** before dragging again or pressing **Update**. Rapid clicks while a large area is still rendering are what make the window feel stuck.
@@ -124,7 +124,7 @@ Press this **before** **③ LiDAR analysis** if you want those features in the m
 
 ### 5. LiDAR analysis (and, in Basic, Make map)
 
-This is the main processing step. It prepares the files and builds the first orienteering map picture — the untouched pullauta render that Compare later calls **Original**.
+This is the main processing step. It prepares the files and builds the first orienteering map picture. Compare later calls the saved vegetation picture **Before**.
 
 - In **Basic**, press **Make map**. The run carries on and saves the map file when it finishes.
 - In **Expert**, press **③ LiDAR analysis**. When it finishes, LasGuide **stops**. A green **Make map** button is pinned above the Layers pane, with the note *LiDAR analysis is done. Review the layers, then make the map.* Nothing is saved until you press that button (or **④ Build map file**, which is the same action).
@@ -138,7 +138,7 @@ The app shows a rough time estimate before you start (and updates it during the 
 - LasGuide asks first before areas over **20 × 20 km**, or runs estimated at over about **1 hour**. It splits large areas into about 2 × 2 km blocks and merges them at the end.
 - A rerun of the same files and crop is often much quicker, because still-valid files are reused.
 
-**While it runs:** watch the progress bar and the Run progress chips (Info, Reproject, Merge, Crop, Hillshade, Map). **Cancel** stops the run; finished tiles are kept. Do not start **Generate DEM** or **Make map** again until this step has finished and the bar is full. If you cancelled, the status says to press **③ LiDAR analysis** to start again and finish the rest.
+**While it runs:** watch the progress strip and the Run progress chips (Info, Reproject, Merge, Crop, Hillshade, Map). **Cancel** stops the run; finished tiles are kept. Do not start **Generate DEM** or **Make map** again until this step has finished. If you cancelled, the status says to press **③ LiDAR analysis** to start again and finish the rest.
 
 In Expert mode, this is the pause where the rest of this page earns its keep.
 
@@ -165,7 +165,7 @@ Then run only the pictures you want:
 
 Each tool can be cancelled. Run a tool again only if you want to replace its own picture. The map file, your LiDAR, and the other analysis pictures stay.
 
-**How long, roughly:** **Generate DEM** is often tens of seconds to a few minutes, depending on the area. **Hillshade**, **Slope** and **Depressions** are usually shorter once the DEM exists. **Vegetation** on a whole area of several kilometres uses a coarser grid so it finishes in seconds rather than freezing the app; a small area is typically a few seconds. Moving a vegetation or stream marker after that redraws from data already in memory, in a fraction of a second. **Contours** (Whitebox) can take longer. Watch the progress bar for the real figure.
+**How long, roughly:** **Generate DEM** is often tens of seconds to a few minutes, depending on the area. **Hillshade**, **Slope** and **Depressions** are usually shorter once the DEM exists. **Vegetation** on a whole area of several kilometres uses a coarser grid so it finishes in seconds rather than freezing the app; a small area is typically a few seconds. Moving a vegetation or stream marker after that redraws from data already in memory, in a fraction of a second. **Contours** (Whitebox) can take longer. Watch the progress strip for the real figure.
 
 **While it runs:** wait for the bar to reach 100 % and for **Updating…** to clear. If you click another analysis tool in the meantime, it may be queued (**Queued (1)** in the status). That is all right, but it is easier to wait and click once.
 
@@ -175,7 +175,7 @@ The **Layers** pane on the right is where you adjust the map. **Vegetation** and
 
 ![Tune pause and Compare on a real LiDAR map, light theme](images/compare-tune-real-map-1-6-2-light.png#gh-light-mode-only)
 ![Tune pause and Compare on a real LiDAR map, dark theme](images/compare-tune-real-map-1-6-2-dark.png#gh-dark-mode-only)
-*The Tune pause on a real map, in LasGuide 1.6.2 with Expert mode on. After **Start**, LasGuide prepared the LiDAR and paused: the right-hand pane is **Tune** ("LiDAR analysis is done. Tune the layers, then press Make map.") with the green **Make map** button, **Undo**, **Redo**, **Export as template** and the Vegetation presets. Compare is open here, with **Vegetation** on the left and **Your changes** on the right. The map is a real LiDAR tile (Big Arm, Montana, 11 MB), not a test fill. The Output folder name is from the test machine. Taken from LasGuide 1.6.2 on a Linux test machine. Shown in the light and the dark theme.*
+*The Tune pause on a real map. After **Start**, the right-hand pane is **Tune**, with **Undo**, **Redo**, **Export as template** and the Vegetation presets. Compare is open. The picture labels the left pane **Vegetation**; Compare opens on **Before** and **Your changes**. The one green button is **Make map** only after a DEM exists. The map is a real LiDAR tile (Big Arm, Montana, 11 MB). The Output folder name is from the test machine. Shown in the light and the dark theme.*
 
 **Undo**, **Redo** and **Export as template** sit in a bar pinned at the top, above the scroll, with the state line (**Updating…** / **Saved for Make map** / **Saved to map ✓**).
 
@@ -187,7 +187,7 @@ These are the limits that matter. They are the coloured handles on the bars.
 - **Green opacity** (default 70 %) — sets how strongly the greens cover the map. Dragging a cut or the opacity redraws the map at once.
 - **Canopy cover: drag the marker where forest starts** — the limit between open ground and forest. Hover it for the same kind of tip. This marker also drives the open-land edge written into the saved map.
 
-Optional ticks: **Open land with scattered trees (402)** (preview and Compare only — see below); in Expert, **Add Fight / no-go as ISOM 411 on the map** (off by default; saved when ticked). **Isolated trees**, **Form line position**, **Extra contours**, boulder detection and roofs from LiDAR are grey, with the tip **Coming in a later version** — they do not change the map yet.
+Optional ticks: **Open land with scattered trees (402)** (preview and Compare only — see below); in Expert, **Add Fight / no-go as ISOM 411 on the map** (off by default; saved when ticked). **Boulder detection** is live and off to start. **Isolated trees**, **Form line position**, **Extra contours** and roofs from LiDAR are grey, with the tip **Coming in a later version** — they do not change the map yet.
 
 **Streams** (under the **Water** heading in Expert) sets how much land must drain to a point before a stream is drawn. Higher draws fewer streams.
 
@@ -202,16 +202,17 @@ Which controls reach the saved `.omap`:
 | **Streams**, cliff angle, marsh, knolls, form lines, templates | **Saved.** |
 | **Add Fight / no-go as ISOM 411 on the map** | **Saved** when ticked. |
 | **Open land with scattered trees (402)** | **Preview and Compare only.** Open yellow on the saved map is 403. |
-| **Isolated trees**, **Form line position**, **Extra contours**, boulder detection, roofs from LiDAR | **Coming in a later version.** Grey; they do not change the map yet. |
+| **Boulder detection** | **Saved** when on. Off to start. Sensitivity 50. Small boulders from 0.8 m. Written as 204 and 205. |
+| **Isolated trees**, **Form line position**, **Extra contours**, roofs from LiDAR | **Coming in a later version.** Grey; they do not change the map yet. |
 
-#### The Tune row, Update and Revert
+#### Update and Revert
 
-**Vegetation** and **Slope** sliders, with **Update** and **Revert**, sit in a reserved row under the CREATE / ANALYSE tools. They do not cover **Generate DEM**. In a Compare header, **Tune…** shrinks to a gear icon (at both 1024 and 1280 px) so the word is not clipped; click the gear to show the Tune row.
+**Update** and **Revert** sit in the Tune bar on the right. Vegetation stays pinned at the top of that pane.
 
 - **Update** keeps what the bars show now. Compare redraws the changed side. The Layers bar then says **Saved for Make map**. This still does not rewrite the `.omap` — press **Make map** when you are ready to save.
 - **Revert** restores the sliders from when Tune was opened, or from the last **Update**, and refreshes the Forest density and Canopy cover markers, related thresholds (including Streams), and the map preview (including Compare). If there is nothing to go back to, the status says **Nothing to revert**.
 
-The Tune row’s **Vegetation** slider moves the three **Forest density** cuts (Runnable forest 405, Slow running 406, Walk 408 and Fight 410) and leaves the **Canopy cover** marker alone. Drag the Canopy cover marker in Layers to set where forest starts. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map; the live greens update while you drag.
+The density markers set the three **Forest density** cuts (Runnable forest 405, Slow running 406, Walk 408 and Fight 410) and leave the **Canopy cover** marker alone. Drag the Canopy cover marker to set where forest starts. **Green opacity** (default 70 %) sets how strongly the greens cover the map. The map's Overlay opacity does not fade them a second time. The live greens update while you drag.
 
 After **Update**, you can keep tuning, or go to Compare and then **Make map**.
 
@@ -221,17 +222,17 @@ After **Update**, you can keep tuning, or go to Compare and then **Make map**.
 
 Each pane has a dropdown that names the layer it shows:
 
-- When both exist, including after you reopen a project, the **left** dropdown starts as **Original** — the untouched map as the map engine (pullauta) first made it — and the **right** dropdown starts as **Your changes** — your current settings. The source file name is a hover tip.
+- When vegetation is ready, the **left** pane starts as **Before** (the saved vegetation picture) and the **right** pane as **Your changes** (the current greens). The source file name is a hover tip. An older saved run says "Run Vegetation again to see Tune changes on the map" until you run Vegetation.
 - Those names are the dropdown values.
 
-Each side’s dropdown lists the layers that already exist. Typical names are **Original**, **Your changes**, **Vegetation**, **Map**, **Hillshade**, **Slope**, **Depressions**, **DEM**, **Contours**, and **Before last change** (only after a real earlier map). Hover a picker for a one-line reminder of what that layer helps you find. You can still put, for example, Hillshade on one side and Vegetation on the other. If a chosen layer has no picture yet, the pane says it isn’t made yet and which button to press, instead of a blank tile grid. A Vegetation picture that only covers a preview square is not used as the whole-area layer on a multi-tile map.
+Each side’s dropdown lists the layers that already exist. Typical names are **Before**, **Your changes**, **Vegetation**, **Map**, **Hillshade**, **Slope**, **Depressions**, **DEM** and **Contours**. Hover a picker for a one-line reminder of what that layer helps you find. You can still put, for example, Hillshade on one side and Vegetation on the other. If a chosen layer has no picture yet, the pane says it isn’t made yet and which button to press, instead of a blank tile grid. A Vegetation picture that only covers one tile is not used as the whole-area layer on a multi-tile map.
 
 Other Compare controls, on the shared row above both panes:
 
 - **Linked** — both sides pan and zoom together. Click it to move them separately (**Not linked**).
 - **⇄** — swaps the two sides: the pictures, captions and dropdowns go together, so each pane still matches its dropdown.
 - **✕ Exit Compare** (or **Esc**, or **View › Close Compare**) leaves Compare. Esc does not close it while you are in the middle of drawing a box or a polygon.
-- **Tune…** (the gear icon in a Compare header) shows the Tune row.
+- Tune is the pane beside the maps.
 
 At a narrow window (about 1024 px), the zoom +/− controls, **Linked**, swap and **Exit Compare** stay off the maps. You can drag the small handle on the divider to resize the split.
 
@@ -242,13 +243,13 @@ After you reopen a project, each pane shows the layer its dropdown names — not
 When you are happy with the layers, press the green **Make map** button (or **④ Build map file**, or **③ Make map** in Basic). This writes the map file into the project folder: the `.omap`, and the `.ocd` unless you turned **Also save .ocd (OCAD)** off. The ticked templates (hillshade, map image, 0.2 m contours, field check notes) go in as georeferenced pictures beside it. **Keep those pictures next to the map file**, or the templates will not open in the right place.
 
 ![Preview before save: scale, symbol set, coordinates, size, a picture of the map, and a Save to line](images/save-preview-dialog-light.png)
-*Preview before save: the scale, symbol set, coordinates and size of the map, a picture of what will be written, and a **Save to:** line with the folder and file name. **Save** and **Cancel** are large. The folder name shown is from a test run. Taken from LasGuide 1.6.2 on a Linux test machine.*
+*Preview before save: the scale, symbol set, coordinates and size of the map, a picture of what will be written, and a **Save to:** line with the folder and file name. **Save** and **Cancel** are large. The folder name shown is from a test run.*
 
 In Expert mode you can change the template ticks under **More layers**. In Basic the four defaults are always used.
 
-**How long:** often shorter than the first LiDAR analysis, because the run’s files are already there. Wait for the progress bar to fill, and for the Layers bar to say **Saved to map ✓**.
+**How long:** often shorter than the first LiDAR analysis, because the run’s files are already there. Wait for the progress strip to clear, and for the Layers bar to say **Saved to map ✓**.
 
-If the save fails, the **Saving the .omap…** status is cleared and the window should not look frozen. The progress bar, the busy status and the locked controls are cleared. Check **Help › Open logs folder**, then try **Make map** again.
+If the save fails, the **Saving the .omap…** status is cleared and the window should not look frozen. The progress strip and the locked controls are cleared. Check **Help › Open logs folder**, then try **Make map** again. A map with nothing on it is not saved: tick **Keep working files after a run**, then **Files › Rerun all steps**.
 
 ### 10. Open the result
 
@@ -265,7 +266,7 @@ If the save fails, the **Saving the .omap…** status is cleared and the window 
 
 Most of the time the app is still working. Check these, in order:
 
-1. **Look at the bottom progress bar and the Layers state line.** If they are moving, or if Compare shows **Updating…** over the last picture, wait. Large areas take time. Vegetation on several kilometres should still finish in seconds, not minutes; LiDAR analysis and **Make map** can take many minutes.
+1. **Look at the progress strip and the Layers state line.** If they are moving, or if Compare shows **Updating…** over the last picture, wait. Large areas take time. Vegetation on several kilometres should still finish in seconds, not minutes; LiDAR analysis and **Make map** can take many minutes.
 2. **Do not click the same green button again.** Extra clicks queue work or open the “job is running” message.
 3. **Press Cancel** on the bottom bar. Finished tiles are kept. Then run the step again.
 4. If a dialog says **Wait for the current job to finish (or cancel it) first**, choose **Keep waiting**, or **Cancel the job** if you want to stop.
@@ -279,7 +280,7 @@ These should not lock the window:
 
 - Extract map data stays responsive while it reads cached points.
 - Vegetation on a large area uses a coarser grid so the app stays responsive.
-- The progress bar fills to the end, and the **Updating…** overlay clears, when a step finishes.
+- The progress strip clears, and the **Updating…** overlay clears, when a step finishes.
 - A failed `.omap` save clears the **Saving the .omap…** status, the bar and the locked controls.
 
 ---
@@ -291,12 +292,12 @@ These should not lock the window:
 | A button is grey | Hover it. The tip says what is missing (no area, no files, no DEM yet, LiDAR analysis not finished, and so on). |
 | **Continue to choose your data** is grey | Set an area first: **Draw area**, search a place, or pick a park. |
 | **Vegetation** (or Slope, Depressions, Hillshade, Contours) is grey | Run **Generate DEM** first, or reopen the project so the DEM already in the folder is adopted. Vegetation does **not** need **Contours**. |
-| Vegetation looks like contours, or Compare shows the wrong picture | After a restore, each pane should match its dropdown. Exit Compare and open it again, or pick the layer once more from the dropdown. Check the dropdowns so you know which side is **Original** and which is **Your changes**. |
+| Vegetation looks like contours, or Compare shows the wrong picture | After a restore, each pane should match its dropdown. Exit Compare and open it again, or pick the layer once more from the dropdown. The left pane is **Before** and the right is **Your changes**. |
 | I ran **Contours** because I thought vegetation needed it | You can skip that. **Contours** is an optional Whitebox layer. Press **Vegetation** on its own after the DEM is ready. |
 | The Tune Vegetation slider seemed to move the forest edge | It moves only the two **Forest density** markers. Drag the **Canopy cover** marker in Layers to set where forest starts. |
 | **Revert** did nothing | It should restore the previous settings and redraw. If you have not pressed **Update** yet and you have not moved the sliders since Tune opened, there may be nothing to revert (**Nothing to revert**). |
-| The progress bar stops short of full, or **Updating…** stays up | Wait a moment. The bar should fill and the badge should clear when the picture is ready. If they stay stuck, **Cancel**, then run the step again. |
-| **Make map** looked frozen on **Saving the .omap…** | A failed save clears that status, the progress bar and the locked controls. Check the log, then try **Make map** again. |
+| The progress strip stays up, or **Updating…** stays up | Wait a moment. The strip and the badge should clear when the picture is ready. If they stay stuck, **Cancel**, then run the step again. |
+| **Make map** looked frozen on **Saving the .omap…** | A failed save clears that status, the progress strip and the locked controls. Check the log, then try **Make map** again. |
 | **Extract map data** fails | It needs internet. Skip it, or retry. **Files › Check data sources…** shows which services this computer can reach. |
 | A tile appears in the ocean, or the map is far too big | Wrong CRS, or feet mapped as metres. Use the **CRS check** offer, or keep **Reproject to UTM before processing** on (Basic does this for you). → [US State Plane data](US-State-Plane-Data) |
 | **Declination…** or **Map files** is grey | Save the map first (**Make map** / **④ Build map file**). |
@@ -321,9 +322,9 @@ No. Basic (Expert mode: Off) takes you from files to a saved map with the defaul
 
 So you can look at the layers and tune them before anything is saved. The green **Make map** button stays pinned above Layers until you press it. Basic does not pause.
 
-### What is “Original”?
+### What is “Before”?
 
-The first map picture, as the map engine (pullauta) made it, before you changed vegetation, streams or other settings. When both pictures exist, Compare opens with **Original** on the left and **Your changes** on the right, including after you reopen a project, so you always have a fair baseline. Those names are the dropdowns on each pane, and the source file name is a hover tip.
+The saved vegetation picture, before the greens of the settings you are looking at now. Compare opens with **Before** on the left and **Your changes** on the right, including after you reopen a project. The source file name is a hover tip.
 
 ### Can I compare two layers that are not the original and the changed map?
 

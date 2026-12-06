@@ -10,8 +10,8 @@ flowchart TD
     off --> analysis[Analysis menu: Switch to Expert for analysis tools]
 ```
 
-![LasGuide 1.6.2 on first launch with Expert mode off](images/main-start-card-light.png)
-*LasGuide 1.6.2 on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). The window looks the same on Windows and Mac.*
+![LasGuide on first launch with Expert mode off](images/main-start-card-light.png)
+*LasGuide on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The window looks the same on Windows and Mac.*
 
 ## Where to find it
 
@@ -62,7 +62,7 @@ Then add files or use Find LiDAR, and press **③ Make map**. With Expert mode o
 
 ## Menus in Simple mode
 
-The top menus are **Files / View / Analysis / Help**. They show the everyday entries, including **Files › Work offline**, **Files › Clean up working files**, **View › Find LiDAR…**, **Analysis › Switch to Expert for analysis tools**, **Help › User guide** and the usage-count items. Expert mode adds the file checks, New window / Windows, the CREATE analysis tools, and diagnostics. **Open logs folder** also sits on **Map files ▾**. Full list: [Menus](Menus).
+The top menus are **Files / View / Analysis / Help**. They show the everyday entries, including **Files › Work offline**, **Files › Clean up working files…**, **View › Find LiDAR…**, **Analysis › Switch to Expert for analysis tools**, **Help › Help Guide** and the usage-count items. Expert mode adds the file checks, New window / Windows, the analysis tools, and diagnostics. **Open logs folder** also sits on **Map files ▾**. Full list: [Menus](Menus). With Expert mode off, the water controls stay in Tune. There is no tool row.
 
 ![Files menu, Expert mode off](images/menu-files-simple-1-6-2.png)
 *Files menu, Expert mode off: includes **Save** (Ctrl+S) and **Save As…**; the file checks are hidden.*

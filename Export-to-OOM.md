@@ -24,7 +24,7 @@ Full option list for the right-hand panel, including title block and paper size:
 *The Layers pane with Expert mode off and no LiDAR loaded: **OSM options and import**, then **Map symbols (ISOM)** with a colour swatch and the ISOM code for each symbol (Contours 101, Index contours 102, Form lines 103, Slow run 406, Walk 408, Fight 410, Undergrowth 407, Rough open land 403). The tick boxes are preview only: they change what you see here, not your saved files.*
 
 ![Build map options at the bottom of the Layers pane](images/layers-build-map-options-1-6-2.png)
-*Build map options at the bottom of the Layers pane. In 1.6.2 this is the pane shown with **Expert mode off**, at step **① Find LiDAR** (in Expert mode the right-hand pane holds the Tune controls instead). It shows **Save as .omap…** (grey until a map has been made), the ticks **Add magnetic north lines**, **Keep small vegetation**, **Include cliffs**, **Smooth to curves**, **Field check notes** and **Also save .ocd (OCAD)**, then the **Title block** ticks and the **Paper** size. The **Build map options** heading folds open and shut. Taken from LasGuide 1.6.2 on a Linux test machine.*
+*Build map options at the bottom of the Layers pane. With **Expert mode off**, this is the pane, at step **① Find LiDAR** (in Expert mode the right-hand pane holds the Tune controls instead). It shows **Save as .omap…** (grey until a map has been made), the ticks **Add magnetic north lines**, **Keep small vegetation**, **Include cliffs**, **Smooth to curves**, **Field check notes** and **Also save .ocd (OCAD)**, then the **Title block** ticks and the **Paper** size. The **Build map options** heading folds open and shut.*
 
 ## What goes into the file
 
@@ -80,7 +80,7 @@ The .omap is written with grid north up. After saving, the results dialog and th
 **Declination…** is a button at the right end of the step bar at the top of the window. You can use it at any time, also during a run. It shows the rotation steps for the last saved .omap, or, before there is one, for the middle of the map view. The declination window also opens by itself once the .omap is saved (titled *How it should look in OOM*, with a line on each template image), with **Copy angle**, **Open folder** and **Close** (turn that off with *Rotation popup after saving .omap* in **Process options**).
 
 ![The Expert step bar](images/step-bar-expert-light.png)
-*The Expert step bar: **① Select area, ② Extract map data, ③ LiDAR analysis, ④ Build map file**, then Scale, the symbol set, **Declination…** and **Map files ▾**. **Declination…** sits after **④ Build map file**. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). *
+*The Expert step bar: **① Select area, ② Extract map data, ③ LiDAR analysis, ④ Build map file**, then Scale, the symbol set, **Declination…** and **Map files ▾**. **Declination…** sits after **④ Build map file**. *
 
 ![The declination window: the angle to rotate by, the steps in OpenOrienteering Mapper and Copy angle](images/declination-dialog.jpg)
 

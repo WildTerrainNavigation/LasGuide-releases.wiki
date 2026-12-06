@@ -1,14 +1,14 @@
 # Help menu
 
-**Help ▾** has About, the user guide, problem reports, feature ideas, Support LasGuide and usage counts. In **Expert mode**, it also has **Copy diagnostics** and **Open logs folder**. The full **Files / View / Analysis / Help** list is on [Menus](Menus).
+**Help ▾** has About, the Help Guide, problem reports, feature ideas, Support LasGuide and usage counts. In **Expert mode**, it also has **Copy diagnostics** and **Open logs folder**. The full **Files / View / Analysis / Help** list is on [Menus](Menus).
 
-![The Help menu in 1.6.2 with Expert mode on adds Copy diagnostics and Open logs folder after Suggest a feature](images/menu-help-expert-1-6-2.png)
-*The Help menu in 1.6.2 with Expert mode on adds **Copy diagnostics** and **Open logs folder** after **Suggest a feature**. Taken from LasGuide 1.6.2 on a Linux test machine.*
+![The Help menu with Expert mode on adds Copy diagnostics and Open logs folder after Suggest a feature](images/menu-help-expert-1-6-2.png)
+*The Help menu with Expert mode on adds **Copy diagnostics** and **Open logs folder** after **Suggest a feature**.*
 
 | Item | What it does |
 |---|---|
 | **About LasGuide** | Version, build, licence, credits, the height check, log file, **Check for updates**, **Support LasGuide**, **Copy diagnostics**, **Open logs folder** and **Close**. → [Log and diagnostics](Log-and-Diagnostics) |
-| **User guide** | Opens [Getting started](Getting-Started) in your browser. |
+| **Help Guide** | Opens [Getting started](Getting-Started) in your browser. The same page is this wiki's [Help Guide](Help-Guide). |
 | **Support LasGuide** | Opens the LasGuide PayPal page (one-time, monthly or yearly). There is no payment form in the app. LasGuide stays free for non-commercial use. Same as **SUPPORT LASGUIDE** on the top bar and the button in About. |
 | **Report a problem…** | Opens a form in the app. No sign-in. You can attach a log. See below. |
 | **Suggest a feature** | Opens the idea form on GitHub. |
@@ -23,8 +23,8 @@ The first time you open a new version, a small window says "LasGuide is free for
 
 ## About LasGuide
 
-![About in 1.6.2](images/dialog-about-1-6-2.png)
-*About in **1.6.2**: the version and build (97a8425, built 2026-11-30), the licence text (free for personal, club, school and other non-commercial use; commercial use needs written permission from Wild Terrain Navigation), links to the **PolyForm Noncommercial License 1.0.0**, the **Commercial use request** form, **Report a problem…**, **Suggest a feature** and **lasguide.app**, the credits (the map engine is credited as pullauta, GPL-3.0, a separate program), and the folded-out **Privacy, data sources and licences** section. The buttons are **Check for updates**, **Support LasGuide**, **Open logs folder**, **Copy diagnostics** and **Close**. Scroll for the rest of the credits and the log file path. Taken from LasGuide 1.6.2 on a Linux test machine.*
+![About](images/dialog-about-1-6-2.png)
+*About: the version and build (97a8425, built 2026-11-30), the licence text (free for personal, club, school and other non-commercial use; commercial use needs written permission from Wild Terrain Navigation), links to the **PolyForm Noncommercial License 1.0.0**, the **Commercial use request** form, **Report a problem…**, **Suggest a feature** and **lasguide.app**, the credits (the map engine is credited as pullauta, GPL-3.0, a separate program), and the folded-out **Privacy, data sources and licences** section. The buttons are **Check for updates**, **Support LasGuide**, **Open logs folder**, **Copy diagnostics** and **Close**. Scroll for the rest of the credits and the log file path.*
 
 | Control in About | What it does |
 |---|---|

@@ -2,11 +2,11 @@
 
 > **Select vs. Crop.** **Select** grabs an area and brings in the 2×2 km tiles that cover it, shown with a solid red outline (#d32f2f). **Crop** trims those tiles down to just what you need, shown with a dashed blue line (#1e6fd9), and anything outside it is left off the map.
 
-![Two LiDAR tiles in v1.5.3, not yet run (dark gray file outlines). The crop is the dashed blue line; the ground outside it is dimmed](images/v153-select-vs-crop-map.png)
+![Two LiDAR tiles, not yet run (dark gray file outlines). The crop is the dashed blue line; the ground outside it is dimmed](images/v153-select-vs-crop-map.png)
 *Dashed blue (#1e6fd9) = crop area. Selected 2×2 km tiles are solid red (#d32f2f). Tiles not run yet are dark gray, a running tile is purple, a finished tile is green and a failed tile is magenta. The Output path in the full window is from the test capture.*
 
-![The same view in the v1.5.3 main window, with Crop on in Expert mode. Taken from an earlier version (1.5.3); today's window looks different.](images/v153-select-vs-crop.png)
-*Taken from an earlier version (1.5.3); today's window looks different.*
+![The same view in the main window, with Crop on in Expert mode. The picture shows an older window.](images/v153-select-vs-crop.png)
+*The picture shows an older window.*
 
 ## Where downloads are saved
 
@@ -15,21 +15,21 @@ LiDAR from **Find LiDAR…** (USGS, NOAA, Kentucky, Pennsylvania, New York, NRCa
 ## Crop area
 First pick your tiles with **① Select area**. Then map toolbar › **② Crop area (optional)** (grayed out until tiles are selected), then **Box** (drag) or **Polygon** (click corners; double-click, Enter or click the first corner to finish).
 
-![Drawing a crop polygon. Taken from an earlier version (1.3.3); today's window looks different.](images/v133-crop-draw.jpg)
-*Taken from an earlier version (1.3.3); today's window looks different.*
+![Drawing a crop polygon. The picture shows an older window.](images/v133-crop-draw.jpg)
+*The picture shows an older window.*
 
 - Only points inside are kept. The map and contours are blank outside the crop and outside your data.
 - Your drawn crop always wins over the finder's search area. **Clear crop** clears both.
 - **Clear crop and selection** drops everything picked at once: the polygon being drawn, the crop and the selected tiles. It's there in Simple mode too.
 - **Files › New project…** starts over after asking. Nothing is deleted from disk.
 
-![New project asks first; Cancel is the default. Taken from an earlier version (1.3.3); today's window looks different.](images/v133-new-project-warning.jpg)
-*Taken from an earlier version (1.3.3); today's window looks different.*
+![New project asks first; Cancel is the default. The picture shows an older window.](images/v133-new-project-warning.jpg)
+*The picture shows an older window.*
 
 
 ### Step by step
-![The map toolbar in 1.6.2, Expert mode on](images/map-toolbar-light.png)
-*The map toolbar in 1.6.2, Expert mode on: basemap list and **Opacity** (70 %), the **Hillshade, Vegetation, Water** and **Cliffs** toggles, **No basemap**, the alignment check, **Zoom to your area**, **Pan**, **Box** / Polygon, **Crop**, **Clear crop**, **Undo crop** and **Clear all**. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). *
+![The map toolbar, Expert mode on](images/map-toolbar-light.png)
+*The map toolbar, Expert mode on: basemap list and **Opacity** (70 %), the alignment check, **Zoom to your area**, **Pan**, **Box** / Polygon, **Crop**, **Clear crop**, **Undo crop** and **Clear all**. The picture does not show the **Streams** chip or **Full-screen map**. **Streams** sits next to Water and stays grey until there are streams. **Full-screen map** (⤢) sits beside Zoom to your area. **Green opacity** in Tune sets how strong the greens are.*
 
 **1. Select your tiles with ① Select area, then press ② Crop area (optional) and pick Box or Polygon.** The map zooms to your files first. A note at the bottom of the map says what to do.
 
@@ -38,8 +38,8 @@ First pick your tiles with **① Select area**. Then map toolbar › **② Crop 
 - **Polygon:** click to add corners. A dashed line follows the pointer. Finish with a double-click, **Enter**, or a click on the first corner. **Backspace** removes the last corner. **Esc** or right-click cancels.
 - **A polygon that crosses itself** keeps its corners: the crossing edges are drawn black with a yellow edge and the label reads "area: – (crosses itself)". Fix the corners and double-click to finish.
 
-  ![A self-crossing crop polygon: the crossing edges black with a yellow edge, and "area: – (crosses itself)". Taken from an earlier version (1.4.4); today's window looks different.](images/v144-bowtie-area-label.jpg)
-*Taken from an earlier version (1.4.4); today's window looks different.*
+  ![A self-crossing crop polygon: the crossing edges black with a yellow edge, and "area: – (crosses itself)". The picture shows an older window.](images/v144-bowtie-area-label.jpg)
+*The picture shows an older window.*
 
 
 The area shows in m² or ha. A polygon needs at least 3 corners and its edges can't cross.
@@ -66,8 +66,8 @@ Process options › **Map type**. New maps start at **Forest 1:7500 (ISOM)**. If
 
 Under Map type is **Symbol set**: **Automatic** (the default) follows the map type — ISOM 2017-2 for forest maps, ISSprOM 2019-2 for Sprint 1:4000. You can also pick ISOM 2017-2 or ISSprOM 2019-2 for any map type; scale and contours stay as the map type sets them. LasGuide writes its own IOF symbol sets (not OpenOrienteering Mapper's bundled files). The set used is shown in the log, the Finished window and the map info file.
 
-![Process options in v1.5.3, with Map type Forest 1:7500 (ISOM) and the Symbol set list open: Automatic (ISOM 2017-2), ISOM 2017-2 and ISSprOM 2019-2. Taken from an earlier version (1.5.3); today's window looks different.](images/v152-process-options.png)
-*Taken from an earlier version (1.5.3); today's window looks different.*
+![Process options, with Map type Forest 1:7500 (ISOM) and the Symbol set list open: Automatic (ISOM 2017-2), ISOM 2017-2 and ISSprOM 2019-2. The picture shows an older window.](images/v152-process-options.png)
+*The picture shows an older window.*
 
 
 | Map type | Contour interval | Symbols |

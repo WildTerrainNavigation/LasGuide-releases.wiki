@@ -13,7 +13,7 @@ The current release is **v1.6.2** (30 November 2026). All builds are on the publ
 | macOS, Intel | `LasGuide-macos-x86_64.dmg` (or `.zip`) | Always the latest Mac release. Unsigned: see below. |
 | Linux x86_64 (Ubuntu 22.04+ / Debian 12+) | `LasGuide-linux-x86_64` | Always the latest Linux release. Mark executable and run. |
 
-> These are the always-latest names on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). The file names carry no version number, so `https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest/download/<name>` always gets the newest build. The About box, the status bar and the Windows setup show the version (1.6.2 now). Windows, Mac and Linux are all on the same current release.
+> These are the always-latest names on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). The file names carry no version number, so `https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest/download/<name>` always gets the newest build. The About box, the status bar and the Windows setup show the version. Windows, Mac and Linux are all on the same current release.
 
 > The installer screenshots below were taken under Wine on Linux, so the fonts and window frame look a little different from Windows.
 
@@ -45,8 +45,8 @@ Check the summary and click **Install**. It takes a few seconds.
 Leave **Launch LasGuide** checked and click **Finish**. Next time, start the app from the Start menu.
 
 **7. First launch.**
-![LasGuide 1.6.2 on first launch with Expert mode off](images/main-start-card-light.png)
-*LasGuide 1.6.2 on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg). The window looks the same on Windows and Mac.*
+![LasGuide on first launch with Expert mode off](images/main-start-card-light.png)
+*LasGuide on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The window looks the same on Windows and Mac.*
 The app opens with **Expert mode: Off** (Simple mode) and an empty file list. The first run downloads pullauta automatically when you press **③ Make map**. The map area also shows **How to start?** with three ways in: **Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area** (see [Finding LiDAR](Finding-LiDAR)). Carry on with [Getting started](Getting-Started).
 
 To uninstall, use **Settings → Apps → Installed apps**. The uninstaller also removes what the app created in its folder, plus its map-tile cache and logs.

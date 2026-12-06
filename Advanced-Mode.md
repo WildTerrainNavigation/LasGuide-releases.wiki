@@ -13,7 +13,7 @@ flowchart TD
 ```
 
 ![Expert mode on, after a vegetation analysis](images/main-expert-tune-light.png)
-*Expert mode on, after a vegetation analysis. The step bar reads **Select area, Extract map data, LiDAR analysis, Build map file**. The Layers pane on the right holds **Undo**, **Redo**, **Export as template**, the state line (**Changed, not saved**) and the Tune controls. The log line at the bottom is from the test machine. Taken from LasGuide 1.6.2 on a Linux test machine with sample data (Helsingborg).*
+*Expert mode on, after a vegetation analysis. The step bar reads **Select area, Extract map data, LiDAR analysis, Build map file**. The Layers pane on the right holds **Undo**, **Redo**, **Export as template**, the state line (**Changed, not saved**) and the Tune controls. The log line at the bottom is from the test machine.*
 
 ## Where to find it
 
