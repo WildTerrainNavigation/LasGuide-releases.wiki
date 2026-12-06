@@ -179,7 +179,7 @@ Items marked **unverified** were not confirmed on a live official page on 18 Nov
 
 INEGI's [elevation portal](https://www.inegi.org.mx/app/geo2/elevacionesmex/index.jsp) (opened 18 November 2026) lets you pick an area and download terrain or surface models, including a LiDAR source at 1.5 m or 5 m, and the Continuo de Elevaciones Mexicano (CEM 3.0). That portal is an interactive map, not a documented point-cloud tile API, so LasGuide would only open the official page. A current national LAS/LAZ download was not confirmed in this check.
 
-The [Términos de Libre Uso](https://inegi.org.mx/inegi/terminos.html) allow copying, adapting and commercial use, with the credit “Fuente: INEGI, {product}”, and without presenting the work as INEGI's or as an endorsement. That is compatible with using the data in this free app, once the user has the files.
+The [Términos de Libre Uso](https://inegi.org.mx/inegi/terminos.html) allow copying, adapting and commercial use, with the credit “Fuente: INEGI, {product}”, and without presenting the work as INEGI's or as an endorsement. That is compatible with using the data in LasGuide, which is free for non-commercial use, once the user has the files.
 
 #### Central America and the Caribbean
 

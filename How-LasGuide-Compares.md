@@ -55,8 +55,8 @@ LasGuide isn't a map editor, and it doesn't try to replace one. It makes the bas
 - **OOM:** open the `.omap` and start mapping.
 - **OCAD:** LasGuide writes an OCAD 12 `.ocd` next to the `.omap`. Open it in OCAD. → [Export to OOM](Export-to-OOM#ocad)
 
-## Coming soon
-LasGuide already finds lakes and ponds in the LiDAR. Next, it will find **streams and more water** from the LiDAR too. This is planned, not out yet, so watch the [Version history](Version-History).
+## Water from the LiDAR
+LasGuide finds lakes, ponds and streams in the LiDAR.
 
 ## See also
 [FAQ](FAQ) · [Export to OOM (.omap)](Export-to-OOM) · [Finding LiDAR](Finding-LiDAR) · [Privacy](Privacy) · [Home](Home#purpose-and-goal)
