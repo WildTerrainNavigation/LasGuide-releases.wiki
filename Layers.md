@@ -9,8 +9,8 @@ Preview ticks change **what you see here**, not files already saved. A note at t
 ![The Layers pane with Expert mode off and no LiDAR loaded](images/panel-layers-simple-light.png)
 *The Layers pane with Expert mode off and no LiDAR loaded: **OSM options and import**, then **Map symbols (ISOM)** with a colour swatch and the ISOM code for each symbol (Contours 101, Index contours 102, Form lines 103, Slow run 406, Walk 408, Fight 410, Undergrowth 407, Rough open land 403). The tick boxes are preview only: they change what you see here, not your saved files.*
 
-![The Layers pane in Expert mode after a vegetation analysis](images/panel-layers-tune-light.png)
-*The Layers pane in Expert mode after a vegetation analysis. At the top: **Undo**, **Redo**, **Export as template** and the state line (**Changed, not saved**). Below: the **Default**, **More runnable** and **Less runnable** presets, the **Forest density** bar with three markers (30 %, 60 %, 85 %) over the four words **Runnable forest 405, Slow running 406, Walk 408, Fight 410**, then **Green opacity** (70 %).*
+![The All layers pane after a LiDAR analysis, with Compare open](images/screens/layers-pane.png)
+*The **All layers** pane after a LiDAR analysis, with Compare open. **DEM**, **Hillshade** and **Vegetation** are done; **Contours**, **Slope** and **Depressions** have not been run. The one green button is **Make map**.*
 
 ```mermaid
 flowchart TD

@@ -10,8 +10,8 @@ flowchart TD
     off --> analysis[Analysis menu: Switch to Expert for analysis tools]
 ```
 
-![LasGuide on first launch with Expert mode off](images/main-start-card-light.png)
-*LasGuide on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The window looks the same on Windows and Mac.*
+![The main window on first launch, Expert mode off](images/screens/basic-mode.png)
+*The main window on first launch with Expert mode off (Basic). The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**.*
 
 ## Where to find it
 

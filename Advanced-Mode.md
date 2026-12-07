@@ -12,8 +12,8 @@ flowchart TD
     on --> advice[Faster Expert runs tip if slower options are already on]
 ```
 
-![Expert mode on, after a vegetation analysis](images/main-expert-tune-light.png)
-*Expert mode on, after a vegetation analysis. The step bar reads **Select area, Extract map data, LiDAR analysis, Build map file**. The Layers pane on the right holds **Undo**, **Redo**, **Export as template**, the state line (**Changed, not saved**) and the Tune controls. The log line at the bottom is from the test machine.*
+![The Tune pane after LiDAR analysis, with Compare open](images/screens/tune-pane.png)
+*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Update** / **Revert**. The left pane is **Before**, the right pane is **Your changes**, and both show Hillshade. The status line says to tune the layers, then press Make map.*
 
 ## Where to find it
 

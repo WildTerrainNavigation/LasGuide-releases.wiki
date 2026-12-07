@@ -4,8 +4,8 @@ Make a first orienteering base map from LiDAR in a few minutes. Leave **Expert m
 
 These pages describe the first-map path. The step-by-step order after LiDAR analysis — Tune, Compare, and what to wait for — is on [The workflow](Workflow). A short reminder is the [Help Guide](Help-Guide).
 
-![LasGuide on first launch with Expert mode off](images/main-start-card-light.png)
-*LasGuide on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The window looks the same on Windows and Mac.*
+![The main window on first launch, Expert mode off](images/screens/basic-mode.png)
+*The main window on first launch with Expert mode off (Basic). The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**.*
 
 ```mermaid
 flowchart TD

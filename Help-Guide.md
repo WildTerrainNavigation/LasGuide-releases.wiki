@@ -38,19 +38,15 @@ In **Basic** (Expert mode: Off) the step names are **Find LiDAR**, **Extract map
 4. Use **Compare** to see **Before** next to **Your changes**.
 5. Press **Make map** when you are ready. The progress strip in the status bar names the step. The Layers bar says **Saved to map ✓** only after the map file is written.
 
-![Preview before save: scale, symbol set, coordinates, size, a picture of the map, and a Save to line](images/save-preview-dialog-light.png)
-*Preview before save: the scale, symbol set, coordinates and size of the map, a picture of what will be written, and a **Save to:** line with the folder and file name. **Save** and **Cancel** are large. The folder name shown is from a test run.*
+![Preview before save](images/screens/make-map.png)
+*The preview before save: the scale, symbol set, coordinates and size, a picture of what will be written, and the **Save to** path, with **Save** and **Cancel**. The Tune pane stays open on the right. The folder name shown is from a test run.*
 
 The Vegetation picture itself still draws brown guide contours as part of its own render. That is not the CREATE **Contours** tool (the optional Whitebox layer).
 
 ## Tune, Update and Revert
 
-![Tune pause and Compare on a real LiDAR map, light theme](images/compare-tune-real-map-1-6-2-light.png#gh-light-mode-only)
-![Tune pause and Compare on a real LiDAR map, dark theme](images/compare-tune-real-map-1-6-2-dark.png#gh-dark-mode-only)
-*The Tune pause on a real map, with Expert mode on. After **Start**, the right-hand pane is **Tune** ("LiDAR analysis is done. Tune the layers, then press Make map.") with **Undo**, **Redo**, **Export as template** and the Vegetation presets. Compare is open. The map is a real LiDAR tile (Big Arm, Montana, 11 MB), not a test fill. The Output folder name is from the test machine. The picture labels the left pane by the layer; Compare opens on **Before** and **Your changes**. The one green button is **Make map** only after a DEM exists. Shown in the light and the dark theme.*
-
-![The older Tune row](images/tune-row-compare-1-6-2.png)
-*The picture shows the older Tune row, with **Vegetation** and **Slope** sliders under the tools. Those controls are now in the Tune pane: Vegetation stays pinned at the top, and **Update** and **Revert** sit in the Tune bar. The hint **Whitebox not found – Set up** means the optional WhiteboxTools add-on is not installed; **Set up** is under Files › Settings… › Tools.*
+![The Tune pane after LiDAR analysis, with Compare open](images/screens/tune-pane.png)
+*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Update** / **Revert**. The left pane is **Before**, the right pane is **Your changes**, and both show Hillshade. The status line says to tune the layers, then press Make map.*
 
 - Tune is one panel on the right. There is no second slider row above the map.
 - **Update** keeps the current values for the next **Make map**. It does not rewrite the `.omap`.
@@ -61,8 +57,8 @@ The Vegetation picture itself still draws brown guide contours as part of its ow
 
 When vegetation is ready, Compare opens with **Before** on the left (the saved vegetation picture) and **Your changes** on the right (the same picture with the greens of the current settings).
 
-![Compare, with the older left-pane name](images/compare-original-your-changes-light.png)
-*The picture shows the older Compare names: **Original** on the left and **Your changes** on the right, with **Linked**, swap and **Exit Compare** on the row above the panes. Compare now opens on **Before** and **Your changes**, and entering Compare hides the file panels and the Log. The Layers pane shows **Saved for Make map** and the **More runnable** preset with markers at 45 %, 75 % and 92 %. The panes here are test fills, not a finished map.*
+![Compare open after a LiDAR analysis](images/screens/compare-view.png)
+*Compare open after a LiDAR analysis: **Before** on the left and **Your changes** on the right, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. Both panes show the vegetation picture over Hillshade.*
 
 - **⇄** swaps the pictures, captions and dropdowns together.
 - Each dropdown lists layers that already exist (**Vegetation**, **Map**, **Hillshade**, **Slope**, and so on). If a layer is not made yet, the pane says so instead of showing a blank grid.
@@ -70,8 +66,8 @@ When vegetation is ready, Compare opens with **Before** on the left (the saved v
 
 ## Layers: Vegetation and Water
 
-![The Layers pane in Expert mode after a vegetation analysis, with the Tune controls](images/panel-layers-tune-light.png)
-*The Layers pane in Expert mode after a vegetation analysis, with the Tune controls: presets, the **Forest density** bar with three markers, the four-word legend (**Runnable forest 405, Slow running 406, Walk 408, Fight 410**) and **Green opacity**. **Isolated trees** stays grey (**Coming in a later version**). The picture shows boulder detection grey; it is off until you turn it on.*
+![The All layers pane after a LiDAR analysis, with Compare open](images/screens/layers-pane.png)
+*The **All layers** pane after a LiDAR analysis, with Compare open. **DEM**, **Hillshade** and **Vegetation** are done; **Contours**, **Slope** and **Depressions** have not been run. The one green button is **Make map**.*
 
 **Forest density** and **Canopy cover** are written into the saved map when you press **Make map**. **Open land with scattered trees (402)** is still preview and Compare only (open yellow on the saved map is 403). **Add Fight / no-go as ISOM 411** is saved when ticked.
 

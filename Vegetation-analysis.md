@@ -6,8 +6,8 @@ Tune vegetation has three density cuts: Runnable forest (405), Slow running (406
 
 The first screenshot below is the Tune pane; the second is the **Vegetation preview** (**Map files ▾ › Vegetation preview…**). The preview does not change the saved `.omap`. For the tool placement see [Analysis Suite](Analysis-Suite).
 
-![The Less runnable preset](images/panel-layers-less-runnable-light.png)
-*The **Less runnable** preset: markers at 18 %, 40 % and 70 %, **Green opacity** 45 %, and a line under the sliders that says how much of the area falls in each class (here about 30 % Walk). The three markers set where Slow running, Walk and Fight start. *
+![The Tune pane after LiDAR analysis, with Compare open](images/screens/tune-pane.png)
+*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Update** / **Revert**. The left pane is **Before**, the right pane is **Your changes**, and both show Hillshade. The status line says to tune the layers, then press Make map.*
 
 ![The Vegetation preview with the Custom ramp option](images/vegetation-preview-ramp-1-6-2.png)
 *The Vegetation preview with the **Custom ramp** option: **Light…** and **Dark…** set the two ends of the colour ramp, and **ISOM classes** is the other choice. The line at the bottom says the preview is only a picture; the saved map keeps its own splits. This preview window has its own two sliders; the three density cuts are in the Tune pane. Shown here on a sample vegetation picture.*

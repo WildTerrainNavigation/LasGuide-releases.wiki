@@ -4,11 +4,11 @@ The top bar has four menus — **Files**, **View**, **Analysis** and **Help** �
 
 With **Expert mode: Off** some Expert-only items are hidden. They come back when you turn Expert mode on. LasGuide remembers your choice.
 
-![LasGuide on first launch with Expert mode off](images/main-start-card-light.png)
-*LasGuide on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The window looks the same on Windows and Mac.*
+![The main window on first launch, Expert mode on](images/screens/main-window.png)
+*The main window on first launch, with Expert mode on. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The step bar is **Select area**, **Extract map data**, **LiDAR analysis** and **Build map file**.*
 
-![Expert mode on, after a vegetation analysis](images/main-expert-tune-light.png)
-*Expert mode on, after a vegetation analysis. The step bar reads **Select area, Extract map data, LiDAR analysis, Build map file**. The Layers pane on the right holds **Undo**, **Redo**, **Export as template**, the state line (**Changed, not saved**) and the Tune controls. The log line at the bottom shows a test folder. *
+![The Tune pane after LiDAR analysis, with Compare open](images/screens/tune-pane.png)
+*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Update** / **Revert**. The left pane is **Before**, the right pane is **Your changes**, and both show Hillshade. The status line says to tune the layers, then press Make map.*
 
 ## Toolbar
 
@@ -75,14 +75,14 @@ The numbered steps, plus **Declination…** and **Map files**, sit on the [step 
 ![New project confirmation](images/dialog-new-project.png)
 *New project asks first. Cancel is the default. Nothing is deleted from disk.*
 
-![Files › Settings… is a window with seven pages in a list on the left](images/dialog-settings-1-6-2.png)
-***Files › Settings…** is a window with seven pages in a list on the left: **General**, **Folders & saving**, **Map defaults**, **Processing**, **Tools**, **Network & data** and **Advanced**. **General** is shown: theme, text size, language, Expert mode, updates and privacy, and **Work offline**.*
+![Files › Settings…](images/screens/settings.png)
+*Files › Settings… is a window with seven pages in a list on the left: **General**, **Folders & saving**, **Map defaults**, **Processing**, **Tools**, **Network & data** and **Advanced**.*
 
 ![Settings, Tools page: WhiteboxTools and the map program](images/dialog-settings-tools-1-6-2.png)
 *The **Tools** page: **WhiteboxTools** (**Set up…**, **Locate a copy…**, **Check again**) and the **Map program** download, which LasGuide also runs by itself on the first run. WhiteboxTools is used for **Contours** and the **Advanced** tools, not for Generate DEM or the CREATE **Slope** button. Setup lives here, not on the Analysis row.*
 
-![Clean up old projects](images/dialog-cleanup-old.png)
-*Files › Clean up old projects…. The default threshold is 1 GB; this capture lowered it so a small example folder would appear. The picture shows an older button labelled **Delete…**. The button is **Move to Recycle Bin…**.*
+![Clean up old projects](images/screens/cleanup-old.png)
+*Files › Clean up old projects…. A folder counts when it contains `LasGuide map info.txt`. The default threshold is 1 GB. The button is **Move to Recycle Bin…**.*
 
 ### Add files… and Add folder…
 
@@ -128,8 +128,8 @@ The **Analysis** menu is part of the Expert workflow. It appears when **④ Buil
 ![Analysis menu, Expert mode off](images/menu-analysis-simple-1-6-2.png)
 *Analysis menu, Expert mode off: **Switch to Expert for analysis tools**.*
 
-![Analysis menu, Expert mode on](images/menu-analysis-expert-1-6-2.png)
-*Analysis menu, Expert mode on. The picture does not show **Water**. **Water** sits between Depressions and Vegetation. Items stay grey until each tool can run.*
+![Analysis menu, Expert mode on](images/screens/analysis-menu.png)
+*The Analysis menu with Expert mode on, including **Water** between Depressions and Vegetation. Items stay grey until each tool can run.*
 
 | Item | What it does | Off | On |
 |---|---|---|---|
@@ -145,8 +145,8 @@ The **Analysis** menu is part of the Expert workflow. It appears when **④ Buil
 
 **Compare ◧**, the template ticks (Hillshade, Map image, 0.2 m contours, Field check notes) and **Add Fight / no-go as ISOM 411 on the map** are not in this menu: they live on the Analysis row and the right-hand panel. Full walk-through: [Analysis Suite](Analysis-Suite).
 
-![Expert mode with Compare open](images/analysis-row-compare-light.png)
-*The picture shows the older tool row, with a CREATE heading and panes named **Original** and **Your changes**. The row now has no headings, **Water** is on it, the left pane is **Before**, and the one green button is **Generate DEM** until a DEM exists. The panes here are test fills.*
+![Compare open after a LiDAR analysis](images/screens/compare-view.png)
+*Compare open after a LiDAR analysis: **Before** on the left and **Your changes** on the right, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. Both panes show the vegetation picture over Hillshade.*
 
 ## Help
 

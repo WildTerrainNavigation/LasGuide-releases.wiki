@@ -6,11 +6,11 @@ In **Expert mode: Off**, **Analysis ▾** has one item: **Switch to Expert for a
 
 Compare, Tune and the right order after a restore are described below and in [The workflow](Workflow). Compare opens on **Before** and **Your changes**. The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the markers. Tune is one panel on the right. Which settings reach the saved map is in [What changes the saved map](#what-changes-the-saved-map).
 
-![Expert mode with Compare open](images/analysis-row-compare-light.png)
-*The picture shows the older tool row, with CREATE headings and panes named **Original** and **Your changes**. The row now has no headings. **All layers** is at the left, **Water** sits next to Vegetation, the left pane is **Before**, and the one green button is **Generate DEM** until a DEM exists, then **Make map**. The panes here are test fills, not a finished map.*
+![Compare open after a LiDAR analysis](images/screens/compare-view.png)
+*Compare open after a LiDAR analysis: **Before** on the left and **Your changes** on the right, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. Both panes show the vegetation picture over Hillshade.*
 
-![Analysis menu, Expert mode on](images/menu-analysis-expert-1-6-2.png)
-*Analysis menu, Expert mode on. The picture does not show **Water**. **Water** sits between Depressions and Vegetation. The menu appears when **④ Build map file** is green, or the project already has a built map.*
+![Analysis menu, Expert mode on](images/screens/analysis-menu.png)
+*The Analysis menu with Expert mode on, including **Water** between Depressions and Vegetation. Items stay grey until each tool can run.*
 
 ## How the flow works
 

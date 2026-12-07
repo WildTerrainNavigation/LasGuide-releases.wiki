@@ -13,12 +13,8 @@ Will Dickinson created LasGuide because he saw a need for it in the orienteering
 
 LasGuide is free for non-commercial use. It is not for sale and has no subscription. It uses the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), so commercial use needs Will's written permission (see [Feedback and license](Feedback-and-License)). Will also runs [Wild Terrain Navigation](https://wildterrainnav.com), the company that designs and supports LasGuide.
 
-![LasGuide on first launch with Expert mode off](images/main-start-card-light.png#gh-light-mode-only)
-![LasGuide on first launch with Expert mode off, dark theme](images/main-start-card-dark.png#gh-dark-mode-only)
-*LasGuide on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The window looks the same on Windows and Mac.*
-
-![The same window with the start card closed, Expert mode off](images/menu-main-simple-1-6-2.png)
-*The same window with the start card closed, Expert mode off: input files and settings on the left, the map in the middle and the Layers pane on the right.*
+![The main window on first launch, Expert mode on](images/screens/main-window.png)
+*The main window on first launch, with Expert mode on. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The step bar is **Select area**, **Extract map data**, **LiDAR analysis** and **Build map file**.*
 
 ## Find the data. Draw your desired area. Let LasGuide make the map.
 1. **Find the data:** [Finding LiDAR](Finding-LiDAR), or add your own `.laz` / `.las` files.
@@ -58,4 +54,4 @@ The current release is **v1.6.2**. Ready-to-run builds for Windows, Mac and Linu
 
 **Android companion (preview):** LasGuide maps on your phone, with GPS and field notes. See [Android companion](Android-companion).
 
-*Most screenshots on this wiki were taken on a Linux test machine with sample data. Where a picture is older, its caption says what the window does now. The same window looks the same on Windows and Mac.*
+*Most screenshots on this wiki were taken on a Linux test machine with sample data. Current window pictures live under `images/screens/` with fixed names, so a later release can replace the file without changing the page. Where a picture is older, its caption says what the window does now. The same window looks the same on Windows and Mac.*

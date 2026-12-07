@@ -22,8 +22,8 @@ flowchart TD
     run --> old["Files > Clean up old projects — whole output folders, Move to Recycle Bin"]
 ```
 
-![Clean up old projects](images/dialog-cleanup-old.png)
-*Files › Clean up old projects…. A folder counts when it contains `LasGuide map info.txt`. The default threshold is 1 GB; this capture used a lower threshold so a small example folder would appear. The picture shows an older button labelled **Delete…**. The button is **Move to Recycle Bin…**, and the message says everything inside goes too.*
+![Clean up old projects](images/screens/cleanup-old.png)
+*Files › Clean up old projects…. A folder counts when it contains `LasGuide map info.txt`. The default threshold is 1 GB. The button is **Move to Recycle Bin…**.*
 
 ## What a .lgd project file saves
 

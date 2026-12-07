@@ -24,8 +24,8 @@ Free for personal, club, school and other non-commercial use under the [PolyForm
 
 ## This version
 
-![About](images/dialog-about-1-6-2.png)
-*About: the version and build, the licence text (free for personal, club, school and other non-commercial use; commercial use needs written permission from Wild Terrain Navigation), links to the **PolyForm Noncommercial License 1.0.0**, the **Commercial use request** form, **Report a problem…**, **Suggest a feature** and **lasguide.app**, the credits (the map engine is credited as pullauta, GPL-3.0, a separate program), and the folded-out **Privacy, data sources and licences** section. The buttons are **Check for updates**, **Support LasGuide**, **Open logs folder**, **Copy diagnostics** and **Close**. Scroll for the rest of the credits and the log file path.*
+![About](images/screens/about.png)
+*About: the version and build, the licence text (free for personal, club, school and other non-commercial use; commercial use needs written permission from Wild Terrain Navigation), links to the **PolyForm Noncommercial License 1.0.0**, the **Commercial use request** form, **Report a problem…**, **Suggest a feature** and **lasguide.app**, the credits (the map engine is credited as pullauta, GPL-3.0, a separate program), and the folded-out **Privacy, data sources and licences** section. The buttons are **Check for updates**, **Support LasGuide**, **Open logs folder**, **Copy diagnostics** and **Close**.*
 
 ## Links
 - Website: [lasguide.app](https://lasguide.app)

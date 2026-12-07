@@ -6,8 +6,8 @@ In **Expert mode: Off**, the first everyday step is **① Find LiDAR**, and the 
 
 **Save the project first.** On a new project, Find LiDAR shows a banner: "Save your project first so LiDAR goes into its own folder", with **Save project…** and a dismiss ×. You can dismiss it and keep working. Before any download, an unsaved project is still asked to save. There is no "download anyway". Cancel leaves everything as it was. After you save, tiles go into that project's `las/` folder. The suggested name is the area or dataset, then the date (for example `mt-statewide-p3-5-b21_2026-12-05.lgd`). If the project file is not already in its own folder, download offers to move it. A folder inside OneDrive, Dropbox, Google Drive or iCloud Drive gets a warning, at most once per project. The picture below does not show that banner.
 
-![Find LiDAR beside the map in Expert mode, at step 1 Search or select](images/find-lidar-step1-light.png)
-*Find LiDAR beside the map in Expert mode, at step 1 **Search or select**: place search, **Show parks**, **Draw area**, country, **Box corners (degrees)**, **Add a buffer around the area** (100 m) and **Livelox events in this area**. Steps **2 Choose your data** and **3 Download** follow. The Map type reads ISSprOM 2019-2 because of the test setup.*
+![Find LiDAR beside the map, at step 1 Search or select](images/screens/find-lidar.png)
+*Find LiDAR beside the map, at step 1 **Search or select**: place search, **Show parks**, **Draw area**, and the steps **2 Choose your data** and **3 Download**.*
 
 ```mermaid
 flowchart TD

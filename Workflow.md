@@ -80,6 +80,9 @@ Leave **Expert mode: Off** for a first map, or turn it **On** if you already kno
 
 On first launch, a **How to start?** card offers **Use my own LiDAR files**, **Find LiDAR for an area**, or **Find area on map**. You can also use **Files › Add files…**, **Files › Add folder…**, or **View › Find LiDAR…**.
 
+![The main window on first launch, Expert mode on](images/screens/main-window.png)
+*The main window on first launch, with Expert mode on. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The step bar is **Select area**, **Extract map data**, **LiDAR analysis** and **Build map file**.*
+
 The first run on a new computer also downloads the map engine (pullauta). That needs internet once.
 
 **How long:** opening the app is immediate. The first-run engine download depends on your network.
@@ -89,6 +92,9 @@ The first run on a new computer also downloads the map engine (pullauta). That n
 You need one or more `.laz` or `.las` tiles, preferably with ground points (class 2). Your original files are never changed. LasGuide works on links or copies.
 
 **If you already have files:** **Files › Add files…** or **Files › Add folder…**. The map moves to your tiles. Tick **Use** on the files you want. If a tile appears in the ocean or the wrong place, the file header may have the wrong coordinate system — see [File info and CRS](File-Info-and-CRS) and [US State Plane data](US-State-Plane-Data).
+
+![A LiDAR tile loaded in Expert mode](images/screens/load-lidar.png)
+*A LiDAR tile loaded in Expert mode. The file is in **Input files**, the tile outline is on the map, and **② Extract map data** is the current step.*
 
 **If you need to download files:** **View › Find LiDAR…** (or **① Find LiDAR** in Basic, or **① Select area** plus the finder in Expert) opens a three-step finder beside the map:
 
@@ -128,6 +134,9 @@ This is the main processing step. It prepares the files and builds the first ori
 
 - In **Basic**, press **Make map**. The run carries on and saves the map file when it finishes.
 - In **Expert**, press **③ LiDAR analysis**. When it finishes, LasGuide **stops**. A green **Make map** button is pinned above the Layers pane, with the note *LiDAR analysis is done. Review the layers, then make the map.* Nothing is saved until you press that button (or **④ Build map file**, which is the same action).
+
+![A run in progress, Expert mode on](images/screens/run-progress.png)
+*A run in progress, with Expert mode on: **③ LiDAR analysis** is under way, the status bar reads **Pre-processing…**, and the file row shows the tile being reprojected.*
 
 The app shows a rough time estimate before you start (and updates it during the run). The first estimates on a new PC can be rough; they get closer after a few runs on your computer.
 
@@ -173,9 +182,8 @@ Each tool can be cancelled. Run a tool again only if you want to replace its own
 
 The **Layers** pane on the right is where you adjust the map. **Vegetation** and **Water** stay open at the top in Expert mode (in Basic the water heading is **Streams**). Everything else — slope, depressions, terrain, contours, cliffs, buildings, templates and so on — sits under one **More layers** heading. The project remembers whether that heading is open.
 
-![Tune pause and Compare on a real LiDAR map, light theme](images/compare-tune-real-map-1-6-2-light.png#gh-light-mode-only)
-![Tune pause and Compare on a real LiDAR map, dark theme](images/compare-tune-real-map-1-6-2-dark.png#gh-dark-mode-only)
-*The Tune pause on a real map. After **Start**, the right-hand pane is **Tune**, with **Undo**, **Redo**, **Export as template** and the Vegetation presets. Compare is open. The picture labels the left pane **Vegetation**; Compare opens on **Before** and **Your changes**. The one green button is **Make map** only after a DEM exists. The map is a real LiDAR tile (Big Arm, Montana, 11 MB). The Output folder name is from the test machine. Shown in the light and the dark theme.*
+![The Tune pane after LiDAR analysis, with Compare open](images/screens/tune-pane.png)
+*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Update** / **Revert**. The left pane is **Before**, the right pane is **Your changes**, and both show Hillshade. The status line says to tune the layers, then press Make map.*
 
 **Undo**, **Redo** and **Export as template** sit in a bar pinned at the top, above the scroll, with the state line (**Updating…** / **Saved for Make map** / **Saved to map ✓**).
 
@@ -220,6 +228,9 @@ After **Update**, you can keep tuning, or go to Compare and then **Make map**.
 
 **Compare ◧** (under ANALYSE, or from the Analysis menu) splits the map in two, inside the main window. It is the best way to see what a setting change did.
 
+![Compare open after a LiDAR analysis](images/screens/compare-view.png)
+*Compare open after a LiDAR analysis: **Before** on the left and **Your changes** on the right, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. Both panes show the vegetation picture over Hillshade.*
+
 Each pane has a dropdown that names the layer it shows:
 
 - When vegetation is ready, the **left** pane starts as **Before** (the saved vegetation picture) and the **right** pane as **Your changes** (the current greens). The source file name is a hover tip. An older saved run says "Run Vegetation again to see Tune changes on the map" until you run Vegetation.
@@ -242,12 +253,15 @@ After you reopen a project, each pane shows the layer its dropdown names — not
 
 When you are happy with the layers, press the green **Make map** button (or **④ Build map file**, or **③ Make map** in Basic). This writes the map file into the project folder: the `.omap`, and the `.ocd` unless you turned **Also save .ocd (OCAD)** off. The ticked templates (hillshade, map image, 0.2 m contours, field check notes) go in as georeferenced pictures beside it. **Keep those pictures next to the map file**, or the templates will not open in the right place.
 
-![Preview before save: scale, symbol set, coordinates, size, a picture of the map, and a Save to line](images/save-preview-dialog-light.png)
-*Preview before save: the scale, symbol set, coordinates and size of the map, a picture of what will be written, and a **Save to:** line with the folder and file name. **Save** and **Cancel** are large. The folder name shown is from a test run.*
+![Preview before save](images/screens/make-map.png)
+*The preview before save: the scale, symbol set, coordinates and size, a picture of what will be written, and the **Save to** path, with **Save** and **Cancel**. The Tune pane stays open on the right. The folder name shown is from a test run.*
 
 In Expert mode you can change the template ticks under **More layers**. In Basic the four defaults are always used.
 
 **How long:** often shorter than the first LiDAR analysis, because the run’s files are already there. Wait for the progress strip to clear, and for the Layers bar to say **Saved to map ✓**.
+
+![The map preview after Make map](images/screens/map-preview.png)
+*The map preview after Make map, with Expert mode on. The finished tile is on the map, the Tune pane is still open, and the Layers bar shows **Saved to map**.*
 
 If the save fails, the **Saving the .omap…** status is cleared and the window should not look frozen. The progress strip and the locked controls are cleared. Check **Help › Open logs folder**, then try **Make map** again. A map with nothing on it is not saved: tick **Keep working files after a run**, then **Files › Rerun all steps**.
 
