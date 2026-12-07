@@ -2,17 +2,17 @@
 
 The LasGuide Android companion is free for non-commercial use. It runs on your phone: you mark an area, check roughly where LiDAR exists, download OpenStreetMap data, add field notes, and send a `.lgd` project to [LasGuide](https://lasguide.app) on the desktop, which finds the LiDAR, analyses it and makes the map.
 
-**The published Android download is 1.5.1 beta.** It is a sideload, not in the Play Store, and it is signed with a new key, so it does not install over the previous app: export your `.lgd` projects, uninstall the previous app, install this one, then use **Map › Open map**. You do not need an account, and your project does not sync to a server.
+**The published Android download is 1.5.5.** It is a sideload, not in the Play Store. It is signed with a new key, so it does not install over 1.5.0: export your `.lgd` projects, uninstall 1.5.0, install this one, then use **Map › Open map**. You do not need an account, and your project does not sync to a server.
 
 Website: [lasguide.app](https://lasguide.app).
 
 ## Download
 
-Get it from the [android-v1.5.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.1) release, or download the [APK](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/download/android-v1.5.1/LasGuide-Android.apk) directly.
+Get it from the [android-v1.5.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.5) release, or download the [APK](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/download/android-v1.5.5/LasGuide-Android.apk) directly.
 
 
 - Android 7 or newer
-- SHA-256: `f32bff6ce210ded19988bf2886ec2505e1f53ab2ba823fd16c597c10b82972b4`
+- SHA-256: `3074b1446c5b477a368a5c9202ac2ef8955132c541b5853a2230c560f1083859`
 
 **Install on your phone**
 
@@ -39,7 +39,7 @@ After the file has downloaded, Brave may show an **Install and create shortcut**
 
 ## What it does
 
-The app opens on the OpenStreetMap view, centred on the last known position if you have allowed location. You can start a new project without a map file. Everything saves as you go, and the last project reopens when you start the app.
+The app opens on the OpenStreetMap view, centred on the last known position if you have allowed location. You can start a new project without a map file: **Map › Start a new project** (or **New project** in the ⋮ menu) asks for a name, opens place search, and you tap the map to place the project. A new project starts with none of the four steps ticked and nothing left from the project you had open, and uses the paper and scale you used last (A4 at 1:15 000 the first time). It is saved quietly, under the name you gave, when a map-data or LiDAR file-list download starts or when you export. The last project reopens when you start the app.
 
 The phone plans the project. LasGuide desktop downloads the LiDAR, analyses it and makes the map. Opening a project made on the phone in the desktop app shows the area so you can pick LiDAR. The desktop does not show drawings or notes from that file; save as `.omap` if you want the drawings in Mapper. On another phone, use **Map › Open map › Open a LasGuide project (.lgd)**.
 
@@ -51,19 +51,19 @@ You can work offline: notes and export need no GPS fix or location permission. N
 
 ### The steps
 
-The steps sit at the top. The next step is green; done steps get a ✓. **Scale** and the symbol set sit under that row. **Save / Export** is in the title bar. The four steps are **① Area › ② Find LiDAR › ③ Map data › ④ Send to desktop**. (On the desktop the Expert bar still uses ① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file; see [The workflow](Workflow).)
+The steps sit at the top. The next step is green; done steps get a ✓. **Scale** and the symbol set sit under that row, and the status line names the place, scale, zone and Basic or Expert. **Save / Export** is in the title bar. The four steps are **① Area › ② Find LiDAR › ③ Map data › ④ Send to desktop**. (On the desktop the Expert bar still uses ① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file; see [The workflow](Workflow).)
 
 ![The main screen, with the four-step bar (Area done, Find LiDAR next, Map data done, Send to desktop waiting), Scale 1:15 000 and ISOM 2017-2, the search field, a first-run tip for Find LiDAR, the LiDAR coverage legend, and Map, Notes, GPS and Layers at the bottom](images/android/01-step-bar-1-5-0.png)
 
 *The step bar and the first-run tip for ② Find LiDAR.*
 
-1. **① Area** — Drag a box with resize handles (pan is off while you do; pinch still zooms; two fingers pan), draw a polygon, or use the visible or printable area. Areas are capped at 20 km. **Redraw area** sits on the map, and **Paper** is on the area summary in every step. The box is a dashed blue outline. **Preview** shows OpenStreetMap, topo and MapAnt inside it. You have to zoom in on the project before you can capture an area.
+1. **① Area** — Drag a box with resize handles (pan is off while you do; pinch still zooms; two fingers pan), draw a polygon, or use the visible or printable area. Areas are capped at 20 km. **Redraw area** sits on the map, and **Paper** is on the area summary in every step. The printable page shows on the map as a frame, with its label inside; when the page is larger than the screen, the **Show paper** chip zooms to it. **Layers › Paper frame** hides it. The box is a dashed blue outline. **Preview** shows OpenStreetMap, topo and MapAnt inside it. You have to zoom in on the project before you can capture an area.
 
 ![The project area as a dashed blue box around the map data, with the size chip "1.00 km × 1.00 km" under the search field](images/android/03-area-box-1-5-0.png)
 
 *① Area: the dashed blue box and the size chip under Search.*
 
-2. **② Find LiDAR** — Turns on the LiDAR coverage layer around your area. It is a rough country-level guide, not exact tiles. Where a public list exists (Switzerland, France, Finland and the United States), it lists the LiDAR files that cover your area with names and sizes. Tick the files to keep in the project; LasGuide desktop downloads those. Select all becomes Clear all, and the title shows the kept count, for example “3 of 4 files · 116 MB”. Spain is covered by the MapAnt basemap and the coverage layer. **Map › Livelox events near this area** keeps nearby public Livelox events in the project for desktop. Otherwise LasGuide desktop finds and downloads the actual tiles.
+2. **② Find LiDAR** — Turns on the LiDAR coverage layer around your area. It is a rough country-level guide, not exact tiles. Where a public list exists (Switzerland, France, Finland and the United States), it lists the LiDAR files that cover your area with names and sizes. Tick the files to keep in the project; LasGuide desktop downloads those. Select all becomes Clear all, and the title shows the kept count, for example “3 of 4 files · 116 MB”. Spain is covered by the MapAnt basemap and the coverage layer. **Map › Livelox events near this area** lists nearby public events; tap one to open it on Livelox. LasGuide desktop finds and downloads the actual tiles.
 
 ![Find LiDAR after a tap: the map zoomed out over Finland, with the LiDAR coverage legend (Excellent to Not assessed) sitting above the map credit](images/android/02-find-lidar-1-5-0.png)
 
@@ -77,10 +77,10 @@ The steps sit at the top. The next step is green; done steps get a ✓. **Scale*
 
 The buttons at the bottom are **Map**, **Notes**, **GPS** and **Layers** (plus **Draw** in Expert mode). Tap a group to open its menu. Long-press repeats that group's last-used tool.
 
-- **Map** — **Basemap: OpenStreetMap or MapAnt…** (OpenStreetMap, or MapAnt Spain, Luxembourg or France drawn on top of it). MapAnt gives rendered tiles only: it is a visual reference, not LiDAR. **Open map** can open a folder, a PNG or JPG with its world file, a new project, a `.lgd`, or a recent project, and can attach a LasGuide map to the project you already have (**Map › Open map › Attach a LasGuide map**). **Livelox events near this area**. **Export field notes**.
+- **Map** — **Basemap**: OpenStreetMap; IGN Plan or IGN aerial for France; USGS aerial photos for the US (including Alaska and Hawaii); swisstopo aerial photos for Switzerland; or MapAnt Spain, Luxembourg or France drawn on top of OpenStreetMap. MapAnt France is greyed out when its server refuses tiles. MapAnt gives rendered tiles only: it is a visual reference, not LiDAR. The menu is titled **Projects**, with **Start a new project** first. **Open map** can open a folder, a PNG or JPG with its world file, a new project, a `.lgd`, or a recent project, and can attach a LasGuide map to the project you already have (**Map › Open map › Attach a LasGuide map**). **Livelox events near this area** lists only events within the stated distance, shows when there is more to scroll, and says when the list was updated. **Export field notes**.
 - **Notes** — point, line or freehand notes. **Photo note at my position** stores the direction the camera faced (true and magnetic). **Vegetation check at my position** lets you mark Runnable forest 405, Slow running 406, Walk 408 or Fight 410, and whether the map is correct or the map is wrong. You can still long-press the map to drop a pin.
 - **GPS** — **My location**, **Record GPX track**, **Compass** (true and magnetic bearing to a note), and **Open in Organic Maps**.
-- **Layers** — show, hide, fade and reorder layers. **Mode: Basic → Expert** (Basic is the default). Under **World view**, the LiDAR coverage, MapAnt coverage and LasGuide maps toggles described below.
+- **Layers** — show, hide, fade and reorder layers; each row shows its opacity ("100 %", or "Off"). OpenTopoMap and aerial photos can be ticked and faded over the base map, each with its own slider, saved per project; they need a connection and are not saved for offline use. MapAnt has its own row. **Mode: Basic → Expert** (Basic is the default). Under **World view**, the LiDAR coverage, MapAnt coverage and LasGuide maps toggles described below.
 
 ![The Layers dialog, with Notes, Orienteering (OSM), OpenStreetMap, and the World view toggles for LiDAR coverage, MapAnt coverage and LasGuide maps. There is no vegetation density entry](images/android/05-layers-1-5-0.png)
 
@@ -121,7 +121,7 @@ The app checks for updates when it opens. If a newer Android release with an APK
 
 ### Credits and About
 
-Credits on the map: © OpenStreetMap contributors; Livelox for event listings; swisstopo, IGN and NLS Finland where their file lists are used; MapAnt coverage when those boxes are shown; OpenTopoMap when that basemap, or the topo layer in Preview, is showing; and Natural Earth for the LiDAR coverage outlines.
+Credits on the map: © OpenStreetMap contributors; Livelox for event listings; swisstopo, IGN and NLS Finland where their file lists are used; USGS and swisstopo for aerial photos; © IGN for IGN Plan and IGN aerial; MapAnt coverage when those boxes are shown; OpenTopoMap when that basemap, or the topo layer in Preview, is showing; and Natural Earth for the LiDAR coverage outlines.
 
 The **About** screen states the version, the commit, that the app is free for non-commercial use, and the website [lasguide.app](https://lasguide.app). **Help** in About opens this page.
 

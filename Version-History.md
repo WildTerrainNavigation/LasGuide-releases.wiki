@@ -1,8 +1,39 @@
 # Version history
 
-What changed in each release, newest first. The newest **published** desktop release is **1.6.3** (7 December 2026). The current Android companion is **1.5.1 beta** (6 December 2026). Published downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.1). The other pages describe the app as it works now and do not name a version. Some pictures are older; their captions say what the window does now.
+What changed in each release, newest first. The newest **published** desktop release is **1.6.3** (7 December 2026). The current Android companion is **1.5.5** (7 December 2026). Published downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.5). The other pages describe the app as it works now and do not name a version. Some pictures are older; their captions say what the window does now.
 
 LasGuide is free for non-commercial use. Greyed controls marked **Coming in a later version** are not working features yet. In 1.6.3 that list is Isolated trees, Form line position, Extra contours and roofs. Boulder detection works.
+
+## Android 1.5.5 (2026-12-07)
+*What's new in Android 1.5.5: a new project starts clean, paper and scale carry over from your last project, a shorter status line while you place a project, and quiet saving when a download starts. Published 7 December 2026 as a sideload (not in the Play Store). Built from commit `66efc85`. Downloads on [android-v1.5.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.5).*
+
+LasGuide Android is free for non-commercial use. If you have 1.5.0, export your `.lgd` projects and uninstall it first; 1.5.1 and later install over each other.
+
+- **A new project starts clean:** none of the four steps is ticked, and no area, LiDAR selection, map data or desktop-sent flag is left over. Cancel, or reopening the earlier project, brings its own ticks, area and paper back.
+- **Paper and scale:** a new project opens with the paper and scale you used last (A4 at 1:15 000 the first time). Each project keeps its own.
+- **Status line:** while you place a project it reads like "Umstead State Park · 1:15 000 · UTM 17N · Expert · Tap the map to place the project." The long instructions stay in the green banner.
+- **Saving:** a new project is saved quietly, under the name you gave, only when a map-data or LiDAR file-list download starts, or when you export a `.lgd` or `.omap`. Drawing, changing paper or scale, menus, Notes, GPS, Livelox, the step chips and Back do not ask you to save.
+
+## Android 1.5.4 (2026-12-07)
+*What's new in Android 1.5.4: USGS and swisstopo aerial photos, OpenTopoMap and aerial photos as fadeable layers, and a clearer Livelox list. Published 7 December 2026 as a sideload (not in the Play Store). Built from commit `0263bf6`. Downloads on [android-v1.5.4](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.4).*
+
+LasGuide Android is free for non-commercial use.
+
+- **Aerial photos:** USGS aerial photos for the US (including Alaska and Hawaii) and swisstopo aerial photos for Switzerland, next to IGN aerial for France, in the Basemap list.
+- **Topo and aerial as layers:** fade OpenTopoMap or aerial photos over the basemap from Layers, each with its own slider, saved with the project. They need a connection and are not saved for offline use.
+- **Livelox list:** only events within the stated distance are listed, the list shows when there is more to scroll, and it says when it was updated.
+- **MapAnt message:** tap it anywhere to close it. About credits USGS and swisstopo.
+
+## Android 1.5.2 beta (2026-12-07)
+*What's new in Android 1.5.2 beta: a paper frame on the map, IGN maps for France, a Projects menu, and Layers that show each layer's opacity. Published 7 December 2026 as a sideload (not in the Play Store). Built from commit `332d4c2`. Downloads on [android-v1.5.2](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.2).*
+
+LasGuide Android is free for non-commercial use. This beta is signed with a new key, so it does not install over 1.5.0: export your `.lgd` projects, uninstall 1.5.0, install it, then use **Map › Open map**. 1.5.1 installs over in place.
+
+- **Paper frame:** the printable page sits on the map with its label inside the frame. When the page is larger than the screen, a **Show paper** chip zooms to it. Hide it under **Layers › Paper frame**.
+- **IGN France:** IGN Plan and IGN aerial maps (© IGN).
+- **Projects:** the Map menu is titled Projects, and the top-bar menu has **New project**. An empty new-project name becomes the next unused "Project N".
+- **Layers:** a "Layers" title, each layer's opacity ("100 %", or "Off") beside its name, and a tick that stays in step with the slider.
+- **MapAnt France:** marked unavailable, and greyed out in the Basemap list, when its server refuses tiles. The status line names Basic or Expert.
 
 ## Android 1.5.1 beta (2026-12-06)
 *What's new in Android 1.5.1 beta: the LiDAR file list in step ②, nearby Livelox events, areas capped at 20 km, and the desktop look. Published 6 December 2026 as a sideload (not in the Play Store). Built from commit `4847410`. Downloads on [android-v1.5.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.1).*

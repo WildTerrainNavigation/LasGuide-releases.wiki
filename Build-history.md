@@ -8,6 +8,20 @@ This page lists the builds that were published, and the draft or private test bu
 
 Times are in Europe/Bucharest (UTC+2). These are not public releases. There are no download links, file names or hashes here.
 
+- Desktop v1.6.4-dev, `0522b74`, 7 December 2026, 10:40 — Private CI test build, not published. Stream clean-up: spurs pruned, seasonal gaps joined, matched to the beta suite.
+- Android 1.5.6 test, `764e3ae`, 7 December 2026, 11:51 — Start a new project skips the name box and opens place search; the place becomes the project name, or "Project 1", "Project 2" and so on.
+- Android 1.5.5 test, `f4328a5`, 7 December 2026, 09:51 — A new project starts with no steps ticked and nothing left from the previous one; it saves quietly only when a download or export starts.
+- Android 1.5.4 test, `0263bf6`, 7 December 2026, 09:13 — USGS and swisstopo aerial photos, OpenTopoMap and aerial photos as fadeable layers, and a clearer Livelox list.
+- Android 1.5.3 beta 1 pre-release, `1bc73cc`, 7 December 2026, 08:58 — Pre-release, not shipped. Same build as the 1.5.3 test below: tap the map to place a new project, map picker lines wrap, and Livelox events are a read-only list.
+- Android 1.5.3 test, `1bc73cc`, 7 December 2026, 08:53 — Tap to place a new project, one-line map credit, map picker lines wrap, and Livelox events as a read-only list.
+- Android 1.5.3 test, `0eacad3`, 7 December 2026, 06:24 — Place a new project by tapping the map, save on the first download, and an offline map tile pack offered for the area.
+- Android 1.5.2 test, `332d4c2`, 7 December 2026, 05:37 — This build shipped as 1.5.2. Update dialog spacing, Layers title and opacity labels, Basemap radio buttons, and MapAnt France greyed out when unavailable.
+- Android 1.5.2 test, `47451cf`, 6 December 2026, 22:36 — Paper label inside the frame, a "Show paper" chip, opacity shown in Layers, and "Project N" as the default new-project name.
+- Android 1.5.2 test, `d24a60a`, 6 December 2026, 22:21 — The paper frame shows in every step, with a hint when the page is larger than the screen.
+- Android 1.5.2 test, `d045c38`, 6 December 2026, 21:59 — MapAnt gets its own Layers row, and the status line shows Basic or Expert.
+- Android 1.5.2 test, `75b4e9f`, 6 December 2026, 21:22 — Paper frame on the map, IGN France maps, a Projects menu, and MapAnt France handling when its server refuses tiles.
+- Android 1.5.2 test, `bbe9a13`, 6 December 2026, 20:48 — Map credit follows the tiles' source, and a design clean-up of chips and the coverage legend.
+- Android 1.5.2 test, `9b01580`, 6 December 2026, 20:39 — Beta update prompt, coverage fill fades to an outline when zoomed out, and five design fixes.
 - Android 1.5.1 test, `4847410`, 6 December 2026, 19:09 — Beta candidate: tighter step ② list spacing, kept-count titles, About in a ⋮ menu at 360 dp, centred Map and Layers labels, and the desktop icon, header and splash.
 - Android 1.5.1 test, `b5168f9`, 6 December 2026, 18:45 — Step ② LiDAR file list uses compact rows, with the file name shortened in the middle so `.laz` stays visible.
 - Android 1.5.1 test, `a09294f`, 6 December 2026, 14:28 — Fixes from the light and dark QA run: scrolling Help and About, a single 48 dp action row, two-line status, a 48 dp search field, and a LiDAR coverage legend.
@@ -32,7 +46,34 @@ Times are in Europe/Bucharest (UTC+2).
 - Commit `3b32b778c0f61104af87231c6a4cf21d5ba1b421` (`3b32b77`)
 - Build run number: 47759168916
 
-### 1.5.1 beta (Android) — current latest Android
+### 1.5.5 (Android) — current latest Android
+
+[Download android-v1.5.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.5)
+
+- Released 7 December 2026, 10:57 (UTC+2)
+- Platforms: Android 7 or later (sideload, not in the Play Store)
+- Commit `66efc856270af40b1127df6411ea4c855e1efc60` (`66efc85`)
+- Build run number: not recorded on this page
+
+### 1.5.4 (Android)
+
+[Download android-v1.5.4](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.4)
+
+- Released 7 December 2026, 09:29 (UTC+2)
+- Platforms: Android 7 or later (sideload, not in the Play Store)
+- Commit `0263bf6311bac0be91931a743564344c5eec961d` (`0263bf6`)
+- Build run number: not recorded on this page
+
+### 1.5.2 beta (Android)
+
+[Download android-v1.5.2](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.2)
+
+- Released 7 December 2026, 05:45 (UTC+2)
+- Platforms: Android 7 or later (sideload, not in the Play Store)
+- Commit `332d4c2251e43e70af8596a4d7b149f0962b0463` (`332d4c2`)
+- Build run number: not recorded on this page
+
+### 1.5.1 beta (Android)
 
 [Download android-v1.5.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.1)
 

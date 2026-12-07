@@ -13,7 +13,7 @@
 - [LiDAR availability (worldwide)](LiDAR-availability)
 - [Crop and map types](Crop-and-Map-Types)
 - [MapAnt maps](MapAnt)
-- [Android companion (preview)](Android-companion)
+- [Android companion](Android-companion)
 
 **Steps (in run order)**
 - [File info and CRS](File-Info-and-CRS)
