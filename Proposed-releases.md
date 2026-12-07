@@ -2,7 +2,7 @@
 
 Roadmap as of 6 December 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits and build run numbers, and the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) for downloads.
 
-LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.6.2** (30 November 2026) for Windows, Mac and Linux. 1.6.2 was published on 30 November 2026. 1.6.0, 1.6.1 and 1.5.9 were published on 29 November 2026. 1.5.6, 1.5.7 and 1.5.8 were published on 28 November 2026. **1.6.3** is written up in [Version history](Version-History#v163-2026-12-06) from source commit `e34d2b1`. It is not published.
+LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.6.3** (7 December 2026) for Windows, Mac and Linux. 1.6.2 was published on 30 November 2026. 1.6.0, 1.6.1 and 1.5.9 were published on 29 November 2026. 1.5.6, 1.5.7 and 1.5.8 were published on 28 November 2026. **1.6.3** is written up in [Version history](Version-History#v163-2026-12-06) and was published on 7 December 2026.
 
 ## Shipped
 
@@ -15,7 +15,7 @@ Shipped releases are listed in [Version history](Version-History). Items that us
 - **1.6.0:** one folder per project (`las/`, `work/`, `logs/`), reused outputs, England Defra catalogue, Castilla y León PNOA-LiDAR auto-download. → [Version history](Version-History#v160-2026-11-29) · [Project files and folders](Project-Files-and-Folders)
 - **1.6.1:** Compare defaults to Original (pullautin) and Changed, Tune sliders on a reserved row, Revert, Vegetation from an adopted DEM, the progress bar finishes on every task, and a failed save no longer looks frozen. → [Version history](Version-History#v161-2026-11-29) · [The workflow](Workflow) · [Help Guide](Help-Guide)
 - **1.6.2:** the Tune vegetation legend is fixed to four columns, with two rows of two on a narrow panel; the save preview shows **Save to:** and has bigger Save and Cancel buttons; the live greens now update while you drag the Tune sliders. Projects are format 2, and a finished step is not run again when nothing it depends on changed. Compare uses the names Original and Your changes. → [Version history](Version-History#v162-2026-11-30) · [The workflow](Workflow) · [Help Guide](Help-Guide)
-- **1.6.3 (source only, not published):** one Tune panel, each analysis tool in its own view, Compare on **Before** and **Your changes**, live boulder detection, the Water tool (seasonal and solid streams, minimum length, smallest lake), and one clean-up question. **Files › Free up space** and the automatic clean-up tick are gone. → [Version history](Version-History#v163-2026-12-06) · [Help Guide](Help-Guide)
+- **1.6.3 (published 7 December 2026):** one Tune panel, each analysis tool in its own view, Compare on **Before** and **Your changes**, live boulder detection, the Water tool (seasonal and solid streams, minimum length, smallest lake), and one clean-up question. **Files › Free up space** and the automatic clean-up tick are gone. → [Version history](Version-History#v163-2026-12-06) · [Help Guide](Help-Guide)
 - 1.5.5 and earlier: the Analysis Suite, Compare, Simple mode's five tasks, in-app update install, Clean up old projects, the built-in elevation grid, and the items in [Version history](Version-History#v155-2026-11-27).
 
 ## Coming in a later version

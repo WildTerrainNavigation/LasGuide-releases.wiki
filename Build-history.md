@@ -16,13 +16,21 @@ Times are in Europe/Bucharest (UTC+2). These are not public releases. There are 
 - Android 1.5.1 test, `bb6a72c`, 6 December 2026, 12:12 — Step ② lists the area's LiDAR files (Switzerland, France, Finland, US) and saves the chosen ones in the `.lgd`.
 - Android 1.5.1 test, `30f8a66`, 6 December 2026, 12:01 — Step ② keeps the camera; the base map stays lined up with LiDAR outlines when zoomed out. Version name set to 1.5.1.
 - Android 1.5.1 test, `08a6fae`, 6 December 2026, 11:49 — Two-finger pan while drawing in ①, 20 km area cap, clearer offline and timeout messages, unsaved New area. Version name still 1.5.0.
-- Desktop v1.6.3-dev, `e34d2b1`, 6 December 2026, 20:02 — Draft source for this wiki update, not published. One Tune panel, each analysis tool in its own view, Compare on Before and Your changes, live boulder detection, the Water tool, and one clean-up question. Full commit `e34d2b15c8c47f2b99b033a6b0ec0aa64a18d612`. There is no public 1.6.3 download.
 - Desktop v1.6.3-dev, `06c46e6`, 5 December 2026, 15:13 — Earlier draft test build, not published. Tighter Tune and Compare, streams on the map with seasonal and solid sliders, Merge/Crop/DEM as steps, and Find LiDAR asks you to save the project first. (That draft was still tagged as a v1.5.6-dev test build; the notes and commit are v1.6.3-dev.)
 - Desktop v1.5.5-dev, `5baad1a`, 27 November 2026, 10:36 — Draft test build, not published. Fixes for the preview and Find LiDAR blockers.
 
 ## Published builds
 
 Times are in Europe/Bucharest (UTC+2).
+
+### 1.6.3 (Windows, Mac and Linux) — current latest
+
+[Download the latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest)
+
+- Released 7 December 2026, 08:44 (UTC+2)
+- Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
+- Commit `3b32b778c0f61104af87231c6a4cf21d5ba1b421` (`3b32b77`)
+- Build run number: 47759168916
 
 ### 1.5.1 beta (Android) — current latest Android
 
@@ -42,7 +50,7 @@ Times are in Europe/Bucharest (UTC+2).
 - Commit `6f95a1d663f446d746976f1bd9c879b4b2f098fa` (`6f95a1d`)
 - Build run number: not recorded on this page
 
-### 1.6.2 (Windows, Mac and Linux) — current latest
+### 1.6.2 (Windows, Mac and Linux)
 
 [Download the latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest)
 

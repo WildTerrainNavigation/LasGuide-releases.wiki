@@ -50,7 +50,7 @@ Need help with one part of the window? Each step on the step bar, each Run progr
 Also: [Accuracy checks](Accuracy-Checks) · [MapAnt maps](MapAnt) · [How US LiDAR download works](Finding-and-Downloading-US-LiDAR) · [Feedback and license](Feedback-and-License) · [Privacy](Privacy) · [About LasGuide](About)
 
 ## Downloads
-The current release is **v1.6.2**. Ready-to-run builds for Windows, Mac and Linux are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest): `LasGuide-Setup-x64.exe`, `LasGuide-windows-x64.zip`, `LasGuide-macos-arm64.dmg` and `.zip`, `LasGuide-macos-x86_64.dmg` and `.zip`, `LasGuide-linux-x86_64`, and `SHA256SUMS.txt`. How to install: [Installation](Installation). What changed: [Version history](Version-History). What's next: [Proposed releases](Proposed-releases). Analysis tools: [Analysis Suite](Analysis-Suite).
+The current release is **v1.6.3**. Ready-to-run builds for Windows, Mac and Linux are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest): `LasGuide-Setup-x64.exe`, `LasGuide-windows-x64.zip`, `LasGuide-macos-arm64.dmg` and `.zip`, `LasGuide-macos-x86_64.dmg` and `.zip`, `LasGuide-linux-x86_64`, and `SHA256SUMS.txt`. How to install: [Installation](Installation). What changed: [Version history](Version-History). What's next: [Proposed releases](Proposed-releases). Analysis tools: [Analysis Suite](Analysis-Suite).
 
 **Android companion (preview):** LasGuide maps on your phone, with GPS and field notes. See [Android companion](Android-companion).
 
