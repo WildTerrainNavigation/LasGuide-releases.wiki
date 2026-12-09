@@ -2,7 +2,7 @@
 
 Roadmap as of 10 December 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits and build run numbers, and the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) for downloads.
 
-LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.6.3** (7 December 2026) for Windows, Mac and Linux. 1.6.2 was published on 30 November 2026. 1.6.0, 1.6.1 and 1.5.9 were published on 29 November 2026. 1.5.6, 1.5.7 and 1.5.8 were published on 28 November 2026. **1.6.3** is written up in [Version history](Version-History#v163-2026-12-06) and was published on 7 December 2026.
+LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.6.4** (10 December 2026) for Windows, Mac and Linux. 1.6.2 was published on 30 November 2026. 1.6.0, 1.6.1 and 1.5.9 were published on 29 November 2026. 1.5.6, 1.5.7 and 1.5.8 were published on 28 November 2026. **1.6.3** is written up in [Version history](Version-History#v163-2026-12-06) and was published on 7 December 2026.
 
 ## Shipped
 
