@@ -16,11 +16,8 @@ Shipped releases are listed in [Version history](Version-History). Items that us
 - **1.6.1:** Compare defaults to Original (pullautin) and Changed, Tune sliders on a reserved row, Revert, Vegetation from an adopted DEM, the progress bar finishes on every task, and a failed save no longer looks frozen. → [Version history](Version-History#v161-2026-11-29) · [The workflow](Workflow) · [Help Guide](Help-Guide)
 - **1.6.2:** the Tune vegetation legend is fixed to four columns, with two rows of two on a narrow panel; the save preview shows **Save to:** and has bigger Save and Cancel buttons; the live greens now update while you drag the Tune sliders. Projects are format 2, and a finished step is not run again when nothing it depends on changed. Compare uses the names Original and Your changes. → [Version history](Version-History#v162-2026-11-30) · [The workflow](Workflow) · [Help Guide](Help-Guide)
 - **1.6.3 (published 7 December 2026):** one Tune panel, each analysis tool in its own view, Compare on **Before** and **Your changes**, live boulder detection, the Water tool (seasonal and solid streams, minimum length, smallest lake), and one clean-up question. **Files › Free up space** and the automatic clean-up tick are gone. → [Version history](Version-History#v163-2026-12-06) · [Help Guide](Help-Guide)
+- **1.6.4 (published 10 December 2026):** one blue button, the Layers picker in the right panel, stream clean-up (spurs pruned, gaps joined, natural curves), boulders on slopes, the cliff angle and scattered trees (404) written into the map, a coverage map in Find LiDAR with more countries, and project folders and suggested file names without the date. → [Version history](Version-History#v164-2026-12-10)
 - 1.5.5 and earlier: the Analysis Suite, Compare, Simple mode's five tasks, in-app update install, Clean up old projects, the built-in elevation grid, and the items in [Version history](Version-History#v155-2026-11-27).
-
-## Next release
-
-**1.6.4 (next stable release, not published yet):** one blue button, the Layers picker in the right panel, stream clean-up (spurs pruned, gaps joined, natural curves), boulders on slopes, the cliff angle and scattered trees (404) written into the map, a coverage map in Find LiDAR with more countries, and project folders and suggested file names without the date. → [Version history](Version-History#v164-not-published-yet)
 
 ## Coming in a later version
 

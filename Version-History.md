@@ -60,8 +60,8 @@ LasGuide Android is free for non-commercial use. The phone plans the project; [L
 - **Also in this release:** dark mode follows the system; hints are a banner at the top of the map; Draw and Notes toolbars keep Select, Undo, Redo, Finish, Delete and Done on a second row; Search, Close, and Map / Notes / GPS / Layers are at least 48 dp tall; the area box is a dashed blue outline with a white halo.
 - **Not in this release:** the vegetation density overlay and sliders. Vegetation codes 405, 406, 408 and 410 remain as labels on field notes.
 
-## v1.6.4 (not published yet)
-*What's new in 1.6.4: only one blue button at a time, cleaner streams, the cliff angle and scattered trees written into the map, a coverage map in Find LiDAR, and project folders without the date. Stable release, no beta. Source commit `ec89a49`. Not a public download yet; the newest published desktop release is still [1.6.3](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.3).*
+## v1.6.4 (2026-12-10)
+*What's new in 1.6.4: only one blue button at a time, cleaner streams, the cliff angle and scattered trees written into the map, a coverage map in Find LiDAR, and project folders without the date. Stable release, no beta. Source commit `ec89a49`. Published 10 December 2026 as the stable release: [v1.6.4](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.4).*
 
 LasGuide is free for non-commercial use. There is no new screenshot for this version in the wiki yet; see the list of screenshots to re-shoot.
 
