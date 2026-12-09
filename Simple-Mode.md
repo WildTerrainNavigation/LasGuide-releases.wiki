@@ -19,7 +19,7 @@ Set **Expert mode** to **Off** in the top bar. The app remembers your choice, an
 
 ## Steps
 
-The step bar is **① Find LiDAR** → **② Extract map data** → **③ Make map** → **④ Adjust map** → **⑤ Output**, then **Declination…** and **Map files**.
+The step bar is **① Find LiDAR** → **② Extract map data** → **③ Make map** → **④ Adjust map** → **⑤ Output**, then **Declination…** and **Output files**.
 
 Only the **Map** step chip and the **Map** tab are shown in the left panel.
 
@@ -62,7 +62,7 @@ Then add files or use Find LiDAR, and press **③ Make map**. With Expert mode o
 
 ## Menus in Simple mode
 
-The top menus are **Files / View / Analysis / Help**. They show the everyday entries, including **Files › Work offline**, **Files › Clean up working files…**, **View › Find LiDAR…**, **Analysis › Switch to Expert for analysis tools**, **Help › Help Guide** and the usage-count items. Expert mode adds the file checks, New window / Windows, the analysis tools, and diagnostics. **Open logs folder** also sits on **Map files ▾**. Full list: [Menus](Menus). With Expert mode off, the water controls stay in Tune. There is no tool row.
+The top menus are **Files / View / Analysis / Help**. They show the everyday entries, including **Files › Work offline**, **Files › Clean up working files…**, **View › Find LiDAR…**, **Analysis › Switch to Expert for analysis tools**, **Help › Help Guide** and the usage-count items. Expert mode adds the file checks, New window / Windows, the analysis tools, and diagnostics. **Open logs folder** also sits on **Output files ▾**. Full list: [Menus](Menus). With Expert mode off, the water controls stay in Tune. There is no tool row or Layers picker.
 
 ![Files menu, Expert mode off](images/menu-files-simple-1-6-2.png)
 *Files menu, Expert mode off: includes **Save** (Ctrl+S) and **Save As…**; the file checks are hidden.*

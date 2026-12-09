@@ -4,7 +4,7 @@
 
 In **Expert mode: Off**, the first everyday step is **① Find LiDAR**, and the **How to start?** card has the same **Find LiDAR for an area** button. In **Expert mode: On**, use **View › Find LiDAR…** (or How to start, if the card is still open). The finder itself is the same in both modes.
 
-**Save the project first.** On a new project, Find LiDAR shows a banner: "Save your project first so LiDAR goes into its own folder", with **Save project…** and a dismiss ×. You can dismiss it and keep working. Before any download, an unsaved project is still asked to save. There is no "download anyway". Cancel leaves everything as it was. After you save, tiles go into that project's `las/` folder. The suggested name is the area or dataset, then the date (for example `mt-statewide-p3-5-b21_2026-12-05.lgd`). If the project file is not already in its own folder, download offers to move it. A folder inside OneDrive, Dropbox, Google Drive or iCloud Drive gets a warning, at most once per project. The picture below does not show that banner.
+**Save the project first.** On a new project, Find LiDAR shows a banner: "Save your project first so LiDAR goes into its own folder", with **Save project…** and a dismiss ×. You can dismiss it and keep working. Before any download, an unsaved project is still asked to save. There is no "download anyway". Cancel leaves everything as it was. After you save, tiles go into that project's `las/` folder. The suggested name is the area or dataset, with no date (for example `mt-statewide-p3-5-b21.lgd`). If that folder already exists, Save asks **Continue in mt-statewide-p3-5-b21**, **New folder** (`mt-statewide-p3-5-b21_2`) or **Cancel**. If the project file is not already in its own folder, download offers to move it. A folder inside OneDrive, Dropbox, Google Drive or iCloud Drive gets a warning, at most once per project. The picture below does not show that banner.
 
 ![Find LiDAR beside the map, at step 1 Search or select](images/screens/find-lidar.png)
 *Find LiDAR beside the map, at step 1 **Search or select**: place search, **Show parks**, **Draw area**, and the steps **2 Choose your data** and **3 Download**.*
@@ -18,7 +18,7 @@ flowchart TD
     how --> draw[Draw area on the map — box or polygon]
     how --> corners[Type box corners]
     how --> parks[Tick Show parks and search a park by name]
-    place --> area[Area set — Continue turns green]
+    place --> area[Area set — Continue turns blue]
     draw --> area
     corners --> area
     parks --> buffer[Use park outline + buffer]
@@ -42,9 +42,9 @@ flowchart TD
 
 In the United States and Canada the finder searches seven sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada.
 
-In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia, Bavaria and Brandenburg), **Scotland**, **England**, **Castilla y León** in Spain, **Finland**, **Latvia**, **Estonia**, **Luxembourg**, **Czechia** and **Poland**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). For the **Netherlands**, **Norway**, **New Zealand** and **Rhineland-Palatinate**, a result row opens the official download page. Wales is not covered.
+In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia, Bavaria and Brandenburg), **Scotland**, **England**, **Castilla y León** in Spain, **Finland**, **Latvia**, **Estonia**, **Luxembourg**, **Czechia** and **Poland**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). The **Netherlands** downloads the AHN 0.5 m terrain grid, **New Zealand** the 1 m terrain grid, and **Quebec** classified LAZ from the public index, all in the app. **Wales** downloads its bare-earth elevation grid (added as a Raster DEM). For **Norway** and **Rhineland-Palatinate**, a result row opens the official download page.
 
-> **England.** Find LiDAR uses the current Defra survey catalogue (`environment.data.gov.uk/tiles/collections/survey/search`). If that search is down, tiles are listed from the National LIDAR Programme FeatureServer or WFS, and each tile still has a public ZIP download. If listing itself fails, the log gives a link to the Defra Survey Data Download. Scotland still downloads in the app; Wales is not covered. You can also add your own files with **Files › Add files…**.
+> **England.** Find LiDAR uses the current Defra survey catalogue (`environment.data.gov.uk/tiles/collections/survey/search`). If that search is down, tiles are listed from the National LIDAR Programme FeatureServer or WFS, and each tile still has a public ZIP download. If listing itself fails, the log gives a link to the Defra Survey Data Download. Scotland still downloads in the app. Wales downloads its bare-earth elevation grid (Raster DEM). You can also add your own files with **Files › Add files…**.
 
 Place search works worldwide. Places where LasGuide can't download LiDAR say "(no LiDAR download here)". An area outside every supported source says "LasGuide can't download LiDAR files for this area", with the countries it covers. Or add your own LiDAR files. For a worldwide picture of where free national LiDAR is easier to get, see [LiDAR availability](LiDAR-availability).
 
@@ -81,7 +81,7 @@ The finder docks beside the map, so you can still see and draw on the map. On a 
 Search for a place, draw an area on the map, or enter the box corners. If the place is a park or reserve with an OpenStreetMap outline, you can pick **Use park outline + 100 m buffer**. The buffer can be changed; the label is **Add a buffer around the area**. A crop area you already drew is used as the search area.
 
 1. The steps across the top: **1 Search or select › 2 Choose your data › 3 Download**. Done steps are green and take you back. The current step is marked. A gray step says what to do first (for example "Set an area first"). After you draw or set an area, the hint says "Press Continue to choose your data."
-2. **Draw area** and **Clear** sit on one row. **Continue to choose your data** (green when an area is set) and **Cancel** / **Close** sit in the action row just under the steps, so a scroll never hides them. Hover over a grey button and the tip says why. The next action you can run is green when it is ready; unavailable actions stay gray ("Set an area first").
+2. **Draw area** and **Clear** sit on one row. **Continue to choose your data** (green when an area is set) and **Cancel** / **Close** sit in the action row just under the steps, so a scroll never hides them. Hover over a grey button and the tip says why. The next action you can run is the one blue button; unavailable actions stay gray ("Set an area first").
 3. One **Draw area** button. In Merge/Crop it is **Change area…** and uses the same drawing on the main map (box or polygon).
 4. **Box corners (degrees)** fold away under an arrow and open when you draw or type a box.
 5. **Looking for LiDAR outside the US or Canada?** The country list is ready once an area is set ("Country: choose an area first" until then).
@@ -91,7 +91,7 @@ Search for a place, draw an area on the map, or enter the box corners. If the pl
 
 **2. Choose your data.**
 
-0. **Download the files** is green once a dataset is chosen. It is grey with a tip when nothing is chosen, no tile is ticked, or the set has no direct download.
+0. **Download the files** is the blue button once a dataset is chosen. It is grey with a tip when nothing is chosen, no tile is ticked, or the set has no direct download.
 1. **‹ Back** returns to Search or select with your area kept, so you can change it and search again.
 2. The summary says how many tiles and how much data will be downloaded, and to which folder. Each source's credit and licence is shown in the results and in [About](About).
 3. The dataset list. **★** marks the recommended one: the newest set you can download directly, with the best density, that covers your whole area. It is picked already, so **Download** is ready straight away. Sheets that only touch the edge of the area are left out, and LasGuide warns when most of the area has no LiDAR.
@@ -113,19 +113,38 @@ These sources download in the app. Each source's credit and licence is shown in 
 | Switzerland | swisstopo swissSURFACE3D point cloud (newest flight per 1 km tile), and swissALTI3D 0.5 m elevation grid | No account needed. |
 | France | IGN LiDAR HD point cloud (COPC) and its 0.5 m MNT elevation grid | No account needed. |
 | Spain | Castilla y León can auto-download PNOA-LiDAR 2×2 km tiles from the open SCAYLE / ITACyL mirror. Elsewhere in Spain, Find LiDAR opens the CNIG Centro de Descargas | No account needed for Castilla y León. MapAnt Spain is a separate comparison basemap, not this download. |
-| Germany | North Rhine-Westphalia (Geobasis NRW), Bavaria (Bayerische Vermessungsverwaltung) and Brandenburg | No account needed. Other German states are not in the app. |
-| United Kingdom | Scotland (Scottish Remote Sensing Portal, newest collection per 1 km square) downloads in the app. England uses the current Defra survey catalogue; tiles have a public ZIP download | No account needed for Scotland or England. Wales is not covered. |
+| Germany | North Rhine-Westphalia (Geobasis NRW), Bavaria (Bayerische Vermessungsverwaltung) and Brandenburg | No account needed. Other German states open their official pages (see below). |
+| United Kingdom | Scotland (Scottish Remote Sensing Portal, newest collection per 1 km square) downloads in the app. England uses the current Defra survey catalogue; tiles have a public ZIP download | No account needed for Scotland or England. Wales downloads its bare-earth LiDAR DTM (an elevation grid, added as a Raster DEM). |
 | Finland | National Land Survey of Finland (NLS) laser scanning data | No account needed. The data is open. |
 | Latvia | LĢIA classified LAS (digitālā augstuma modeļa pamatdati), 1 km sheets, 2013–2019, CC BY 4.0 | No account needed. The files have no coordinate system in them, so LasGuide adds LKS-92 / Latvia TM (EPSG:3059). The files are large and uncompressed, often 200–400 MB per km². |
 | Estonia | Maa- ja Ruumiamet LAZ, 1 km sheets, L-EST97 (EPSG:3301) | No account needed. LasGuide takes the newest flight for each sheet. The credit names the data's year, as the licence asks. |
 | Luxembourg | Administration du cadastre et de la topographie (ACT) | No account needed. LiDAR 2019 is CC0. MapAnt Luxembourg is a separate comparison basemap, not this download. |
 | Czechia | ČÚZK DMR 5G | Downloads in the app. No account needed. |
 | Poland | GUGiK | Downloads in the app. No account needed. |
-| Rhineland-Palatinate / New Zealand | Official download page | A result row opens the official page, like the Netherlands and Norway. 
+| New Zealand | Toitū Te Whenua LINZ – LiDAR 1 m DEM | Downloads the 1 m terrain grid in the app, no account. The point clouds stay on the LINZ Data Service. |
+| Rhineland-Palatinate | Official download page | A result row opens the official page, like Norway.
 | Sweden | Lantmäteriet "Laserdata Nedladdning, skog" | Downloading needs a free [Geotorget](https://geotorget.lantmateriet.se/geodataprodukter/laserdata-nedladdning-skog-api) account. Listing tiles works without it. The password is used only for that download and is not saved. |
 | Denmark | Datafordeler | Listing and downloading need a free Datafordeler API key. Create a free account and an IT system on [Datafordeler Administration](https://portal.datafordeler.dk), then create an API key there. The key is used only for that download and is not saved. |
-| Netherlands | Official [AHN](https://www.ahn.nl/) site | A result row opens the official page. The data is free. There is no in-app login. |
+| Netherlands | PDOK – AHN 0.5 m terrain grid | Downloads the 0.5 m terrain grid in the app. The AHN point cloud is not in this feed; download the LAZ from [ahn.nl](https://www.ahn.nl/) and use **Files › Add files…**. |
+| Quebec | MRNF – Données lidar du Québec | Downloads classified LAZ in the app from the public index, no account. |
+| Lithuania, Córdoba (Argentina) | Official pages | A result row opens the official page. |
+| Ontario, Portugal, Flanders, Wallonia, Thuringia, Saxony, Hesse, Berlin, Hamburg, Slovenia, Trentino, South Tyrol, Tuscany, Piedmont, Japan | Official pages | A result row opens the official page. Download the LAZ there, then **Files › Add files…**. |
+| Hungary, Lower Saxony, Argentina (national) | Paid or on request | Official page. Not a free download. |
 | Norway | Official [hoydedata.no](https://hoydedata.no/LaserInnsyn2/) page | A result row opens the official page. Norwegian LiDAR is free, but some datasets on that site need a login (Norge digitalt partners) or can be ordered through a Kartverket distributor. |
+
+
+## The coverage map
+
+Find LiDAR opens on a coverage map. Its legend, **LiDAR in LasGuide**, has four states, coloured by what LasGuide can do with a survey, not by a grade for the whole country:
+
+| Colour | State | Meaning |
+|---|---|---|
+| Blue | **Downloads in LasGuide** | LasGuide downloads the tiles in the app. |
+| Gold | **Official page** | A result row opens the official page. A paid or on-request survey uses this colour, and its card says so. |
+| Green | **Add your own tiles** | Download the files yourself, then **Files › Add files…**. |
+| Grey | **No open lidar** | No open LiDAR for this spot. |
+
+A mixed country shows each survey, not one grade for the whole country.
 
 ## Where downloads are saved
 

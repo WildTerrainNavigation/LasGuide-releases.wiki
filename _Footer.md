@@ -1,1 +1,1 @@
-LasGuide · Wiki last updated **2026-12-06** · [About](About) · [Version history](Version-History) · [Proposed releases](Proposed-releases) · [Build history](Build-history) · [Download](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest)
+LasGuide · Wiki last updated **2026-12-10** (1.6.4 draft, not pushed) · [About](About) · [Version history](Version-History) · [Proposed releases](Proposed-releases) · [Build history](Build-history) · [Download](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest)

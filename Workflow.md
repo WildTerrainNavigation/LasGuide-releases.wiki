@@ -4,7 +4,7 @@ How a map is made in LasGuide, in the right order, and what to wait for so the a
 
 Hover over any button in the app for a short tip. A grey button's tip says what is missing.
 
-In Expert mode, **Start** prepares the LiDAR and then pauses so you can tune the layers; the right panel becomes **Tune**, and the one green button reads **Generate DEM** until a DEM exists, then **Make map**. With Expert mode off, **Start** is still one click. The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the markers. Compare opens on **Before** and **Your changes**. Before an `.omap` is saved, a preview shows a **Save to:** line and has large **Save** and **Cancel** buttons.
+In Expert mode, **Start** prepares the LiDAR and then pauses so you can tune the layers; the right panel becomes **Tune**, and the one blue button reads **Generate DEM** until a DEM exists, then **Make map**. With Expert mode off, **Start** is still one click. The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the markers. Compare opens on **Before** and **Your changes**. Before an `.omap` is saved, a preview shows a **Save to:** line and has large **Save** and **Cancel** buttons.
 
 A shorter reminder of the same path is the [Help Guide](Help-Guide). This page is the thorough walkthrough: the order of the steps, how long they usually take, how to use **Tune**, **Update**, **Revert** and **Compare**, and what to do if something seems stuck.
 
@@ -43,7 +43,7 @@ The **Expert mode** toggle is at the top of the window. Switch it any time. Your
 
 | | **Basic** (Expert mode: Off) | **Expert** (Expert mode: On) |
 |---|---|---|
-| Step bar | **Find LiDAR** › **Extract map data** › **Make map** › **Adjust map** › **Output** | **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…**, **Map files** |
+| Step bar | **Find LiDAR** › **Extract map data** › **Make map** › **Adjust map** › **Output** | **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…**, **Output files** |
 | After the LiDAR step | Carries on and saves the map file for you | **Stops and waits.** Nothing is saved until you press **Make map** |
 | Analysis tools | Hidden. **Analysis ▾** has one item that switches Expert on | Shown: **Generate DEM**, **Hillshade**, **Contours**, **Slope**, **Depressions**, **Vegetation**, **Compare** |
 | Templates | The four defaults every time: hillshade, map image, 0.2 m contours, field check notes | You tick which ones go in the map file |
@@ -53,7 +53,7 @@ Older wiki pages may still say **Simple** for Basic. They are the same mode: **E
 
 ## What the colours mean, and what to wait for
 
-A **green** button is the one thing LasGuide wants you to press next, and it is ready now. A **grey** button is not available yet — hover it and the tip says what is missing. **Blue** means an open action is ready (for example **Map files** after a map exists). There is only one green action at a time.
+Only one button is filled at a time: the next thing to press, in **blue**. A finished step on the step bar is a plain button with a green tick, and later steps are grey. Green is never a filled button. While **Make map** is on screen, the **④** step shows it is current with a blue outline instead of a second blue button, and Make map turns grey while the map file is being made. When no step is left, **Output files** is the blue one. A **grey** button is not available yet; hover it and the tip says what is missing.
 
 While a step runs:
 
@@ -63,7 +63,7 @@ While a step runs:
 
 ### What not to click while a step is running
 
-- Do not press **Make map**, **③ LiDAR analysis**, **Generate DEM**, **Vegetation**, or another analysis tool again until the progress strip has cleared and **Updating…** has gone. While a layer computes, the green button waits and says so (**Wait for Vegetation (42%)**). If you start something else, LasGuide may show **Wait for the current job to finish (or cancel it) first.** Choose **Keep waiting**, or **Cancel the job** if you really want to stop.
+- Do not press **Make map**, **③ LiDAR analysis**, **Generate DEM**, **Vegetation**, or another analysis tool again until the progress strip has cleared and **Updating…** has gone. While a layer computes, the blue button waits and says so (**Wait for Vegetation (42%)**). If you start something else, LasGuide may show **Wait for the current job to finish (or cancel it) first.** Choose **Keep waiting**, or **Cancel the job** if you really want to stop.
 - Do not open or start another project, and do not quit, while a job is running. The same “job is running” message appears and offers to cancel.
 - You can still pan and zoom the map, and you can press **Cancel** on the bottom bar (or on the analysis activity strip) to stop the current job. Finished tiles and files are kept.
 - You can drag a vegetation marker to preview a change, but then **wait for Updating… to clear** before dragging again or pressing **Update**. Rapid clicks while a large area is still rendering are what make the window feel stuck.
@@ -116,7 +116,7 @@ If something goes wrong: **Retry the search** or **Retry the download**. **‹ B
 
 In Expert mode, **① Select area** lets you drag a box or a polygon. **Crop** on the map toolbar cuts the run to that area. Crop does not happen until you turn it on. A 1 km test patch in the middle of a large area is a good first run — the app can show a typical time for that patch.
 
-**Output:** is filled in when you add files. A new project gets its own folder named from the area and the date (for example `devils-lake_2026-11-29`). Map files sit at the top of that folder; LiDAR, working files and logs go in `las/`, `work/` and `logs/` beside them. A rerun of the same files and crop reuses the folder and skips outputs that are still valid. Opening an older project leaves its files where they are. More: [Project files and folders](Project-Files-and-Folders).
+**Output:** is filled in when you add files. A new project gets its own folder named from the area, with no date (for example `devils-lake`; `devils-lake_2` if that name is taken). If the folder already exists, Save asks **Continue in devils-lake**, **New folder** or **Cancel**. Map files sit at the top of that folder; LiDAR, working files and logs go in `las/`, `work/` and `logs/` beside them. A rerun of the same files and crop reuses the folder and skips outputs that are still valid. Opening an older project leaves its files where they are. More: [Project files and folders](Project-Files-and-Folders).
 
 ### 4. Extract map data (optional)
 
@@ -133,7 +133,7 @@ Press this **before** **③ LiDAR analysis** if you want those features in the m
 This is the main processing step. It prepares the files and builds the first orienteering map picture. Compare later calls the saved vegetation picture **Before**.
 
 - In **Basic**, press **Make map**. The run carries on and saves the map file when it finishes.
-- In **Expert**, press **③ LiDAR analysis**. When it finishes, LasGuide **stops**. A green **Make map** button is pinned above the Layers pane, with the note *LiDAR analysis is done. Review the layers, then make the map.* Nothing is saved until you press that button (or **④ Build map file**, which is the same action).
+- In **Expert**, press **③ LiDAR analysis**. When it finishes, LasGuide **stops**. A blue **Make map** button is pinned above the Layers pane, with the note *LiDAR analysis is done. Review the layers, then make the map.* Nothing is saved until you press that button (or **④ Build map file**, which is the same action).
 
 ![A run in progress, Expert mode on](images/screens/run-progress.png)
 *A run in progress, with Expert mode on: **③ LiDAR analysis** is under way, the status bar reads **Pre-processing…**, and the file row shows the tile being reprojected.*
@@ -153,7 +153,7 @@ In Expert mode, this is the pause where the rest of this page earns its keep.
 
 ### 6. Generate the DEM, then the analysis pictures (Expert)
 
-The Analysis row appears under the steps once **④ Build map file** is the green step and the window is tall enough. If the row is hidden (a short window), use the **Analysis** menu instead — the tools are the same.
+The **Layers ▾** picker appears at the top of the right panel once **④ Build map file** is the current step. In a short window it sits in the panel header. The **Analysis** menu has the same tools.
 
 Run **Generate DEM** first. The other CREATE tools stay grey until they have that elevation grid, with the tip **Needs a DEM. Run Generate DEM first**. **Generate DEM** is built in; it does not need WhiteboxTools. In a project folder, the DEM, hillshade and (if you asked for it) slope picture are written under `work/dem` and `work/hillshade`.
 
@@ -168,7 +168,7 @@ Then run only the pictures you want:
 | **Vegetation** | How thick the forest is: runnability, and which way runners will flow | Needs the DEM, and your LiDAR files to compute. **Does not need Contours.** The button stays grey only until a DEM is ready (the tip is **Needs a DEM. Run Generate DEM first**). If LiDAR files are missing, the button is available, but the update fails with **Couldn't update: add a LiDAR file first** and **Add a LiDAR file…**. Press **Vegetation** on its own. |
 | **Slope** | Steepness in colour. Steep bands point to cliffs, bank edges and gully sides | From the DEM. |
 | **Depressions** | Pits, gullies, ditches and hollows | From the DEM. |
-| **Contours** | Contour lines from the DEM, as a separate analysis layer | **Optional.** This is the only CREATE tool that needs **WhiteboxTools**. It is *not* a required step before Vegetation. If the app says **Whitebox not found**, use **Set up** on the analysis row or **Files › Settings…**. |
+| **Contours** | Contour lines from the DEM, as a separate analysis layer | **Optional.** This is the only CREATE tool that needs **WhiteboxTools**. It is *not* a required step before Vegetation. If the app says **Whitebox not found**, use **Set up** in the **Advanced ▾** tools menu or **Files › Settings…**. |
 
 **Vegetation does not need another contours-from-DEM pass.** If you already have the DEM, press **Vegetation** and wait for that picture to finish. You do not have to run **Contours** first, and you do not have to run **Contours** again after you change a vegetation setting. The Vegetation picture itself still draws brown guide contours (and blue streams) from the same DEM as part of its own render. That is not the CREATE **Contours** tool.
 
@@ -187,6 +187,8 @@ The **Layers** pane on the right is where you adjust the map. **Vegetation** and
 
 **Undo**, **Redo** and **Export as template** sit in a bar pinned at the top, above the scroll, with the state line (**Updating…** / **Saved for Make map** / **Saved to map ✓**).
 
+In Basic (Expert mode off), Tune keeps two controls in each place: **forest density** and **open land**, the two stream sliders, **cliff angle**, and **marsh**. **Minimum stream length**, **Smallest lake or pond**, **Canopy cover**, **Isolated trees** and **Fight** are Expert settings. Basic shows the class name without the ISOM code (the code is in the tooltip); Expert puts the code back in the line.
+
 #### Vegetation cuts
 
 These are the limits that matter. They are the coloured handles on the bars.
@@ -195,7 +197,7 @@ These are the limits that matter. They are the coloured handles on the bars.
 - **Green opacity** (default 70 %) — sets how strongly the greens cover the map. Dragging a cut or the opacity redraws the map at once.
 - **Canopy cover: drag the marker where forest starts** — the limit between open ground and forest. Hover it for the same kind of tip. This marker also drives the open-land edge written into the saved map.
 
-Optional ticks: **Open land with scattered trees (402)** (preview and Compare only — see below); in Expert, **Add Fight / no-go as ISOM 411 on the map** (off by default; saved when ticked). **Boulder detection** is live and off to start. **Isolated trees**, **Form line position**, **Extra contours** and roofs from LiDAR are grey, with the tip **Coming in a later version** — they do not change the map yet.
+Optional ticks: **Rough open land with scattered trees (404)** (saved: 404 on rough open land, 402 only on open land); in Expert, **Add Fight / no-go as ISOM 411 on the map** (off by default; saved when ticked). **Boulder detection** is live and off to start. **Isolated trees**, **Form line position**, **Extra contours** and roofs from LiDAR are grey, with the tip **Coming in a later version** — they do not change the map yet.
 
 **Streams** (under the **Water** heading in Expert) sets how much land must drain to a point before a stream is drawn. Higher draws fewer streams.
 
@@ -209,7 +211,7 @@ Which controls reach the saved `.omap`:
 | **Canopy cover** (the marker where forest starts) | **Saved.** The marker you drag also drives the open-land edge the map program uses. |
 | **Streams**, cliff angle, marsh, knolls, form lines, templates | **Saved.** |
 | **Add Fight / no-go as ISOM 411 on the map** | **Saved** when ticked. |
-| **Open land with scattered trees (402)** | **Preview and Compare only.** Open yellow on the saved map is 403. |
+| **Rough open land with scattered trees (404)** | **Saved.** 404 on rough open land (403); 402 only on open land (401). |
 | **Boulder detection** | **Saved** when on. Off to start. Sensitivity 50. Small boulders from 0.8 m. Written as 204 and 205. |
 | **Isolated trees**, **Form line position**, **Extra contours**, roofs from LiDAR | **Coming in a later version.** Grey; they do not change the map yet. |
 
@@ -251,7 +253,7 @@ After you reopen a project, each pane shows the layer its dropdown names — not
 
 ### 9. Save the map
 
-When you are happy with the layers, press the green **Make map** button (or **④ Build map file**, or **③ Make map** in Basic). This writes the map file into the project folder: the `.omap`, and the `.ocd` unless you turned **Also save .ocd (OCAD)** off. The ticked templates (hillshade, map image, 0.2 m contours, field check notes) go in as georeferenced pictures beside it. **Keep those pictures next to the map file**, or the templates will not open in the right place.
+When you are happy with the layers, press the blue **Make map** button (or **④ Build map file**, or **③ Make map** in Basic). This writes the map file into the project folder: the `.omap`, and the `.ocd` unless you turned **Also save .ocd (OCAD)** off. The ticked templates (hillshade, map image, 0.2 m contours, field check notes) go in as georeferenced pictures beside it. **Keep those pictures next to the map file**, or the templates will not open in the right place.
 
 ![Preview before save](images/screens/make-map.png)
 *The preview before save: the scale, symbol set, coordinates and size, a picture of what will be written, and the **Save to** path, with **Save** and **Cancel**. The Tune pane stays open on the right. The folder name shown is from a test run.*
@@ -267,7 +269,7 @@ If the save fails, the **Saving the .omap…** status is cleared and the window 
 
 ### 10. Open the result
 
-- **Map files** (or **⑤ Output**) turns blue and opens the finished files. The ▾ menu offers **Results folder**, **Logs folder** and **Vegetation preview…**.
+- **Output files** (or **⑤ Output**) turns blue and opens the finished files. The ▾ menu offers **Results folder**, **Logs folder** and **Vegetation preview…**.
 - **Declination…** turns blue once a `.omap` exists. It shows how to turn the map to magnetic north in OpenOrienteering Mapper.
 - Open the `.omap` in OpenOrienteering Mapper. If you open the `.ocd` in OCAD and the Symbol Box looks empty, that is expected — use **Map → Symbol Set Conversion** with your ISOM 2017 set. → [OCAD symbols](OCAD‐symbols)
 - Then check the map in the field. LasGuide does not replace field checking: LiDAR cannot tell you how runnable a patch feels, or whether a feature is prominent enough to map.
@@ -281,7 +283,7 @@ If the save fails, the **Saving the .omap…** status is cleared and the window 
 Most of the time the app is still working. Check these, in order:
 
 1. **Look at the progress strip and the Layers state line.** If they are moving, or if Compare shows **Updating…** over the last picture, wait. Large areas take time. Vegetation on several kilometres should still finish in seconds, not minutes; LiDAR analysis and **Make map** can take many minutes.
-2. **Do not click the same green button again.** Extra clicks queue work or open the “job is running” message.
+2. **Do not click the same blue button again.** Extra clicks queue work or open the “job is running” message.
 3. **Press Cancel** on the bottom bar. Finished tiles are kept. Then run the step again.
 4. If a dialog says **Wait for the current job to finish (or cancel it) first**, choose **Keep waiting**, or **Cancel the job** if you want to stop.
 5. If a tune failed, the Layers bar says **Couldn't update** with **Run again** or **Add a LiDAR file…**. Use that button, rather than starting a different tool.
@@ -314,7 +316,7 @@ These should not lock the window:
 | **Make map** looked frozen on **Saving the .omap…** | A failed save clears that status, the progress strip and the locked controls. Check the log, then try **Make map** again. |
 | **Extract map data** fails | It needs internet. Skip it, or retry. **Files › Check data sources…** shows which services this computer can reach. |
 | A tile appears in the ocean, or the map is far too big | Wrong CRS, or feet mapped as metres. Use the **CRS check** offer, or keep **Reproject to UTM before processing** on (Basic does this for you). → [US State Plane data](US-State-Plane-Data) |
-| **Declination…** or **Map files** is grey | Save the map first (**Make map** / **④ Build map file**). |
+| **Declination…** or **Output files** is grey | Save the map first (**Make map** / **④ Build map file**). |
 | **Contours** will not run | It needs WhiteboxTools. Use **Set up** if the app says **Whitebox not found**. This does not block Vegetation. |
 | The `.ocd` Symbol Box looks empty in OCAD | Expected. **Map → Symbol Set Conversion** with your ISOM 2017 set. → [OCAD symbols](OCAD‐symbols) |
 | Windows SmartScreen or “unidentified developer” on a Mac | The builds are not code-signed. Windows: **More info → Run anyway**. Mac: right-click → **Open**. → [Installation](Installation) |
@@ -334,7 +336,7 @@ No. Basic (Expert mode: Off) takes you from files to a saved map with the defaul
 
 ### Why does Expert mode stop after LiDAR analysis?
 
-So you can look at the layers and tune them before anything is saved. The green **Make map** button stays pinned above Layers until you press it. Basic does not pause.
+So you can look at the layers and tune them before anything is saved. The blue **Make map** button stays pinned above Layers until you press it. Basic does not pause.
 
 ### What is “Before”?
 
@@ -354,7 +356,7 @@ Not yet. The preview and Compare update, and after **Update** the settings are k
 
 ### How long will this take?
 
-Look at the estimate in the app before you press the green button. As a rough guide: a 1 km test patch is often a few minutes; a 10 × 10 km area took about 8 minutes on an 8-core test computer; vegetation on an area already in memory updates in a fraction of a second. The first run on a new PC also downloads the map engine.
+Look at the estimate in the app before you press the blue button. As a rough guide: a 1 km test patch is often a few minutes; a 10 × 10 km area took about 8 minutes on an 8-core test computer; vegetation on an area already in memory updates in a fraction of a second. The first run on a new PC also downloads the map engine.
 
 ### The window feels stuck. Should I quit?
 

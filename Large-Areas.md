@@ -11,7 +11,7 @@ LasGuide works in tiles of 2×2 km, and you always get one map at the end.
 2. **Crop (optional).** If you drew a crop area, the points are trimmed to it *before* mapping, so LasGuide doesn't map what you don't need. A polygon crop maps its surrounding box plus a small margin, and the finished map is then trimmed to the exact shape.
 3. **Split big files.** Your own files that are bigger than 2.5 km on a side are cut into equal blocks of up to 2×2 km, with no thin slivers at the edges. Normal tiles go as they are.
 4. **Map each tile.** pullauta maps the tiles side by side, one per CPU core (fewer when memory is short). Each tile looks at its neighbours along each edge, so the joins match.
-5. **Merge into one map.** When there are two or more tiles, LasGuide joins them into one seamless map in the dated run folder: `merged/merged_map.png`, the matching vegetation picture and the merged DXFs. The separate tile maps are kept too.
+5. **Merge into one map.** When there are two or more tiles, LasGuide joins them into one seamless map in the project folder: `merged/merged_map.png`, the matching vegetation picture and the merged DXFs. The separate tile maps are kept too.
 6. **The .omap** is saved automatically at the end of the run. It uses the one merged picture as its background, so Mapper loads a single picture for the whole area. → [Export to OOM (.omap)](Export-to-OOM)
 
 Good to know:
@@ -38,7 +38,7 @@ There's no separate screen. Large areas use the normal flow: [Simple mode](Simpl
 3. **Crop only to the competition area**, with a margin, if you don't need the whole block ([Merge and crop](Merge-and-Crop)). You don't need **Merge**: the tiles are combined into one map at the end anyway.
 4. **Check CPU cores to use:** the Map tab shows *Using N of M cores*. The app picks about one less than your CPU cores and fewer if memory is short, so you rarely need to change it (advanced options on the Map tab).
 5. **Press ▶ Start.** For an area larger than 20 × 20 km, or a run that would take more than about 1 hour on your computer, LasGuide asks first (**Start anyway** or **Cancel**). The bottom bar shows tiles done, elapsed time and a rough time left. **Cancel** works at any point. Finished tiles are kept and skipped next time.
-6. **Open the result.** The merged map is `merged_map.png` in the `merged/` folder inside the dated run folder, and the `.omap` is in that same run folder (the log shows its path). **Open output folder** in the Finished window takes you there. Open the `.omap` in OpenOrienteering Mapper and start mapping. The background map picture is already in place.
+6. **Open the result.** The merged map is `merged_map.png` in the `merged/` folder inside the project folder, and the `.omap` is in that same run folder (the log shows its path). **Open output folder** in the Finished window takes you there. Open the `.omap` in OpenOrienteering Mapper and start mapping. The background map picture is already in place.
 
 ## What you get in the run folder's `merged/`
 | File | What it is |

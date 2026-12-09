@@ -31,7 +31,7 @@ flowchart TD
 
 ## Steps
 
-**1. Start the app.** Leave **Expert mode: Off**. The step bar is **① Find LiDAR** → **② Extract map data** → **③ Make map** → **④ Adjust map** → **⑤ Output**, then **Declination…** and **Map files**.
+**1. Start the app.** Leave **Expert mode: Off**. The step bar is **① Find LiDAR** → **② Extract map data** → **③ Make map** → **④ Adjust map** → **⑤ Output**, then **Declination…** and **Output files**.
 
 1. **Files › Add folder…** adds every `.laz`/`.las` in a folder and in folders inside it. This is only on the Files menu, not on the Input files panel.
 2. **Files › Add files…** picks single files. **How to start? › Use my own LiDAR files** is the same command.
@@ -51,21 +51,21 @@ The **ⓘ** button (**Info / CRS…**) shows each file's coordinate system and u
 
 **Cancel** on the bottom bar stops the run. Finished tiles are kept.
 
-In **Expert mode: On**, the run pauses after the LiDAR step so you can use the analysis tools. A green **Make map** button is pinned above the layers. Expert mode Off carries straight on to the map file. → [The workflow](Workflow#the-pause-after-lidar-expert-mode)
+In **Expert mode: On**, the run pauses after the LiDAR step so you can use the analysis tools. A blue **Make map** button is pinned above the layers. Expert mode Off carries straight on to the map file. → [The workflow](Workflow#5-lidar-analysis-and-in-basic-make-map)
 
-**4. Read the Finished window, then open the map file.** **⑤ Output** / **Map files** opens the finished `.omap` (and `.ocd`, unless you turned that off). To see the Finished window again later, use **Files › Open recent › your project › Show results…**.
+**4. Read the Finished window, then open the map file.** **⑤ Output** / **Output files** opens the finished `.omap` (and `.ocd`, unless you turned that off). To see the Finished window again later, use **Files › Open recent › your project › Show results…**.
 
 If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Symbol Set Conversion**: pick your ISOM 2017 symbol set and the ISOM 2000 to ISOM 2017 CRT, then click **OK**. → [Using LasGuide maps in OCAD: symbols](OCAD‐symbols)
 
 ### What the colors mean
 
-The top step bar and the **Run progress** chips use color differently: a green button and a green chip do not mean the same thing.
+The top step bar and the **Run progress** chips use color differently: a blue button and a green chip do not mean the same thing.
 
 **The step bar** (in Expert mode Off: **① Find LiDAR › ② Extract map data › ③ Make map › ④ Adjust map › ⑤ Output**; in Expert mode On: **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**), and the action buttons:
 
-- **Green** on an action you can run (**Start**, **Continue to choose your data**, **③ Make map**, **Download the files**) means that action is ready. Hover over a grey one and the tip says why it is grey. While a step is running, that running step is also shown in green.
-- **Blue** on **Map files** and other open actions means that action is ready (for example a finished run you can open). **① Select area** / **① Find LiDAR** is a map or finder tool: when it is on and nothing else is running, it can look highlighted in blue.
-- **Gray** means the step or button is not available right now, not that it is finished. ② is gray when **Work offline** is on, or when no area is selected. ③ is gray when no files are ticked, and while another step is running. **Map files** and **Declination…** stay gray until a map has been made.
+- Only one button is filled at a time: the next thing to press, in **blue** (for example **Start**, **Continue to choose your data**, **③ Make map** or **Download the files**). Green is never a filled button. Hover over a grey one and the tip says why it is grey. In Basic the active task is an outlined chip, and nothing is filled while a step runs.
+- A finished step on the step bar is a plain button with a green tick, and later steps are grey. While **Make map** is on screen, the **④** step shows it is current with a blue outline instead of a second blue button. **① Select area** / **① Find LiDAR** is a map or finder tool: when it is on and nothing else is running, it can look highlighted in blue.
+- **Gray** means the step or button is not available right now, not that it is finished. ② is gray when **Work offline** is on, or when no area is selected. ③ is gray when no files are ticked, and while another step is running. **Output files** and **Declination…** stay gray until a map has been made.
 - After OpenStreetMap data for the area is already downloaded, ② also shows a check mark.
 
 **The Run progress chips** (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map**). These sit in the left-hand **Run progress** section (Expert mode). In Expert mode Off you only see the **Map** chip. Click a chip to open its tab. In Expert mode, click **Merge** or **Crop** to turn that step on or off. What **Merge** does: [What Merge does](Merge-and-Crop#what-merge-does). The mark and the color go together:
@@ -80,7 +80,7 @@ The top step bar and the **Run progress** chips use color differently: a green b
 | ✖ | Red | Failed. |
 | – | Gray | Skipped — it was queued, but the run ended before it ran. The chip also says *– skipped*. |
 
-In dark mode a running chip is blue, not green. Green on a chip means done. On the top step bar, green means that action is ready or that step is running now; blue means an open action such as **Map files** is ready.
+In dark mode a running chip is blue, not green. Green on a chip means done. On the top step bar, a green tick means done, and the next button to press is the one blue button.
 
 The first estimates on a new PC are rough. The app learns from every finished run on your PC, so the estimates get closer.
 

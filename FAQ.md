@@ -20,7 +20,7 @@ The app isn't code-signed yet. Click **More info → Run anyway**. → [Installa
 **Help › Open logs folder** opens it. **Help › About LasGuide** shows the log file path and has **Copy diagnostics**. The file is `logs/lasguide.log` in your per-user data folder (Windows `%LOCALAPPDATA%\LasGuide`). → [Log and diagnostics](Log-and-Diagnostics)
 
 ### Can it do a 10 × 10 km area?
-Yes. Add all the tiles (or one big file) and press **Start**. LasGuide splits big files into blocks of about 2 × 2 km, maps them side by side and merges them into one map as `merged_map.png` in a `merged/` folder inside the dated run folder, and the .omap is saved automatically, with the merged map as its single background picture. On our 8-core test computer the mapping of a 10 × 10 km area took about 8 minutes. LasGuide asks first before areas over 20 × 20 km or runs over about 1 hour. Finished tiles are skipped if you restart, and **Cancel** works at any time. → [Large areas](Large-Areas)
+Yes. Add all the tiles (or one big file) and press **Start**. LasGuide splits big files into blocks of about 2 × 2 km, maps them side by side and merges them into one map as `merged_map.png` in a `merged/` folder inside the project folder, and the .omap is saved automatically, with the merged map as its single background picture. On our 8-core test computer the mapping of a 10 × 10 km area took about 8 minutes. LasGuide asks first before areas over 20 × 20 km or runs over about 1 hour. Finished tiles are skipped if you restart, and **Cancel** works at any time. → [Large areas](Large-Areas)
 
 ### Which scale and contour interval should I use for orienteering?
 Pick a **Map type** on the Map tab: new maps start at **Forest 1:7500** (5 m contours); Forest 1:10000, Forest 1:15000, Sprint 1:4000 (2.5 m contours), or Custom are also available. An area over 5 km² is suggested as 1:10000, and you can change it any time. It sets the contour interval and symbol scale, and the .omap uses the same scale. Keep **Form lines: Normal**; pullauta's form lines are tuned for 5 m. → [Map generation](Map-Generation) · [Glossary](Glossary)
@@ -56,7 +56,7 @@ A DEM is a grid of heights, good for contours, hillshade and slope. LasGuide als
 **Files › Settings…** opens one window with seven tabs: General, Folders & saving, Map defaults, Processing, Tools, Network & data and Advanced. OK, Apply, Cancel and Reset to defaults are at the top. Nothing is saved until you press OK or Apply. → [Settings and options](Settings-and-Advanced-Options#the-settings-window)
 
 ### I moved a vegetation, cliff, knoll or marsh slider. Does it change my map?
-Yes: most analysis settings are written into the saved map when you press **Make map** / **④ Build map file**. **Forest density** and **Canopy cover** (the marker where forest starts) reach the saved map; **Open land with scattered trees (402)** is preview and Compare only (open yellow on the saved map is 403). The live greens update while you drag the Tune sliders. → [Analysis Suite](Analysis-Suite#what-changes-the-saved-map) · [The workflow](Workflow#7-tune-the-layers)
+Yes: most analysis settings are written into the saved map when you press **Make map** / **④ Build map file**. **Forest density** and **Canopy cover** (the marker where forest starts) reach the saved map; **Rough open land with scattered trees (404)** is saved too (404 on rough open land, 402 only on open land), and so is the cliff angle. The live greens update while you drag the Tune sliders. → [Analysis Suite](Analysis-Suite#what-changes-the-saved-map) · [The workflow](Workflow#7-tune-the-layers)
 
 ### Why are Isolated trees, Form line position, Extra contours and roofs grey?
 They are not working features yet. They are shown greyed, with the tip **Coming in a later version**, and they do not change the map. Boulder detection is off until you turn it on. → [Proposed releases](Proposed-releases#coming-in-a-later-version)
@@ -102,9 +102,9 @@ No. It works on links or copies in its `work` folder and writes new files to you
 
 Still stuck? Use **Help › Report a problem…**. It opens a bug form with the app version, Windows and the last step and last error filled in (with file names, names and coordinates taken out), and you add what you did. Paste **Help › Copy diagnostics** into it too. → [Help menu](Help-Menu#report-a-problem)
 
-### Why is Generate DEM on the Raster DEM tab and on the Analysis row?
+### Why is Generate DEM on the Raster DEM tab and in the Layers picker?
 
-They are the same action. Both write a bare-earth GeoTIFF, a hillshade, and (if **Also make slope map** is on) a slope picture. The left **Raster DEM** tab is the tools path, with **Grid size** and **Open folder**. The Analysis row puts **Generate DEM** first because the other CREATE tools need its grid. **Contours** and **Advanced** also need WhiteboxTools, which read that GeoTIFF. → [Why Generate DEM is in two places](Analysis-Suite#why-generate-dem-is-in-two-places)
+They are the same action. Both write a bare-earth GeoTIFF, a hillshade, and (if **Also make slope map** is on) a slope picture. The left **Raster DEM** tab is the tools path, with **Grid size** and **Open folder**. The Layers picker puts **Generate DEM** first because the other CREATE tools need its grid. **Contours** and **Advanced** also need WhiteboxTools, which read that GeoTIFF. → [Why Generate DEM is in two places](Analysis-Suite#why-generate-dem-is-in-two-places)
 
 ### Vegetation is grey after I reopen a project, or I had to remake contours to get vegetation
 

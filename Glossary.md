@@ -2,7 +2,7 @@
 
 Plain-words definitions of the terms used in LasGuide. LasGuide is free for non-commercial use. Site: [lasguide.app](https://lasguide.app).
 
-Terms are grouped by topic. Items marked **Coming in a later version** are greyed in the app and do not work yet. Where a setting changes the saved map and where it only changes the preview is explained in [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158).
+Terms are grouped by topic. Items marked **Coming in a later version** are greyed in the app and do not work yet. Where a setting changes the saved map and where it only changes the preview is explained in [Analysis Suite](Analysis-Suite#what-changes-the-saved-map).
 
 ## LiDAR and point clouds
 
@@ -56,10 +56,10 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **Form lines** | Extra dashed contours between the normal ones that show small terrain shapes. Drawn only where the slope needs them. Presets: **Off**, **Normal** (default), **Extra in flat areas**. ISOM 103. The **Form lines** check box is saved in the `.omap`. **Form line position** (where a form line sits between two contours) is **Coming in a later version**. |
 | **Knolls (109 / 111)** | Small hills drawn as knoll symbols. They come from the map program (pullauta). **Knoll sensitivity** and the **Small knolls, depressions, pits and gullies** check box reach the saved `.omap`. |
 | **Depressions, pits and gullies** | Small hollows in the ground. The **Depressions** tool highlights them. |
-| **Cliffs** | Steep ground drawn as cliff symbols. **Cliff angle** sets how steep a slope has to be (default 35°, range 20–60). It changes the saved map. **Include cliffs** (Settings › Map defaults) turns them on or off in the map file. |
+| **Cliffs** | Steep ground drawn as cliff symbols. **Cliff angle** sets how steep a slope has to be (default 35°, range 20–60). It is a template setting and is written into the saved map: only cliff ticks at least that steep are kept, drawn as 202. **Include cliffs** (Settings › Map defaults) turns them on or off in the map file. |
 | **Boulders (204 / 205)** | Single boulders and boulder fields. **Boulder detection** is off to start. Sensitivity is 0–100 (default 50). **Small boulders** start from 0.8 m (ISOM's own minimum is 1 m). Found boulders are written as 204 and 205 from 2 m. |
 | **Extra contours** | A template of extra fine contours (not an ISOM symbol). Greyed: **Coming in a later version**. |
-| **Streams (304 / 305 / 306)** | Water channels found from where the land drains. **Seasonal 306 starts at** is the area that drains to a dashed stream (1,000 m² to 50 ha, starting at **1 ha**). **Solid 304 from** is where that stream turns solid (default **5 ha**, never below the seasonal start). **Minimum stream length** is 5–100 m in 5 m steps, **20 m** to start. The map rule can ask for a longer line than the slider. A large stream is 304. A channel on low, flat ground is 305. A small channel high on a hill is 306. |
+| **Streams (304 / 305 / 306)** | Water channels found from where the land drains. **Seasonal streams from** is the area that drains to a dashed stream (1,000 m² to 50 ha, starting at **1 ha**). **Solid streams from** is where that stream turns solid (default **5 ha**, never below the seasonal start). **Minimum stream length** is 5–100 m in 5 m steps, **20 m** to start. The map rule can ask for a longer line than the slider. A large stream is 304. A channel on low, flat ground is 305. A small channel high on a hill is 306. |
 | **Marsh (308)** | Wet open ground. **LiDAR marsh** is found from low returns and flat, low ground; one sensitivity from 1 to 10 (6 is the usual start). OpenStreetMap wetlands stay a second 308 source, still marked for a field check. A setting of 0 removes marsh from the last run. |
 | **Lakes and ponds (blue water)** | Flat class-9 and low-return areas drawn as water. Contours stop at the shoreline. |
 
@@ -67,10 +67,10 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 
 | Term | Meaning |
 |---|---|
-| **Vegetation classes** | ISOM / ISSprOM sort ground cover by how much it slows you down. **401** open land; **402** open land with scattered trees; **403** rough open land; **405** forest, runnable; **406** slow running; **407** slow running, good visibility; **408** walk; **409** walk, good visibility; **410** fight; **411** fight / no-go (the Expert tick **Add Fight / no-go as ISOM 411 on the map** writes the darkest band as 411). |
+| **Vegetation classes** | ISOM / ISSprOM sort ground cover by how much it slows you down. **401** open land; **402** open land with scattered trees; **403** rough open land; **404** rough open land with scattered trees; **405** forest, runnable; **406** slow running; **407** slow running, good visibility; **408** walk; **409** walk, good visibility; **410** fight; **411** fight / no-go (the Expert tick **Add Fight / no-go as ISOM 411 on the map** writes the darkest band as 411). |
 | **Forest density** | How thick the lower vegetation is to run through. Three density cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. The density cuts change the saved map. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on. |
-| **Canopy** | The tree crowns. **Canopy cover** is the marker where forest starts (default 70). It is saved, and it drives the open-land edge written into the `.omap`. **Open land with scattered trees (402)** is preview and Compare only; open yellow on the saved map is 403. |
-| **Open land with scattered trees (402)** | An official ISOM sign. The **402** tick is **preview only**: it is not written to the saved `.omap`. Open yellow on the saved map is 403. |
+| **Canopy** | The tree crowns. **Canopy cover** is the marker where forest starts (default 70). It is saved, and it drives the open-land edge written into the `.omap`. **Rough open land with scattered trees (404)** is saved: 404 on rough open land, 402 only on open land. |
+| **Scattered trees (402 / 404)** | Official ISOM signs: 402 is open land with scattered trees, 404 is rough open land with scattered trees. The Tune tick **Rough open land with scattered trees (404)** writes 404 on rough open land (403) and 402 only on open land (401). |
 | **Isolated trees** | A single tree worth checking in the field. It has no symbol number until it is field-checked. The **Isolated trees** tick is greyed: **Coming in a later version**. |
 | **Fight / no-go (411)** | The darkest vegetation band, written as ISOM 411 only if you tick **Add Fight / no-go as ISOM 411 on the map** (Expert, off by default). |
 | **Undergrowth** | Brambles, heather, low bushes or slash that slow you down but leave visibility good. |
@@ -110,7 +110,7 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | Term | Meaning |
 |---|---|
 | **Basic / Expert mode** | The **Expert mode** switch. Off (**Basic**, also called **Simple** on older pages) goes from LiDAR to a map with safe defaults, in five tasks. On shows every step, pauses after LiDAR analysis, and shows the analysis tools. |
-| **Step bar** | The row under the top menus. Basic: **Find LiDAR** › **Extract map data** › **Make map** › **Adjust map** › **Output**, then **Declination…** and **Map files**. Expert: **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…** and **Map files**. |
+| **Step bar** | The row under the top menus. Basic: **Find LiDAR** › **Extract map data** › **Make map** › **Adjust map** › **Output**, then **Declination…** and **Output files**. Expert: **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…** and **Output files**. |
 | **LiDAR analysis (③)** | The step that prepares the data (reproject, merge, crop, hillshade, terrain). In Expert mode it pauses afterwards so you can use the analysis tools before **Make map**. |
 | **Make map** | The button that builds the map file. It stays grey until LiDAR analysis has finished successfully for the current files and area. |
 | **Run progress** | The chips in the left panel (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map terrain**, **Map**) that show each preparation step's state. **Map terrain** is the DEM step. |
@@ -127,7 +127,7 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **Default output folder** | The folder a new project starts with (Settings › Folders & saving). |
 | **Work offline** | Turns off update checks and new map-data downloads. Maps can still be made from LiDAR already on your computer. |
 | **`.lgd` project** | The small file **Files › Save project…** writes: how you set the job up, not a copy of the points or the map. |
-| **Results folder (Output)** | The folder set in **Output:** where maps, DEMs and hillshades are written. **Map files** reopens the last run's finished files. |
+| **Results folder (Output)** | The folder set in **Output:** where maps, DEMs and hillshades are written. **Output files** reopens the last run's finished files. |
 | **Finished window** | The window shown after a run, listing the output files. **Show results…** under Open recent reopens it. |
 | **Coming in a later version** | The tip on greyed controls that do not work yet: Isolated trees, Form line position, Extra contours and roofs. Boulder detection is not on this list. |
 | **Gatekeeper** | The macOS check that blocks unsigned apps on first open (right-click → **Open**). |

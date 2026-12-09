@@ -6,7 +6,7 @@ LasGuide is a desktop app for making orienteering base maps from LiDAR, free for
 
 **Three rules that are easy to miss**
 
-1. **Most analysis settings are written into the saved map** (`.omap` / `.ocd`) when you next **Make map** / **④ Build map file**: forest **density**, **Canopy cover** (the marker where forest starts, which also drives the open-land edge), **Green opacity**, **cliff angle**, **marsh sensitivity** (0 removes marsh from the last run), **knoll sensitivity**, the **Small knolls** and **Form lines** check boxes, the **Templates** choices, the Water tool (**Seasonal 306 starts at**, **Solid 304 from**, minimum stream length, smallest lake), **boulder detection** when it is on, **Add Fight / no-go as ISOM 411**, and **Keep small vegetation**. **Open land with scattered trees (402)** is still **preview only** (Compare). Open yellow on the saved map is 403. Details: [Analysis Suite](Analysis-Suite#what-changes-the-saved-map) · [The workflow](Workflow#7-tune-the-layers).
+1. **Most analysis settings are written into the saved map** (`.omap` / `.ocd`) when you next **Make map** / **④ Build map file**: forest **density**, **Canopy cover** (the marker where forest starts, which also drives the open-land edge), **Green opacity**, **cliff angle**, **marsh sensitivity** (0 removes marsh from the last run), **knoll sensitivity**, the **Small knolls** and **Form lines** check boxes, the **Templates** choices, the Water tool (**Seasonal streams from**, **Solid streams from**, minimum stream length, smallest lake), **boulder detection** when it is on, **Add Fight / no-go as ISOM 411**, and **Keep small vegetation**. **Rough open land with scattered trees (404)** is saved too: 404 on rough open land (403), 402 only on open land (401). Details: [Analysis Suite](Analysis-Suite#what-changes-the-saved-map) · [The workflow](Workflow#7-tune-the-layers).
 2. Controls that have no engine yet are greyed and tip **Coming in a later version**: **Isolated trees**, **Form line position**, **Extra contours**, and **Add the roofs found in the points to OpenStreetMap's buildings**. They do not work yet. **Boulder detection** works and is off to start.
 3. **Buildings come from OpenStreetMap**, from **② Extract map data**. LasGuide does not pick buildings out of the LiDAR points. (Settings › Map defaults has an experimental, Expert-only box that paints building blocks onto the map image; it is not saved in the `.omap`.)
 
@@ -110,7 +110,7 @@ This chip is the **DEM** step, labelled **Map terrain**. **Default: off.** When 
 
 ## Analysis tools
 
-These sit on one tool row (Expert mode). The row appears when **④ Build map file** is green, or the project already has a built map, and the window is tall enough (about 780 px). There are no CREATE / ANALYSE headings. **All layers** is at the left. The one green button reads **Generate DEM** until a DEM exists, then **Make map**. With Expert mode off, **Analysis ▾** says **Switch to Expert for analysis tools**. In Expert mode the Analysis menu waits for the same moment as the row.
+These are in the **Layers ▾** picker at the top of the right panel (Expert mode). There is no tool row under the steps any more. In a short window (about 1024 × 540) the picker sits in the panel's header strip. The one blue button reads **Generate DEM** until a DEM exists, then **Make map**. With Expert mode off, **Analysis ▾** says **Switch to Expert for analysis tools**. In Expert mode the Analysis menu waits for the same moment as the row.
 
 Pressing a tool opens its own panel: the tool's name, only its controls, and Run / Show pinned at the top. **All layers** brings back every layer, with a tick and a state (Done, Computing, Queued, Off, Stale, Failed or Not run yet).
 
@@ -168,14 +168,14 @@ Form-line **presets** on Process options (these *are* used by the map program): 
 
 ### Vegetation
 
-Shows a vegetation picture from the points. Needs a DEM, not the **Contours** tool; opening a project adopts the DEM already in the folder. Forest density and the **Canopy cover** marker (where forest starts) change the vegetation the map program draws and the darker vegetation bands in the `.omap`. The **402** tick is still **preview only** (open yellow on the saved map is 403, not 402). **Isolated trees** is grey with the tip **Coming in a later version**. **Add Fight / no-go as ISOM 411 on the map**, when ticked, is written into the saved `.omap` (the darkest band is saved as 411 instead of 410). The Vegetation picture itself still draws brown guide contours as part of its own render; that is not the Contours tool. After vegetation is computed, the Vegetation button opens Tune.
+Shows a vegetation picture from the points. Needs a DEM, not the **Contours** tool; opening a project adopts the DEM already in the folder. Forest density and the **Canopy cover** marker (where forest starts) change the vegetation the map program draws and the darker vegetation bands in the `.omap`. The **Rough open land with scattered trees (404)** tick is saved: 404 on rough open land (403), 402 only on open land (401). **Isolated trees** is grey with the tip **Coming in a later version**. **Add Fight / no-go as ISOM 411 on the map**, when ticked, is written into the saved `.omap` (the darkest band is saved as 411 instead of 410). The Vegetation picture itself still draws brown guide contours as part of its own render; that is not the Contours tool. After vegetation is computed, the Vegetation button opens Tune.
 
 | Setting | Default | Range / meaning | Preview or saved map? |
 |---|---|---|---|
 | Forest density cuts | **30 / 60 / 85** | Runnable forest (405), Slow running (406), Walk (408) and Fight (410). The Default, More runnable and Less runnable presets set all three. A fixed legend above the bar shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. | **Saved:** changes the vegetation drawn and the darker bands in the `.omap`. The live greens update while you drag the cuts. |
 | **Green opacity** | **70 %** | Sets how strongly the greens cover the map. | The live greens update while you drag, including over the Vegetation preview and in a Compare pane showing Vegetation. |
 | **Canopy cover:** drag the marker where forest starts | **70** (open to the left, forest to the right) | 0–100. Bands: **401 open**, 405–408 forest | **Saved.** The marker you drag also drives the open-land edge the map program uses. |
-| **Open land with scattered trees (402)** | Off | On / off | **Preview / Compare only.** Not written to the saved `.omap` (open yellow there is 403). |
+| **Rough open land with scattered trees (404)** | Off | On / off | **Saved.** 404 on rough open land (403); 402 only on open land (401). |
 | Fight threshold | **85** | 0–100 | Preview unless 411 is on |
 | **Add Fight / no-go as ISOM 411 on the map** | Off | On / off | **Written to the saved map** when on |
 | Vegetation threshold (Advanced Vegetation) | (same 0–100 slider) | 0–100 | Preview |
@@ -189,15 +189,25 @@ Two views side by side. When vegetation is ready, the left pane starts as **Befo
 
 ### Water
 
-**Analysis › Water**, and the **Water** button on the tool row. Every water setting is here, so Tune › Water is only a pointer. With Expert mode off, the same controls stay in Tune.
+**Analysis › Water**, and **Water** in the **Layers ▾** picker. Every water setting is here, so Tune › Water is only a pointer. With Expert mode off, the same controls stay in Tune.
 
 | Setting | Default | Range | Written to the saved map? |
 |---|---|---|---|
-| **Seasonal 306 starts at** | **1 ha** (10,000 m²) | 1,000 m² to 50 ha | **Saved.** Where a dashed stream begins. Raising it lifts **Solid 304 from** if solid would otherwise sit below it. |
-| **Solid 304 from** | **5 ha** | Same scale; never below the seasonal start | **Saved.** Where a seasonal stream turns solid (304 / 305). An older saved project keeps solid at five times its seasonal start. |
+| **Seasonal streams from** | **1 ha** (10,000 m²) | 1,000 m² to 50 ha | **Saved.** Where a dashed stream begins. In Expert the line adds the code: **Seasonal streams (306) from**. An area between the stops is shown to one decimal (7.9 ha). Raising it lifts **Solid streams from** if solid would otherwise sit below it. |
+| **Solid streams from** | **5 ha** | Same scale; never below the seasonal start | In Expert the line adds the code: **Solid streams (304) from**. **Saved.** Where a seasonal stream turns solid (304 / 305). An older saved project keeps solid at five times its seasonal start. |
 | **Minimum stream length** | **20 m** | 5–100 m, in 5 m steps | **Saved.** The preview and the `.omap` use the same value. The map rule can ask for more (a dashed 306 line is at least 2.75 mm on the paper). |
 | **Marsh sensitivity (308)** | **6** | 0–10 | **Saved.** **0** removes marsh from the last run. |
 | **Smallest lake or pond (301)** | The map type's own minimum | 100 m² to 2 ha | **Saved.** Can only raise the detector's minimum: Forest **500 m²**, Sprint **100 m²**. A project saved before keeps every lake. |
+
+How the streams are drawn (1.6.4):
+
+- Short side spurs (the 10–20 m legs off a stream) are left off the preview and the map file when they are shorter than the symbol's minimum length at the map scale.
+- A dashed stream that stops and starts again is drawn as one line, following the ground downhill to the next stream. A dashed gap is joined along the flow for at most 500 m on the ground; that distance is not scaled by the map scale.
+- A stream bends with the valley instead of running as long straights and sharp corners. The curve stays within 6 m of the traced channel, and a junction is not moved.
+- Where two streams run side by side within 35 m for 40 m or more, only the larger one is kept, unless the ground between them rises at least 8 m (two deep valleys).
+- A stream never steps down to a lighter symbol downstream, and streams are kept off roads. A steep stream bed stays seasonal 306.
+- The preview and the map file use the same lines. When a project has no OpenStreetMap roads, the Log says so once, and the same sentence appears once on the Water panel.
+- Moving the stream sliders redraws the preview faster: the ground slope and hill position are worked out once per area.
 
 ### Boulders
 
@@ -236,17 +246,17 @@ These widgets are shown but disabled, with the tip **Coming in a later version**
 | Chips | — | **Hillshade**, **Vegetation**, **Water**, **Streams**, **Cliffs**, **No basemap** | Quick toggles. They stay hidden until a map or analysis layer exists. **Streams** stays grey until there are streams to draw. |
 | **Show vegetation** | On | | |
 | **Show water** | Off | | Water / streams preview |
-| **Seasonal 306 starts at** | **1 ha** (10,000 m²) | **1,000 m²–50 ha** | **Saved.** See [Water](#water). |
+| **Seasonal streams from** | **1 ha** (10,000 m²) | **1,000 m²–50 ha** | **Saved.** See [Water](#water). |
 | **Marsh sensitivity (308)** | **6** | 0–10 | **Saved:** applied when the map is saved; **0 removes marsh from the last run**. Marsh patches can be written into the `.omap` as 308. Also used in the preview. |
 | **Show cliffs** | Off | | Cliffs preview |
 | **Cliffs sensitivity** | **50** | 0–100 | Preview |
 | **Min. slope (deg)** for cliffs (cliff angle) | **35** | 20–60 | **Saved:** how steep a slope has to be to be drawn as a cliff |
 | Density cuts (Runnable forest **405**, Slow running **406**, Walk **408**, Fight **410**) | 30 / 60 / 85 | 0–100 | **Saved** — see Vegetation |
-| Canopy **401 / 402 / 405–408** | Edge 70; 402 off | 0–100 | Preview — see Vegetation |
+| Canopy **401 / 402 / 404 / 405–408** | Edge 70; 404 off | 0–100 | Saved — see Vegetation |
 
 **Shift** (default **0 m**, range **−20 to 20**, snaps to the contour interval) nudges contour height. It is shown in the preview and is synced to the map program's height offset (`zoffset`), so it is used on the next map run.
 
-**Tips.** Turn **Hillshade** on to read tracks and small earthworks. **Collapse all** / **Expand all** (left pane; also **View** menu) hide or show the sections.
+**Tips.** Turn **Hillshade** on to read tracks and small earthworks. **Collapse all** / **Expand all** (left pane; also **View** menu) hide or show the sections. **Run progress**, **Input files** and **Process options** also fold to a one-line summary once each is finished. An error, a change, or a click opens that section again; **Expand all** pins them open.
 
 Map toolbar (not the same as the Expert step **① Select area**): **Zoom to your area**, **Pan**, **Crop**, **Clear crop**, **Undo crop**, **Box/Polygon**, **Clear all**.
 
@@ -256,7 +266,7 @@ Map toolbar (not the same as the Expert step **① Select area**): **Zoom to you
 
 **What it does.** Writes the orienteering map file into the run folder: a `.omap` for OpenOrienteering Mapper, and usually a `.ocd` for OCAD 12, plus the printed PNG and world file.
 
-**How it is handled.** After the map program has built the tile images (and you have pressed **④ Build map file** in Expert mode, or after **Make map** in Basic mode), LasGuide packs contours, vegetation, OSM roads/buildings/water, and the layout into `.omap`. Before an `.omap` is saved, a preview shows exactly what Save writes: the objects inside the capture-area frame, the scale, symbol set, coordinate system, object count, approximate size, and a **Save to:** line with the folder and file name. **Save** and **Cancel** sit at the top and are large. Cancel writes nothing. The automatic save with Expert mode off skips the preview. **Declination…** stays grey until that file exists. **Map files ▾** then offers the results folder, logs folder, and **Vegetation preview…**.
+**How it is handled.** After the map program has built the tile images (and you have pressed **④ Build map file** in Expert mode, or after **Make map** in Basic mode), LasGuide packs contours, vegetation, OSM roads/buildings/water, and the layout into `.omap`. Before an `.omap` is saved, a preview shows exactly what Save writes: the objects inside the capture-area frame, the scale, symbol set, coordinate system, object count, approximate size, and a **Save to:** line with the folder and file name. **Save** and **Cancel** sit at the top and are large. Cancel writes nothing. The automatic save with Expert mode off skips the preview. **Declination…** stays grey until that file exists. **Output files ▾** then offers the results folder, logs folder, and **Vegetation preview…**.
 
 | Setting | Default | Notes |
 |---|---|---|
@@ -301,7 +311,7 @@ Step-bar scale choices: **Scale: 1:4,000** … **1:15,000**.
 **How it is handled.**
 
 - **Off (Simple):** **Find LiDAR** › **Extract map data** › **Make map** › **Adjust map** › **Output**. After LiDAR work, the `.omap` is saved for you.
-- **On (Expert):** **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…**, **Map files**. After LiDAR analysis the right pane is **Tune**, and the one green button becomes **Make map** once a DEM exists. The analysis tools appear when **④ Build map file** is green, or the project already has a built map.
+- **On (Expert):** **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…**, **Output files**. After LiDAR analysis the right pane is **Tune**, and the one blue button becomes **Make map** once a DEM exists. The analysis tools appear when **④ Build map file** is the current step, or the project already has a built map.
 
 **Files / View / Analysis / Help** stay in the menu bar in both modes. **View** has **Collapse all sections** / **Expand all sections**.
 
@@ -334,7 +344,7 @@ Settings you change are remembered in the app's settings for the next session (E
 
 **What it does.** LasGuide writes a text log of what it did and any errors.
 
-**How it is handled.** **Help › Open logs folder** (and **Map files ▾ › Logs folder**) opens the app-wide log. A project saved in its own folder also writes `logs/run_YYYY-MM-DD_HHMM.log` inside that folder. The last 20 run logs are kept. Cleanup never deletes `logs/`.
+**How it is handled.** **Help › Open logs folder** (and **Output files ▾ › Logs folder**) opens the app-wide log. A project saved in its own folder also writes `logs/run_YYYY-MM-DD_HHMM.log` inside that folder. The last 20 run logs are kept. Cleanup never deletes `logs/`.
 
 | Platform | Folder | File |
 |---|---|---|

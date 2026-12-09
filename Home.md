@@ -26,7 +26,7 @@ LasGuide is free for non-commercial use. It is not for sale and has no subscript
 ## Quick start
 New to the app? Start here:
 1. [Installation](Installation): Windows installer or portable, macOS, Linux.
-2. [Getting started](Getting-Started): your first map in Simple mode. [The workflow](Workflow) explains each step, the green button and the analysis tools. Keep the [Help Guide](Help-Guide) to hand for the step names, the right order after LiDAR analysis, Tune, Compare and common fixes. For every control, default and range, see [Features and settings](Features-and-Settings). Terms are in the [glossary](Glossary).
+2. [Getting started](Getting-Started): your first map in Simple mode. [The workflow](Workflow) explains each step, the one blue button and the analysis tools. Keep the [Help Guide](Help-Guide) to hand for the step names, the right order after LiDAR analysis, Tune, Compare and common fixes. For every control, default and range, see [Features and settings](Features-and-Settings). Terms are in the [glossary](Glossary).
 3. No data yet? [Find LiDAR for an area](Finding-LiDAR) (US, Canada, parts of Europe and the UK).
 4. Using US data? Read [Working with US State Plane data](US-State-Plane-Data) first.
 
@@ -45,7 +45,7 @@ New to the app? Start here:
 ## Screens and steps
 Need help with one part of the window? Each step on the step bar, each Run progress chip and each tab has its own page:
 
-**Info** → [File info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and crop](Merge-and-Crop) and [Crop and map types](Crop-and-Map-Types) · **Map** → [Map generation](Map-Generation) · **Save as .omap** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **▾ Log** → [Log and diagnostics](Log-and-Diagnostics) · **Files / View / Help** → [Menus](Menus) · [Help menu](Help-Menu). Expert analysis tools, Raster DEM, Hillshade and Layers: [Expert Analysis Suite](#expert-analysis-suite) above, or **Declination…** → [Export to OOM](Export-to-OOM#magnetic-north).
+**Info** → [File info and CRS](File-Info-and-CRS) · **Reproject** → [Reproject to UTM](Reproject-to-UTM) · **Merge** / **Crop** → [Merge and crop](Merge-and-Crop) and [Crop and map types](Crop-and-Map-Types) · **Map** → [Map generation](Map-Generation) · **Save as .omap** → [Export to OOM (.omap)](Export-to-OOM) · **Find LiDAR…** → [Finding LiDAR](Finding-LiDAR) · **▾ Log** → [Log and diagnostics](Log-and-Diagnostics) · **Files / View / Help** → [Menus](Menus) · [Help menu](Help-Menu). Expert analysis tools, Raster DEM, Hillshade and Layers: [Expert Analysis Suite](Analysis-Suite) above, or **Declination…** → [Export to OOM](Export-to-OOM#magnetic-north).
 
 Also: [Accuracy checks](Accuracy-Checks) · [MapAnt maps](MapAnt) · [How US LiDAR download works](Finding-and-Downloading-US-LiDAR) · [Feedback and license](Feedback-and-License) · [Privacy](Privacy) · [About LasGuide](About)
 

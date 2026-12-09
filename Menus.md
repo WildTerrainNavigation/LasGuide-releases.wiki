@@ -21,27 +21,27 @@ With **Expert mode: Off** some Expert-only items are hidden. They come back when
 | **Expert mode: Off / On** | Off is the everyday path: from LiDAR or Find LiDAR to a map with safe defaults (Find LiDAR → Extract map data → Make map → Adjust map → Output). On shows every step and option (reproject, merge/crop, hillshade, Raster DEM, analysis tools). |
 | **SUPPORT LASGUIDE** | Opens the PayPal Donate page (one-time, monthly or yearly). Hidden when support is not available. Same action as **Help › Support LasGuide**. LasGuide stays free for non-commercial use. |
 
-The numbered steps, plus **Declination…** and **Map files**, sit on the [step bar](#step-bar) under this toolbar, not on the top bar.
+The numbered steps, plus **Declination…** and **Output files**, sit on the [step bar](#step-bar) under this toolbar, not on the top bar.
 
 ## Step bar
 
 **Expert mode Off** uses five everyday tasks:
 
-**① Find LiDAR** → **② Extract map data** → **③ Make map** → **④ Adjust map** → **⑤ Output**, then **Declination…** and **Map files**.
+**① Find LiDAR** → **② Extract map data** → **③ Make map** → **④ Adjust map** → **⑤ Output**, then **Declination…** and **Output files**.
 
 **Expert mode On** uses four expert steps:
 
-**① Select area** → **② Extract map data** → **③ LiDAR analysis** → **④ Build map file**, then **Scale**, **Declination…**, the **symbol set** list, and **Map files**.
+**① Select area** → **② Extract map data** → **③ LiDAR analysis** → **④ Build map file**, then **Scale**, **Declination…**, the **symbol set** list, and **Output files**.
 
 | Control | What it does |
 |---|---|
 | **Declination…** | Magnetic north here today, and how to turn the map to it in OpenOrienteering Mapper (uses the last saved `.omap`, else the map centre). |
 | **Scale** (Expert) | The map type / scale for this run (for example Forest 1:7,500). Change it here, then use **Files › Rerun at a different scale…** to run again on already prepared LiDAR. |
 | **Symbol set** (Expert) | The symbol set written into the map file. It follows the scale until you pick one. |
-| **Map files** | Opens the finished map files from the last run (grey until a map exists). The **▾** next to it opens a short menu: **Results folder**, **Logs folder**, and **Vegetation preview…**. |
+| **Output files** | Opens the finished map files from the last run (grey until a map exists). At a 1024 px-wide window with a wide font, the button shortens to **Files**; its tooltip keeps the full name. The **▾** next to it opens a short menu: **Results folder**, **Logs folder**, and **Vegetation preview…**. |
 
-![Map files ▾](images/menu-map-files-1-6-2.png)
-*Map files ▾: **Results folder**, **Logs folder** and **Vegetation preview…**. **Logs folder** can be opened before a map is made; **Results folder** and **Vegetation preview…** stay grey until a map has been made, and Vegetation preview also needs the vegetation picture from that run.*
+![Output files ▾](images/menu-map-files-1-6-2.png)
+*Output files ▾: **Results folder**, **Logs folder** and **Vegetation preview…**. **Logs folder** can be opened before a map is made; **Results folder** and **Vegetation preview…** stay grey until a map has been made, and Vegetation preview also needs the vegetation picture from that run.*
 
 ## Files
 
@@ -57,7 +57,7 @@ The numbered steps, plus **Declination…** and **Map files**, sit on the [step 
 | **Open project…** (Ctrl+O) | Opens a saved `.lgd` project. | ✓ | ✓ |
 | **Open recent** | Recent projects. Each has **Open project** and **Show results…**. **Clear list** empties the list. If a project is not there, use **Open project…**. | ✓ | ✓ |
 | **Save** (Ctrl+S) | Overwrites the current `.lgd`. If no project file is open yet, this is Save As. | ✓ | ✓ |
-| **Save As…** (Ctrl+Shift+S) | Always asks where to save, and that file becomes the current project. The suggested name is the area or dataset, then the date. | ✓ | ✓ |
+| **Save As…** (Ctrl+Shift+S) | Always asks where to save, and that file becomes the current project. The suggested name is the area or dataset, with no date (`_2`, `_3` if taken). If the project folder already exists, it asks **Continue in <folder>**, **New folder** or **Cancel**. | ✓ | ✓ |
 | **Add files…** | Pick individual `.laz` / `.las` files. | ✓ | ✓ |
 | **Add folder…** | Add every `.laz` / `.las` in a folder and its subfolders. Subfolders are always included. This is only in the Files menu, not on the Input files panel. | ✓ | ✓ |
 | **Run Extract map data again** | Downloads OpenStreetMap for the selected area again (same action as **② Extract map data** when you want a fresh download). | ✓ | ✓ |
@@ -79,7 +79,7 @@ The numbered steps, plus **Declination…** and **Map files**, sit on the [step 
 *Files › Settings… is a window with seven pages in a list on the left: **General**, **Folders & saving**, **Map defaults**, **Processing**, **Tools**, **Network & data** and **Advanced**.*
 
 ![Settings, Tools page: WhiteboxTools and the map program](images/dialog-settings-tools-1-6-2.png)
-*The **Tools** page: **WhiteboxTools** (**Set up…**, **Locate a copy…**, **Check again**) and the **Map program** download, which LasGuide also runs by itself on the first run. WhiteboxTools is used for **Contours** and the **Advanced** tools, not for Generate DEM or the CREATE **Slope** button. Setup lives here, not on the Analysis row.*
+*The **Tools** page: **WhiteboxTools** (**Set up…**, **Locate a copy…**, **Check again**) and the **Map program** download, which LasGuide also runs by itself on the first run. WhiteboxTools is used for **Contours** and the **Advanced** tools, not for Generate DEM or the CREATE **Slope** button. Setup lives here; the "Whitebox not found – Set up" notice is only in the **Advanced ▾** tools menu.*
 
 ![Clean up old projects](images/screens/cleanup-old.png)
 *Files › Clean up old projects…. A folder counts when it contains `LasGuide map info.txt`. The default threshold is 1 GB. The button is **Move to Recycle Bin…**.*
@@ -123,7 +123,7 @@ On an empty window, **How to start? › Use my own LiDAR files** is the same as 
 
 ## Analysis
 
-The **Analysis** menu is part of the Expert workflow. It appears when **④ Build map file** is green, or the project already has a built map. The same tools sit on the tool row when the window is tall enough (about 780 px or more). On a short window the row folds.
+The **Analysis** menu is part of the Expert workflow. It appears when **④ Build map file** is the current step, or the project already has a built map. The same tools are in the **Layers ▾** picker at the top of the right panel, which sits in the panel header in a short window.
 
 ![Analysis menu, Expert mode off](images/menu-analysis-simple-1-6-2.png)
 *Analysis menu, Expert mode off: **Switch to Expert for analysis tools**.*
@@ -143,7 +143,7 @@ The **Analysis** menu is part of the Expert workflow. It appears when **④ Buil
 | **Vegetation** | Vegetation picture from the point cloud. Opens Tune once vegetation has been computed. | — | ✓ after a DEM |
 | **Export vegetation density…** | Writes the mid-story density PNG (8-bit greyscale) with a world file. | — | ✓ when a vegetation result exists |
 
-**Compare ◧**, the template ticks (Hillshade, Map image, 0.2 m contours, Field check notes) and **Add Fight / no-go as ISOM 411 on the map** are not in this menu: they live on the Analysis row and the right-hand panel. Full walk-through: [Analysis Suite](Analysis-Suite).
+**Compare ◧**, the template ticks (Hillshade, Map image, 0.2 m contours, Field check notes) and **Add Fight / no-go as ISOM 411 on the map** are not in this menu: they live in the **Layers ▾** picker and the right-hand panel. Full walk-through: [Analysis Suite](Analysis-Suite).
 
 ![Compare open after a LiDAR analysis](images/screens/compare-view.png)
 *Compare open after a LiDAR analysis: **Before** on the left and **Your changes** on the right, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. Both panes show the vegetation picture over Hillshade.*
@@ -163,7 +163,7 @@ The **Analysis** menu is part of the Expert workflow. It appears when **④ Buil
 | **Report a problem…** | An in-app form. No sign-in. You can attach a log. | ✓ | ✓ |
 | **Suggest a feature** | Opens the idea form on GitHub. | ✓ | ✓ |
 | **Copy diagnostics** | Copies a report for a bug report to the clipboard. | — | ✓ |
-| **Open logs folder** | Opens the folder with `lasguide.log` and the crash logs. Also on the **Map files** ▾ menu, and works before a map is made. | — | ✓ |
+| **Open logs folder** | Opens the folder with `lasguide.log` and the crash logs. Also on the **Output files** ▾ menu, and works before a map is made. | — | ✓ |
 | **Share anonymous usage counts** | Opt-in counts of features used. Off unless you say yes. | ✓ | ✓ |
 | **What usage counts share…** | Explains what is and isn't included, and lets you turn the counts on or off. | ✓ | ✓ |
 
@@ -213,7 +213,7 @@ Useful buttons on the tabs:
 
 ## Layers panel
 
-The right-hand pane changes with the mode. With **Expert mode off**, the **Layers** pane (**View › Layers panel**) shows OpenStreetMap import, ISOM map-symbol toggles, templates, and **Build map options** (including **Save as .omap…** and **Also save .ocd (OCAD)**). In Expert mode the right-hand pane is **Tune** (the analysis adjusters), not Build map options; turn Expert mode off to change those ticks. To write the map file in Expert, press **Make map** or **④ Build map file**, or use **Map files** once a map exists. **Save as .omap…** is the same action as **④ Build map file** / **⑤ Output**. Full description: [Layers](Layers).
+The right-hand pane changes with the mode. With **Expert mode off**, the **Layers** pane (**View › Layers panel**) shows OpenStreetMap import, ISOM map-symbol toggles, templates, and **Build map options** (including **Save as .omap…** and **Also save .ocd (OCAD)**). In Expert mode the right-hand pane is **Tune** (the analysis adjusters), not Build map options; turn Expert mode off to change those ticks. To write the map file in Expert, press **Make map** or **④ Build map file**, or use **Output files** once a map exists. **Save as .omap…** is the same action as **④ Build map file** / **⑤ Output**. Full description: [Layers](Layers).
 
 The map toolbar above the preview has the **basemap** list (OpenStreetMap, Satellite (Esri), OpenTopoMap, Topo (Esri), LiDAR availability, Livelox events (world), MapAnt for Spain, Finland, Switzerland and Luxembourg, and Blank (offline)), an **Opacity** slider, and chips for Hillshade, Square, Vegetation, Water, Cliffs, and **Zoom to your area**.
 
@@ -237,7 +237,7 @@ The **▾ Log** section has a **…** menu: **Copy diagnostics**, **Save log…*
 
 ## Finished window
 
-Opens at the end of a run (if **Show the Finished window after a run** is on), or from **Map files**.
+Opens at the end of a run (if **Show the Finished window after a run** is on), or from **Output files**.
 
 | Button | What it does |
 |---|---|

@@ -24,7 +24,7 @@ flowchart LR
 | **① Select area** | Drag a box (or a polygon) on the map. LasGuide brings in every 2×2 km tile the box touches. |
 | **② Extract map data** | Optional. Downloads roads, paths, buildings and water from OpenStreetMap. Needs internet. You can skip it. |
 | **③ LiDAR analysis** | Prepares the data and the first map picture (the untouched pullauta render). In Expert mode the run **pauses** here. In Basic it carries on and saves the map file. |
-| **④ Build map file** | Saves the map (`.omap`, and `.ocd` unless you turned that off). Same action as the green **Make map** button after the pause. |
+| **④ Build map file** | Saves the map (`.omap`, and `.ocd` unless you turned that off). Same action as the blue **Make map** button after the pause. |
 
 Then check the map in the field, and finish it in OpenOrienteering Mapper or OCAD.
 
@@ -32,7 +32,7 @@ In **Basic** (Expert mode: Off) the step names are **Find LiDAR**, **Extract map
 
 ## The right order after LiDAR analysis (Expert)
 
-1. **Generate DEM** first. The other tools stay grey until they have that elevation grid (**Needs a DEM. Run Generate DEM first**). The one green button reads **Generate DEM** until a DEM exists, then **Make map**.
+1. **Generate DEM** first. The other tools stay grey until they have that elevation grid (**Needs a DEM. Run Generate DEM first**). The one blue button reads **Generate DEM** until a DEM exists, then **Make map**.
 2. Press **Vegetation** on its own when you want the vegetation picture. **You do not need to run Contours first**, and you do not need to run Contours again after a restore or a vegetation change. Opening a project adopts the DEM already in the folder. Each tool opens its own panel. **All layers** brings the overview back.
 3. Tune in the right-hand pane. Vegetation stays pinned (presets, density bar, area line, **Green opacity**). **Update** and **Revert** sit in the Tune bar.
 4. Use **Compare** to see **Before** next to **Your changes**.
@@ -67,9 +67,9 @@ When vegetation is ready, Compare opens with **Before** on the left (the saved v
 ## Layers: Vegetation and Water
 
 ![The All layers pane after a LiDAR analysis, with Compare open](images/screens/layers-pane.png)
-*The **All layers** pane after a LiDAR analysis, with Compare open. **DEM**, **Hillshade** and **Vegetation** are done; **Contours**, **Slope** and **Depressions** have not been run. The one green button is **Make map**.*
+*The **All layers** pane after a LiDAR analysis, with Compare open. **DEM**, **Hillshade** and **Vegetation** are done; **Contours**, **Slope** and **Depressions** have not been run. The one blue button is **Make map**.*
 
-**Forest density** and **Canopy cover** are written into the saved map when you press **Make map**. **Open land with scattered trees (402)** is still preview and Compare only (open yellow on the saved map is 403). **Add Fight / no-go as ISOM 411** is saved when ticked.
+**Forest density** and **Canopy cover** are written into the saved map when you press **Make map**. **Rough open land with scattered trees (404)** is written into the saved map: 404 on rough open land (403), and 402 only on open land (401). The **cliff angle** is a template setting and is written into the map file too. **Add Fight / no-go as ISOM 411** is saved when ticked.
 
 ## What to wait for
 
@@ -87,7 +87,7 @@ England uses the current Defra survey catalogue. Castilla y León in Spain can a
 
 ## Project folders
 
-A new project gets its own folder named from the area and the date (for example `devils-lake_2026-11-29`). Map files sit at the top; LiDAR, working files and logs go in `las/`, `work/` and `logs/` beside them. Opening an older project leaves its files where they are. More: [Project files and folders](Project-Files-and-Folders).
+A new project gets its own folder named from the area, with no date (for example `devils-lake`; `devils-lake_2` if that name is taken). If the folder already exists, Save asks **Continue in devils-lake**, **New folder** or **Cancel**. Map files sit at the top; LiDAR, working files and logs go in `las/`, `work/` and `logs/` beside them. Opening an older project, including a dated folder such as `devils-lake_2026-11-29`, leaves its files where they are; nothing is renamed. More: [Project files and folders](Project-Files-and-Folders).
 
 ## Common gotchas
 

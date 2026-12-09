@@ -6,7 +6,7 @@ Shows the full LiDAR preparation workflow: **Info → Reproject → Merge → Cr
 flowchart TD
     on[Expert mode: On] --> bar[Select area → Extract map data → LiDAR analysis → Build map file]
     bar --> prep[Left panel: Info, Reproject, Merge/Crop, Hillshade, Raster DEM, Map]
-    bar --> analysis[Analysis menu and Analysis row: Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation, Compare]
+    bar --> analysis[Analysis menu and Layers picker: Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation, Compare]
     analysis --> templates[Template ticks and Fight 411]
     templates --> out["Build map file: .omap and .ocd"]
     on --> advice[Faster Expert runs tip if slower options are already on]
@@ -31,8 +31,8 @@ The step bar is **① Select area** → **② Extract map data** → **③ LiDAR
 1. The **Run progress** chips in the left panel show each step's state. Click a chip to jump to its tab. What each color means is in [Getting started](Getting-Started#what-the-colors-mean).
 2. The process tabs: **Map**, **Reproject**, **Merge/Crop**, **Hillshade**, and **Raster DEM**.
 3. **Crop** / **Change area…** in the map toolbar or Merge/Crop tab lets you draw a crop box or polygon on the map, once tiles are selected with **① Select area**. → [Crop and map types](Crop-and-Map-Types)
-4. **③ LiDAR analysis** runs the switched-on preparation steps and the map engine. The [Analysis Suite](Analysis-Suite) tools appear once **④ Build map file** is the green step (the Analysis row needs a tall enough window; the **Analysis** menu always works).
-4a. **The pause.** When ③ finishes, LasGuide stops so you can use the analysis tools. A green **Make map** button is pinned above the layers and does the same as ④ Build map file. Nothing is saved until you press it. Expert mode Off does not pause. → [The workflow](Workflow#the-pause-after-lidar-expert-mode)
+4. **③ LiDAR analysis** runs the switched-on preparation steps and the map engine. The [Analysis Suite](Analysis-Suite) tools appear in the Layers picker at the top of the right panel once **④ Build map file** is the current step (the **Analysis** menu always works).
+4a. **The pause.** When ③ finishes, LasGuide stops so you can use the analysis tools. A blue **Make map** button is pinned above the layers and does the same as ④ Build map file. Nothing is saved until you press it. Expert mode Off does not pause. → [The workflow](Workflow#5-lidar-analysis-and-in-basic-make-map)
 5. **④ Build map file** writes the `.omap` and, unless you turn it off, the `.ocd`.
 
 Expert-only Map options include **Make the map (pullauta)** (uncheck it to prepare data only), **Detect buildings (experimental pullauta feature)** (off), **Only run on UTM in meters (guard)**, and **Copy prepared LAZ to output folder**.
@@ -56,7 +56,7 @@ Each run-step tab has **Next ▸** at the bottom (Enter does the same), and on t
 | Map (advanced) | Copy prepared LAZ to output folder | Off | this page |
 | Map (advanced) | Keep working files | Off | [Project files and folders](Project-Files-and-Folders) |
 | Map (advanced) | Detect lakes and ponds (blue water) | On | [Crop and map types](Crop-and-Map-Types#lakes-and-ponds) |
-| Analysis | Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation, Compare | After Build map file is green | [Analysis Suite](Analysis-Suite) |
+| Analysis | Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation, Compare | After Build map file is the current step | [Analysis Suite](Analysis-Suite) |
 
 ## Raster DEM
 

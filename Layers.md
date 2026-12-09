@@ -1,8 +1,8 @@
 # Layers
 
-The right-hand **Layers** panel (**View › Layers panel**) controls what you see on the map preview, which OpenStreetMap groups are imported, and what is written into the `.omap` / `.ocd` when you build the map file. In Expert mode the panel waits until **④ Build map file** is green, or the project already has a built map. Your View › Layers choice is kept while it waits. The map toolbar holds the **basemap** list, **Opacity**, and chips for Hillshade, Vegetation, Water, Streams, Cliffs and No basemap. The chips stay hidden until a map or analysis layer exists. **Streams** stays grey until there are streams to draw. **Full-screen map** (⤢ or F11) sits beside Zoom to your area.
+The right-hand **Layers** panel (**View › Layers panel**) controls what you see on the map preview, which OpenStreetMap groups are imported, and what is written into the `.omap` / `.ocd` when you build the map file. In Expert mode the panel waits until **④ Build map file** is the current step, or the project already has a built map. Your View › Layers choice is kept while it waits. The map toolbar holds the **basemap** list, **Opacity**, and chips for Hillshade, Vegetation, Water, Streams, Cliffs and No basemap. The chips stay hidden until a map or analysis layer exists. **Streams** stays grey until there are streams to draw. **Full-screen map** (⤢ or F11) sits beside Zoom to your area.
 
-**Vegetation** and **Water** stay open at the top of the pane in Expert mode (in Basic the water heading is **Streams**). Everything else sits under **More layers**. The pinned bar has **Undo**, **Redo**, **Export as template**, and the state line (**No analysis yet**, **Updating…**, **Saved for Make map**, or **Saved to map ✓** only after Make map). A shot of the pane is on the [Help Guide](Help-Guide). The right order for tuning, Revert and Compare is on [The workflow](Workflow#7-tune-the-layers).
+**Vegetation** and **Water** stay open at the top of the pane in Expert mode (in Basic the water heading is **Streams**). Everything else sits under **More layers**. The Tune list stays below the pinned bar, and opening **More layers** brings **Contours** fully into view. After analysis, a small **Field check** button at the end of the Tune icon row opens **What to field check** in a small window with **Copy**. The pinned bar has **Undo**, **Redo**, **Export as template**, and the state line (**No analysis yet**, **Updating…**, **Saved for Make map**, or **Saved to map ✓** only after Make map). A shot of the pane is on the [Help Guide](Help-Guide). The right order for tuning, Revert and Compare is on [The workflow](Workflow#7-tune-the-layers).
 
 Preview ticks change **what you see here**, not files already saved. A note at the top of the ISOM list says so.
 
@@ -10,7 +10,7 @@ Preview ticks change **what you see here**, not files already saved. A note at t
 *The Layers pane with Expert mode off and no LiDAR loaded: **OSM options and import**, then **Map symbols (ISOM)** with a colour swatch and the ISOM code for each symbol (Contours 101, Index contours 102, Form lines 103, Slow run 406, Walk 408, Fight 410, Undergrowth 407, Rough open land 403). The tick boxes are preview only: they change what you see here, not your saved files.*
 
 ![The All layers pane after a LiDAR analysis, with Compare open](images/screens/layers-pane.png)
-*The **All layers** pane after a LiDAR analysis, with Compare open. **DEM**, **Hillshade** and **Vegetation** are done; **Contours**, **Slope** and **Depressions** have not been run. The one green button is **Make map**.*
+*The **All layers** pane after a LiDAR analysis, with Compare open. **DEM**, **Hillshade** and **Vegetation** are done; **Contours**, **Slope** and **Depressions** have not been run. The one blue button is **Make map**.*
 
 ```mermaid
 flowchart TD
@@ -86,7 +86,7 @@ When analysis tools are available, the top of the Layers panel shows:
 
 - **Forest density** — drag the three cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on.
 - **Green opacity** (default 70 %) — sets how strongly the greens cover the map. Dragging a cut or the opacity redraws the map at once.
-- **Open land with scattered trees (402)**
+- **Rough open land with scattered trees (404)**
 - **Canopy cover** — the marker where forest starts (401 open / 405–408 forest)
 - **Isolated trees**
 - **Add Fight / no-go as ISOM 411 on the map** — Expert option, **off** by default. When on, the darkest vegetation band is written as ISOM 411.
@@ -117,7 +117,7 @@ MapAnt is only this basemap switch. Find LiDAR does not offer MapAnt as a substi
 
 ## Build map options
 
-This section sits at the bottom of the Layers pane shown with **Expert mode off** (for example at **① Find LiDAR**). In Expert mode the right-hand pane is **Tune**, so these options are not on screen; turn Expert mode off to change the ticks. The ticks still apply when you write the file in Expert with **Make map** or **④ Build map file**. **Save as .omap…** is the same action as **④ Build map file** / **⑤ Output**, and **Map files** can open the folder once a map exists.
+This section sits at the bottom of the Layers pane shown with **Expert mode off** (for example at **① Find LiDAR**). In Expert mode the right-hand pane is **Tune**, so these options are not on screen; turn Expert mode off to change the ticks. The ticks still apply when you write the file in Expert with **Make map** or **④ Build map file**. **Save as .omap…** is the same action as **④ Build map file** / **⑤ Output**, and **Output files** can open the folder once a map exists.
 
 Click the **Build map options** heading to fold the section open or shut (open by default).
 

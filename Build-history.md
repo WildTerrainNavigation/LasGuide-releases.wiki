@@ -169,7 +169,7 @@ Times are in Europe/Bucharest (UTC+2).
 
 - Released 19 November 2026, 12:55 (UTC+2)
 - Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
-- Commit `6b8a0c2` (named in [Version history](Version-History#v154))
+- Commit `6b8a0c2` (named in [Version history](Version-History#v154-2026-11-19))
 - Build run: not recorded on the public release
 
 ### 1.5.3 (Windows, Mac and Linux)
@@ -187,7 +187,7 @@ Times are in Europe/Bucharest (UTC+2).
 
 - Released 16 November 2026, 22:43 (UTC+2)
 - Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
-- Commit `ffa2eca` (named in [Version history](Version-History#v152))
+- Commit `ffa2eca` (named in [Version history](Version-History#v152-2026-11-16))
 - Build run: not recorded on the public release
 
 ### 1.5.1 (Windows, Mac and Linux)
@@ -196,7 +196,7 @@ Times are in Europe/Bucharest (UTC+2).
 
 - Released 12 November 2026, 12:10 (UTC+2)
 - Platforms: Windows, macOS (Apple Silicon and Intel), Linux x86_64
-- Commit `e4a7dd2` (named in [Version history](Version-History#v151))
+- Commit `e4a7dd2` (named in [Version history](Version-History#v151-2026-11-12))
 - Build run: not recorded on the public release
 
 ### 1.5.0 (Windows, Mac and Linux)

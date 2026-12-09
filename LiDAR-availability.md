@@ -1,5 +1,6 @@
 # LiDAR availability (worldwide)
 
+> **1.6.4:** Find LiDAR opens on a coverage map whose legend, **LiDAR in LasGuide**, shows what LasGuide can do with each survey: **Downloads in LasGuide** (blue), **Official page** (gold; paid or on-request surveys use this colour), **Add your own tiles** (green) and **No open lidar** (grey). The grades below (Excellent to Not assessed) are background on each country's data. See [Finding LiDAR](Finding-LiDAR#the-coverage-map).
 The map's basemap list includes **LiDAR availability**: a simple picture of where free national LiDAR is easier to get. The legend is titled **Free LiDAR available**. This page explains how those ratings are set, how often they are updated, and which sources sit behind them.
 
 This is LasGuide's own rough guide to *free* LiDAR, at country level. Coverage inside a country still varies (for example Alaska compared with the rest of the USA). A rating is not a promise that LasGuide can download the data for you. For the in-app finder (United States, Canada, much of Europe including Latvia, Estonia, Luxembourg, Czechia and Poland, and Scotland), see [Finding LiDAR](Finding-LiDAR).
@@ -26,7 +27,7 @@ This is LasGuide's own rough guide to *free* LiDAR, at country level. Coverage i
 The colors come from a table shipped with the app (`grades.json`, dated November 2026), not from a live internet check.
 
 - Countries LasGuide already downloads from, or had on its download list, are graded from those official programs: the United States (USGS 3DEP), Canada (NRCan and LidarBC), Sweden, Finland, Denmark, the Netherlands, Switzerland, France, Norway, Germany (North Rhine-Westphalia, Bavaria and Brandenburg; Rhineland-Palatinate is an official page link), the United Kingdom (Scotland and England in the app), Latvia and Estonia, and Luxembourg, Czechia and Poland.
-- A few other well-known open national programs are graded from their public pages: Spain, New Zealand, plus Germany and Australia as **Fair** (regional only). New Zealand is an official page link (not an in-app tile download). Australia is not yet a link in the app.
+- A few other well-known open national programs are graded from their public pages: Spain, New Zealand, plus Germany and Australia as **Fair** (regional only). Since 1.6.4 New Zealand downloads its 1 m terrain grid in the app. Australia is not yet a link in the app.
 - Where LiDAR is known to exist but access and coverage have not been checked enough, the grade is **Unknown**, not a guess.
 - No country is graded **Poor** yet.
 - Every other country is **Not assessed**.
@@ -281,7 +282,7 @@ Bolivia, Ecuador, Guyana, Paraguay, Peru, Suriname, Venezuela and the Falkland I
 
 ### Australia and New Zealand
 
-2 countries. A source check on 18 November 2026 is in the notes below. Neither country is an in-app tile download. New Zealand is an official page link; Australia is not yet a link in the app.
+2 countries. A source check on 18 November 2026 is in the notes below. Since 1.6.4 New Zealand downloads its 1 m terrain grid in the app; Australia is not yet a link in the app.
 
 | Country | Grade | Source |
 |---|---|---|

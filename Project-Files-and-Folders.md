@@ -9,7 +9,7 @@ flowchart TD
     src["Your LiDAR .laz / .las — never changed"] --> add[Add files, Add folder, or Find LiDAR]
     add --> lgd["Save project .lgd — setup only, not a copy of the points"]
     add --> work["App work folder: input, prep, blockmerge, osm_selection.json"]
-    add --> run["Project folder: area_date, with las/, work/ and logs/"]
+    add --> run["Project folder: area name, with las/, work/ and logs/"]
     work --> run
     run --> dem["dem/ and hillshade/ and analysis/"]
     run --> pics["Map PNG + .pgw + .prj, vegetation, 0.2 m contours, field notes"]
@@ -37,7 +37,7 @@ It stores:
 | The selected area | Input folders (each with its path and whether it is ticked), extra files, any files you unchecked or hid, and that subfolders are included | `area.folders` (each entry is `[path, ticked]`), `area.files`, `area.unchecked`, `area.hidden`, `area.recursive` |
 | The crop | Whether crop is on, the box, its coordinate system, an optional polygon, mask-to-crop, and keep-inside | `crop.clip`, `clip_w`, `clip_s`, `clip_e`, `clip_n`, `clip_crs`, `clip_polygon`, `clip_mask`, `clip_inside` |
 | OpenStreetMap | Only the on/off choice, not the downloaded streets themselves | `osm` (true or false) |
-| Output folder | The folder you chose (the run then creates a dated folder inside it) | `output_dir` |
+| Output folder | The folder you chose (the run then creates a project folder named from the area inside it) | `output_dir` |
 | Mode | Basic or Expert | `mode` |
 | Map settings | Contour interval, map type, buildings, DXF, hillshade, water detection, reprojection and merge choices, and the elevation / form-line numbers | `settings` (keys below) |
 
@@ -68,12 +68,12 @@ OpenStreetMap data is **not** saved inside the `.lgd` file, and it is **not** st
 
 ## The project folder
 
-Each **new** project gets its own folder, named from the area and the date, in ASCII without spaces (for example `devils-lake_2026-11-29`). A rerun of the same files and crop uses that folder again.
+Each **new** project gets its own folder, named from the area, in ASCII without spaces and with no date (for example `devils-lake`). If that name is taken, `_2`, `_3` is added. When the folder already exists, Save asks **Continue in devils-lake**, **New folder** (`devils-lake_2`) or **Cancel**. A rerun of the same files and crop uses that folder again. Older dated folders (for example `devils-lake_2026-11-29`) are not renamed and still open.
 
 The project's main folder holds only the map files (`.omap`, `.ocd`, the map PDF), the template files the map links, the `.lgd` project file and `LasGuide map info.txt`. LiDAR, working files, logs and manifests go in `las/`, `work/` and `logs/` beside them. The ground DEM, hillshade and (if you asked for it) slope picture are written to `work/dem` and `work/hillshade`, so the top of the folder stays clean during a run.
 
 ```
-devils-lake_2026-11-29/              area and date; a rerun of the same files reuses this folder
+devils-lake/                         area name; a rerun of the same files reuses this folder
   <name>.lgd                         the project file
   <name>.omap  <name>.ocd            the map files
   LasGuide map info.txt
@@ -216,10 +216,10 @@ flowchart TD
 | Save / open project | The `.lgd` file | The `.lgd` with full paths | Relative paths inside the project folder; full paths for the shared library. Relink folder if a root has moved |
 | Stage for a run | Your original LiDAR (never changed) | App work folder `input/` | `project/working/input/` |
 | Reproject, crop, merge, split | The staged files | App work folder `prep/` | `project/working/prep/` |
-| pullauta | The prepared LAZ | Large temps in the app work folder; pictures into the dated run folder | Temps in `project/working/`; pictures in `project/templates/` |
-| Join tile maps (automatic when two or more tiles were mapped) | The per-tile pictures and DXFs | `merged/merged_map.png` in the dated run folder (this is the progress-bar Merge step) | `project/templates/` and the finished maps; see [What Merge does](Merge-and-Crop#what-merge-does) |
+| pullauta | The prepared LAZ | Large temps in the app work folder; pictures into the project folder | Temps in `project/working/`; pictures in `project/templates/` |
+| Join tile maps (automatic when two or more tiles were mapped) | The per-tile pictures and DXFs | `merged/merged_map.png` in the project folder (this is the progress-bar Merge step) | `project/templates/` and the finished maps; see [What Merge does](Merge-and-Crop#what-merge-does) |
 | OpenStreetMap | The internet, or the 7-day cache | App data `osm/` and `work/osm_selection.json`; layer files in the run folder | Also kept in `project/source/`; layer files in `project/templates/` |
-| Finished maps | Templates and vectors | `.omap` and `.ocd` together in the dated run folder | `project/omap/` and `project/ocad/` |
+| Finished maps | Templates and vectors | `.omap` and `.ocd` together in the project folder | `project/omap/` and `project/ocad/` |
 | Cleanup after a good run | Extras in the run folder | Moved to app data `runs/` (easy to miss). pullauta temps stay until the app is closed | Stay in `project/working/` and are auto-cleaned there |
 
 What the two Merge steps do, and whether ticking Merge can leave blank areas, is on [What Merge does](Merge-and-Crop#what-merge-does).

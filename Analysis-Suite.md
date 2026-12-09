@@ -21,21 +21,20 @@ flowchart TD
     simple --> simpleTpl[Make map uses the default templates]
     simpleTpl --> export[Output: .omap and .ocd]
     mode -->|On| steps[Select area → Extract map data → LiDAR analysis → Build map file]
-    steps --> green{Build map file is the green step, and the window is tall enough?}
-    green -->|No: short window| menu[Use Analysis menu — the row stays hidden so the map has room]
-    green -->|Yes| row[Analysis row appears under the steps]
-    menu --> create
-    row --> create[Tool row: All layers, Generate DEM, Hillshade, Contours, Slope, Depressions, Water, Vegetation]
-    create --> demFirst[Generate DEM first — the other tools need that grid]
+    steps --> pick[Layers picker at the top of the right panel: All layers, Generate DEM, Hillshade, Contours, Slope, Depressions, Water, Vegetation]
+    pick --> short{Short window?}
+    short -->|Yes, about 1024 x 540| head[Picker sits in the panel header]
+    short -->|No| demFirst
+    head --> demFirst[Generate DEM first — the other tools need that grid]
     demFirst --> analyse[Compare: Before and Your changes]
     analyse --> templates[Template ticks: Hillshade, Map image, 0.2 m contours, Field check notes]
     templates --> fight[Add Fight / no-go as ISOM 411 — off by default]
     fight --> export
 ```
 
-The tool row is shown when **④ Build map file** is green, or the project already has a built map, and the window is tall enough (about 780 px). In a shorter window the row folds and **Exit Compare** comes back on the map. In Expert mode the **Analysis** menu waits for the same moment as the row. With Expert mode off, the menu stays as **Switch to Expert for analysis tools**.
+In Expert mode the analysis layers are one **Layers ▾** picker at the top of the right panel, not a row under the steps. It lists **All layers**, **Generate DEM**, **Hillshade**, **Contours**, **Slope**, **Depressions**, **Water** and **Vegetation**, plus Compare and the Advanced tools, and appears when **④ Build map file** is the current step, with Compare on, or when the project already has a built map. In a short window (about 1024 × 540) the picker moves into the panel's header strip, so the sliders keep their room. The **Analysis** menu has the same tools. With Expert mode off, the menu stays as **Switch to Expert for analysis tools**.
 
-WhiteboxTools is not a CREATE button. **Contours** (contours from the DEM) and the **Advanced ▾** tools are the ones that need it. Set it up from **Files › Settings…** (or the "Whitebox not found – Set up" hint on the Analysis row).
+WhiteboxTools is not a CREATE button. **Contours** (contours from the DEM) and the **Advanced ▾** tools are the ones that need it. Set it up from **Files › Settings…** (or the "Whitebox not found – Set up" notice in the **Advanced ▾** tools menu (only when WhiteboxTools is missing)).
 
 ## Step by step
 
@@ -44,7 +43,7 @@ WhiteboxTools is not a CREATE button. **Contours** (contours from the DEM) and t
 1. Turn **Expert mode** on (or choose **Analysis › Switch to Expert for analysis tools**).
 2. **① Select area** — draw or load an area, or use [Find LiDAR](Finding-LiDAR).
 3. **② Extract map data** — OpenStreetMap for the area, if you want those layers in the map.
-4. Run **③ LiDAR analysis** far enough that **④ Build map file** is the green step, so the Analysis row and adjusters appear. The run stops there on purpose: a green **Make map** button is pinned above the layers, and nothing is saved until you press it. → [The workflow](Workflow#the-pause-after-lidar-expert-mode)
+4. Run **③ LiDAR analysis** far enough that **④ Build map file** is the current step, so the Layers picker and adjusters appear. The run stops there on purpose: a blue **Make map** button is pinned above the layers, and nothing is saved until you press it. → [The workflow](Workflow#5-lidar-analysis-and-in-basic-make-map)
 
 ### 2. CREATE tools
 
@@ -57,20 +56,20 @@ Run **Generate DEM** first. The others stay grey until they have what they need.
 | **Contours** | Contour vectors from the DEM | The only CREATE tool that launches WhiteboxTools (`ContoursFromRaster`). |
 | **Slope** | `analysis/slope.png` (and world file) | Gentle green to steep red. Toggle it from the Layers panel too. |
 | **Depressions** | `analysis/depressions.png` | Low spots in the DEM. Toggle it from the Layers panel too. |
-| **Water** | Streams, marsh and lakes on the preview and in the `.omap` | **Seasonal 306 starts at** (default 1 ha), **Solid 304 from** (default 5 ha), minimum stream length (default 20 m), marsh (default 6) and smallest lake. See [Features and settings](Features-and-Settings#water). |
+| **Water** | Streams, marsh and lakes on the preview and in the `.omap` | **Seasonal streams from** (default 1 ha), **Solid streams from** (default 5 ha), minimum stream length (default 20 m), marsh (default 6) and smallest lake. See [Features and settings](Features-and-Settings#water). |
 | **Vegetation** | `analysis/vegetation.png` (or `work/…/vegetation.png` in a project folder) | Needs the DEM, not Contours. Opening a project adopts the DEM already in the folder. Tune forest density and canopy cover in the Tune pane, then Update. |
 
 Each tool can be cancelled. Finished tiles are kept. Run a tool again to replace its own files only — the map file, your LiDAR, and other analysis pictures stay.
 
-**Advanced ▾** on the Analysis row is the WhiteboxTools entry (grey until Whitebox is installed). Further Whitebox tools stay behind **Files › Settings…** / **Whitebox setup**. The **Analysis** menu lists the six CREATE tools above, not a separate Advanced or Compare item.
+**Advanced ▾** in the Layers picker is the WhiteboxTools entry (grey until Whitebox is installed). Further Whitebox tools stay behind **Files › Settings…** / **Whitebox setup**. The **Analysis** menu lists the six CREATE tools above, not a separate Advanced or Compare item.
 
 ## Why Generate DEM is in two places
 
-**Generate DEM** appears in two places in Expert mode: on the left **Raster DEM** tab, and as the first CREATE button on the Analysis row (and in the **Analysis** menu). Both buttons run the same action. They write a bare-earth GeoTIFF (`*_dtm.tif`) and a hillshade (`*_hillshade.png`) into the run's `dem/` and `hillshade/` folders (`work/dem` and `work/hillshade` in a project folder). If **Also make slope map** is on (Hillshade tab), they also write a slope picture (`*_slope.png`) next to the hillshade. If you have drawn a crop, they grid that crop, not the whole tile. The **Raster DEM** tab also has **Grid size** (the same setting as Hillshade › Advanced) and **Open folder**.
+**Generate DEM** appears in two places in Expert mode: on the left **Raster DEM** tab, and in the **Layers ▾** picker on the right panel (and in the **Analysis** menu). Both buttons run the same action. They write a bare-earth GeoTIFF (`*_dtm.tif`) and a hillshade (`*_hillshade.png`) into the run's `dem/` and `hillshade/` folders (`work/dem` and `work/hillshade` in a project folder). If **Also make slope map** is on (Hillshade tab), they also write a slope picture (`*_slope.png`) next to the hillshade. If you have drawn a crop, they grid that crop, not the whole tile. The **Raster DEM** tab also has **Grid size** (the same setting as Hillshade › Advanced) and **Open folder**.
 
-It sits first on the CREATE row because **Hillshade**, **Contours**, **Slope**, **Depressions** and **Vegetation** stay grey until they have that grid (tip: **Needs a DEM. Run Generate DEM first**). The Vegetation picture also draws brown guide contours and blue streams from the same DEM as part of its own render. After Vegetation has run, moving a vegetation or stream marker redraws from data already in memory.
+It comes first in the picker because **Hillshade**, **Contours**, **Slope**, **Depressions** and **Vegetation** stay grey until they have that grid (tip: **Needs a DEM. Run Generate DEM first**). The Vegetation picture also draws brown guide contours and blue streams from the same DEM as part of its own render. After Vegetation has run, moving a vegetation or stream marker redraws from data already in memory.
 
-**WhiteboxTools** is needed only for **Contours** and the **Advanced ▾** tools, which read the DEM GeoTIFF. **Generate DEM**, **Hillshade**, **Slope**, **Depressions** and **Vegetation** are built in. Set WhiteboxTools up from **Files › Settings…** or the "Whitebox not found – Set up" hint on the Analysis row.
+**WhiteboxTools** is needed only for **Contours** and the **Advanced ▾** tools, which read the DEM GeoTIFF. **Generate DEM**, **Hillshade**, **Slope**, **Depressions** and **Vegetation** are built in. Set WhiteboxTools up from **Files › Settings…** or the "Whitebox not found – Set up" notice in the **Advanced ▾** tools menu (only when WhiteboxTools is missing).
 
 File names, folders and the crop: [DEM generation](DEM-Generation).
 
@@ -82,13 +81,13 @@ Results also appear in the Layers panel under "Results appear here after you run
 
 ### 4. Compare
 
-**Compare ◧** on the Analysis row opens a split view **inside the main window**, not a separate window.
+**Compare ◧** in the Layers picker opens a split view **inside the main window**, not a separate window.
 
 - When vegetation is ready, the **left** pane starts as **Before** (the saved vegetation picture) and the **right** pane as **Your changes** (the current greens).
 - Each side’s dropdown lists the layers that already exist. Typical names are **Before**, **Your changes**, **Vegetation**, **Map**, **Hillshade**, **Slope**, **Depressions**, **DEM** and **Contours**. If a chosen layer has no picture yet, the pane says it isn’t made yet and which button to press, instead of a blank tile grid.
 - Each side draws what **its own** dropdown names. After a restore, leftover pictures from the previous project are not kept under a new name.
 - Pan and zoom stay **Linked** until you turn the link off. A small handle on the divider resizes the split. **⇄** swaps the two sides: pictures, captions and dropdowns go together.
-- **Linked** and swap sit on the map toolbar while the tool row is up. In a short window, **Exit Compare** comes back.
+- **Linked** and swap sit on the map toolbar. In a short window, **Exit Compare** comes back.
 - Tune is the right-hand pane. There is no slider row under the tools. **Update** and **Revert** are in the Tune bar.
 - Both sides show the area you are mapping.
 - The basemap dropdown is hidden while Compare is on. Each pane header chooses its source.
@@ -124,15 +123,15 @@ Most sliders and ticks in the analysis pane also change the map file you save. R
 |---|---|
 | **Forest density** (three cuts, default 30 / 60 / 85: Runnable forest 405, Slow running 406, Walk 408 and Fight 410) | **Saved.** Changes the vegetation the map program draws, and the darker vegetation bands in the `.omap`. A fixed legend above the bar shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on. |
 | **Open-land edge** | **Saved.** Changes the vegetation the map program draws. |
-| **Cliff angle** | **Saved.** Sets how steep a slope has to be to be drawn as a cliff. The slider and the Expert field stay in step. |
+| **Cliff angle** | **Saved, as a template setting.** Build map file keeps only the cliff ticks at least as steep as the angle, so the saved map shows the same cliffs as the preview. Ticks with no ground within 2 m, or beside a building or water, are left out. Cliffs stay ISOM 202. |
 | **Marsh sensitivity** (1–10, 6 is the usual start) | **Saved.** Applied when the map is saved. Setting it to 0 removes marsh from the last run. |
 | **Knoll sensitivity** | **Saved.** Reaches the map program. |
 | **Small knolls, depressions, pits and gullies** and **Form lines** check boxes | **Saved** in the `.omap`. |
 | **Templates:** Hillshade, Map image, 0.2 m contours, Field check notes | **Saved** in the `.omap` as background pictures (see above). |
-| **Seasonal 306 starts at** (default 1 ha) and **Solid 304 from** (default 5 ha) | **Saved.** The preview and the `.omap` use the same streams. Minimum stream length defaults to **20 m** (5–100 m). |
+| **Seasonal streams from** (default 1 ha) and **Solid streams from** (default 5 ha) | **Saved.** The preview and the `.omap` use the same streams. Minimum stream length defaults to **20 m** (5–100 m). |
 | **Add Fight / no-go as ISOM 411 on the map** | **Saved** when ticked. |
 | **Canopy cover** (the marker where forest starts) | **Saved.** The marker you drag also drives the open-land edge the map program uses. |
-| **Open land with scattered trees (402)** | **Preview only.** It changes Compare, not the saved map. Open yellow on the saved map is 403. |
+| **Rough open land with scattered trees (404)** | **Saved.** 404 on rough open land (403); 402 only on open land (401), as ISOM sets out. |
 | **Boulder detection** | **Saved** when on. Off to start. Sensitivity **50** (0–100). Small boulders from **0.8 m**. Written as 204 and 205 (from 2 m). |
 | **Smallest lake or pond (301)** | **Saved.** Default is the map type's own minimum (Forest 500 m², Sprint 100 m²). The slider can only raise that floor, up to 2 ha. |
 | **Isolated trees**, **Form line position**, **Extra contours**, and **Add the roofs found in the points to OpenStreetMap's buildings** | **Coming in a later version.** Grey and disabled. Buildings on the map come from OpenStreetMap. |
@@ -143,7 +142,7 @@ A hillshade made in the LiDAR file's own coordinate system is moved onto the map
 
 ## What each tool helps you find
 
-Hillshade shows trails, paths, small knolls, ditches and earthbanks. Vegetation shows runnability and which way runners will flow. Slope points to cliffs and bank edges, Depressions to pits and gullies, Contours to the shape of the ground, Water to streams and marsh. The full list, with a use case for each, is in [The workflow](Workflow#what-each-analysis-tool-helps-you-find). In Compare mode, hover over a side picker for the same hint.
+Hillshade shows trails, paths, small knolls, ditches and earthbanks. Vegetation shows runnability and which way runners will flow. Slope points to cliffs and bank edges, Depressions to pits and gullies, Contours to the shape of the ground, Water to streams and marsh. The full list, with a use case for each, is in [The workflow](Analysis-Suite#what-each-tool-helps-you-find). In Compare mode, hover over a side picker for the same hint.
 
 ## See also
 

@@ -16,7 +16,16 @@ flowchart TD
     crt -->|Yes| conv[Map > Symbol Set Conversion: ISOM 2017 set + ISOM 2000 to ISOM 2017 CRT > OK]
 ```
 
-The map file is written in the dated run folder (a `LasGuide YYYY-MM-DD HHMM` folder in your output folder). **④ Build map file** on the Expert step bar, **Make map** on the Tune pane, **⑤ Output** in Expert mode Off, **Map files**, and **Save as .omap…** in the Layers pane (shown with Expert mode off) all write the same kind of file from the last run, without running pullauta again. Before the first run, **Save as .omap…** is grey and its tooltip says to run the map first. In Expert mode the right-hand pane is **Tune**, not Build map options; turn Expert mode off to change those ticks.
+The map file is written in the project folder (named from the area, with no date). Older runs used a dated `LasGuide YYYY-MM-DD HHMM` folder, which still opens. **④ Build map file** on the Expert step bar, **Make map** on the Tune pane, **⑤ Output** in Expert mode Off, **Output files**, and **Save as .omap…** in the Layers pane (shown with Expert mode off) all write the same kind of file from the last run, without running pullauta again. Before the first run, **Save as .omap…** is grey and its tooltip says to run the map first. In Expert mode the right-hand pane is **Tune**, not Build map options; turn Expert mode off to change those ticks.
+
+
+**Saving a map file (1.6.4)**
+
+- LasGuide will not overwrite a map that is open in OpenOrienteering Mapper, or one whose scale was changed there. It says so and leaves the file as it is.
+- **Export OOM templates** writes georeferenced images beside the map and does not change the `.omap`.
+- Saving shows progress and the elapsed time on the status line and bar. **Cancel** works during a save. Pressing **Build map file** while the preview is open brings the preview forward instead of queuing another save. Build map file no longer asks the Title and legend question twice.
+- Saving is much faster on areas with lakes: on a real 2-tile run it went from 46 s to 3 s, and the map file is the same.
+- If LasGuide was closed after a map file was finished but before you saved it, opening the project offers **Review it**, **Delete it** or **Not now**. Nothing is written until you press **Save**.
 
 Full option list for the right-hand panel, including title block and paper size: [Layers](Layers#build-map-options).
 
@@ -80,7 +89,7 @@ The .omap is written with grid north up. After saving, the results dialog and th
 **Declination…** is a button at the right end of the step bar at the top of the window. You can use it at any time, also during a run. It shows the rotation steps for the last saved .omap, or, before there is one, for the middle of the map view. The declination window also opens by itself once the .omap is saved (titled *How it should look in OOM*, with a line on each template image), with **Copy angle**, **Open folder** and **Close** (turn that off with *Rotation popup after saving .omap* in **Process options**).
 
 ![The Expert step bar](images/step-bar-expert-light.png)
-*The Expert step bar: **① Select area, ② Extract map data, ③ LiDAR analysis, ④ Build map file**, then Scale, the symbol set, **Declination…** and **Map files ▾**. **Declination…** sits after **④ Build map file**. *
+*The Expert step bar: **① Select area, ② Extract map data, ③ LiDAR analysis, ④ Build map file**, then Scale, the symbol set, **Declination…** and **Output files ▾**. **Declination…** sits after **④ Build map file**. *
 
 ![The declination window: the angle to rotate by, the steps in OpenOrienteering Mapper and Copy angle](images/declination-dialog.jpg)
 

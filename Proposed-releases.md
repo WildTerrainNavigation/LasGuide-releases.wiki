@@ -1,6 +1,6 @@
 # Proposed releases
 
-Roadmap as of 6 December 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits and build run numbers, and the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) for downloads.
+Roadmap as of 10 December 2026. Plans can change; nothing here is a promised date. See [Version history](Version-History) for what has already shipped, [Build history](Build-history) for published commits and build run numbers, and the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) for downloads.
 
 LasGuide is free for personal, club, school and other non-commercial use. The current **published** build is **1.6.3** (7 December 2026) for Windows, Mac and Linux. 1.6.2 was published on 30 November 2026. 1.6.0, 1.6.1 and 1.5.9 were published on 29 November 2026. 1.5.6, 1.5.7 and 1.5.8 were published on 28 November 2026. **1.6.3** is written up in [Version history](Version-History#v163-2026-12-06) and was published on 7 December 2026.
 
@@ -10,7 +10,7 @@ Shipped releases are listed in [Version history](Version-History). Items that us
 
 - **1.5.6:** the clearer workflow (③ LiDAR analysis and the pause before the map file), the LiDAR quality readout, LiDAR marsh (308), the contour-interval picker, the preview legend strip, Livelox events with a date filter, Wales and North Carolina coverage, the 1 km timing check, and the layout and stability fixes. → [Version history](Version-History#v156-2026-11-28)
 - **1.5.7:** one Files › Settings window with seven tabs. → [Version history](Version-History#v157-2026-11-28) · [Settings and options](Settings-and-Advanced-Options)
-- **1.5.8:** the analysis settings drive the saved map (vegetation, cliffs, marsh, knolls, form lines, templates and streams). → [Version history](Version-History#v158-2026-11-28) · [Analysis Suite](Analysis-Suite#what-changes-the-saved-map-in-158)
+- **1.5.8:** the analysis settings drive the saved map (vegetation, cliffs, marsh, knolls, form lines, templates and streams). → [Version history](Version-History#v158-2026-11-28) · [Analysis Suite](Analysis-Suite#what-changes-the-saved-map)
 - **1.5.9:** Vegetation and streams first, no Preview square, a pinned tune bar, a 20 m minimum stream, Sprint 1:3000, and the "Planned for LasGuide 1.5.7" legend line removed. → [Version history](Version-History#v159-2026-11-29)
 - **1.6.0:** one folder per project (`las/`, `work/`, `logs/`), reused outputs, England Defra catalogue, Castilla y León PNOA-LiDAR auto-download. → [Version history](Version-History#v160-2026-11-29) · [Project files and folders](Project-Files-and-Folders)
 - **1.6.1:** Compare defaults to Original (pullautin) and Changed, Tune sliders on a reserved row, Revert, Vegetation from an adopted DEM, the progress bar finishes on every task, and a failed save no longer looks frozen. → [Version history](Version-History#v161-2026-11-29) · [The workflow](Workflow) · [Help Guide](Help-Guide)
@@ -18,9 +18,13 @@ Shipped releases are listed in [Version history](Version-History). Items that us
 - **1.6.3 (published 7 December 2026):** one Tune panel, each analysis tool in its own view, Compare on **Before** and **Your changes**, live boulder detection, the Water tool (seasonal and solid streams, minimum length, smallest lake), and one clean-up question. **Files › Free up space** and the automatic clean-up tick are gone. → [Version history](Version-History#v163-2026-12-06) · [Help Guide](Help-Guide)
 - 1.5.5 and earlier: the Analysis Suite, Compare, Simple mode's five tasks, in-app update install, Clean up old projects, the built-in elevation grid, and the items in [Version history](Version-History#v155-2026-11-27).
 
+## Next release
+
+**1.6.4 (next stable release, not published yet):** one blue button, the Layers picker in the right panel, stream clean-up (spurs pruned, gaps joined, natural curves), boulders on slopes, the cliff angle and scattered trees (404) written into the map, a coverage map in Find LiDAR with more countries, and project folders and suggested file names without the date. → [Version history](Version-History#v164-not-published-yet)
+
 ## Coming in a later version
 
-These controls are in the 1.6.3 source but **grey, with the tip "Coming in a later version"**. They do not work yet and do not change the map.
+These controls are in 1.6.4 but **grey, with the tip "Coming in a later version"**. They do not work yet and do not change the map.
 
 - **Isolated trees** (Expert, Vegetation).
 - **Form line position** (Expert, Contours).
@@ -29,7 +33,7 @@ These controls are in the 1.6.3 source but **grey, with the tip "Coming in a lat
 
 **Boulder detection** is no longer on this list. In 1.6.3 it is live and off to start (sensitivity 50, small boulders from 0.8 m). Found boulders are written as 204 and 205.
 
-One control still works only in the preview and Compare, and is not written to the saved map: **Open land with scattered trees (402)**. The **Canopy cover** marker (where forest starts) drives the open-land edge that is written into the saved map.
+Since 1.6.4 no Tune control is preview only: **Rough open land with scattered trees (404)** and the cliff angle are written into the saved map. The **Canopy cover** marker (where forest starts) drives the open-land edge that is written into the saved map.
 
 ## Known issues
 
@@ -48,7 +52,7 @@ Ideas that are not lined up for a release yet. These are plans, not promises.
 - Field pack and finished map sheet; DSM / canopy-height tools; park PDF overlay.
 - Park finder colors and runner routes (beyond the outlines already shipped).
 - More countries and regions (Eastern Europe, other German states, Spain, NZ/Australia, Japan, Latin America, more US states and Canadian provinces).
-- Coverage map; how-to video.
+- How-to video. (The coverage map shipped in Find LiDAR in 1.6.4.)
 - Live Livelox routes (only after rights checks).
 - Color / height ramps (cut from an earlier release).
 

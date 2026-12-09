@@ -6,7 +6,7 @@
 
 Two different steps both use the word **Merge**. They are easy to mix up.
 
-**1. The run-progress step, “Merging the tiles”** (automatic). After the map engine has made a map for each tile, including the 2 km auto-tiles, LasGuide stitches those finished pictures and DXF lines into one map. It writes `merged_map.png`, the matching vegetation picture and the merged DXFs into a `merged/` folder inside the dated run folder. It does **not** join your original `.las` / `.laz` files. It runs on its own whenever two or more tiles were mapped, in Simple and Expert mode, whether or not the checkbox below is ticked. It is skipped if only one tile was mapped, or if you cancel (the separate tile maps are kept).
+**1. The run-progress step, “Merging the tiles”** (automatic). After the map engine has made a map for each tile, including the 2 km auto-tiles, LasGuide stitches those finished pictures and DXF lines into one map. It writes `merged_map.png`, the matching vegetation picture and the merged DXFs into a `merged/` folder inside the project folder. It does **not** join your original `.las` / `.laz` files. It runs on its own whenever two or more tiles were mapped, in Simple and Expert mode, whether or not the checkbox below is ticked. It is skipped if only one tile was mapped, or if you cancel (the separate tile maps are kept).
 
 **2. The Expert checkbox, “Merge all tiles into one file”** (optional, off by default, Merge/Crop tab). This is a different, earlier step. It joins the source LiDAR files into one `.laz` file before mapping (`work/prep/merged/`). It is meant for a small area, so the engine can map the tiles as one piece. It is not used in Simple mode.
 
@@ -80,6 +80,9 @@ The numbers are always in the CRS the crop runs in, and the size line names its 
 - The merged or cropped file name includes a short ID of the inputs and the extent, so a new extent is processed again instead of reusing old output.
 - In testing, two King County tiles were merged and cropped to 1 981 × 849 m (about 3.9 M of 9.0 M points kept) in 12 seconds.
 - For tiling a large job, see [Large areas](Large-Areas).
+
+- A **Crop** box that does not overlap the data ends the run with "The crop box doesn't overlap the data, so no points were kept…". Before 1.6.4 the run raised an error and never ended.
+- The "All tiles already have a map. Re-process them?" question comes first, before any pre-processing or cropping. **Cancel** leaves everything as it was.
 
 ## See also
 [Reproject to UTM](Reproject-to-UTM) · [Hillshade](Hillshade) · [Large areas](Large-Areas)

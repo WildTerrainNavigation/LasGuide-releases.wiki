@@ -13,9 +13,10 @@
 | **Report a problem…** | Opens a form in the app. No sign-in. You can attach a log. See below. |
 | **Suggest a feature** | Opens the idea form on GitHub. |
 | **Copy diagnostics** | Copies a report for a bug report to the clipboard (Expert mode). Also on the log's **…** menu and in About. → [Log and diagnostics](Log-and-Diagnostics) |
-| **Open logs folder** | Opens the folder with `lasguide.log` and the crash logs (Expert mode in this menu). The same item is on the **Map files** ▾ menu on the step bar, and works before a map is made. |
+| **Open logs folder** | Opens the folder with `lasguide.log` and the crash logs (Expert mode in this menu). The same item is on the **Output files** ▾ menu on the step bar, and works before a map is made. |
 | **Share anonymous usage counts** | Opt-in counts of features used. Off unless you say yes. Also in About, labelled **Share anonymous usage counts (off unless you say yes)**. |
 | **What usage counts share…** | Explains what is and isn't included, and lets you turn the counts on or off. |
+| **Check for updates…** | Checks right now. The window has an **Include beta versions** tick, off until you turn it on; that choice is saved. If no beta is available, nothing about a beta is shown. A beta is offered only when it is newer than your version and newer than the newest stable release. |
 
 ## Support prompt
 

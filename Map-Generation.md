@@ -28,7 +28,7 @@ The **Map** tab and **Map** chip, in both modes. In Expert mode Off it's the onl
 
 **3. Press ▶ Start** (or **③ Make map** / **③ LiDAR analysis**) **and follow pullauta.** The status bar shows *Pullauta: tile N of M running…*. The first run also downloads pullauta. Chip colors are explained in [Getting started](Getting-Started#what-the-colors-mean).
 
-**4. Check the result** in the Finished window, then open the `.omap` from **Map files** / **⑤ Output** / **④ Build map file**. See [Export to OOM](Export-to-OOM) and [Layers](Layers).
+**4. Check the result** in the Finished window, then open the `.omap` from **Output files** / **⑤ Output** / **④ Build map file**. See [Export to OOM](Export-to-OOM) and [Layers](Layers).
 
 ## Options
 | Label | What it does | Default |
@@ -63,7 +63,7 @@ The **Map** tab and **Map** chip, in both modes. In Expert mode Off it's the onl
 - **Where the LiDAR stays.** Mapping does not move your downloaded files. Tiles from **Find LiDAR…** stay in their download folder (by default `USGS-LiDAR\<project>` in your home folder, the same layout for USGS, NOAA, state and Canada sources). European downloads stay in the `lidar` folder they were saved to. The maps themselves are written to your **Output** folder. → [Finding LiDAR](Finding-LiDAR#where-downloads-are-saved)
 - **Lakes and ponds** found in the LiDAR are kept free of contours, form lines and open land, and are saved as `water/<tile>_water.geojson` and `.dxf` (Map tab, advanced: **Detect lakes and ponds (blue water)**, on by default).
 - **Old data with no ground points:** the app marks ground itself before pullauta runs, and says so in plain words.
-- **One map for the whole area:** a run with two or more tiles or blocks also writes `merged_map.png`, the matching vegetation picture and the merged DXFs into a `merged/` folder inside the dated run folder. The automatic .omap uses `merged_map.png` as its one background picture. → [Large areas](Large-Areas)
+- **One map for the whole area:** a run with two or more tiles or blocks also writes `merged_map.png`, the matching vegetation picture and the merged DXFs into a `merged/` folder inside the project folder. The automatic .omap uses `merged_map.png` as its one background picture. → [Large areas](Large-Areas)
 - To finish the map in OpenOrienteering Mapper, open the `.omap` that every run saves automatically. **Layers › Save as .omap…** has the other options. See [Export to OOM (.omap)](Export-to-OOM).
 - **How long will it take?** Look at the estimate next to **▶ Start** before you press it. See [Getting started](Getting-Started#steps) and the [FAQ](FAQ#how-long-will-a-run-take).
 - pullauta skips a tile when `NAME.png` already exists. Use the Re-process option to run it again.

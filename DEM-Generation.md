@@ -34,7 +34,7 @@ This is not sent to pullauta.
   hillshade/<name>_hillshade.prj
 ```
 
-After a normal map run, LasGuide tidies the dated folder in Output and keeps only the `.omap`, its templates and the map info. The other run files are **moved** (not deleted) to the app data folder:
+After a normal map run, LasGuide tidies the project folder and keeps only the `.omap`, its templates and the map info. The other run files are **moved** (not deleted) to the app data folder:
 
 - Windows: `%LOCALAPPDATA%\LasGuide\runs\<run folder name>\`
 - macOS: `~/Library/Application Support/LasGuide/runs/<run folder name>/`
@@ -44,7 +44,7 @@ So if you click Generate DEM after a map has finished and been tidied, the DEM a
 
 **How to find them.** When Generate DEM finishes, the status line names the two files and an **Open folder** link appears. That opens the folder that actually contains `dem/` and `hillshade/`. The log also prints the full path. You can also paste the `runs` path above into your file manager, or use **Open logs folder** and go up one folder, then into `runs`.
 
-If **Keep working files** was ticked, the tidy does not run, and the DEM stays in the dated folder in Output, next to the `.omap`. If you start a new project (or clear the file list), Generate DEM again uses the newest results folder in Output that already holds a map, and still does not write into the Output folder itself.
+If **Keep working files** was ticked, the tidy does not run, and the DEM stays in the project folder, next to the `.omap`. If you start a new project (or clear the file list), Generate DEM again uses the newest results folder in Output that already holds a map, and still does not write into the Output folder itself.
 
 ![Generate DEM running: the button is gray and the status says Making the DEM and hillshade…](images/generate-dem-running.jpg)
 
@@ -59,7 +59,7 @@ If you have drawn a crop, Generate DEM grids that crop, not the whole tile. With
 In Expert mode, an optional **DEM** step sits on the Run progress strip right after Hillshade (off by default). Click the chip, or tick **Make a DEM after each run (expert DEM step)** under Generate DEM. After the map is made, LasGuide makes the DEM and its hillshade from the same LiDAR into the output’s `dem` folder.
 
 ![Expert mode](images/expert-dem-step-1-6-2.png)
-*Expert mode: **Generate DEM** is the first button on the CREATE row, and the optional DEM step shows as **Map terrain** on the Run progress strip, right after **Hillshade** (off by default). The CREATE tools are grey here because no LiDAR is loaded.*
+*Expert mode: **Generate DEM** is the first layer in the **Layers ▾** picker on the right panel (the picture is older and shows the old row), and the optional DEM step shows as **Map terrain** on the Run progress strip, right after **Hillshade** (off by default). The CREATE tools are grey here because no LiDAR is loaded.*
 
 ![The Raster DEM tab](images/expert-dem-tab-1-6-2.png)
 *The Raster DEM tab: **Generate DEM** and **Grid size** (1.0 m) at the top with no Start button on this tab, the tick **Make a DEM after each run (expert DEM step)**, and **Use my own DEM (analysis)** below. **Generate DEM** is grey because no LiDAR is loaded.*
