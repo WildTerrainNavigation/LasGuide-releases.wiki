@@ -9,9 +9,6 @@ Compare, Tune and the right order after a restore are described below and in [Th
 ![Compare open after a LiDAR analysis](images/screens/compare-view.png)
 *Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. The left pane shows contours on the hillshade; the right pane, set to **Vegetation**, adds the vegetation greens.*
 
-![Analysis menu, Expert mode on](images/screens/analysis-menu.png)
-*The Analysis menu with Expert mode on, including **Watercourses**, **Boulders** and **Water** between Depressions and **Vegetation**. Items stay grey until each tool can run.*
-
 ## How the flow works
 
 ```mermaid

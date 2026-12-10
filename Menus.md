@@ -104,9 +104,6 @@ On an empty window, **How to start? › Use my own LiDAR files** is the same as 
 
 The **Analysis** menu is part of the Expert workflow. It appears when **④ Build map file** is the current step, or the project already has a built map. The same tools are in the **Layers ▾** picker at the top of the right panel, which sits in the panel header in a short window.
 
-![Analysis menu, Expert mode on](images/screens/analysis-menu.png)
-*The Analysis menu with Expert mode on, including **Watercourses**, **Boulders** and **Water** between Depressions and **Vegetation**. Items stay grey until each tool can run.*
-
 | Item | What it does | Off | On |
 |---|---|---|---|
 | **Switch to Expert for analysis tools** | Turns **Expert mode** on, then the CREATE tools appear. | ✓ | — |
@@ -115,7 +112,7 @@ The **Analysis** menu is part of the Expert workflow. It appears when **④ Buil
 | **Contours** | Contours from the DEM (this one uses WhiteboxTools — use **Files › Settings…** if it is not installed). | — | ✓ after a DEM, when WhiteboxTools is ready |
 | **Slope** | Steepness from the DEM, gentle green to steep red. | — | ✓ after a DEM |
 | **Depressions** | Low spots found in the DEM. | — | ✓ after a DEM |
-| **Water** | Streams, marsh and the smallest lake, in one panel. The picture above does not show it. | — | ✓ after a DEM |
+| **Water** | Streams, marsh and the smallest lake, in one panel. | — | ✓ after a DEM |
 | **Vegetation** | Vegetation picture from the point cloud. Opens Tune once vegetation has been computed. | — | ✓ after a DEM |
 | **Export vegetation density…** | Writes the mid-story density PNG (8-bit greyscale) with a world file. | — | ✓ when a vegetation result exists |
 
