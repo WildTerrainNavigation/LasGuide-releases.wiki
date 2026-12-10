@@ -21,7 +21,7 @@ The log is color-coded: green for success, red for errors, gray for details, eac
 *The picture shows an older window.*
 
 **2. Find the log file in About.**
-![Help ▾ › About LasGuide shows the version and build, the licence, the credits and the update check](images/dialog-about-1-6-2.png)
+![Help ▾ › About LasGuide shows the version and build, the licence, the credits and the update check](images/screens/about.png)
 ***Help ▾ › About LasGuide** shows the version and build, the licence, the credits and the update check. The buttons at the bottom are **Check for updates**, **Support LasGuide**, **Open logs folder**, **Copy diagnostics** and **Close**; the log file path is further down the scroll area.*
 **Help ▾ › About LasGuide** shows:
 1. The name, the tagline *Point cloud in. Orienteering map out.* and the **version** with its build.

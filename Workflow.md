@@ -93,9 +93,6 @@ You need one or more `.laz` or `.las` tiles, preferably with ground points (clas
 
 **If you already have files:** **Files › Add files…** or **Files › Add folder…**. The map moves to your tiles. Tick **Use** on the files you want. If a tile appears in the ocean or the wrong place, the file header may have the wrong coordinate system — see [File info and CRS](File-Info-and-CRS) and [US State Plane data](US-State-Plane-Data).
 
-![A LiDAR tile loaded in Expert mode](images/screens/load-lidar.png)
-*A LiDAR tile loaded in Expert mode. The file is in **Input files**, the tile outline is on the map, and **② Extract map data** is the current step.*
-
 **If you need to download files:** **View › Find LiDAR…** (or **① Find LiDAR** in Basic, or **① Select area** plus the finder in Expert) opens a three-step finder beside the map:
 
 | Step | What you do | Main button | Grey means |
@@ -136,7 +133,7 @@ This is the main processing step. It prepares the files and builds the first ori
 - In **Expert**, press **③ LiDAR analysis**. When it finishes, LasGuide **stops**. A blue **Make map** button is pinned above the Layers pane, with the note *LiDAR analysis is done. Review the layers, then make the map.* Nothing is saved until you press that button (or **④ Build map file**, which is the same action).
 
 ![A run in progress, Expert mode on](images/screens/run-progress.png)
-*A run in progress, with Expert mode on: **③ LiDAR analysis** is under way, the status bar reads **Pre-processing…**, and the file row shows the tile being reprojected.*
+*A run in progress, with Expert mode on: **③ LiDAR analysis** is under way, and the status bar reads **Making the DEM and hillshade…**. The tile outline is on the OpenStreetMap basemap, and the Layers picker and Tune vegetation are on the right.*
 
 The app shows a rough time estimate before you start (and updates it during the run). The first estimates on a new PC can be rough; they get closer after a few runs on your computer.
 
@@ -183,7 +180,7 @@ Each tool can be cancelled. Run a tool again only if you want to replace its own
 The **Layers** pane on the right is where you adjust the map. **Vegetation** and **Water** stay open at the top in Expert mode (in Basic the water heading is **Streams**). Everything else — slope, depressions, terrain, contours, cliffs, buildings, templates and so on — sits under one **More layers** heading. The project remembers whether that heading is open.
 
 ![The Tune pane after LiDAR analysis, with Compare open](images/screens/tune-pane.png)
-*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Update** / **Revert**. The left pane is **Before**, the right pane is **Your changes**, and both show Hillshade. The status line says to tune the layers, then press Make map.*
+*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Update** / **Revert**. The left pane is **Before** and shows contours on the hillshade; the right pane is **Vegetation**, the same picture with the vegetation greens. The status line says to tune the layers, then press Make map.*
 
 **Undo**, **Redo** and **Export as template** sit in a bar pinned at the top, above the scroll, with the state line (**Updating…** / **Saved for Make map** / **Saved to map ✓**).
 
@@ -197,7 +194,7 @@ These are the limits that matter. They are the coloured handles on the bars.
 - **Green opacity** (default 70 %) — sets how strongly the greens cover the map. Dragging a cut or the opacity redraws the map at once.
 - **Canopy cover: drag the marker where forest starts** — the limit between open ground and forest. Hover it for the same kind of tip. This marker also drives the open-land edge written into the saved map.
 
-Optional ticks: **Rough open land with scattered trees (404)** (saved: 404 on rough open land, 402 only on open land); in Expert, **Add Fight / no-go as ISOM 411 on the map** (off by default; saved when ticked). **Boulder detection** is live and off to start. **Isolated trees**, **Form line position**, **Extra contours** and roofs from LiDAR are grey, with the tip **Coming in a later version** — they do not change the map yet.
+Optional ticks: **Rough open land with scattered trees (404)** (saved: 404 on rough open land, 402 only on open land); in Expert, **Add Fight / no-go as ISOM 411 on the map** (off by default; saved when ticked). **Boulder detection** is live and off to start. In Expert, **Isolated trees** is live and off to start: when it is on, lone trees are drawn as 417 on the preview and written into the map file. **Form line position**, **Extra contours** and roofs from LiDAR are grey, with the tip **Coming in a later version** — they do not change the map yet.
 
 **Streams** (under the **Water** heading in Expert) sets how much land must drain to a point before a stream is drawn. Higher draws fewer streams.
 
@@ -213,7 +210,8 @@ Which controls reach the saved `.omap`:
 | **Add Fight / no-go as ISOM 411 on the map** | **Saved** when ticked. |
 | **Rough open land with scattered trees (404)** | **Saved.** 404 on rough open land (403); 402 only on open land (401). |
 | **Boulder detection** | **Saved** when on. Off to start. Sensitivity 50. Small boulders from 0.8 m. Written as 204 and 205. |
-| **Isolated trees**, **Form line position**, **Extra contours**, roofs from LiDAR | **Coming in a later version.** Grey; they do not change the map yet. |
+| **Isolated trees** (Expert) | **Saved** when on. Off to start. Lone trees are drawn as 417 on the preview and written into the map file. |
+| **Form line position**, **Extra contours**, roofs from LiDAR | **Coming in a later version.** Grey; they do not change the map yet. |
 
 #### Update and Revert
 
@@ -231,7 +229,7 @@ After **Update**, you can keep tuning, or go to Compare and then **Make map**.
 **Compare ◧** (under ANALYSE, or from the Analysis menu) splits the map in two, inside the main window. It is the best way to see what a setting change did.
 
 ![Compare open after a LiDAR analysis](images/screens/compare-view.png)
-*Compare open after a LiDAR analysis: **Before** on the left and **Your changes** on the right, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. Both panes show the vegetation picture over Hillshade.*
+*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. The left pane shows contours on the hillshade; the right pane, set to **Vegetation**, adds the vegetation greens.*
 
 Each pane has a dropdown that names the layer it shows:
 
@@ -255,21 +253,15 @@ After you reopen a project, each pane shows the layer its dropdown names — not
 
 When you are happy with the layers, press the blue **Make map** button (or **④ Build map file**, or **③ Make map** in Basic). This writes the map file into the project folder: the `.omap`, and the `.ocd` unless you turned **Also save .ocd (OCAD)** off. The ticked templates (hillshade, map image, 0.2 m contours, field check notes) go in as georeferenced pictures beside it. **Keep those pictures next to the map file**, or the templates will not open in the right place.
 
-![Preview before save](images/screens/make-map.png)
-*The preview before save: the scale, symbol set, coordinates and size, a picture of what will be written, and the **Save to** path, with **Save** and **Cancel**. The Tune pane stays open on the right. The folder name shown is from a test run.*
-
 In Expert mode you can change the template ticks under **More layers**. In Basic the four defaults are always used.
 
 **How long:** often shorter than the first LiDAR analysis, because the run’s files are already there. Wait for the progress strip to clear, and for the Layers bar to say **Saved to map ✓**.
-
-![The map preview after Make map](images/screens/map-preview.png)
-*The map preview after Make map, with Expert mode on. The finished tile is on the map, the Tune pane is still open, and the Layers bar shows **Saved to map**.*
 
 If the save fails, the **Saving the .omap…** status is cleared and the window should not look frozen. The progress strip and the locked controls are cleared. Check **Help › Open logs folder**, then try **Make map** again. A map with nothing on it is not saved: tick **Keep working files after a run**, then **Files › Rerun all steps**.
 
 ### 10. Open the result
 
-- **Output files** (or **⑤ Output**) turns blue and opens the finished files. The ▾ menu offers **Results folder**, **Logs folder** and **Vegetation preview…**.
+- **Output files** (or **⑤ Output**) turns blue and opens the finished files. The ▾ menu offers **Results folder** and **Logs folder**.
 - **Declination…** turns blue once a `.omap` exists. It shows how to turn the map to magnetic north in OpenOrienteering Mapper.
 - Open the `.omap` in OpenOrienteering Mapper. If you open the `.ocd` in OCAD and the Symbol Box looks empty, that is expected — use **Map → Symbol Set Conversion** with your ISOM 2017 set. → [OCAD symbols](OCAD‐symbols)
 - Then check the map in the field. LasGuide does not replace field checking: LiDAR cannot tell you how runnable a patch feels, or whether a feature is prominent enough to map.

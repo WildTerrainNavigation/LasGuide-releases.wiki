@@ -71,7 +71,7 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **Forest density** | How thick the lower vegetation is to run through. Three density cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey; on a narrow panel it uses two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. The density cuts change the saved map. Fight reaches the `.omap` only when **Add Fight / no-go as ISOM 411 on the map** is on. |
 | **Canopy** | The tree crowns. **Canopy cover** is the marker where forest starts (default 70). It is saved, and it drives the open-land edge written into the `.omap`. **Rough open land with scattered trees (404)** is saved: 404 on rough open land, 402 only on open land. |
 | **Scattered trees (402 / 404)** | Official ISOM signs: 402 is open land with scattered trees, 404 is rough open land with scattered trees. The Tune tick **Rough open land with scattered trees (404)** writes 404 on rough open land (403) and 402 only on open land (401). |
-| **Isolated trees** | A single tree worth checking in the field. It has no symbol number until it is field-checked. The **Isolated trees** tick is greyed: **Coming in a later version**. |
+| **Isolated trees (417)** | A single tall tree standing clear of the forest. The **Isolated trees** tick (Expert, Tune, off to start) is live since 1.6.4: when it is on, Build map file draws ISOM 417 (prominent large tree) at each lone tree, and the preview shows the same. It needs LiDAR with vegetation classes. |
 | **Fight / no-go (411)** | The darkest vegetation band, written as ISOM 411 only if you tick **Add Fight / no-go as ISOM 411 on the map** (Expert, off by default). |
 | **Undergrowth** | Brambles, heather, low bushes or slash that slow you down but leave visibility good. |
 
@@ -129,7 +129,7 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **`.lgd` project** | The small file **Files › Save project…** writes: how you set the job up, not a copy of the points or the map. |
 | **Results folder (Output)** | The folder set in **Output:** where maps, DEMs and hillshades are written. **Output files** reopens the last run's finished files. |
 | **Finished window** | The window shown after a run, listing the output files. **Show results…** under Open recent reopens it. |
-| **Coming in a later version** | The tip on greyed controls that do not work yet: Isolated trees, Form line position, Extra contours and roofs. Boulder detection is not on this list. |
+| **Coming in a later version** | The tip on greyed controls that do not work yet: Form line position, Extra contours and roofs. Boulder detection and Isolated trees are not on this list. |
 | **Gatekeeper** | The macOS check that blocks unsigned apps on first open (right-click → **Open**). |
 | **SmartScreen** | The Windows check that warns about unsigned programs (**More info → Run anyway**). |
 

@@ -88,7 +88,7 @@ When analysis tools are available, the top of the Layers panel shows:
 - **Green opacity** (default 70 %) — sets how strongly the greens cover the map. Dragging a cut or the opacity redraws the map at once.
 - **Rough open land with scattered trees (404)**
 - **Canopy cover** — the marker where forest starts (401 open / 405–408 forest)
-- **Isolated trees**
+- **Isolated trees** (Expert) — off to start. When on, lone trees are drawn as 417 on the preview and written into the map file.
 - **Add Fight / no-go as ISOM 411 on the map** — Expert option, **off** by default. When on, the darkest vegetation band is written as ISOM 411.
 
 **Map layers** has **Extracted map data** (OpenStreetMap, once extracted) and an opacity slider. **Contours** has contour shift and “levels on whole multiples of the interval.” **Cliffs** has cliff angle.

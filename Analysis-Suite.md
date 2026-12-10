@@ -7,10 +7,10 @@ In **Expert mode: Off**, **Analysis ▾** has one item: **Switch to Expert for a
 Compare, Tune and the right order after a restore are described below and in [The workflow](Workflow). Compare opens on **Before** and **Your changes**. The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the markers. Tune is one panel on the right. Which settings reach the saved map is in [What changes the saved map](#what-changes-the-saved-map).
 
 ![Compare open after a LiDAR analysis](images/screens/compare-view.png)
-*Compare open after a LiDAR analysis: **Before** on the left and **Your changes** on the right, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. Both panes show the vegetation picture over Hillshade.*
+*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. The left pane shows contours on the hillshade; the right pane, set to **Vegetation**, adds the vegetation greens.*
 
 ![Analysis menu, Expert mode on](images/screens/analysis-menu.png)
-*The Analysis menu with Expert mode on, including **Water** between Depressions and Vegetation. Items stay grey until each tool can run.*
+*The Analysis menu with Expert mode on, including **Watercourses**, **Boulders** and **Water** between Depressions and **Vegetation**. Items stay grey until each tool can run.*
 
 ## How the flow works
 
@@ -110,7 +110,7 @@ Before **④ Build map file**, check the template ticks on the analysis panel (E
 
 These templates are added to the `.omap` / `.ocd` as background pictures. The `.omap` and `.ocd` still need those PNG + world files beside them — do not throw the pictures away if you want the templates to open in the right place.
 
-**Add Fight / no-go as ISOM 411 on the map** is an Expert option and is **off** by default. When you tick it, the darkest vegetation band is written as ISOM 411. Isolated trees have no symbol number until they are checked in the field. The **Isolated trees** box is grey with the tip **Coming in a later version**; it does nothing yet. **Boulder detection** is live and off to start.
+**Add Fight / no-go as ISOM 411 on the map** is an Expert option and is **off** by default. When you tick it, the darkest vegetation band is written as ISOM 411. **Isolated trees** (Expert) is live and off to start: when you tick it, lone trees are drawn as ISOM 417 (prominent large tree) on the preview and written into the map file. **Boulder detection** is live and off to start.
 
 Then run **④ Build map file**. Unless you turn off **Also save .ocd (OCAD)** in [Layers](Layers#build-map-options), LasGuide writes both the `.omap` and the `.ocd`. If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Symbol Set Conversion**: pick your ISOM 2017 symbol set and the ISOM 2000 to ISOM 2017 CRT, then click **OK**. → [Using LasGuide maps in OCAD: symbols](OCAD‐symbols)
 
@@ -134,7 +134,8 @@ Most sliders and ticks in the analysis pane also change the map file you save. R
 | **Rough open land with scattered trees (404)** | **Saved.** 404 on rough open land (403); 402 only on open land (401), as ISOM sets out. |
 | **Boulder detection** | **Saved** when on. Off to start. Sensitivity **50** (0–100). Small boulders from **0.8 m**. Written as 204 and 205 (from 2 m). |
 | **Smallest lake or pond (301)** | **Saved.** Default is the map type's own minimum (Forest 500 m², Sprint 100 m²). The slider can only raise that floor, up to 2 ha. |
-| **Isolated trees**, **Form line position**, **Extra contours**, and **Add the roofs found in the points to OpenStreetMap's buildings** | **Coming in a later version.** Grey and disabled. Buildings on the map come from OpenStreetMap. |
+| **Isolated trees** (Expert) | **Saved** when on. Off to start. Lone trees are drawn as 417 on the preview and written into the map file. |
+| **Form line position**, **Extra contours**, and **Add the roofs found in the points to OpenStreetMap's buildings** | **Coming in a later version.** Grey and disabled. Buildings on the map come from OpenStreetMap. |
 
 A hillshade made in the LiDAR file's own coordinate system is moved onto the map's coordinate system, so it lines up with the map. The progress strip in the status bar names the running step; a failed `.omap` save clears the **Saving the .omap…** status and the locked controls. Vegetation does not need the **Contours** tool. Before an `.omap` is saved, a preview shows a **Save to:** line and has large Save and Cancel buttons. A map with nothing on it is not saved.
 

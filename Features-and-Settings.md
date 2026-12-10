@@ -7,7 +7,7 @@ LasGuide is a desktop app for making orienteering base maps from LiDAR, free for
 **Three rules that are easy to miss**
 
 1. **Most analysis settings are written into the saved map** (`.omap` / `.ocd`) when you next **Make map** / **④ Build map file**: forest **density**, **Canopy cover** (the marker where forest starts, which also drives the open-land edge), **Green opacity**, **cliff angle**, **marsh sensitivity** (0 removes marsh from the last run), **knoll sensitivity**, the **Small knolls** and **Form lines** check boxes, the **Templates** choices, the Water tool (**Seasonal streams from**, **Solid streams from**, minimum stream length, smallest lake), **boulder detection** when it is on, **Add Fight / no-go as ISOM 411**, and **Keep small vegetation**. **Rough open land with scattered trees (404)** is saved too: 404 on rough open land (403), 402 only on open land (401). Details: [Analysis Suite](Analysis-Suite#what-changes-the-saved-map) · [The workflow](Workflow#7-tune-the-layers).
-2. Controls that have no engine yet are greyed and tip **Coming in a later version**: **Isolated trees**, **Form line position**, **Extra contours**, and **Add the roofs found in the points to OpenStreetMap's buildings**. They do not work yet. **Boulder detection** works and is off to start.
+2. Controls that have no engine yet are greyed and tip **Coming in a later version**: **Form line position**, **Extra contours**, and **Add the roofs found in the points to OpenStreetMap's buildings**. They do not work yet. **Boulder detection** and **Isolated trees** (Expert, 417) work and are off to start.
 3. **Buildings come from OpenStreetMap**, from **② Extract map data**. LasGuide does not pick buildings out of the LiDAR points. (Settings › Map defaults has an experimental, Expert-only box that paints building blocks onto the map image; it is not saved in the `.omap`.)
 
 For a short walk-through, see the [Help Guide](Help-Guide) and [the workflow](Workflow). Terms are in the [glossary](Glossary).
@@ -168,7 +168,7 @@ Form-line **presets** on Process options (these *are* used by the map program): 
 
 ### Vegetation
 
-Shows a vegetation picture from the points. Needs a DEM, not the **Contours** tool; opening a project adopts the DEM already in the folder. Forest density and the **Canopy cover** marker (where forest starts) change the vegetation the map program draws and the darker vegetation bands in the `.omap`. The **Rough open land with scattered trees (404)** tick is saved: 404 on rough open land (403), 402 only on open land (401). **Isolated trees** is grey with the tip **Coming in a later version**. **Add Fight / no-go as ISOM 411 on the map**, when ticked, is written into the saved `.omap` (the darkest band is saved as 411 instead of 410). The Vegetation picture itself still draws brown guide contours as part of its own render; that is not the Contours tool. After vegetation is computed, the Vegetation button opens Tune.
+Shows a vegetation picture from the points. Needs a DEM, not the **Contours** tool; opening a project adopts the DEM already in the folder. Forest density and the **Canopy cover** marker (where forest starts) change the vegetation the map program draws and the darker vegetation bands in the `.omap`. The **Rough open land with scattered trees (404)** tick is saved: 404 on rough open land (403), 402 only on open land (401). **Isolated trees** (Expert) is live and off to start: when it is on, lone trees are drawn as 417 on the preview and written into the map file. **Add Fight / no-go as ISOM 411 on the map**, when ticked, is written into the saved `.omap` (the darkest band is saved as 411 instead of 410). The Vegetation picture itself still draws brown guide contours as part of its own render; that is not the Contours tool. After vegetation is computed, the Vegetation button opens Tune.
 
 | Setting | Default | Range / meaning | Preview or saved map? |
 |---|---|---|---|
@@ -179,7 +179,7 @@ Shows a vegetation picture from the points. Needs a DEM, not the **Contours** to
 | Fight threshold | **85** | 0–100 | Preview unless 411 is on |
 | **Add Fight / no-go as ISOM 411 on the map** | Off | On / off | **Written to the saved map** when on |
 | Vegetation threshold (Advanced Vegetation) | (same 0–100 slider) | 0–100 | Preview |
-| **Isolated trees** | Off | On / off | **Grey: Coming in a later version.** Does nothing yet. |
+| **Isolated trees** (Expert) | Off | On / off | **Saved** when on. Lone trees are drawn as 417 on the preview and in the map file. |
 | **Show vegetation** | On | On / off | Layer visibility |
 | **Keep small vegetation** | Off | On / off | Export option — keeps small vegetation areas in the map file |
 
@@ -225,7 +225,6 @@ These widgets are shown but disabled, with the tip **Coming in a later version**
 
 | Control | Shown default (unused) |
 |---|---|
-| **Isolated trees** | Tick off |
 | **Form line position** | Slider 50 (0–100) |
 | **Extra contours** (template, not ISOM) + interval | Tick on, interval **0.2** m |
 | **Add the roofs found in the points to OpenStreetMap's buildings** | Off |

@@ -25,7 +25,6 @@ For most data you only need number 1. The rest is for special cases.
 13. **Next ▸** goes to Merge/Crop.
 
 **2. Press ▶ Start.** The **Reproject** chip shows a turning circle (◒) while it runs, then ✔ with a count. Each file's status becomes *reprojected*.
-![Run in progress with the Reproject chip done and the next step running](images/hillshade-running.png)
 When the Reproject chip shows ✔ 1/1, the reprojected file is in `work/prep/utm/` and the next step has started.
 
 ### Run it again

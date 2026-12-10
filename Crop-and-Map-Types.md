@@ -66,9 +66,6 @@ Process options › **Map type**. New maps start at **Forest 1:7500 (ISOM)**. If
 
 Under Map type is **Symbol set**: **Automatic** (the default) follows the map type — ISOM 2017-2 for forest maps, ISSprOM 2019-2 for Sprint 1:4000. You can also pick ISOM 2017-2 or ISSprOM 2019-2 for any map type; scale and contours stay as the map type sets them. LasGuide writes its own IOF symbol sets (not OpenOrienteering Mapper's bundled files). The set used is shown in the log, the Finished window and the map info file.
 
-![Process options open on Hillshade](images/screens/process-options.png)
-*Process options open on **Hillshade**: **Make hillshade**, the output path, and the optional slope map. A LiDAR tile is on the map, with Expert mode on.*
-
 
 | Map type | Contour interval | Symbols |
 |---|---|---|

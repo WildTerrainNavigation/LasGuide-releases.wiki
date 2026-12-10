@@ -75,9 +75,6 @@ LasGuide converts your data to UTM in meters with PROJ.
 ### 4. The report after the run
 The **Finished** window shows one line: **Accuracy checks: PASS** (or **FAIL**) *(limit 0.5 m per step, goal a few cm)*. Press **Details ▸** to see each check with PASS or FAIL and its figure in cm (mm when under 1 cm). *LasGuide map info.txt* has the same lines in the same words.
 
-![The Finished window after a run](images/screens/finished-window.png)
-*The Finished window after a run, with the accuracy-checks line (**PASS** or **FAIL**) and **Details ▸**.*
-
 When the .omap is saved, LasGuide writes a short report in the log. It starts like this:
 
 > Alignment: PASS – projection accuracy: worst step 15.7 cm (PROJ stated); largest measured offset in the app's own steps: 0.0 mm (limit 0.5 m per step)

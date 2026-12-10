@@ -16,7 +16,6 @@ Makes a shaded relief image from the ground points, with a world file, for use a
 5. **▶ Start** (Hillshade is the last tab, so Next becomes Start).
 
 **2. Watch the Hillshade chip.**
-![Hillshade step running: the chip shows a turning circle and the status bar names the tile](images/hillshade-running.png)
 The chip shows a turning circle (◒) while it runs, and **Cancel** stops it within about a second, even during the gap-filling phase.
 
 **3. Open the result.** The PNG is in the `hillshade` folder of your output folder.

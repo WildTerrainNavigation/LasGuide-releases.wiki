@@ -45,8 +45,6 @@ Check the summary and click **Install**. It takes a few seconds.
 Leave **Launch LasGuide** checked and click **Finish**. Next time, start the app from the Start menu.
 
 **7. First launch.**
-![LasGuide on first launch with Expert mode off](images/main-start-card-light.png)
-*LasGuide on first launch with Expert mode off. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The window looks the same on Windows and Mac.*
 The app opens with **Expert mode: Off** (Simple mode) and an empty file list. The first run downloads pullauta automatically when you press **③ Make map**. The map area also shows **How to start?** with three ways in: **Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area** (see [Finding LiDAR](Finding-LiDAR)). Carry on with [Getting started](Getting-Started).
 
 To uninstall, use **Settings → Apps → Installed apps**. The uninstaller also removes what the app created in its folder, plus its map-tile cache and logs.

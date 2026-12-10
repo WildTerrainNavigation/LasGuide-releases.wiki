@@ -58,12 +58,6 @@ If you have drawn a crop, Generate DEM grids that crop, not the whole tile. With
 
 In Expert mode, an optional **DEM** step sits on the Run progress strip right after Hillshade (off by default). Click the chip, or tick **Make a DEM after each run (expert DEM step)** under Generate DEM. After the map is made, LasGuide makes the DEM and its hillshade from the same LiDAR into the output’s `dem` folder.
 
-![Expert mode](images/expert-dem-step-1-6-2.png)
-*Expert mode: **Generate DEM** is the first layer in the **Layers ▾** picker on the right panel (the picture is older and shows the old row), and the optional DEM step shows as **Map terrain** on the Run progress strip, right after **Hillshade** (off by default). The CREATE tools are grey here because no LiDAR is loaded.*
-
-![The Raster DEM tab](images/expert-dem-tab-1-6-2.png)
-*The Raster DEM tab: **Generate DEM** and **Grid size** (1.0 m) at the top with no Start button on this tab, the tick **Make a DEM after each run (expert DEM step)**, and **Use my own DEM (analysis)** below. **Generate DEM** is grey because no LiDAR is loaded.*
-
 ## Reusing a DEM, or loading your own
 
 Generate DEM always builds a new grid from the LiDAR files you have ticked. It does not reuse a DEM that is already on disk, and it overwrites the same file names if you run it again with the same files and the same destination.

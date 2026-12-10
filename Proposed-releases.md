@@ -23,12 +23,11 @@ Shipped releases are listed in [Version history](Version-History). Items that us
 
 These controls are in 1.6.4 but **grey, with the tip "Coming in a later version"**. They do not work yet and do not change the map.
 
-- **Isolated trees** (Expert, Vegetation).
 - **Form line position** (Expert, Contours).
 - **Extra contours** (template, not ISOM).
 - **Add the roofs found in the points to OpenStreetMap's buildings (521)**. Buildings on a LasGuide map come from OpenStreetMap.
 
-**Boulder detection** is no longer on this list. In 1.6.3 it is live and off to start (sensitivity 50, small boulders from 0.8 m). Found boulders are written as 204 and 205.
+**Boulder detection** and **Isolated trees** (Expert, 417, since 1.6.4) are no longer on this list. Both are live and off to start (boulder detection: sensitivity 50, small boulders from 0.8 m). Found boulders are written as 204 and 205; lone trees are written as 417.
 
 Since 1.6.4 no Tune control is preview only: **Rough open land with scattered trees (404)** and the cliff angle are written into the saved map. The **Canopy cover** marker (where forest starts) drives the open-land edge that is written into the saved map.
 

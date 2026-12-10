@@ -22,9 +22,6 @@ flowchart TD
     run --> old["Files > Clean up old projects — whole output folders, Move to Recycle Bin"]
 ```
 
-![Clean up old projects](images/screens/cleanup-old.png)
-*Files › Clean up old projects…. A folder counts when it contains `LasGuide map info.txt`. The default threshold is 1 GB. The button is **Move to Recycle Bin…**.*
-
 ## What a .lgd project file saves
 
 **Files › Save project…** writes a small JSON file with the extension `.lgd` (for example `trail.lgd`). **Files › Open project…** (or Ctrl+O) reads it back. It is a snapshot of how you set the job up, not a copy of the LiDAR or the map.

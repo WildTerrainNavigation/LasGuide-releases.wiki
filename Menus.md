@@ -8,7 +8,7 @@ With **Expert mode: Off** some Expert-only items are hidden. They come back when
 *The main window on first launch, with Expert mode on. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The step bar is **Select area**, **Extract map data**, **LiDAR analysis** and **Build map file**.*
 
 ![The Tune pane after LiDAR analysis, with Compare open](images/screens/tune-pane.png)
-*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Update** / **Revert**. The left pane is **Before**, the right pane is **Your changes**, and both show Hillshade. The status line says to tune the layers, then press Make map.*
+*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Update** / **Revert**. The left pane is **Before** and shows contours on the hillshade; the right pane is **Vegetation**, the same picture with the vegetation greens. The status line says to tune the layers, then press Make map.*
 
 ## Toolbar
 
@@ -38,18 +38,9 @@ The numbered steps, plus **Declination…** and **Output files**, sit on the [st
 | **Declination…** | Magnetic north here today, and how to turn the map to it in OpenOrienteering Mapper (uses the last saved `.omap`, else the map centre). |
 | **Scale** (Expert) | The map type / scale for this run (for example Forest 1:7,500). Change it here, then use **Files › Rerun at a different scale…** to run again on already prepared LiDAR. |
 | **Symbol set** (Expert) | The symbol set written into the map file. It follows the scale until you pick one. |
-| **Output files** | Opens the finished map files from the last run (grey until a map exists). At a 1024 px-wide window with a wide font, the button shortens to **Files**; its tooltip keeps the full name. The **▾** next to it opens a short menu: **Results folder**, **Logs folder**, and **Vegetation preview…**. |
-
-![Output files ▾](images/menu-map-files-1-6-2.png)
-*Output files ▾: **Results folder**, **Logs folder** and **Vegetation preview…**. **Logs folder** can be opened before a map is made; **Results folder** and **Vegetation preview…** stay grey until a map has been made, and Vegetation preview also needs the vegetation picture from that run.*
+| **Output files** | Opens the finished map files from the last run (grey until a map exists). At a 1024 px-wide window with a wide font, the button shortens to **Files**; its tooltip keeps the full name. The **▾** next to it opens a short menu: **Results folder** and **Logs folder**. |
 
 ## Files
-
-![Files menu, Expert mode off](images/menu-files-simple-1-6-2.png)
-*Files menu, Expert mode off: includes **Save** (Ctrl+S) and **Save As…**; the file checks are hidden.*
-
-![Files menu, Expert mode on](images/menu-files-expert-1-6-2.png)
-*Files menu, Expert mode on: the same items plus **Check file origin…** and **Check data sources…** at the end.*
 
 | Item | What it does | Off | On |
 |---|---|---|---|
@@ -81,9 +72,6 @@ The numbered steps, plus **Declination…** and **Output files**, sit on the [st
 ![Settings, Tools page: WhiteboxTools and the map program](images/dialog-settings-tools-1-6-2.png)
 *The **Tools** page: **WhiteboxTools** (**Set up…**, **Locate a copy…**, **Check again**) and the **Map program** download, which LasGuide also runs by itself on the first run. WhiteboxTools is used for **Contours** and the **Advanced** tools, not for Generate DEM or the CREATE **Slope** button. Setup lives here; the "Whitebox not found – Set up" notice is only in the **Advanced ▾** tools menu.*
 
-![Clean up old projects](images/screens/cleanup-old.png)
-*Files › Clean up old projects…. A folder counts when it contains `LasGuide map info.txt`. The default threshold is 1 GB. The button is **Move to Recycle Bin…**.*
-
 ### Add files… and Add folder…
 
 **Add files…** lets you pick one or more `.laz` or `.las` files. **Add folder…** asks for a folder and loads every `.laz`/`.las` in that folder and in folders inside it. There is no separate "include subfolders" option: subfolders are always included.
@@ -93,12 +81,6 @@ These commands are on the **Files** menu only. The **Input files** panel has too
 On an empty window, **How to start? › Use my own LiDAR files** is the same as **Add files…**.
 
 ## View
-
-![View menu, Expert mode off](images/menu-view-simple-1-6-2.png)
-*View menu, Expert mode off: includes **Find LiDAR…**, but not New window / Windows.*
-
-![View menu, Expert mode on](images/menu-view-expert-1-6-2.png)
-*View menu, Expert mode on: adds **New window** (Ctrl+N) and **Windows** at the end.*
 
 | Item | What it does | Off | On |
 |---|---|---|---|
@@ -118,18 +100,12 @@ On an empty window, **How to start? › Use my own LiDAR files** is the same as 
 | **New window** (Ctrl+N) | Opens another LasGuide window. | — | ✓ |
 | **Windows** | Lists open windows by project and brings one to the front. An unsaved project is listed as *Untitled project (window N)*. The app asks first when you open a 4th window, because each run uses a lot of memory. | — | ✓ |
 
-![View › Theme](images/menu-view-theme-1-6-2.png)
-*View › Theme: **Same as system**, **Light** or **Dark**.*
-
 ## Analysis
 
 The **Analysis** menu is part of the Expert workflow. It appears when **④ Build map file** is the current step, or the project already has a built map. The same tools are in the **Layers ▾** picker at the top of the right panel, which sits in the panel header in a short window.
 
-![Analysis menu, Expert mode off](images/menu-analysis-simple-1-6-2.png)
-*Analysis menu, Expert mode off: **Switch to Expert for analysis tools**.*
-
 ![Analysis menu, Expert mode on](images/screens/analysis-menu.png)
-*The Analysis menu with Expert mode on, including **Water** between Depressions and Vegetation. Items stay grey until each tool can run.*
+*The Analysis menu with Expert mode on, including **Watercourses**, **Boulders** and **Water** between Depressions and **Vegetation**. Items stay grey until each tool can run.*
 
 | Item | What it does | Off | On |
 |---|---|---|---|
@@ -146,7 +122,7 @@ The **Analysis** menu is part of the Expert workflow. It appears when **④ Buil
 **Compare ◧**, the template ticks (Hillshade, Map image, 0.2 m contours, Field check notes) and **Add Fight / no-go as ISOM 411 on the map** are not in this menu: they live in the **Layers ▾** picker and the right-hand panel. Full walk-through: [Analysis Suite](Analysis-Suite).
 
 ![Compare open after a LiDAR analysis](images/screens/compare-view.png)
-*Compare open after a LiDAR analysis: **Before** on the left and **Your changes** on the right, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. Both panes show the vegetation picture over Hillshade.*
+*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. The left pane shows contours on the hillshade; the right pane, set to **Vegetation**, adds the vegetation greens.*
 
 ## Help
 
@@ -223,9 +199,6 @@ The map toolbar above the preview has the **basemap** list (OpenStreetMap, Satel
 ## Log section
 
 The **▾ Log** section has a **…** menu: **Copy diagnostics**, **Save log…** and **Clear log**. → [Log and diagnostics](Log-and-Diagnostics)
-
-![The Log drawer open at the bottom of the window, Expert mode on](images/panel-log-1-6-2.png)
-*The Log drawer open at the bottom of the window, Expert mode on.*
 
 ## Bottom bar
 

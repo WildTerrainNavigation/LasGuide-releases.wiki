@@ -7,13 +7,7 @@ Where settings are kept, how **▸ Show advanced options** works, recent project
 - **Files › Settings…** opens the **Settings window**, described in the next section.
 
 - **▸ Show advanced options** at the bottom of each tab (Map, and in Expert: Reproject, Merge/Crop, Hillshade, and Raster DEM).
-- The top bar is **Files ▾**, **View ▾**, **Analysis ▾**, **Help ▾**, the **Expert mode** On/Off switch and **SUPPORT LASGUIDE**. **Output files** and **Declination…** are on the step bar. The arrow beside **Output files** has **Results folder**, **Logs folder** and **Vegetation preview…**. Full list: [Menus](Menus).
-
-![Files menu, Expert mode on](images/menu-files-expert-1-6-2.png)
-*Files menu, Expert mode on: the same items plus **Check file origin…** and **Check data sources…** at the end.*
-
-![View menu, Expert mode off](images/menu-view-simple-1-6-2.png)
-*View menu, Expert mode off: includes **Find LiDAR…**, but not New window / Windows.*
+- The top bar is **Files ▾**, **View ▾**, **Analysis ▾**, **Help ▾**, the **Expert mode** On/Off switch and **SUPPORT LASGUIDE**. **Output files** and **Declination…** are on the step bar. The arrow beside **Output files** has **Results folder** and **Logs folder**. Full list: [Menus](Menus).
 
 <a id="the-settings-window-157-and-later"></a>
 <a id="the-settings-window"></a>
