@@ -8,7 +8,7 @@ With **Expert mode: Off** some Expert-only items are hidden. They come back when
 *The main window on first launch, with Expert mode on. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The step bar is **Select area**, **Extract map data**, **LiDAR analysis** and **Build map file**.*
 
 ![The Tune pane after LiDAR analysis, with Compare open](images/screens/tune-pane.png)
-*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Update** / **Revert**. The left pane is **Before** and shows contours on the hillshade; the right pane is **Vegetation**, the same picture with the vegetation greens. The status line says to tune the layers, then press Make map.*
+*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Save for Make map** / **Revert**. The left pane is **Before** and shows contours on the hillshade; the right pane is **Vegetation**, the same picture with the vegetation greens. The status line says to tune the layers, then press Make map.*
 
 ## Toolbar
 
@@ -119,7 +119,7 @@ The **Analysis** menu is part of the Expert workflow. It appears when **④ Buil
 **Compare ◧**, the template ticks (Hillshade, Map image, 0.2 m contours, Field check notes) and **Add Fight / no-go as ISOM 411 on the map** are not in this menu: they live in the **Layers ▾** picker and the right-hand panel. Full walk-through: [Analysis Suite](Analysis-Suite).
 
 ![Compare open after a LiDAR analysis](images/screens/compare-view.png)
-*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. The left pane shows contours on the hillshade; the right pane, set to **Vegetation**, adds the vegetation greens.*
+*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The Layers pane on the right is closed, so only the Compare split is shown. The left pane shows contours on the hillshade; the right pane, set to **Vegetation**, adds the vegetation greens.*
 
 ## Help
 

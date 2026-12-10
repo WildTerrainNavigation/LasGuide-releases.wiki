@@ -34,7 +34,7 @@ In **Basic** (Expert mode: Off) the step names are **Find LiDAR**, **Extract map
 
 1. **Generate DEM** first. The other tools stay grey until they have that elevation grid (**Needs a DEM. Run Generate DEM first**). The one blue button reads **Generate DEM** until a DEM exists, then **Make map**.
 2. Press **Vegetation** on its own when you want the vegetation picture. **You do not need to run Contours first**, and you do not need to run Contours again after a restore or a vegetation change. Opening a project adopts the DEM already in the folder. Each tool opens its own panel. **All layers** brings the overview back.
-3. Tune in the right-hand pane. Vegetation stays pinned (presets, density bar, area line, **Green opacity**). **Update** and **Revert** sit in the Tune bar.
+3. Tune in the right-hand pane. Vegetation stays pinned (presets, density bar, area line, **Green opacity**). **Save for Make map** and **Revert** sit in the Tune bar.
 4. Use **Compare** to see **Before** next to **Your changes**.
 5. Press **Make map** when you are ready. The progress strip in the status bar names the step. The Layers bar says **Saved to map ✓** only after the map file is written.
 
@@ -43,7 +43,7 @@ The Vegetation picture itself still draws brown guide contours as part of its ow
 ## Tune, Update and Revert
 
 ![The Tune pane after LiDAR analysis, with Compare open](images/screens/tune-pane.png)
-*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Update** / **Revert**. The left pane is **Before** and shows contours on the hillshade; the right pane is **Vegetation**, the same picture with the vegetation greens. The status line says to tune the layers, then press Make map.*
+*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Save for Make map** / **Revert**. The left pane is **Before** and shows contours on the hillshade; the right pane is **Vegetation**, the same picture with the vegetation greens. The status line says to tune the layers, then press Make map.*
 
 - Tune is one panel on the right. There is no second slider row above the map.
 - **Update** keeps the current values for the next **Make map**. It does not rewrite the `.omap`.
@@ -55,7 +55,7 @@ The Vegetation picture itself still draws brown guide contours as part of its ow
 When vegetation is ready, Compare opens with **Before** on the left (the saved vegetation picture) and **Your changes** on the right (the same picture with the greens of the current settings).
 
 ![Compare open after a LiDAR analysis](images/screens/compare-view.png)
-*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. The left pane shows contours on the hillshade; the right pane, set to **Vegetation**, adds the vegetation greens.*
+*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The Layers pane on the right is closed, so only the Compare split is shown. The left pane shows contours on the hillshade; the right pane, set to **Vegetation**, adds the vegetation greens.*
 
 - **⇄** swaps the pictures, captions and dropdowns together.
 - Each dropdown lists layers that already exist (**Vegetation**, **Map**, **Hillshade**, **Slope**, and so on). If a layer is not made yet, the pane says so instead of showing a blank grid.

@@ -42,8 +42,6 @@ It stores:
 
 Paths are stored as they are (usually full paths). If a file or folder has been moved, renamed or is on a drive that is not connected, Open project still loads the rest and lists the missing ones, with **Find file…** / **Pick folder…**.
 
-**Planned** for a later version: paths inside the project folder would be stored relative to the `.lgd`, so moving that whole folder keeps the links. If a source or project folder has moved, a **Relink folder** prompt would let you pick the new location once and remap every path that sat under the old folder. See [Recommended folder layout](#recommended-folder-layout).
-
 The project file does **not** store:
 
 - The LiDAR points, the map pictures, or the `.omap`

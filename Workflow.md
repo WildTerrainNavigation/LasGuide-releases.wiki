@@ -133,7 +133,7 @@ This is the main processing step. It prepares the files and builds the first ori
 - In **Expert**, press **③ LiDAR analysis**. When it finishes, LasGuide **stops**. A blue **Make map** button is pinned above the Layers pane, with the note *LiDAR analysis is done. Review the layers, then make the map.* Nothing is saved until you press that button (or **④ Build map file**, which is the same action).
 
 ![A run in progress, Expert mode on](images/screens/run-progress.png)
-*A run in progress, with Expert mode on: **③ LiDAR analysis** is under way, and the status bar reads **Making the DEM and hillshade…**. The tile outline is on the OpenStreetMap basemap, and the Layers picker and Tune vegetation are on the right.*
+*A run in progress, with Expert mode on: **③ LiDAR analysis** is the current step, and the status bar reads **Pre-processing…**. The tile outline is on the OpenStreetMap basemap. Tune is closed.*
 
 The app shows a rough time estimate before you start (and updates it during the run). The first estimates on a new PC can be rough; they get closer after a few runs on your computer.
 
@@ -180,7 +180,7 @@ Each tool can be cancelled. Run a tool again only if you want to replace its own
 The **Layers** pane on the right is where you adjust the map. **Vegetation** and **Water** stay open at the top in Expert mode (in Basic the water heading is **Streams**). Everything else — slope, depressions, terrain, contours, cliffs, buildings, templates and so on — sits under one **More layers** heading. The project remembers whether that heading is open.
 
 ![The Tune pane after LiDAR analysis, with Compare open](images/screens/tune-pane.png)
-*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Update** / **Revert**. The left pane is **Before** and shows contours on the hillshade; the right pane is **Vegetation**, the same picture with the vegetation greens. The status line says to tune the layers, then press Make map.*
+*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Save for Make map** / **Revert**. The left pane is **Before** and shows contours on the hillshade; the right pane is **Vegetation**, the same picture with the vegetation greens. The status line says to tune the layers, then press Make map.*
 
 **Undo**, **Redo** and **Export as template** sit in a bar pinned at the top, above the scroll, with the state line (**Updating…** / **Saved for Make map** / **Saved to map ✓**).
 
@@ -215,7 +215,7 @@ Which controls reach the saved `.omap`:
 
 #### Update and Revert
 
-**Update** and **Revert** sit in the Tune bar on the right. Vegetation stays pinned at the top of that pane.
+**Save for Make map** and **Revert** sit in the Tune bar on the right. Vegetation stays pinned at the top of that pane.
 
 - **Update** keeps what the bars show now. Compare redraws the changed side. The Layers bar then says **Saved for Make map**. This still does not rewrite the `.omap` — press **Make map** when you are ready to save.
 - **Revert** restores the sliders from when Tune was opened, or from the last **Update**, and refreshes the Forest density and Canopy cover markers, related thresholds (including Streams), and the map preview (including Compare). If there is nothing to go back to, the status says **Nothing to revert**.
@@ -229,7 +229,7 @@ After **Update**, you can keep tuning, or go to Compare and then **Make map**.
 **Compare ◧** (under ANALYSE, or from the Analysis menu) splits the map in two, inside the main window. It is the best way to see what a setting change did.
 
 ![Compare open after a LiDAR analysis](images/screens/compare-view.png)
-*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The **All layers** pane is on the right. The left pane shows contours on the hillshade; the right pane, set to **Vegetation**, adds the vegetation greens.*
+*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The Layers pane on the right is closed, so only the Compare split is shown. The left pane shows contours on the hillshade; the right pane, set to **Vegetation**, adds the vegetation greens.*
 
 Each pane has a dropdown that names the layer it shows:
 
