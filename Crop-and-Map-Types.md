@@ -29,7 +29,7 @@ First pick your tiles with **① Select area**. Then map toolbar › **② Crop 
 
 ### Step by step
 ![The map toolbar, Expert mode on](images/map-toolbar-light.png)
-*The map toolbar, Expert mode on: basemap list and **Opacity** (70 %), the alignment check, **Zoom to your area**, **Pan**, **Box** / Polygon, **Crop**, **Clear crop**, **Undo crop** and **Clear all**. The picture does not show the **Streams** chip or **Full-screen map**. **Streams** sits next to Water and stays grey until there are streams. **Full-screen map** (⤢) sits beside Zoom to your area. **Green opacity** in Tune sets how strong the greens are.*
+*The map toolbar, Expert mode on: basemap list and **Opacity** (70 %), the alignment check, **Zoom to your area**, **Pan**, **Box** / Polygon, **Crop**, **Clear crop**, **Undo crop** and **Clear all**. Since 1.6.5 the overlay buttons are the **Show:** checkboxes (Hillshade, Vegetation, Slope, Water, Streams, Cliffs) and **No basemap** is a **Basemap** picker (None or OpenStreetMap); the picture shows the older buttons. **Streams** stays grey until there are streams. **Full-screen map** (⤢) sits beside Zoom to your area. **Green opacity** in Tune sets how strong the greens are.*
 
 **1. Select your tiles with ① Select area, then press ② Crop area (optional) and pick Box or Polygon.** The map zooms to your files first. A note at the bottom of the map says what to do.
 

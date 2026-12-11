@@ -7,7 +7,7 @@ In **Expert mode: Off**, **Analysis ▾** has one item: **Switch to Expert for a
 Compare, Tune and the right order after a restore are described below and in [The workflow](Workflow). Compare opens on **Before** and **Your changes**. The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the markers. Tune is one panel on the right. Which settings reach the saved map is in [What changes the saved map](#what-changes-the-saved-map).
 
 ![Compare open after a LiDAR analysis](images/screens/compare-view.png)
-*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The Layers pane on the right is closed, so only the Compare split is shown. The left pane shows contours on the hillshade; the right pane, set to **Vegetation**, adds the vegetation greens.*
+*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The Layers pane on the right is closed, so only the Compare split is shown. The left pane is **Before**, drawn on the OpenStreetMap basemap; the right pane, set to **Vegetation**, adds the vegetation greens.*
 
 ## How the flow works
 
@@ -54,7 +54,7 @@ Run **Generate DEM** first. The others stay grey until they have what they need.
 | **Slope** | `analysis/slope.png` (and world file) | Gentle green to steep red. Toggle it from the Layers panel too. |
 | **Depressions** | `analysis/depressions.png` | Low spots in the DEM. Toggle it from the Layers panel too. |
 | **Water** | Streams, marsh and lakes on the preview and in the `.omap` | **Seasonal streams from** (default 1 ha), **Solid streams from** (default 5 ha), minimum stream length (default 20 m), marsh (default 6) and smallest lake. See [Features and settings](Features-and-Settings#water). |
-| **Vegetation** | `analysis/vegetation.png` (or `work/…/vegetation.png` in a project folder) | Needs the DEM, not Contours. Opening a project adopts the DEM already in the folder. Tune forest density and canopy cover in the Tune pane, then Update. |
+| **Vegetation** | `analysis/vegetation.png` (or `work/…/vegetation.png` in a project folder) | Needs the DEM, not Contours. Opening a project adopts the DEM already in the folder. Tune forest density and canopy cover in the Tune pane, then Save for Make map. |
 
 Each tool can be cancelled. Finished tiles are kept. Run a tool again to replace its own files only — the map file, your LiDAR, and other analysis pictures stay.
 
@@ -83,9 +83,9 @@ Results also appear in the Layers panel under "Results appear here after you run
 - When vegetation is ready, the **left** pane starts as **Before** (the saved vegetation picture) and the **right** pane as **Your changes** (the current greens).
 - Each side’s dropdown lists the layers that already exist. Typical names are **Before**, **Your changes**, **Vegetation**, **Map**, **Hillshade**, **Slope**, **Depressions**, **DEM** and **Contours**. If a chosen layer has no picture yet, the pane says it isn’t made yet and which button to press, instead of a blank tile grid.
 - Each side draws what **its own** dropdown names. After a restore, leftover pictures from the previous project are not kept under a new name.
-- Pan and zoom stay **Linked** until you turn the link off. A small handle on the divider resizes the split. **⇄** swaps the two sides: pictures, captions and dropdowns go together.
+- Pan and zoom stay **Linked** until you turn the link off. The divider between the panes is 44 px tall; the handle resizes the split, and the whole strip drags. **⇄** swaps the two sides: pictures, captions and dropdowns go together.
 - **Linked** and swap sit on the map toolbar. In a short window, **Exit Compare** comes back.
-- Tune is the right-hand pane. There is no slider row under the tools. **Update** and **Revert** are in the Tune bar.
+- Tune is the right-hand pane. There is no slider row under the tools. **Save for Make map** and **Revert** are in the Tune bar.
 - Both sides show the area you are mapping.
 - The basemap dropdown is hidden while Compare is on. Each pane header chooses its source.
 - Leave Compare with **✕ Exit Compare**, **View › Close Compare**, or **Esc** (Esc does not close it while you are in the middle of drawing a box or a polygon). You can also leave from a short window, from step 3, and from Expert mode Off.

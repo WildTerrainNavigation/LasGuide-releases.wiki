@@ -24,7 +24,7 @@ flowchart TD
 
 ## What a .lgd project file saves
 
-**Files › Save project…** writes a small JSON file with the extension `.lgd` (for example `trail.lgd`). **Files › Open project…** (or Ctrl+O) reads it back. It is a snapshot of how you set the job up, not a copy of the LiDAR or the map.
+**Files › Save project…** writes a small JSON file with the extension `.lgd` (for example `trail.lgd`). **Files › Open project…** (or Ctrl+O) reads it back; the "Save your project first" offer then goes away and the **Output** folder shows straight away. It is a snapshot of how you set the job up, not a copy of the LiDAR or the map.
 
 It stores:
 

@@ -103,7 +103,8 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **MapAnt** | Ready-made orienteering maps, shown as a comparison basemap over OpenStreetMap. Credited on the map and in About. They are not LiDAR downloads. See [MapAnt maps](MapAnt). |
 | **OpenStreetMap (OSM)** | The map data used for **② Extract map data** (roads, paths, buildings and water) and for the basemap. Data © OpenStreetMap contributors (ODbL). |
 | **Livelox** | A site that lists orienteering events. Find LiDAR can show **Livelox events in this area** (or near a park) once you have set an area. Event data from livelox.com. |
-| **Basemap** | The picture under the map: OpenStreetMap, MapAnt, LiDAR availability, or **No basemap**. |
+| **Basemap** | The picture under the map: OpenStreetMap, MapAnt, LiDAR availability, or **None** (the **Basemap** picker on the map toolbar). |
+| **Show: checkboxes** | The row above the map that turns Hillshade, Vegetation, Slope, Water, Streams and Cliffs on or off (1.6.5). A click redraws the picture at once, changes only what you see and never the map file, and is saved with the project. |
 
 ## The window and the workflow
 
@@ -119,8 +120,8 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **Compare ◧** | Side-by-side views inside the main window. The left pane starts as **Before** (the saved vegetation picture) and the right as **Your changes**. **Linked** keeps pan and zoom together. The wheel zooms the right pane about the pointer. **⇄** swaps the pictures, captions and dropdowns. |
 | **Before** | Compare's left pane: the saved vegetation picture. |
 | **Your changes** | Compare's right pane: the same picture with the greens of the current settings. |
-| **Tune** | The right-hand pane. Vegetation stays pinned. **Update** and **Revert** sit in the Tune bar. |
-| **Revert** | Restores the sliders from when Tune was opened, or from the last **Update**, and refreshes the markers and the preview. **Nothing to revert** means there is nothing to go back to. |
+| **Tune** | The right-hand pane. Vegetation stays pinned. **Save for Make map** and **Revert** sit in the Tune bar. |
+| **Revert** | Restores the sliders from when Tune was opened, or from the last **Save for Make map**, and refreshes the markers and the preview. **Nothing to revert** means there is nothing to go back to. |
 | **Help Guide** | The short reminder of the workflow. A longer walkthrough is [The workflow](Workflow). |
 | **Layers** | The right-hand panel with the layer ticks, opacity sliders and the analysis controls. |
 | **Settings window** | **Files › Settings…**: seven tabs, with OK, Apply, Cancel and Reset to defaults pinned at the top. See [Settings and options](Settings-and-Advanced-Options). |

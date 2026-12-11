@@ -8,7 +8,7 @@ With **Expert mode: Off** some Expert-only items are hidden. They come back when
 *The main window on first launch, with Expert mode on. The How to start card offers three ways in: **Find area on map**, **Use my own LiDAR files** and **Find LiDAR for an area**. OpenStreetMap shows behind it. The step bar is **Select area**, **Extract map data**, **LiDAR analysis** and **Build map file**.*
 
 ![The Tune pane after LiDAR analysis, with Compare open](images/screens/tune-pane.png)
-*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Save for Make map** / **Revert**. The left pane is **Before** and shows contours on the hillshade; the right pane is **Vegetation**, the same picture with the vegetation greens. The status line says to tune the layers, then press Make map.*
+*The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Save for Make map** / **Revert**. The left pane is **Before**, drawn on the OpenStreetMap basemap; the right pane is **Vegetation**, the same picture with the vegetation greens. The status line says to tune the layers, then press Make map.*
 
 ## Toolbar
 
@@ -119,7 +119,7 @@ The **Analysis** menu is part of the Expert workflow. It appears when **④ Buil
 **Compare ◧**, the template ticks (Hillshade, Map image, 0.2 m contours, Field check notes) and **Add Fight / no-go as ISOM 411 on the map** are not in this menu: they live in the **Layers ▾** picker and the right-hand panel. Full walk-through: [Analysis Suite](Analysis-Suite).
 
 ![Compare open after a LiDAR analysis](images/screens/compare-view.png)
-*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The Layers pane on the right is closed, so only the Compare split is shown. The left pane shows contours on the hillshade; the right pane, set to **Vegetation**, adds the vegetation greens.*
+*Compare open after a LiDAR analysis, with **Linked** and **Exit Compare**. The Layers pane on the right is closed, so only the Compare split is shown. The left pane is **Before**, drawn on the OpenStreetMap basemap; the right pane, set to **Vegetation**, adds the vegetation greens.*
 
 ## Help
 
@@ -188,7 +188,7 @@ Useful buttons on the tabs:
 
 The right-hand pane changes with the mode. With **Expert mode off**, the **Layers** pane (**View › Layers panel**) shows OpenStreetMap import, ISOM map-symbol toggles, templates, and **Build map options** (including **Save as .omap…** and **Also save .ocd (OCAD)**). In Expert mode the right-hand pane is **Tune** (the analysis adjusters), not Build map options; turn Expert mode off to change those ticks. To write the map file in Expert, press **Make map** or **④ Build map file**, or use **Output files** once a map exists. **Save as .omap…** is the same action as **④ Build map file** / **⑤ Output**. Full description: [Layers](Layers).
 
-The map toolbar above the preview has the **basemap** list (OpenStreetMap, Satellite (Esri), OpenTopoMap, Topo (Esri), LiDAR availability, Livelox events (world), MapAnt for Spain, Finland, Switzerland and Luxembourg, and Blank (offline)), an **Opacity** slider, and chips for Hillshade, Square, Vegetation, Water, Cliffs, and **Zoom to your area**.
+The map toolbar above the preview has the **basemap** list (OpenStreetMap, Satellite (Esri), OpenTopoMap, Topo (Esri), LiDAR availability, Livelox events (world), MapAnt for Spain, Finland, Switzerland and Luxembourg, and Blank (offline)), an **Opacity** slider, a **Basemap** picker (None or OpenStreetMap), a **Show:** row of checkboxes (Hillshade, Vegetation, Slope, Water, Streams and Cliffs), and **Zoom to your area**.
 
 ![The basemap list on the map toolbar](images/menu-basemap-1-6-2.png)
 *The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland and Luxembourg. MapAnt entries are comparison basemaps, not LiDAR sources. They sit on OpenStreetMap at the Opacity slider. Find LiDAR does not ask you to pick MapAnt instead of LiDAR — switch the basemap here if you want to compare.*

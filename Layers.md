@@ -1,6 +1,6 @@
 # Layers
 
-The right-hand **Layers** panel (**View › Layers panel**) controls what you see on the map preview, which OpenStreetMap groups are imported, and what is written into the `.omap` / `.ocd` when you build the map file. In Expert mode the panel waits until **④ Build map file** is the current step, or the project already has a built map. Your View › Layers choice is kept while it waits. The map toolbar holds the **basemap** list, **Opacity**, and chips for Hillshade, Vegetation, Water, Streams, Cliffs and No basemap. The chips stay hidden until a map or analysis layer exists. **Streams** stays grey until there are streams to draw. **Full-screen map** (⤢ or F11) sits beside Zoom to your area.
+The right-hand **Layers** panel (**View › Layers panel**) controls what you see on the map preview, which OpenStreetMap groups are imported, and what is written into the `.omap` / `.ocd` when you build the map file. In Expert mode the panel waits until **④ Build map file** is the current step, or the project already has a built map. Your View › Layers choice is kept while it waits. The map toolbar holds the **basemap** list, **Opacity**, and a **Show:** row of checkboxes for Hillshade, Vegetation, Slope, Water, Streams and Cliffs, with a **Basemap** picker (None or OpenStreetMap). The checkboxes stay hidden until a map or analysis layer exists. A checkbox with nothing to show is greyed, and its tip says why; **Streams** stays grey until there are streams to draw. **Full-screen map** (⤢ or F11) sits beside Zoom to your area.
 
 **Vegetation** and **Water** stay open at the top of the pane in Expert mode (in Basic the water heading is **Streams**). Everything else sits under **More layers**. The Tune list stays below the pinned bar, and opening **More layers** brings **Contours** fully into view. After analysis, a small **Field check** button at the end of the Tune icon row opens **What to field check** in a small window with **Copy**. The pinned bar has **Undo**, **Redo**, **Export as template**, and the state line (**No analysis yet**, **Updating…**, **Saved for Make map**, or **Saved to map ✓** only after Make map). A shot of the pane is on the [Help Guide](Help-Guide). The right order for tuning, Revert and Compare is on [The workflow](Workflow#7-tune-the-layers).
 
@@ -25,7 +25,7 @@ flowchart TD
     tune[Tune pane, Expert mode on] --> analysis[Vegetation sliders, Fight 411]
     mapToolbar[Map toolbar] --> basemap[Basemap: OSM, Satellite, OpenTopoMap, Topo, LiDAR availability, Livelox, MapAnt, Blank]
     mapToolbar --> opacity[Opacity 0-100]
-    mapToolbar --> chips[Hillshade / Vegetation / Water / Streams / Cliffs chips]
+    mapToolbar --> chips["Show: Hillshade / Vegetation / Slope / Water / Streams / Cliffs"]
     basemap --> preview[Map preview]
     symbols --> preview
     chips --> preview
@@ -111,7 +111,7 @@ The list is on the **map toolbar**, not inside the Layers panel.
 | **MapAnt Spain / Finland / Switzerland / Luxembourg** | Existing orienteering maps as a **comparison** overlay, not a LiDAR source. Drawn on OpenStreetMap at the **Opacity** slider. Picking one zooms to that country (or to your selected area if it lies inside it). Credits and licences are in About and on [MapAnt maps](MapAnt). |
 | **Blank (offline)** | No tiles. Useful when you are offline or want a plain background. |
 
-**Opacity** (default 70 %) fades the basemap so contours and tiles stay readable. **No basemap** on the toolbar hides the tiles without changing the list.
+**Opacity** (default 70 %) fades the basemap so contours and tiles stay readable. The **Basemap** picker on the toolbar (**None** or **OpenStreetMap**) hides or shows the tiles without changing the list. It replaces the old **No basemap** button.
 
 MapAnt is only this basemap switch. Find LiDAR does not offer MapAnt as a substitute for building a map from LiDAR.
 
