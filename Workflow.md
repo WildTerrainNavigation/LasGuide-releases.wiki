@@ -1,6 +1,6 @@
 # The workflow: from LiDAR to a saved map
 
-How a map is made in LasGuide, in the right order, and what to wait for so the app stays responsive. LasGuide is **free** for non-commercial use. Site: [lasguide.app](https://lasguide.app).
+How a map is made in LasGuide, in the right order, and what to wait for so the app stays responsive. LasGuide is free for non-commercial use. Site: [lasguide.app](https://lasguide.app).
 
 Hover over any button in the app for a short tip. A grey button's tip says what is missing.
 
