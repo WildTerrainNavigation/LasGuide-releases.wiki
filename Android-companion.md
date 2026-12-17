@@ -131,6 +131,30 @@ The **About** screen states the version, the commit, that the app is free for no
 
 Map data © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/copyright)). Contours are not part of the OpenStreetMap conversion; they come from LiDAR in the desktop app.
 
+### Change the language
+
+On the Android app, tap **About** in the top bar. On a narrow phone, **About** can be in the ⋮ menu. In About, tap the underlined **Language: System default**, then choose a language.
+
+The app has nine languages: English, Español, Français, Svenska, Norsk (bokmål), Dansk, Suomi, Íslenska and Deutsch. **System default** follows the phone language. On Android 13 and later, the same choice is also in **Settings › Apps › LasGuide › Language**.
+
+The Android preview and the iPhone preview use the same **About** row and the same list. The iPhone screens are a design preview. There is no iPhone app yet. In both previews the list is shown, but choosing a language does not change the preview, which stays in English.
+
+![Android preview About, with the underlined Language: System default row](images/android/07-language-about-android.png)
+
+*Android preview: About, then Language: System default.*
+
+![Android preview Language list: System default, English, Deutsch, Español, Français, Dansk, Suomi, Íslenska, Norsk bokmål and Svenska](images/android/08-language-list-android.png)
+
+*Android preview: the Language list.*
+
+![iPhone preview About, with the underlined Language: System default row](images/android/09-language-about-iphone.png)
+
+*iPhone preview: About, then Language: System default.*
+
+![iPhone preview Language list: System default, English, Deutsch, Español, Français, Dansk, Suomi, Íslenska, Norsk bokmål and Svenska](images/android/10-language-list-iphone.png)
+
+*iPhone preview: the Language list. Choosing a language does not change the preview.*
+
 ## Previous preview
 
 
