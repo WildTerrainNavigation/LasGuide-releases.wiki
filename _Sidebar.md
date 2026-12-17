@@ -15,6 +15,7 @@
 - [Crop and map types](Crop-and-Map-Types)
 - [MapAnt maps](MapAnt)
 - [Android companion](Android-companion)
+- [Help and how-to: Android and web preview](Help-and-how-to-Android-and-web-preview)
 
 **Steps (in run order)**
 - [File info and CRS](File-Info-and-CRS)
