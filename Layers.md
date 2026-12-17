@@ -97,7 +97,7 @@ When analysis tools are available, the top of the Layers panel shows:
 
 The list is on the **map toolbar**, not inside the Layers panel.
 
-![The basemap list on the map toolbar](images/menu-basemap-1-6-2.png)
+![The basemap list on the map toolbar](images/menu-basemap-list.png)
 *The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland and Luxembourg. MapAnt entries are comparison basemaps, not LiDAR sources.*
 
 | Basemap | What it is |

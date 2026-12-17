@@ -8,7 +8,7 @@
 - **Suggest a feature** opens the idea form on GitHub (a GitHub account is needed for that form).
 - **Support LasGuide** opens the PayPal page.
 
-![The Help menu with Expert mode off](images/menu-help-simple-1-6-2.png)
+![The Help menu with Expert mode off](images/help-menu-simple.png)
 *The Help menu with Expert mode off: **About LasGuide**, **Help Guide**, **Support LasGuide**, **Report a problem…**, **Suggest a feature**, **Share anonymous usage counts** and **What usage counts are shared…**.*
 
 ## License

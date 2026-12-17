@@ -8,10 +8,10 @@ Processing the raw LiDAR yourself is better when you want a map you can adjust. 
 
 The basemap list above the map, next to **Opacity**. Pick **MapAnt Spain**, **MapAnt Finland**, **MapAnt Switzerland** or **MapAnt Luxembourg**. The chosen MapAnt layer zooms to that country (or to the selected area, if it lies in that country) and is drawn on top of OpenStreetMap at the Opacity slider, not on a white world map.
 
-![MapAnt Spain, zoomed to the country and drawn over OpenStreetMap, with Portugal, France and North Africa still visible around it](images/v153-mapant-spain-over-osm-map.png)
+![MapAnt Spain, zoomed to the country and drawn over OpenStreetMap, with Portugal, France and North Africa still visible around it](images/mapant-spain-over-osm-map.png)
 *MapAnt Spain over OpenStreetMap. MapAnt Spain (mapant.es) © MapAnt ES, CC BY 4.0. Derived from LiDAR-PNOA and BTN25 © Instituto Geográfico Nacional, and OpenStreetMap (ODbL).*
 
-![MapAnt Switzerland in the basemap list, showing an orienteering map around Schwarzenburg](images/v152-mapant-switzerland.png)
+![MapAnt Switzerland in the basemap list, showing an orienteering map around Schwarzenburg](images/mapant-switzerland.png)
 *MapAnt Switzerland around Schwarzenburg, used as a basemap in LasGuide. MapAnt Switzerland (mapant.ch) © MapAnt CH / OCAD AG, CC BY 4.0. Source data © swisstopo. Reprojected to Web Mercator by LasGuide.*
 
 ## How MapAnt is made
@@ -51,7 +51,7 @@ The MapAnt layers in LasGuide are licensed [CC BY 4.0](https://creativecommons.o
 
 **Livelox events (world)** draws [Livelox](https://www.livelox.com/) orienteering events on OpenStreetMap, clustered by count (blue under 10, yellow under 100, red above). Clusters split as you zoom in; a click zooms to them, and a single event shows its name, date and a **View on Livelox** link. Until the worldwide events file has downloaded, or if it can't be, the layer shows the US events.
 
-![Livelox events (world) in the basemap list, with colored clusters of event counts](images/v152-livelox-world.png)
+![Livelox events (world) in the basemap list, with colored clusters of event counts](images/livelox-world.png)
 *Livelox events (world). Orienteering events: Livelox (livelox.com).*
 
 The list also includes **OpenStreetMap** and **LiDAR availability**. → [LiDAR availability](LiDAR-availability)

@@ -171,19 +171,19 @@ Hidden folders whose names start with a dot (for example `.ept-…`, `.state-til
 
 **Show parks** is a tick box inside **View › Find LiDAR…**, and also on the **How to start?** card, not a separate menu item. When it is on, the search finds US parks and draws their outlines on the map. Type a park's name, and a state if you like (e.g. "umstead nc"). Each row shows the name, state, type and park area. Big parks are split into pieces of up to 5×5 km, marked "(part)". Pick one and click **Use park outline +** with a buffer in meters: that outline becomes the Find LiDAR search area. The park lists come with the app (PAD-US 4.1, USGS), so this works offline. A park name with no match falls back to the place search.
 
-![Find a park: searching "umstead" lists William B. Umstead State Park, NC with its park area](images/v143-park-finder.jpg)
+![Find a park: searching "umstead" lists William B. Umstead State Park, NC with its park area](images/park-finder.jpg)
 *The park-finder screenshots below are from an earlier version; the current finder uses the steps and bottom bar shown above.*
 
 The finder also lists US **national forests** near cities (149 forests, in pieces of up to 5×5 km). **Show parks** can also list bundled parks that intersect a drawn or typed box.
 
 **Livelox events:** step 1 lists [Livelox](https://www.livelox.com/) orienteering events for any search area, not only a picked park. Events are grouped by year with a count. Every event has a **View on Livelox** link. Past events are grayed. The list is refreshed daily and a copy comes with the app, so it also works offline. Orienteering events: Livelox (livelox.com). The map's basemap list also has **Livelox events (world)**. → [MapAnt maps](MapAnt#also-in-the-basemap-list)
 
-![Find a park with Livelox events near William B. Umstead State Park listed below the park, and the Livelox credit. The picture shows an older window.](images/v144-park-finder-livelox.jpg)
+![Find a park with Livelox events near William B. Umstead State Park listed below the park, and the Livelox credit. The picture shows an older window.](images/park-finder-livelox.jpg)
 *The picture shows an older window.*
 
 Find LiDAR then shows the **box area** (North/South/East/West) around the park, which is larger than the park area itself.
 
-![Find LiDAR with the Umstead outline on the map; the box corners in two rows and the box area below. The picture shows an older window.](images/v143-park-area-in-find-lidar.jpg)
+![Find LiDAR with the Umstead outline on the map; the box corners in two rows and the box area below. The picture shows an older window.](images/park-area-in-find-lidar.jpg)
 *The picture shows an older window.*
 
 ## Options
@@ -204,7 +204,7 @@ Find LiDAR then shows the **box area** (North/South/East/West) around the park, 
 - **US states.** Kentucky and Pennsylvania tiles are in state plane feet; the app converts state data to UTM meters (NAD83(2011) / UTM of your area, NAVD88 heights in meters).
 - **Old US data.** If the newest USGS data is from before 2010, the finder also links to the **NOAA Digital Coast** viewer, which may have newer LiDAR.
 - **Website-only data.** When a newer set is only on a website (for example a NOAA set you have to order), the finder still picks the newest set it can download directly, shows the newer one grayed out as *Website only*, and gives a plain link to it above the list.
-  ![Find LiDAR: a newer NOAA set grayed out as Website only, with a plain link above the list; the newest set you can download directly is picked. The picture shows an older window.](images/v139-finder-website-only-row.jpg)
+  ![Find LiDAR: a newer NOAA set grayed out as Website only, with a plain link above the list; the newest set you can download directly is picked. The picture shows an older window.](images/finder-website-only-row.jpg)
 *The picture shows an older window.*
 - **Every download is checked** before mapping: the coordinate system, the units, and whether the heights look like feet. → [Accuracy checks](Accuracy-Checks)
 - **Search area vs crop area.** The search area is a thin gray outline with its own **Clear**. A crop area you draw on the map is also used as the search area. See [Crop and map types](Crop-and-Map-Types).

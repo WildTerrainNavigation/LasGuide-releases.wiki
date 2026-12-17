@@ -2,10 +2,10 @@
 
 > **Select vs. Crop.** **Select** grabs an area and brings in the 2×2 km tiles that cover it, shown with a solid red outline (#d32f2f). **Crop** trims those tiles down to just what you need, shown with a dashed blue line (#1e6fd9), and anything outside it is left off the map.
 
-![Two LiDAR tiles, not yet run (dark gray file outlines). The crop is the dashed blue line; the ground outside it is dimmed](images/v153-select-vs-crop-map.png)
+![Two LiDAR tiles, not yet run (dark gray file outlines). The crop is the dashed blue line; the ground outside it is dimmed](images/select-vs-crop-map.png)
 *Dashed blue (#1e6fd9) = crop area. Selected 2×2 km tiles are solid red (#d32f2f). Tiles not run yet are dark gray, a running tile is purple, a finished tile is green and a failed tile is magenta. The Output path in the full window is from the test capture.*
 
-![The same view in the main window, with Crop on in Expert mode. The picture shows an older window.](images/v153-select-vs-crop.png)
+![The same view in the main window, with Crop on in Expert mode. The picture shows an older window.](images/select-vs-crop.png)
 *The picture shows an older window.*
 
 ## Where downloads are saved
@@ -15,7 +15,7 @@ LiDAR from **Find LiDAR…** (USGS, NOAA, Kentucky, Pennsylvania, New York, NRCa
 ## Crop area
 First pick your tiles with **① Select area**. Then map toolbar › **② Crop area (optional)** (grayed out until tiles are selected), then **Box** (drag) or **Polygon** (click corners; double-click, Enter or click the first corner to finish).
 
-![Drawing a crop polygon. The picture shows an older window.](images/v133-crop-draw.jpg)
+![Drawing a crop polygon. The picture shows an older window.](images/crop-draw.jpg)
 *The picture shows an older window.*
 
 - Only points inside are kept. The map and contours are blank outside the crop and outside your data.
@@ -23,13 +23,13 @@ First pick your tiles with **① Select area**. Then map toolbar › **② Crop 
 - **Clear crop and selection** drops everything picked at once: the polygon being drawn, the crop and the selected tiles. It's there in Simple mode too.
 - **Files › New project…** starts over after asking. Nothing is deleted from disk.
 
-![New project asks first; Cancel is the default. The picture shows an older window.](images/v133-new-project-warning.jpg)
+![New project asks first; Cancel is the default. The picture shows an older window.](images/new-project-warning.jpg)
 *The picture shows an older window.*
 
 
 ### Step by step
 ![The map toolbar, Expert mode on](images/map-toolbar-light.png)
-*The map toolbar, Expert mode on: basemap list and **Opacity** (70 %), the alignment check, **Zoom to your area**, **Pan**, **Box** / Polygon, **Crop**, **Clear crop**, **Undo crop** and **Clear all**. Since 1.6.5 the overlay buttons are the **Show:** checkboxes (Hillshade, Vegetation, Slope, Water, Streams, Cliffs) and **No basemap** is a **Basemap** picker (None or OpenStreetMap); the picture shows the older buttons. **Streams** stays grey until there are streams. **Full-screen map** (⤢) sits beside Zoom to your area. **Green opacity** in Tune sets how strong the greens are.*
+*The map toolbar, Expert mode on: basemap list and **Opacity** (70 %), the alignment check, **Zoom to your area**, **Pan**, **Box** / Polygon, **Crop**, **Clear crop**, **Undo crop** and **Clear all**. The overlay buttons are the **Show:** checkboxes (Hillshade, Vegetation, Slope, Water, Streams, Cliffs) and **No basemap** is a **Basemap** picker (None or OpenStreetMap); the picture shows the older buttons. **Streams** stays grey until there are streams. **Full-screen map** (⤢) sits beside Zoom to your area. **Green opacity** in Tune sets how strong the greens are.*
 
 **1. Select your tiles with ① Select area, then press ② Crop area (optional) and pick Box or Polygon.** The map zooms to your files first. A note at the bottom of the map says what to do.
 
@@ -38,7 +38,7 @@ First pick your tiles with **① Select area**. Then map toolbar › **② Crop 
 - **Polygon:** click to add corners. A dashed line follows the pointer. Finish with a double-click, **Enter**, or a click on the first corner. **Backspace** removes the last corner. **Esc** or right-click cancels.
 - **A polygon that crosses itself** keeps its corners: the crossing edges are drawn black with a yellow edge and the label reads "area: – (crosses itself)". Fix the corners and double-click to finish.
 
-  ![A self-crossing crop polygon: the crossing edges black with a yellow edge, and "area: – (crosses itself)". The picture shows an older window.](images/v144-bowtie-area-label.jpg)
+  ![A self-crossing crop polygon: the crossing edges black with a yellow edge, and "area: – (crosses itself)". The picture shows an older window.](images/bowtie-area-label.jpg)
 *The picture shows an older window.*
 
 

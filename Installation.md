@@ -3,7 +3,7 @@
 Download a ready-to-run build for Windows, macOS or Linux. You don't need Python. Everything runs on your own computer: see [Privacy](Privacy) for what goes online.
 
 ## Where to find it
-The current release is **v1.6.5** (11 December 2026). All builds are on the public [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). Each release also has a `SHA256SUMS.txt` file for checking downloads. The current files are named exactly: `LasGuide-Setup-x64.exe`, `LasGuide-windows-x64.zip`, `LasGuide-macos-arm64.dmg`, `LasGuide-macos-arm64.zip`, `LasGuide-macos-x86_64.dmg`, `LasGuide-macos-x86_64.zip`, `LasGuide-linux-x86_64` and `SHA256SUMS.txt`.
+All builds are on the public [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest). Each release also has a `SHA256SUMS.txt` file for checking downloads. The current files are named exactly: `LasGuide-Setup-x64.exe`, `LasGuide-windows-x64.zip`, `LasGuide-macos-arm64.dmg`, `LasGuide-macos-arm64.zip`, `LasGuide-macos-x86_64.dmg`, `LasGuide-macos-x86_64.zip`, `LasGuide-linux-x86_64` and `SHA256SUMS.txt`.
 
 | System | File | Notes |
 |---|---|---|
@@ -23,25 +23,25 @@ The current release is **v1.6.5** (11 December 2026). All builds are on the publ
 **1. Run the installer.** Download `LasGuide-Setup-x64.exe` from the [releases page](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and double-click it. If **SmartScreen** says "Windows protected your PC", click **More info**, then **Run anyway**. The app isn't code-signed.
 
 **2. Choose the install mode.**
-![The "Select install mode" dialog: "LasGuide can be installed for you only, or for all users", with "Install for me only (recommended)" highlighted](images/v136-install-01-mode.png)
+![The "Select install mode" dialog: "LasGuide can be installed for you only, or for all users", with "Install for me only (recommended)" highlighted](images/install-01-mode.png)
 This is the first window you'll see. Click **Install for me only (recommended)**. It needs no admin rights. "Install for all users" asks for an administrator password.
 
 **3. Check the folder.**
-![Select Destination Location page: "Where should LasGuide be installed?" with the default folder under AppData\Local\Programs\LasGuide](images/v136-install-02-destination.png)
+![Select Destination Location page: "Where should LasGuide be installed?" with the default folder under AppData\Local\Programs\LasGuide](images/install-02-destination.png)
 The default folder is `C:\Users\<you>\AppData\Local\Programs\LasGuide`. Keep it and click **Next**. If an older LasGuide install is already present, the installer upgrades it in its existing folder, and your settings, logs, recent projects and tile cache move over on first start.
 
 **4. Pick extra tasks.**
-![Select Additional Tasks page with two unchecked options, "Create a desktop shortcut" and "Open .laz / .las files with LasGuide", and the Next button](images/v136-install-03-tasks.png)
+![Select Additional Tasks page with two unchecked options, "Create a desktop shortcut" and "Open .laz / .las files with LasGuide", and the Next button](images/install-03-tasks.png)
 1. **Create a desktop shortcut**: off by default.
 2. **Open .laz / .las files with LasGuide**: off by default. Check it if you want to double-click LiDAR files to open them in the app.
 3. **Next** takes you to the summary.
 
 **5. Install.**
-![Ready to Install page: "Setup is now ready to begin installing LasGuide on your computer", listing the destination folder, with the Install button](images/v136-install-04-ready.png)
+![Ready to Install page: "Setup is now ready to begin installing LasGuide on your computer", listing the destination folder, with the Install button](images/install-04-ready.png)
 Check the summary and click **Install**. It takes a few seconds.
 
 **6. Finish.**
-![Completing the LasGuide Setup Wizard page with "Launch LasGuide" checked](images/v136-install-05-finish.png)
+![Completing the LasGuide Setup Wizard page with "Launch LasGuide" checked](images/install-05-finish.png)
 Leave **Launch LasGuide** checked and click **Finish**. Next time, start the app from the Start menu.
 
 **7. First launch.**
@@ -60,7 +60,7 @@ The portable app keeps its settings and `work` folder next to the `.exe` if that
 2. Open the `.dmg` and drag `LasGuide.app` onto **Applications**.
 3. **The first time only:** in Applications, **right-click (or Ctrl-click) LasGuide → Open**, then click **Open** again. The builds aren't signed or notarized by Apple (ad-hoc / unsigned), so a normal double-click shows "unidentified developer" or "can't be opened". If there's no Open button (newer macOS), go to **System Settings → Privacy & Security** and click **Open Anyway**. Or run this in Terminal: `xattr -dr com.apple.quarantine /Applications/LasGuide.app`
 4. The app opens. The window has the same **Files / View / Help** menus as on Windows; macOS also shows its own menu bar at the top of the screen.
-   ![LasGuide on macOS Apple Silicon](images/v145-macos-arm64-main.jpg)
+   ![LasGuide on macOS Apple Silicon](images/macos-arm64-main.jpg)
    *On Apple Silicon (CI smoke run). Menus match Windows; see [Menus](Menus).*
 5. **pullauta on Mac:** it is **not** bundled. The first time you press **Start**, LasGuide downloads the matching pullauta for your CPU. That needs network once (unless `pullauta` is already on your PATH or next to the app).
 

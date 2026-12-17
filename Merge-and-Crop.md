@@ -81,7 +81,7 @@ The numbers are always in the CRS the crop runs in, and the size line names its 
 - In testing, two King County tiles were merged and cropped to 1 981 × 849 m (about 3.9 M of 9.0 M points kept) in 12 seconds.
 - For tiling a large job, see [Large areas](Large-Areas).
 
-- A **Crop** box that does not overlap the data ends the run with "The crop box doesn't overlap the data, so no points were kept…". Before 1.6.4 the run raised an error and never ended.
+- A **Crop** box that does not overlap the data ends the run with "The crop box doesn't overlap the data, so no points were kept…". Older builds raised an error and never ended.
 - The "All tiles already have a map. Re-process them?" question comes first, before any pre-processing or cropping. **Cancel** leaves everything as it was.
 
 ## See also

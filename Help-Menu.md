@@ -2,7 +2,7 @@
 
 **Help ▾** has About, the Help Guide, problem reports, feature ideas, Support LasGuide and usage counts. In **Expert mode**, it also has **Copy diagnostics** and **Open logs folder**. The full **Files / View / Analysis / Help** list is on [Menus](Menus).
 
-![The Help menu with Expert mode on adds Copy diagnostics and Open logs folder after Suggest a feature](images/menu-help-expert-1-6-2.png)
+![The Help menu with Expert mode on adds Copy diagnostics and Open logs folder after Suggest a feature](images/help-menu-expert.png)
 *The Help menu with Expert mode on adds **Copy diagnostics** and **Open logs folder** after **Suggest a feature**.*
 
 | Item | What it does |

@@ -4,12 +4,12 @@
 
 Tune vegetation has three density cuts: Runnable forest (405), Slow running (406), Walk (408) and Fight (410), default 30 / 60 / 85. A fixed legend above the bar always shows the four words with the ISOM code underneath in grey. When the panel is too narrow for four columns, the legend switches to two rows of two so every word stays whole. A **Green opacity** slider (default 70 %) sets how strongly the greens cover the map. The live greens update while you drag the Tune sliders, including over the Vegetation preview and in a Compare pane showing Vegetation. After Vegetation, a line shows how much of the area is each of the four classes; the shares add up to 100.
 
-The screenshot below is the Tune pane. The older **Vegetation preview** window, which had its own tone sliders, was retired in 1.6.3; Tune now drives the live map overlay. For the tool placement see [Analysis Suite](Analysis-Suite).
+The screenshot below is the Tune pane. The older **Vegetation preview** window, which had its own tone sliders, was retired; Tune now drives the live map overlay. For the tool placement see [Analysis Suite](Analysis-Suite).
 
 ![The Tune pane after LiDAR analysis, with Compare open](images/screens/tune-pane.png)
 *The Tune pane after LiDAR analysis, with Compare open. Vegetation stays pinned: **Default**, **More runnable** and **Less runnable**, the density bar, **Green opacity**, and **Save for Make map** / **Revert**. The left pane is **Before**, drawn on the OpenStreetMap basemap; the right pane is **Vegetation**, the same picture with the vegetation greens. The status line says to tune the layers, then press Make map.*
 
-The rest of this page is background on the three ISOM greens (runnability) and how a density-from-LiDAR analysis is meant to work. Since 1.6.4, **Isolated trees** works too: turn it on in Tune (Expert) and the lone trees are drawn as 417 on the preview and in the saved map. See [Analysis Suite](Analysis-Suite) and [Proposed releases](Proposed-releases).
+The rest of this page is background on the three ISOM greens (runnability) and how a density-from-LiDAR analysis is meant to work. **Isolated trees** works too: turn it on in Tune (Expert) and the lone trees are drawn as 417 on the preview and in the saved map. See [Analysis Suite](Analysis-Suite) and [Proposed releases](Proposed-releases).
 
 LasGuide looks at how *dense* the vegetation is in the first 3 meters above the ground — the layer that actually gets in a runner’s way — and turn that into the three familiar greens on an orienteering map. The official rules do not set a height cut-off. The 3 m split is common mapping practice, not an IOF rule. [1][3][4][6][7]
 

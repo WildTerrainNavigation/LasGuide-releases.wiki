@@ -20,10 +20,10 @@ Good to know:
 - LasGuide asks first before areas over 20 × 20 km or runs over about 1 hour.
 - You don't need to merge anything yourself, and you don't need the **Merge** option in the Merge/Crop tab.
 
-![Split and merge: one 6 × 6 km file cut into 9 blocks of 2 × 2 km, mapped and merged into one map with no visible seams](images/v136-merged-quicklook.jpg)
+![Split and merge: one 6 × 6 km file cut into 9 blocks of 2 × 2 km, mapped and merged into one map with no visible seams](images/merged-quicklook.jpg)
 *One 6 × 6 km file, cut into 9 blocks of 2 × 2 km, mapped and merged into one `merged_map.png`. This capture is from an earlier build; the current filename is `merged_map.png`.*
 
-![Before and after: older builds gave the .omap four background pictures, one per block; current builds give it one, merged_map.png](images/v137-omap-template-before-after.png)
+![Before and after: older builds gave the .omap four background pictures, one per block; current builds give it one, merged_map.png](images/omap-template-before-after.png)
 *The .omap background for a split area (a 4-block example). Left: one picture per block (older). Right: one picture for the whole area (current).*
 
 ## Where to find it
@@ -58,7 +58,7 @@ There's no separate screen. Large areas use the normal flow: [Simple mode](Simpl
 - **Preview:** the map preview shows very big maps too (a 24 000 × 24 000 pixel map takes about 15 s). The sharper zoomed-in preview is made for map pictures up to about 150 million pixels; bigger maps keep the normal preview when you zoom in.
 - **.omap backgrounds:** after a split run, the .omap uses the single `merged_map.png` as its map picture. LasGuide copies it into the `omap-<time>` folder next to the .omap, with its world file (and its projection file when there is one). The log says *One map image for the whole area*. The hillshade and the 0.2 m detail contours are still one picture per block. If there is no usable merged map (for example only one block, or `merged_map.png` is older than the blocks or doesn't cover them), the .omap keeps one picture per block.
 - **Tile joins:** contours in the .omap are joined across tile edges (gaps up to 3 m), and the merged 0.2 m template has no white line along the joins. After a merge, the log says whether any join has a gap. → [Accuracy checks](Accuracy-Checks)
-  ![Contours at a tile edge in the .omap: stopped short before, joined after](images/v139-contour-join-before-after.jpg)
+  ![Contours at a tile edge in the .omap: stopped short before, joined after](images/contour-join-before-after.jpg)
 - **Over 20 × 20 km** works, but takes a long time.
 - `work/` can get big. Clear it from **Work folder** when you're done. The run's working files are deleted after a successful run unless **Keep working files** is ticked. → [Settings and options](Settings-and-Advanced-Options#where-files-live)
 - **Scale 1:7 500:** Map tab → **Map type** → **Forest 1:7500 (ISOM, 150% enlargement)** sets pullauta's symbol scale to 0.75. The .omap uses 1:7500 too. → [Map generation](Map-Generation)

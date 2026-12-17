@@ -50,8 +50,8 @@ Need help with one part of the window? Each step on the step bar, each Run progr
 Also: [Accuracy checks](Accuracy-Checks) · [MapAnt maps](MapAnt) · [How US LiDAR download works](Finding-and-Downloading-US-LiDAR) · [Feedback and license](Feedback-and-License) · [Privacy](Privacy) · [About LasGuide](About)
 
 ## Downloads
-The current release is **v1.6.5**. Ready-to-run builds for Windows, Mac and Linux are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest): `LasGuide-Setup-x64.exe`, `LasGuide-windows-x64.zip`, `LasGuide-macos-arm64.dmg` and `.zip`, `LasGuide-macos-x86_64.dmg` and `.zip`, `LasGuide-linux-x86_64`, and `SHA256SUMS.txt`. How to install: [Installation](Installation). What changed: [Version history](Version-History). What's next: [Proposed releases](Proposed-releases). Analysis tools: [Analysis Suite](Analysis-Suite).
+Ready-to-run builds for Windows, Mac and Linux are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest): `LasGuide-Setup-x64.exe`, `LasGuide-windows-x64.zip`, `LasGuide-macos-arm64.dmg` and `.zip`, `LasGuide-macos-x86_64.dmg` and `.zip`, `LasGuide-linux-x86_64`, and `SHA256SUMS.txt`. How to install: [Installation](Installation). What changed: [Version history](Version-History). What's next: [Proposed releases](Proposed-releases). Analysis tools: [Analysis Suite](Analysis-Suite).
 
-**Android companion:** LasGuide maps on your phone, with GPS and field notes. The current Android release is **1.5.5**. See [Android companion](Android-companion).
+**Android companion:** LasGuide maps on your phone, with GPS and field notes. See [Android companion](Android-companion).
 
 *Most screenshots on this wiki were taken on a Linux test machine with sample data. Current window pictures live under `images/screens/` with fixed names, so a later release can replace the file without changing the page. Where a picture is older, its caption says what the window does now. The same window looks the same on Windows and Mac.*

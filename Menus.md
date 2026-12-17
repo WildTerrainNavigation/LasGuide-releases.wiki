@@ -69,7 +69,7 @@ The numbered steps, plus **Declination…** and **Output files**, sit on the [st
 ![Files › Settings…](images/screens/settings.png)
 *Files › Settings… is a window with seven pages in a list on the left: **General**, **Folders & saving**, **Map defaults**, **Processing**, **Tools**, **Network & data** and **Advanced**.*
 
-![Settings, Tools page: WhiteboxTools and the map program](images/dialog-settings-tools-1-6-2.png)
+![Settings, Tools page: WhiteboxTools and the map program](images/dialog-settings-tools.png)
 *The **Tools** page: **WhiteboxTools** (**Set up…**, **Locate a copy…**, **Check again**) and the **Map program** download, which LasGuide also runs by itself on the first run. WhiteboxTools is used for **Contours** and the **Advanced** tools, not for Generate DEM or the CREATE **Slope** button. Setup lives here; the "Whitebox not found – Set up" notice is only in the **Advanced ▾** tools menu.*
 
 ### Add files… and Add folder…
@@ -125,7 +125,7 @@ The **Analysis** menu is part of the Expert workflow. It appears when **④ Buil
 
 → Full page: [Help menu](Help-Menu)
 
-![The Help menu with Expert mode on adds Copy diagnostics and Open logs folder](images/menu-help-expert-1-6-2.png)
+![The Help menu with Expert mode on adds Copy diagnostics and Open logs folder](images/help-menu-expert.png)
 *The Help menu with Expert mode on adds **Copy diagnostics** and **Open logs folder**. Those two also live in About and on the log's **…** menu.*
 
 | Item | What it does | Off | On |
@@ -190,7 +190,7 @@ The right-hand pane changes with the mode. With **Expert mode off**, the **Layer
 
 The map toolbar above the preview has the **basemap** list (OpenStreetMap, Satellite (Esri), OpenTopoMap, Topo (Esri), LiDAR availability, Livelox events (world), MapAnt for Spain, Finland, Switzerland and Luxembourg, and Blank (offline)), an **Opacity** slider, a **Basemap** picker (None or OpenStreetMap), a **Show:** row of checkboxes (Hillshade, Vegetation, Slope, Water, Streams and Cliffs), and **Zoom to your area**.
 
-![The basemap list on the map toolbar](images/menu-basemap-1-6-2.png)
+![The basemap list on the map toolbar](images/menu-basemap-list.png)
 *The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland and Luxembourg. MapAnt entries are comparison basemaps, not LiDAR sources. They sit on OpenStreetMap at the Opacity slider. Find LiDAR does not ask you to pick MapAnt instead of LiDAR — switch the basemap here if you want to compare.*
 
 ## Log section

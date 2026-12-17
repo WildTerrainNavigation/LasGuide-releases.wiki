@@ -83,13 +83,13 @@ LasGuide does not delete these files for you. They stay until you remove them:
 
 A progress window shows the download (for example "Downloading WhiteboxTools… 0.5 of 8.0 MB") and you can Cancel. The window stays responsive. On success, LasGuide says WhiteboxTools is ready, the Raster DEM status line shows the installed path, and **Make contours from DEM…** is enabled when a DEM is loaded. On failure, a plain error names the reason and offers **Retry**, **Open page** and **Cancel**.
 
-![Download WhiteboxTools dialog: MIT licence, about 25 MB, from whiteboxgeo.com, with Download, Open page and Cancel](images/v152-wbt-download.png)
+![Download WhiteboxTools dialog: MIT licence, about 25 MB, from whiteboxgeo.com, with Download, Open page and Cancel](images/wbt-download.png)
 *The download dialog. The “Saved in” path in this shot is from the test capture.*
 
-![Download WhiteboxTools progress window with a determinate bar and Cancel](images/v153-wbt-progress.png)
+![Download WhiteboxTools progress window with a determinate bar and Cancel](images/wbt-progress.png)
 *Progress during a test capture (the download was paused, not a real 8 MB file).*
 
-![WhiteboxTools download failed, with a plain error, Retry, Open page and Cancel](images/v153-wbt-error-retry.png)
+![WhiteboxTools download failed, with a plain error, Retry, Open page and Cancel](images/wbt-error-retry.png)
 *Error with Retry, from a test capture that mocked a failed secure connection.*
 
 **Generate DEM** uses the built-in engine only. There is no separate engine to install, and there is no PDAL choice on the Hillshade tab. A settings file that still names another engine is read as the built-in one.

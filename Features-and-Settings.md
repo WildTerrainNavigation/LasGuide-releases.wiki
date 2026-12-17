@@ -140,7 +140,7 @@ Builds contour lines from the DEM with **WhiteboxTools** (`ContoursFromRaster`).
 
 Header in the app: **Whitebox tools · Expert mode**. These need a DEM first (status: **Needs a DEM – press Generate DEM**), and most need WhiteboxTools. **Vegetation** is built-in and does not use WhiteboxTools.
 
-**Relief:** Smoothed contours, Slope, Knolls & depressions, Terrain shape (geomorphons), Cliff candidates, Openness, Ruggedness (TRI), Multiscale TPI, Multi-direction hillshade. Since 1.6.5 **Openness** is made by LasGuide from the DEM itself, with no paid Whitebox extension.
+**Relief:** Smoothed contours, Slope, Knolls & depressions, Terrain shape (geomorphons), Cliff candidates, Openness, Ruggedness (TRI), Multiscale TPI, Multi-direction hillshade. **Openness** is made by LasGuide from the DEM itself, with no paid Whitebox extension.
 
 **Vegetation & water:** Vegetation (built-in), Canopy height, Streams & drainage.
 
@@ -199,7 +199,7 @@ Two views side by side. When vegetation is ready, the left pane starts as **Befo
 | **Marsh sensitivity (308)** | **6** | 0–10 | **Saved.** **0** removes marsh from the last run. |
 | **Smallest lake or pond (301)** | The map type's own minimum | 100 m² to 2 ha | **Saved.** Can only raise the detector's minimum: Forest **500 m²**, Sprint **100 m²**. A project saved before keeps every lake. |
 
-How the streams are drawn (1.6.4):
+How the streams are drawn:
 
 - Short side spurs (the 10–20 m legs off a stream) are left off the preview and the map file when they are shorter than the symbol's minimum length at the map scale.
 - A dashed stream that stops and starts again is drawn as one line, following the ground downhill to the next stream. A dashed gap is joined along the flow for at most 500 m on the ground; that distance is not scaled by the map scale.
@@ -208,9 +208,6 @@ How the streams are drawn (1.6.4):
 - A stream never steps down to a lighter symbol downstream, and streams are kept off roads. A steep stream bed stays seasonal 306.
 - The preview and the map file use the same lines. When a project has no OpenStreetMap roads, the Log says so once, and the same sentence appears once on the Water panel.
 - Moving the stream sliders redraws the preview faster: the ground slope and hill position are worked out once per area.
-
-Since 1.6.5:
-
 - A stream is not drawn along the edge of the data (a tile seam or a no-data edge): a straight run of 50 m or more within 25 m of the edge is left out. A stream that crosses into the edge is kept.
 - On screen each line follows the zoom: its map width at the map scale (0.27 mm for 304 and 305, 0.18 mm for 306) in pixels, at least 1 px (2 px for 304), at most 4 px for 304 and 3 px for 305 and 306. Zoomed out to 1 km they no longer swamp the map, and seasonal 306 stays dashed. Small stream 305 is as thick as dashed 306, so 306 is the lighter line by its gaps.
 - Panning, zooming and ticking **Streams** redraw the lines much faster, and moving a vegetation or canopy slider no longer re-traces them.
@@ -248,8 +245,8 @@ These widgets are shown but disabled, with the tip **Coming in a later version**
 | Map / layer opacity | **70** | 0–100 | Display only |
 | **Extracted** opacity | **60** | 0–100 | OSM lines on screen |
 | Finder layers (slope, depressions) | **100** | 0–100 | Display only |
-| **Show:** checkboxes | — | **Hillshade**, **Vegetation**, **Slope**, **Water**, **Streams**, **Cliffs** | One row of ticks above the map (1.6.5; they replace the overlay chips). A tick redraws the picture at once from the layers it already has, and changes only what you see, never the map file. They are saved with the project and stay hidden until a map or analysis layer exists. A checkbox with nothing to show is greyed; its tip says why, and a click offers to run the analysis that makes it. |
-| **Basemap** | OpenStreetMap | **None** or **OpenStreetMap** | Replaces the old **No basemap** button (1.6.5). |
+| **Show:** checkboxes | — | **Hillshade**, **Vegetation**, **Slope**, **Water**, **Streams**, **Cliffs** | One row of ticks above the map (they replace the overlay chips). A tick redraws the picture at once from the layers it already has, and changes only what you see, never the map file. They are saved with the project and stay hidden until a map or analysis layer exists. A checkbox with nothing to show is greyed; its tip says why, and a click offers to run the analysis that makes it. |
+| **Basemap** | OpenStreetMap | **None** or **OpenStreetMap** | Replaces the old **No basemap** button. |
 | **Show vegetation** | On | | |
 | **Show water** | Off | | Water / streams preview |
 | **Seasonal streams from** | **1 ha** (10,000 m²) | **1,000 m²–50 ha** | **Saved.** See [Water](#water). |

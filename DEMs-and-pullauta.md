@@ -21,7 +21,7 @@ People use “DEM” in two ways, which is why the other three letters matter:
 
 A LiDAR **point cloud** is different. It is not a grid. It is millions of individual returns: ground, leaves, branches, roofs. Intermediate returns between the treetop and the ground are what tell you about undergrowth. A DTM and a DSM throw those mid-height hits away. [7]
 
-![Cross-section of a hillside](images/dsm-dtm-chm-1-6-2.png)
+![Cross-section of a hillside](images/dsm-dtm-chm-diagram.png)
 *Cross-section of a hillside: the DSM follows the treetops and a roof, the DTM follows the bare ground, and the gap between them is the canopy-height model.*
 
 A CHM is useful if you want to know how tall the forest is. It is **not** the same as orienteering greens. A 20 m pine stand with clean trunks can be white forest; a 2 m thicket can be fight. Height alone cannot tell those apart. The greens depend on how *dense* the vegetation is in the first few meters, which you get from the point cloud, not from a CHM. [4][5][6][7] See [Vegetation analysis](Vegetation-analysis) for how LasGuide classifies those greens.
@@ -30,7 +30,7 @@ A CHM is useful if you want to know how tall the forest is. It is **not** the sa
 
 pullauta is a GPL-3.0 program that turns a LAS, LAZ or XYZ point cloud into an orienteering base map: two 600 dpi PNG images (one with depressions marked, one without), vegetation rasters, and DXF vectors for contours, form lines, knolls and cliffs, ready to finish in OCAD or OpenOrienteering Mapper. [3]
 
-![Two paths](images/dem-pipelines-1-6-2.png)
+![Two paths](images/dem-pipelines-diagram.png)
 *Two paths: **pullauta** goes from the points to vegetation, contours and cliffs, and the map files; the DEM path goes from the points or a national DEM to a ground grid, then contours, hillshade and slope.*
 
 In outline, this is what it does.
