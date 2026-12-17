@@ -98,7 +98,7 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 
 | Term | Meaning |
 |---|---|
-| **pullauta (the map program)** | The program LasGuide runs to build the orienteering map (contours, vegetation, cliffs) from LiDAR. It is a separate program under the GPL-3.0, credited in [About](About). The first run may download it (needs internet once); Settings › Tools shows whether it is found and has **Download latest**. |
+| **pullauta (the map program)** | Also called KP (Karttapullautin). KP is the LiDAR analysis that builds the map from the point cloud. The program LasGuide runs to build the orienteering map (contours, vegetation, cliffs) from LiDAR. It is a separate program under the GPL-3.0, credited in [About](About). The first run may download it (needs internet once); Settings › Tools shows whether it is found and has **Download latest**. |
 | **WhiteboxTools** | A separate terrain-tools package (from whiteboxgeo.com) used for some analysis, notably **Contours** and the **Advanced ▾** items. It is not bundled; Settings › Tools has **Set up…** and **Locate a copy…**. Advanced Whitebox parameters write tool output files; they do not change symbols in the saved `.omap`. |
 | **MapAnt** | Ready-made orienteering maps, shown as a comparison basemap over OpenStreetMap. Credited on the map and in About. They are not LiDAR downloads. See [MapAnt maps](MapAnt). |
 | **OpenStreetMap (OSM)** | The map data used for **② Extract map data** (roads, paths, buildings and water) and for the basemap. Data © OpenStreetMap contributors (ODbL). |
@@ -116,7 +116,7 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 | **Make map** | The button that builds the map file. It stays grey until LiDAR analysis has finished successfully for the current files and area. |
 | **Run progress** | The chips in the left panel (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map terrain**, **Map**) that show each preparation step's state. **Map terrain** is the DEM step. |
 | **Process options** | The panel with the Map tab and the Expert tabs (Reproject, Merge / Crop, Hillshade, Raster DEM). |
-| **Analysis Suite** | The Expert set of tools (Generate DEM, Hillshade, Contours, Slope, Depressions, Vegetation, Compare) and the sliders that drive the saved map. See [Analysis Suite](Analysis-Suite). |
+| **Analysis Suite** | The Make map adjusters: Tune sliders, Compare, and the tool rows for vegetation, streams, cliffs, and the rest. KP (pullauta) is the LiDAR analysis that builds the map, and it is not the analysis suite. See [Analysis Suite](Analysis-Suite). |
 | **Compare ◧** | Side-by-side views inside the main window. The left pane starts as **Before** (the saved vegetation picture) and the right as **Your changes**. **Linked** keeps pan and zoom together. The wheel zooms the right pane about the pointer. **⇄** swaps the pictures, captions and dropdowns. |
 | **Before** | Compare's left pane: the saved vegetation picture. |
 | **Your changes** | Compare's right pane: the same picture with the greens of the current settings. |
