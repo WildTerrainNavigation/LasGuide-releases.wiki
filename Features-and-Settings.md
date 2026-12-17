@@ -313,7 +313,7 @@ Step-bar scale choices: **Scale: 1:4,000** … **1:15,000**.
 
 **How it is handled.**
 
-- **Off (Simple):** **Find LiDAR** › **Extract map data** › **Make map** › **Adjust map** › **Output**. After LiDAR work, the `.omap` is saved for you.
+- **Off (Beginner):** **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**. After LiDAR work, the `.omap` is saved for you.
 - **On (Expert):** **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…**, **Output files**. After LiDAR analysis the right pane is **Tune**, and the one blue button becomes **Make map** once a DEM exists. The analysis tools appear when **④ Build map file** is the current step, or the project already has a built map.
 
 **Files / View / Analysis / Help** stay in the menu bar in both modes. **View** has **Collapse all sections** / **Expand all sections**.

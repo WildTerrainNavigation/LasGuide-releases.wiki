@@ -37,7 +37,52 @@ Times are in Europe/Bucharest (UTC+2). These are not public releases. There are 
 
 Times are in Europe/Bucharest (UTC+2).
 
-### 1.6.5 (Windows, Mac and Linux) — current latest
+### 1.7.0 (Windows, Mac and Linux) — current latest
+
+[Download v1.7.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.7.0)
+
+- Released 17 December 2026, 15:49 (UTC+2)
+- Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
+- Commit `3a695bf5dc03aedcc5e0a2a2baba77a5021e1b08` (`3a695bf`)
+- Build run number: 50058942350
+
+### 1.6.9 (Windows, Mac and Linux)
+
+[Download v1.6.9](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.9)
+
+- Released 14 December 2026, 11:16 (UTC+2)
+- Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
+- Commit `99ff9c9b8e0552581efac34ccc4bcf38fd32f37a` (`99ff9c9`)
+- Build run number: 49236761608
+
+### 1.6.8 (Windows, Mac and Linux)
+
+[Download v1.6.8](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.8)
+
+- Released 14 December 2026, 00:04 (UTC+2)
+- Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
+- Commit `91c2d12b82c9f1c70eb3294bfeeedda4474c994c` (`91c2d12`)
+- Build run number: 49163551959
+
+### 1.6.7 (Windows, Mac and Linux)
+
+[Download v1.6.7](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.7)
+
+- Released 13 December 2026, 17:12 (UTC+2)
+- Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
+- Commit `bd16348a0777d1361fa6ac687abccaca4e3862b7` (`bd16348`)
+- Build run number: 49119947248
+
+### 1.6.6 (Windows, Mac and Linux)
+
+[Download v1.6.6](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.6)
+
+- Released 13 December 2026, 04:23 (UTC+2)
+- Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
+- Commit `b8d24f2f4462c5f95752d7d4bf2a17cd5a593ff0` (`b8d24f2`)
+- Build run number: 49050793593
+
+### 1.6.5 (Windows, Mac and Linux)
 
 [Download v1.6.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.5)
 
@@ -64,7 +109,7 @@ Times are in Europe/Bucharest (UTC+2).
 - Commit `3b32b778c0f61104af87231c6a4cf21d5ba1b421` (`3b32b77`)
 - Build run number: 47759168916
 
-### 1.5.5 (Android) — current latest Android
+### 1.5.5 (Android)
 
 [Download android-v1.5.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.5)
 

@@ -1,6 +1,6 @@
 # Version history
 
-What changed in each release, newest first. The newest **published** desktop release is **1.6.5** (11 December 2026). The current Android companion is **1.5.5** (7 December 2026). Published downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.5). The other pages describe the app as it works now and do not name a version. Some pictures are older; their captions say what the window does now.
+What changed in each release, newest first. The newest **published** desktop release is **1.7.0** (17 December 2026). The current Android companion is **1.5.9** (17 December 2026). Published downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.9](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.9). The other pages describe the app as it works now and do not name a version. Some pictures are older; their captions say what the window does now.
 
 LasGuide is free for non-commercial use. Greyed controls marked **Coming in a later version** are not working features yet. In 1.6.3 that list was Isolated trees, Form line position, Extra contours and roofs. Boulder detection works, and since 1.6.4 so does Isolated trees (417).
 
@@ -59,6 +59,54 @@ LasGuide Android is free for non-commercial use. The phone plans the project; [L
 - **Updates:** on every open (at most once an hour) the app checks for a newer published Android release. Drafts, previews and desktop releases are ignored.
 - **Also in this release:** dark mode follows the system; hints are a banner at the top of the map; Draw and Notes toolbars keep Select, Undo, Redo, Finish, Delete and Done on a second row; Search, Close, and Map / Notes / GPS / Layers are at least 48 dp tall; the area box is a dashed blue outline with a white halo.
 - **Not in this release:** the vegetation density overlay and sliders. Vegetation codes 405, 406, 408 and 410 remain as labels on field notes.
+
+## v1.7.0 (2026-12-17)
+*What's new in 1.7.0: bug fixes on top of 1.6.9. The startup screen no longer stays over the map after tiles are added. A run checks free disk space before it starts. Beginner uses the same steps and step names as Expert. Save, Start fresh and New project keep the project in the right folder. Published 17 December 2026 as the full release: [v1.7.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.7.0).*
+
+LasGuide is free for non-commercial use.
+
+- **Startup:** the "Loading LiDAR tools…" screen no longer stays over the map after tiles are added.
+- **Disk space:** before a run starts, LasGuide checks the free space on the work drive. If there is not enough, it warns you and lets you stop.
+- **Beginner and Expert:** Beginner uses the same steps and step names as Expert: 1 Select area, 2 Extract map data, 3 LiDAR analysis, 4 Build map file. It only shows fewer menus.
+- **Projects:** Save writes the project where the Save dialog showed. Start fresh after a crash starts a new project outside the old project folder. New project clears the old project's output folder, title, hillshade, DEM and steps.
+- **Select area:** tighter worldwide LiDAR coverage outlines, and Show parks appears after a search.
+
+## v1.6.9 (2026-12-14)
+*What's new in 1.6.9: analysis tools in their own rows, 17 new languages, and a cleaner Compare reference pane. Published 14 December 2026: [v1.6.9](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.9).*
+
+LasGuide is free for non-commercial use.
+
+- **Analysis panel:** every analysis tool has its own row, with its check mark, Run / Re-run, and a menu with the same options as the Analysis menu.
+- **Languages:** 17 new languages, 25 with English. LasGuide picks the system language on first start.
+- **Compare:** the reference map side is redrawn for the window you are looking at, with clean lines. Show raw shows the exact reference picture.
+- **Sprint:** ISSprOM 2019-2 is only offered at sprint scales, 1:6,000 or more detailed.
+
+## v1.6.8 (2026-12-14)
+*What's new in 1.6.8: a crisper Compare right pane, Highlight changes, and streams that follow the valley floor. Published 14 December 2026: [v1.6.8](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.8).*
+
+LasGuide is free for non-commercial use.
+
+- **Compare:** the right pane draws the window you are looking at, crisply, in the reference map's colours. Highlight changes paints what your settings changed.
+- **Streams:** streams follow the valley floor. Seasonal 306 stays above solid, and streams stay off roads.
+- **Help:** small ? circles beside settings open a short note.
+
+## v1.6.7 (2026-12-14)
+*What's new in 1.6.7: startup on Tk 9, Cancel that does not freeze the window, and Smooth to curves on by default. Published 14 December 2026: [v1.6.7](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.7).*
+
+LasGuide is free for non-commercial use.
+
+- **Reliability:** LasGuide starts on Tk 9 again. Cancel stops the map program in the background instead of freezing the window.
+- **Compare:** the reference map is on the left and your live changes are on the right.
+- **Map file:** Smooth to curves is on by default. The .omap and .ocd use the official ISOM 2017-2 and ISSprOM 2019 symbol sets.
+
+## v1.6.6 (2026-12-13)
+*What's new in 1.6.6: Beginner shows Make map and starts the run, and large areas no longer freeze on the Watercourses sliders or Compare zoom. Published 13 December 2026: [v1.6.6](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.6).*
+
+LasGuide is free for non-commercial use.
+
+- **Beginner:** with files loaded, the Make map button is on screen and starts the run.
+- **Large areas:** the Watercourses sliders and Compare zoom no longer freeze the window.
+- **Compare:** Show: Hillshade works on Compare panes, and the pane dropdown names what the pane shows.
 
 ## v1.6.5 (2026-12-11)
 *What's new in 1.6.5: a Show: row of checkboxes in place of the overlay chips, a cleaner preview, stream lines that follow the zoom, faster redraws, Openness without a paid extension, and a Tune pane that fits narrow windows. Published 11 December 2026 as the stable release: [v1.6.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.6.5).*

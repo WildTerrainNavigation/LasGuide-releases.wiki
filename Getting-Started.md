@@ -18,9 +18,8 @@ flowchart TD
     finder --> files
     map --> files
     files --> osm[2 Extract map data]
-    osm --> make[3 Make map]
-    make --> adjust[4 Adjust map]
-    adjust --> out[5 Output — .omap and .ocd]
+    osm --> make[3 LiDAR analysis]
+    make --> out[4 Build map file — .omap and .ocd]
     out --> ocad[If the OCAD Symbol Box looks empty: Map > Symbol Set Conversion > OK]
 ```
 
@@ -31,7 +30,7 @@ flowchart TD
 
 ## Steps
 
-**1. Start the app.** Leave **Expert mode: Off**. The step bar is **① Find LiDAR** → **② Extract map data** → **③ Make map** → **④ Adjust map** → **⑤ Output**, then **Declination…** and **Output files**.
+**1. Start the app.** Leave **Expert mode: Off**. The step bar is **① Select area** → **② Extract map data** → **③ LiDAR analysis** → **④ Build map file**, then **Declination…** and **Output files**.
 
 1. **Files › Add folder…** adds every `.laz`/`.las` in a folder and in folders inside it. This is only on the Files menu, not on the Input files panel.
 2. **Files › Add files…** picks single files. **How to start? › Use my own LiDAR files** is the same command.
@@ -39,7 +38,7 @@ flowchart TD
 4. **How to start? › Find area on map** lets you zoom in, draw, or tick **Show parks** and click a park. **×** or Esc dismisses the card.
 5. **Output:** is where results go. It's filled in when you add files.
 6. **Map type** starts at Forest 1:7500 (ISOM). **Symbol set** is Automatic (ISOM 2017-2) until you pick otherwise. **Contour interval:** 5 m is the best start for pullauta's form lines.
-7. **③ Make map** is grey until a file is checked.
+7. **Make map** is grey until a file is checked.
 
 Full menus: [Menus](Menus).
 
@@ -47,13 +46,13 @@ Full menus: [Menus](Menus).
 
 The **ⓘ** button (**Info / CRS…**) shows each file's coordinate system and units. **Using N of M cores** is how many tiles run at once (change it under **▸ Show advanced options**).
 
-**3. Extract map data, then make the map.** Press **② Extract map data** if you want OpenStreetMap roads, water and buildings in the map (needs internet; skipped when **Files › Work offline** is on). Then press **③ Make map**. Feet and lat/lon files are reprojected to UTM in meters first. The first run also downloads pullauta.
+**3. Extract map data, then make the map.** Press **② Extract map data** if you want OpenStreetMap roads, water and buildings in the map (needs internet; skipped when **Files › Work offline** is on). Then press **Make map**. Feet and lat/lon files are reprojected to UTM in meters first. The first run also downloads pullauta.
 
 **Cancel** on the bottom bar stops the run. Finished tiles are kept.
 
 In **Expert mode: On**, the run pauses after the LiDAR step so you can use the analysis tools. A blue **Make map** button is pinned above the layers. Expert mode Off carries straight on to the map file. → [The workflow](Workflow#5-lidar-analysis-and-in-basic-make-map)
 
-**4. Read the Finished window, then open the map file.** **⑤ Output** / **Output files** opens the finished `.omap` (and `.ocd`, unless you turned that off). To see the Finished window again later, use **Files › Open recent › your project › Show results…**.
+**4. Read the Finished window, then open the map file.** **④ Build map file** / **Output files** opens the finished `.omap` (and `.ocd`, unless you turned that off). To see the Finished window again later, use **Files › Open recent › your project › Show results…**.
 
 If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Symbol Set Conversion**: pick your ISOM 2017 symbol set and the ISOM 2000 to ISOM 2017 CRT, then click **OK**. → [Using LasGuide maps in OCAD: symbols](OCAD‐symbols)
 
@@ -61,9 +60,9 @@ If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Sym
 
 The top step bar and the **Run progress** chips use color differently: a blue button and a green chip do not mean the same thing.
 
-**The step bar** (in Expert mode Off: **① Find LiDAR › ② Extract map data › ③ Make map › ④ Adjust map › ⑤ Output**; in Expert mode On: **① Select area › ② Extract map data › ③ LiDAR analysis › ④ Build map file**), and the action buttons:
+**The step bar** (the same in Beginner and Expert: **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**), and the action buttons:
 
-- Only one button is filled at a time: the next thing to press, in **blue** (for example **Start**, **Continue to choose your data**, **③ Make map** or **Download the files**). Green is never a filled button. Hover over a grey one and the tip says why it is grey. In Basic the active task is an outlined chip, and nothing is filled while a step runs.
+- Only one button is filled at a time: the next thing to press, in **blue** (for example **Start**, **Continue to choose your data**, **Make map** or **Download the files**). Green is never a filled button. Hover over a grey one and the tip says why it is grey. In Basic the active task is an outlined chip, and nothing is filled while a step runs.
 - A finished step on the step bar is a plain button with a green tick, and later steps are grey. While **Make map** is on screen, the **④** step shows it is current with a blue outline instead of a second blue button. **① Select area** / **① Find LiDAR** is a map or finder tool: when it is on and nothing else is running, it can look highlighted in blue.
 - **Gray** means the step or button is not available right now, not that it is finished. ② is gray when **Work offline** is on, or when no area is selected. ③ is gray when no files are ticked, and while another step is running. **Output files** and **Declination…** stay gray until a map has been made.
 - After OpenStreetMap data for the area is already downloaded, ② also shows a check mark.

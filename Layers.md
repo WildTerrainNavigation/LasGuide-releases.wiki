@@ -117,13 +117,13 @@ MapAnt is only this basemap switch. Find LiDAR does not offer MapAnt as a substi
 
 ## Build map options
 
-This section sits at the bottom of the Layers pane shown with **Expert mode off** (for example at **① Find LiDAR**). In Expert mode the right-hand pane is **Tune**, so these options are not on screen; turn Expert mode off to change the ticks. The ticks still apply when you write the file in Expert with **Make map** or **④ Build map file**. **Save as .omap…** is the same action as **④ Build map file** / **⑤ Output**, and **Output files** can open the folder once a map exists.
+This section sits at the bottom of the Layers pane shown with **Expert mode off** (for example at **① Select area**). In Expert mode the right-hand pane is **Tune**, so these options are not on screen; turn Expert mode off to change the ticks. The ticks still apply when you write the file in Expert with **Make map** or **④ Build map file**. **Save as .omap…** is the same action as **④ Build map file**, and **Output files** can open the folder once a map exists.
 
 Click the **Build map options** heading to fold the section open or shut (open by default).
 
 | Control | Default | What it does |
 |---|---|---|
-| **Save as .omap…** | — | Same action as **④ Build map file** / **⑤ Output**. Grey until a map has been made. Writes a georeferenced OpenOrienteering Mapper file, with the hillshade and the map image as templates, plus `NAME_layers.png` (the map picture with only the checked ISOM layers, georeferenced). |
+| **Save as .omap…** | — | Same action as **④ Build map file**. Grey until a map has been made. Writes a georeferenced OpenOrienteering Mapper file, with the hillshade and the map image as templates, plus `NAME_layers.png` (the map picture with only the checked ISOM layers, georeferenced). |
 | **Add magnetic north lines** | Off | Puts ISOM 601 lines in the `.omap`, drawn along magnetic north (WMM) so they turn upright after you rotate the map to magnetic north in Mapper. |
 | **Keep small vegetation** | Off | Keeps vegetation under the ISOM minimum size. |
 | **Include cliffs** | On | Off = no 201/202 cliffs in the `.omap`. |

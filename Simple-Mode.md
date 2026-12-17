@@ -4,7 +4,7 @@ The everyday path: from LiDAR files or Find LiDAR to a map, with safe defaults. 
 
 ```mermaid
 flowchart TD
-    off[Expert mode: Off] --> bar[Find LiDAR → Extract map data → Make map → Adjust map → Output]
+    off[Expert mode: Off] --> bar[Select area → Extract map data → LiDAR analysis → Build map file]
     bar --> defaults[Default templates every build: hillshade, map image, 0.2 m contours, field check notes]
     defaults --> out[".omap and .ocd"]
     off --> analysis[Analysis menu: Switch to Expert for analysis tools]
@@ -19,7 +19,7 @@ Set **Expert mode** to **Off** in the top bar. The app remembers your choice, an
 
 ## Steps
 
-The step bar is **① Find LiDAR** → **② Extract map data** → **③ Make map** → **④ Adjust map** → **⑤ Output**, then **Declination…** and **Output files**.
+The step bar is **① Select area** → **② Extract map data** → **③ LiDAR analysis** → **④ Build map file**, the same steps and names as Expert. Then **Declination…** and **Output files**.
 
 Only the **Map** step chip and the **Map** tab are shown in the left panel.
 
@@ -31,7 +31,7 @@ Only the **Map** step chip and the **Map** tab are shown in the left panel.
 6. **Download latest** gets the newest pullauta release.
 7. **▸ Show advanced options** opens the rest of the settings: CPU cores, **Also keep DXF files**, **Keep working files**, **Detect lakes and ponds**, **Add OpenStreetMap roads and water (ISOM)**, **0.2 m detail contours**, **Edit ini…**, **Reset ini**, **Work folder**, and similar. Most people never need them.
 
-Then add files or use Find LiDAR, and press **③ Make map**. With Expert mode off, the run carries straight on from the LiDAR step to the map file; only Expert mode pauses for the analysis tools. → [The workflow](Workflow). See [Getting started](Getting-Started) for the walkthrough.
+Then add files or use Find LiDAR, and press **Make map**. With Expert mode off, the run carries straight on from the LiDAR step to the map file; only Expert mode pauses for the analysis tools. → [The workflow](Workflow). See [Getting started](Getting-Started) for the walkthrough.
 
 ## What Simple mode does for you
 

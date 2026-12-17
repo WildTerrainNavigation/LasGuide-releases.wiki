@@ -110,9 +110,9 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 
 | Term | Meaning |
 |---|---|
-| **Beginner (Expert mode: Off)** | The **Expert mode** switch, turned off. Older pages call this **Basic** or **Simple**. It goes from LiDAR to a map with safe defaults. The step bar is **Find LiDAR**, **Extract map data**, **Make map**, **Adjust map** and **Output**. The run does not pause to tune. |
+| **Beginner (Expert mode: Off)** | The **Expert mode** switch, turned off. Older pages call this **Basic** or **Simple**. It goes from LiDAR to a map with safe defaults. The step bar is **Select area**, **Extract map data**, **LiDAR analysis** and **Build map file**, the same as Expert. The run does not pause to tune. |
 | **Expert mode** | The **Expert mode** switch, turned on. It shows every step, pauses after LiDAR analysis, and shows the analysis tools. |
-| **Step bar** | The row under the top menus. Basic: **Find LiDAR** › **Extract map data** › **Make map** › **Adjust map** › **Output**, then **Declination…** and **Output files**. Expert: **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…** and **Output files**. |
+| **Step bar** | The row under the top menus. Beginner and Expert: **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…** and **Output files**. |
 | **LiDAR analysis (③)** | The step that prepares the data (reproject, merge, crop, hillshade, terrain). In Expert mode it pauses afterwards so you can use the analysis tools before **Make map**. |
 | **Make map** | The button that builds the map file. It stays grey until LiDAR analysis has finished successfully for the current files and area. |
 | **Run progress** | The chips in the left panel (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map terrain**, **Map**) that show each preparation step's state. **Map terrain** is the DEM step. |

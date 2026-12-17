@@ -2,7 +2,7 @@
 
 Make a first map with **Expert mode: Off**. The switch is in the top bar, and the first launch opens with Expert mode off. Older pages call this Basic or Simple. LasGuide is free for non-commercial use. Site: [lasguide.app](https://lasguide.app).
 
-The step bar is **① Find LiDAR**, **② Extract map data**, **③ Make map**, **④ Adjust map** and **⑤ Output**, then **Declination…** and **Output files**. With Expert mode off, the run does not pause to tune. It carries on and saves the map file.
+The step bar is **① Select area**, **② Extract map data**, **③ LiDAR analysis** and **④ Build map file**, the same steps and names as Expert. It only shows fewer menus. Then **Declination…** and **Output files**. With Expert mode off, the run does not pause to tune. It carries on and saves the map file.
 
 ![First launch, Expert mode off](images/screens/basic-mode.png)
 
@@ -24,19 +24,19 @@ Open **Files › Add files…**, or finish a Find LiDAR download. The map moves 
 
 ![Beginner mode with four LiDAR tiles loaded](images/screens/beginner-tiles.png)
 
-*Expert mode off, with four LiDAR tiles on the map. The step bar reads Find LiDAR, Extract map data, Make map, Adjust map and Output.*
+*Expert mode off, with four LiDAR tiles on the map. The step bar reads Select area, Extract map data, LiDAR analysis and Build map file.*
 
 ## 3. Extract map data, then make the map
 
 Press **② Extract map data** if you want roads, paths, buildings and water from OpenStreetMap. It needs internet, and you can skip it.
 
-Then press **③ Make map**. Feet and latitude/longitude files are reprojected to UTM in metres first. **Cancel** on the bottom bar stops the run. Finished tiles are kept.
+Then press **Make map**. Feet and latitude/longitude files are reprojected to UTM in metres first. **Cancel** on the bottom bar stops the run. Finished tiles are kept.
 
 With Expert mode off, LasGuide uses the default templates and saves the `.omap`, and the `.ocd` unless that was turned off.
 
 ## 4. Adjust the map, then open the output
 
-**④ Adjust map** is where you look at the finished picture. **⑤ Output** or **Output files** opens the finished files. To see the Finished window again later, use **Files › Open recent**, then the project, then **Show results…**.
+**④ Build map file** is where the finished map file is written. **Output files** opens the finished files. To see the Finished window again later, use **Files › Open recent**, then the project, then **Show results…**.
 
 ![Beginner mode after the map is made](images/screens/beginner-done.png)
 

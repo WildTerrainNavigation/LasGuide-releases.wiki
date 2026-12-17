@@ -28,7 +28,7 @@ flowchart LR
 
 Then check the map in the field, and finish it in OpenOrienteering Mapper or OCAD.
 
-In **Basic** (Expert mode: Off) the step names are **Find LiDAR**, **Extract map data**, **Make map**, **Adjust map** and **Output**. Older pages may still say **Simple** for Basic.
+In **Beginner** (Expert mode: Off) the step names are the same as Expert: **Select area**, **Extract map data**, **LiDAR analysis** and **Build map file**. Beginner only shows fewer menus. Older pages may still say **Simple** for Basic.
 
 ## The right order after LiDAR analysis (Expert)
 

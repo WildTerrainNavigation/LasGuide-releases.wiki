@@ -18,7 +18,7 @@ With **Expert mode: Off** some Expert-only items are hidden. They come back when
 | **View ▾** | Show or hide panels, zoom to your area, theme, text size, language, collapse or expand sections, close Compare, **Find LiDAR…**, and (in Expert mode) New window / Windows. |
 | **Analysis ▾** | In Expert mode: Generate DEM, Hillshade, Contours, Slope, Depressions and Vegetation. In Expert mode Off this one item switches Expert mode on. → [Analysis Suite](Analysis-Suite) |
 | **Help ▾** | About LasGuide, Help Guide, Support LasGuide, report a problem, suggest a feature, usage counts, and (in Expert mode) diagnostics and the logs folder. → [Help menu](Help-Menu) |
-| **Expert mode: Off / On** | Off is the everyday path: from LiDAR or Find LiDAR to a map with safe defaults (Find LiDAR → Extract map data → Make map → Adjust map → Output). On shows every step and option (reproject, merge/crop, hillshade, Raster DEM, analysis tools). |
+| **Expert mode: Off / On** | Off is the everyday path: from LiDAR or Find LiDAR to a map with safe defaults (Select area → Extract map data → LiDAR analysis → Build map file). On shows every step and option (reproject, merge/crop, hillshade, Raster DEM, analysis tools). |
 | **SUPPORT LASGUIDE** | Opens the PayPal Donate page (one-time, monthly or yearly). Hidden when support is not available. Same action as **Help › Support LasGuide**. LasGuide stays free for non-commercial use. |
 
 The numbered steps, plus **Declination…** and **Output files**, sit on the [step bar](#step-bar) under this toolbar, not on the top bar.
@@ -27,7 +27,7 @@ The numbered steps, plus **Declination…** and **Output files**, sit on the [st
 
 **Expert mode Off** uses five everyday tasks:
 
-**① Find LiDAR** → **② Extract map data** → **③ Make map** → **④ Adjust map** → **⑤ Output**, then **Declination…** and **Output files**.
+**① Select area** → **② Extract map data** → **③ LiDAR analysis** → **④ Build map file**, then **Declination…** and **Output files**.
 
 **Expert mode On** uses four expert steps:
 
@@ -186,7 +186,7 @@ Useful buttons on the tabs:
 
 ## Layers panel
 
-The right-hand pane changes with the mode. With **Expert mode off**, the **Layers** pane (**View › Layers panel**) shows OpenStreetMap import, ISOM map-symbol toggles, templates, and **Build map options** (including **Save as .omap…** and **Also save .ocd (OCAD)**). In Expert mode the right-hand pane is **Tune** (the analysis adjusters), not Build map options; turn Expert mode off to change those ticks. To write the map file in Expert, press **Make map** or **④ Build map file**, or use **Output files** once a map exists. **Save as .omap…** is the same action as **④ Build map file** / **⑤ Output**. Full description: [Layers](Layers).
+The right-hand pane changes with the mode. With **Expert mode off**, the **Layers** pane (**View › Layers panel**) shows OpenStreetMap import, ISOM map-symbol toggles, templates, and **Build map options** (including **Save as .omap…** and **Also save .ocd (OCAD)**). In Expert mode the right-hand pane is **Tune** (the analysis adjusters), not Build map options; turn Expert mode off to change those ticks. To write the map file in Expert, press **Make map** or **④ Build map file**, or use **Output files** once a map exists. **Save as .omap…** is the same action as **④ Build map file**. Full description: [Layers](Layers).
 
 The map toolbar above the preview has the **basemap** list (OpenStreetMap, Satellite (Esri), OpenTopoMap, Topo (Esri), LiDAR availability, Livelox events (world), MapAnt for Spain, Finland, Switzerland and Luxembourg, and Blank (offline)), an **Opacity** slider, a **Basemap** picker (None or OpenStreetMap), a **Show:** row of checkboxes (Hillshade, Vegetation, Slope, Water, Streams and Cliffs), and **Zoom to your area**.
 

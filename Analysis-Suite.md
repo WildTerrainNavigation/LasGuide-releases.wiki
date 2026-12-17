@@ -4,7 +4,7 @@ The Make map adjusters: Tune sliders, Compare, and the tool rows for vegetation,
 
 The Analysis Suite is an **Expert mode** set of tools for building a DEM and extra pictures (hillshade, contours, slope, depressions, vegetation), comparing them in a split view, choosing which pictures go into the map file as templates, and optionally writing the darkest vegetation as ISOM 411.
 
-In **Expert mode: Off**, **Analysis ▾** has one item: **Switch to Expert for analysis tools**. Everyday mapping still uses the default templates (hillshade, map image, 0.2 m contours, field check notes) when you reach **③ Make map** / **⑤ Output**. There is no checklist in that mode, and the ticks are not remembered from it.
+In **Expert mode: Off**, **Analysis ▾** has one item: **Switch to Expert for analysis tools**. Everyday mapping still uses the default templates (hillshade, map image, 0.2 m contours, field check notes) when you reach **③ LiDAR analysis** / **④ Build map file**. There is no checklist in that mode, and the ticks are not remembered from it.
 
 Compare, Tune and the right order after a restore are described below and in [The workflow](Workflow). Compare opens on **Before** and **Your changes**. The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the markers. Tune is one panel on the right. Which settings reach the saved map is in [What changes the saved map](#what-changes-the-saved-map).
 
@@ -16,7 +16,7 @@ Compare, Tune and the right order after a restore are described below and in [Th
 ```mermaid
 flowchart TD
     start[Open LasGuide] --> mode{Expert mode?}
-    mode -->|Off| simple[Everyday steps: Find LiDAR, Extract map data, Make map, Adjust map, Output]
+    mode -->|Off| simple[Everyday steps: Select area, Extract map data, LiDAR analysis, Build map file]
     simple --> simpleTpl[Make map uses the default templates]
     simpleTpl --> export[Output: .omap and .ocd]
     mode -->|On| steps[Select area → Extract map data → LiDAR analysis → Build map file]

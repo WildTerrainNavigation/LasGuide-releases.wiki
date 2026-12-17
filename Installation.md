@@ -45,7 +45,7 @@ Check the summary and click **Install**. It takes a few seconds.
 Leave **Launch LasGuide** checked and click **Finish**. Next time, start the app from the Start menu.
 
 **7. First launch.**
-The app opens with **Expert mode: Off** (Simple mode) and an empty file list. The first run downloads pullauta automatically when you press **③ Make map**. The map area also shows **How to start?** with three ways in: **Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area** (see [Finding LiDAR](Finding-LiDAR)). Carry on with [Getting started](Getting-Started).
+The app opens with **Expert mode: Off** (Simple mode) and an empty file list. The first run downloads pullauta automatically when you press **Make map**. The map area also shows **How to start?** with three ways in: **Find area on map**, **Use my own LiDAR files**, or **Find LiDAR for an area** (see [Finding LiDAR](Finding-LiDAR)). Carry on with [Getting started](Getting-Started).
 
 To uninstall, use **Settings → Apps → Installed apps**. The uninstaller also removes what the app created in its folder, plus its map-tile cache and logs.
 
@@ -80,7 +80,7 @@ To update, run the new installer over the old one, or unzip the new portable zip
 The app's icon is a **small map thumbnail with a compass**. Look for it in the Start menu, in the Dock on macOS, and on the desktop shortcut if you made one. If Windows shows an old icon, it may be a cached copy: unpin and pin the app again, or sign out and back in.
 
 ## First start: pullauta download
-The release builds don't include `pullauta` (on Windows the download is the same; on **Mac** pullauta is never bundled). The first time you press **③ Make map** (or **Start** in Expert mode), the app downloads the right pullauta build for your system from the [pullauta releases](https://github.com/karttapullautin/karttapullautin/releases), which needs internet access once. After that, the **pullauta** box on the Map tab shows the installed version and has a **Download latest** button. If you already have `pullauta` on your PATH or next to the app, that copy is used instead.
+The release builds don't include `pullauta` (on Windows the download is the same; on **Mac** pullauta is never bundled). The first time you press **Make map** (or **Start** in Expert mode), the app downloads the right pullauta build for your system from the [pullauta releases](https://github.com/karttapullautin/karttapullautin/releases), which needs internet access once. After that, the **pullauta** box on the Map tab shows the installed version and has a **Download latest** button. If you already have `pullauta` on your PATH or next to the app, that copy is used instead.
 
 ## See also
 [Getting started](Getting-Started) · [FAQ and troubleshooting](FAQ) · [Version history](Version-History)

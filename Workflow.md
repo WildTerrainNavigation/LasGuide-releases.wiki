@@ -43,7 +43,7 @@ The **Expert mode** toggle is at the top of the window. Switch it any time. Your
 
 | | **Basic** (Expert mode: Off) | **Expert** (Expert mode: On) |
 |---|---|---|
-| Step bar | **Find LiDAR** › **Extract map data** › **Make map** › **Adjust map** › **Output** | **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…**, **Output files** |
+| Step bar | **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file** | **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…**, **Output files** |
 | After the LiDAR step | Carries on and saves the map file for you | **Stops and waits.** Nothing is saved until you press **Make map** |
 | Analysis tools | Hidden. **Analysis ▾** has one item that switches Expert on | Shown: **Generate DEM**, **Hillshade**, **Contours**, **Slope**, **Depressions**, **Vegetation**, **Compare** |
 | Templates | The four defaults every time: hillshade, map image, 0.2 m contours, field check notes | You tick which ones go in the map file |
@@ -256,7 +256,7 @@ After you reopen a project, each pane shows the layer its dropdown names — not
 
 ### 9. Save the map
 
-When you are happy with the layers, press the blue **Make map** button (or **④ Build map file**, or **③ Make map** in Basic). This writes the map file into the project folder: the `.omap`, and the `.ocd` unless you turned **Also save .ocd (OCAD)** off. The ticked templates (hillshade, map image, 0.2 m contours, field check notes) go in as georeferenced pictures beside it. **Keep those pictures next to the map file**, or the templates will not open in the right place.
+When you are happy with the layers, press the blue **Make map** button (or **④ Build map file**, or **Make map** in Basic). This writes the map file into the project folder: the `.omap`, and the `.ocd` unless you turned **Also save .ocd (OCAD)** off. The ticked templates (hillshade, map image, 0.2 m contours, field check notes) go in as georeferenced pictures beside it. **Keep those pictures next to the map file**, or the templates will not open in the right place.
 
 In Expert mode you can change the template ticks under **More layers**. In Basic the four defaults are always used.
 
@@ -266,7 +266,7 @@ If the save fails, the **Saving the .omap…** status is cleared and the window 
 
 ### 10. Open the result
 
-- **Output files** (or **⑤ Output**) turns blue and opens the finished files. The ▾ menu offers **Results folder** and **Logs folder**.
+- **Output files** turns blue and opens the finished files. The ▾ menu offers **Results folder** and **Logs folder**.
 - **Declination…** turns blue once a `.omap` exists. It shows how to turn the map to magnetic north in OpenOrienteering Mapper.
 - Open the `.omap` in OpenOrienteering Mapper. If you open the `.ocd` in OCAD and the Symbol Box looks empty, that is expected — use **Map → Symbol Set Conversion** with your ISOM 2017 set. → [OCAD symbols](OCAD‐symbols)
 - Then check the map in the field. LasGuide does not replace field checking: LiDAR cannot tell you how runnable a patch feels, or whether a feature is prominent enough to map.

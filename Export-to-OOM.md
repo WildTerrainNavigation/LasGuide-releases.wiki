@@ -16,7 +16,7 @@ flowchart TD
     crt -->|Yes| conv[Map > Symbol Set Conversion: ISOM 2017 set + ISOM 2000 to ISOM 2017 CRT > OK]
 ```
 
-The map file is written in the project folder (named from the area, with no date). Older runs used a dated `LasGuide YYYY-MM-DD HHMM` folder, which still opens. **④ Build map file** on the Expert step bar, **Make map** on the Tune pane, **⑤ Output** in Expert mode Off, **Output files**, and **Save as .omap…** in the Layers pane (shown with Expert mode off) all write the same kind of file from the last run, without running pullauta again. Before the first run, **Save as .omap…** is grey and its tooltip says to run the map first. In Expert mode the right-hand pane is **Tune**, not Build map options; turn Expert mode off to change those ticks.
+The map file is written in the project folder (named from the area, with no date). Older runs used a dated `LasGuide YYYY-MM-DD HHMM` folder, which still opens. **④ Build map file** on the Expert step bar, **Make map** on the Tune pane, **Output files**, and **Save as .omap…** in the Layers pane (shown with Expert mode off) all write the same kind of file from the last run, without running pullauta again. Before the first run, **Save as .omap…** is grey and its tooltip says to run the map first. In Expert mode the right-hand pane is **Tune**, not Build map options; turn Expert mode off to change those ticks.
 
 
 **Saving a map file**
@@ -33,7 +33,7 @@ Full option list for the right-hand panel, including title block and paper size:
 *The Layers pane with Expert mode off and no LiDAR loaded: **OSM options and import**, then **Map symbols (ISOM)** with a colour swatch and the ISOM code for each symbol (Contours 101, Index contours 102, Form lines 103, Slow run 406, Walk 408, Fight 410, Undergrowth 407, Rough open land 403). The tick boxes are preview only: they change what you see here, not your saved files.*
 
 ![Build map options at the bottom of the Layers pane](images/layers-build-map-options.png)
-*Build map options at the bottom of the Layers pane. With **Expert mode off**, this is the pane, at step **① Find LiDAR** (in Expert mode the right-hand pane holds the Tune controls instead). It shows **Save as .omap…** (grey until a map has been made), the ticks **Add magnetic north lines**, **Keep small vegetation**, **Include cliffs**, **Smooth to curves**, **Field check notes** and **Also save .ocd (OCAD)**, then the **Title block** ticks and the **Paper** size. The **Build map options** heading folds open and shut.*
+*Build map options at the bottom of the Layers pane. With **Expert mode off**, this is the pane, at step **① Select area** (in Expert mode the right-hand pane holds the Tune controls instead). It shows **Save as .omap…** (grey until a map has been made), the ticks **Add magnetic north lines**, **Keep small vegetation**, **Include cliffs**, **Smooth to curves**, **Field check notes** and **Also save .ocd (OCAD)**, then the **Title block** ticks and the **Paper** size. The **Build map options** heading folds open and shut.*
 
 ## What goes into the file
 

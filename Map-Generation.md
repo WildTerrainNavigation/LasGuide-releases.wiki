@@ -18,7 +18,7 @@ flowchart TD
 
 ## Where to find it
 
-The **Map** tab and **Map** chip, in both modes. In Expert mode Off it's the only process step. Start it from **③ Make map** (Off) or **③ LiDAR analysis** (On), or **▶ Start** on the Map tab.
+The **Map** tab and **Map** chip, in both modes. In Expert mode Off it's the only process step. Start it from **Make map** (Off) or **③ LiDAR analysis** (On), or **▶ Start** on the Map tab.
 
 ## Steps
 
@@ -26,9 +26,9 @@ The **Map** tab and **Map** chip, in both modes. In Expert mode Off it's the onl
 
 **2. Choose form lines.** **Off**, **Normal (pullauta default)** or **Extra in flat areas**.
 
-**3. Press ▶ Start** (or **③ Make map** / **③ LiDAR analysis**) **and follow pullauta.** The status bar shows *Pullauta: tile N of M running…*. The first run also downloads pullauta. Chip colors are explained in [Getting started](Getting-Started#what-the-colors-mean).
+**3. Press ▶ Start** (or **Make map** / **③ LiDAR analysis**) **and follow pullauta.** The status bar shows *Pullauta: tile N of M running…*. The first run also downloads pullauta. Chip colors are explained in [Getting started](Getting-Started#what-the-colors-mean).
 
-**4. Check the result** in the Finished window, then open the `.omap` from **Output files** / **⑤ Output** / **④ Build map file**. See [Export to OOM](Export-to-OOM) and [Layers](Layers).
+**4. Check the result** in the Finished window, then open the `.omap` from **Output files** / **④ Build map file**. See [Export to OOM](Export-to-OOM) and [Layers](Layers).
 
 ## Options
 | Label | What it does | Default |
