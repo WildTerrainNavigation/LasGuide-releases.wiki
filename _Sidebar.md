@@ -8,6 +8,7 @@
 - [Features and settings](Features-and-Settings)
 - [Project files and folders](Project-Files-and-Folders)
 - [Simple mode](Simple-Mode)
+- [Beginner step-through](Beginner-step-through)
 - [Expert mode](Advanced-Mode)
 - [Finding LiDAR (US, Canada, Europe, UK)](Finding-LiDAR)
 - [LiDAR availability (worldwide)](LiDAR-availability)
