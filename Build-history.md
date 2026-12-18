@@ -37,7 +37,25 @@ Times are in Europe/Bucharest (UTC+2). These are not public releases. There are 
 
 Times are in Europe/Bucharest (UTC+2).
 
-### 1.7.0 (Windows, Mac and Linux) — current latest
+### 1.7.2 (Windows, Mac and Linux) — current latest
+
+[Download v1.7.2](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.7.2)
+
+- Released 18 December 2026, 04:08 (UTC+2)
+- Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
+- Commit `2df94b1f0cce33865b91919eca629720c64c834d` (`2df94b1`)
+- Build run number: 50202121687
+
+### 1.7.1 (Windows, Mac and Linux)
+
+[Download v1.7.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.7.1)
+
+- Released 18 December 2026, 01:55 (UTC+2)
+- Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
+- Commit `98819b9668e28161e31a3fd1946eff5ca387437a` (`98819b9`)
+- Build run number: 50181196566
+
+### 1.7.0 (Windows, Mac and Linux)
 
 [Download v1.7.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.7.0)
 
@@ -108,6 +126,42 @@ Times are in Europe/Bucharest (UTC+2).
 - Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
 - Commit `3b32b778c0f61104af87231c6a4cf21d5ba1b421` (`3b32b77`)
 - Build run number: 47759168916
+
+### 1.5.10 (Android) — current Android
+
+[Download android-v1.5.10](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.10)
+
+- Released 17 December 2026, 16:51 (UTC+2)
+- Platforms: Android 7 or later (sideload, not in the Play Store)
+- Commit: not recorded on this page
+- Build run number: not recorded on this page
+
+### 1.5.9 (Android)
+
+[Download android-v1.5.9](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.9)
+
+- Released 17 December 2026, 14:04 (UTC+2)
+- Platforms: Android 7 or later (sideload, not in the Play Store)
+- Commit: not recorded on this page
+- Build run number: not recorded on this page
+
+### 1.5.8 (Android)
+
+[Download android-v1.5.8](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.8)
+
+- Released 17 December 2026, 09:04 (UTC+2)
+- Platforms: Android 7 or later (sideload, not in the Play Store)
+- Commit: not recorded on this page
+- Build run number: not recorded on this page
+
+### 1.5.7 (Android)
+
+[Download android-v1.5.7](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.7)
+
+- Released 17 December 2026, 07:31 (UTC+2)
+- Platforms: Android 7 or later (sideload, not in the Play Store)
+- Commit: not recorded on this page
+- Build run number: not recorded on this page
 
 ### 1.5.5 (Android)
 

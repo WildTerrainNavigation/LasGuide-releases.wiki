@@ -2,7 +2,7 @@
 
 Make a first map with **Expert mode: Off**. The switch is in the top bar, and the first launch opens with Expert mode off. Older pages call this Basic or Simple. LasGuide is free for non-commercial use. Site: [lasguide.app](https://lasguide.app).
 
-The step bar is **① Select area**, **② Extract map data**, **③ LiDAR analysis** and **④ Build map file**, the same steps and names as Expert. It only shows fewer menus. Then **Declination…** and **Output files**. With Expert mode off, the run does not pause to tune. It carries on and saves the map file.
+The step bar is **① Select area**, **② Extract map data**, **③ LiDAR analysis** and **④ Build map file**, the same steps and names as Expert. It only shows fewer menus. Then **Declination…** and **Output files**. The map is finished with the default settings. **Make map** shows a preview of the map file; **Save** keeps it.
 
 ![First launch, Expert mode off](images/screens/basic-mode.png)
 
@@ -44,7 +44,7 @@ With Expert mode off, LasGuide uses the default templates and saves the `.omap`,
 
 Then check the map in the field, and finish it in OpenOrienteering Mapper or OCAD.
 
-Turn **Expert mode: On** when you want the run to pause after LiDAR analysis, so you can tune the layers and use Compare before **Make map**.
+Turn **Expert mode: On** and choose **Open tuning suite** (or **Back to tune** in the preview) when you want to tune the layers and use Compare.
 
 ## See also
 

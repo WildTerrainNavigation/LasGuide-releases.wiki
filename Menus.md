@@ -207,7 +207,7 @@ The **▾ Log** section has a **…** menu: **Copy diagnostics**, **Save log…*
 
 ## Finished window
 
-Opens at the end of a run (if **Show the Finished window after a run** is on), or from **Output files**.
+Opens after **Save** in the preview keeps the map file (if **Show the Finished window after a run** is on), or from **Output files**.
 
 | Button | What it does |
 |---|---|

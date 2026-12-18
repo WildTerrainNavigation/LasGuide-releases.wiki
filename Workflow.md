@@ -4,7 +4,7 @@ How a map is made in LasGuide, in the right order, and what to wait for so the a
 
 Hover over any button in the app for a short tip. A grey button's tip says what is missing.
 
-In Expert mode, **Start** prepares the LiDAR and then pauses so you can tune the layers; the right panel becomes **Tune**, and the one blue button reads **Generate DEM** until a DEM exists, then **Make map**. With Expert mode off, **Start** is still one click. The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the markers. Compare opens on **Before** and **Your changes**. Before an `.omap` is saved, a preview shows a **Save to:** line and has large **Save** and **Cancel** buttons.
+The map is finished with the default settings in Beginner and Expert. The tuning suite opens only if you choose **Open tuning suite**, or **Back to tune** in the preview. **Make map** shows a preview of the map file, with **Save**, **Back to tune**, **Preview again** and **Cancel**. The Finished window waits until **Save** in the preview keeps the map file. To tune first, open the tuning suite: the right panel becomes **Tune**, and the one blue button reads **Generate DEM** until a DEM exists, then **Make map**. With Expert mode off, **Start** is still one click. The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the markers. Compare opens on **Before** and **Your changes**. Before an `.omap` is saved, the preview shows a **Save to:** line.
 
 A shorter reminder of the same path is the [Help Guide](Help-Guide). This page is the thorough walkthrough: the order of the steps, how long they usually take, how to use **Tune**, **Save for Make map**, **Revert** and **Compare**, and what to do if something seems stuck.
 
@@ -12,10 +12,10 @@ A shorter reminder of the same path is the [Help Guide](Help-Guide). This page i
 
 1. **Get LiDAR** — download it with **Find LiDAR**, or add your own `.laz` / `.las` files.
 2. **Extract map data** (optional) — roads, paths, buildings and water from OpenStreetMap.
-3. **LiDAR analysis** — this prepares the data and builds the first map picture (the untouched pullauta render). In **Basic** mode the map file is saved straight afterwards. In **Expert** mode the run **pauses** so you can check and tune the layers first.
+3. **LiDAR analysis** — this prepares the data and builds the first map picture (the untouched pullauta render). The map is then finished with the default settings in Beginner and Expert, and **Make map** shows a preview before the file is saved. To check and tune the layers first, choose **Open tuning suite**.
 4. In Expert mode: **Generate DEM**, then the analysis pictures you want (**Hillshade**, **Vegetation**, **Slope**, and so on). **Vegetation** runs on its own; you do not need another **Contours** pass first.
 5. **Tune** the vegetation and streams, and use **Compare** to see the original map next to your changes.
-6. **Make map** / **④ Build map file** — save the `.omap` (and `.ocd`, unless you turned that off).
+6. **Make map** / **④ Build map file** — check the preview, then **Save** the `.omap` (and `.ocd`, unless you turned that off).
 7. Open the result in OpenOrienteering Mapper or OCAD, and check it in the field.
 
 ```mermaid
@@ -23,15 +23,15 @@ flowchart TD
     start[Open LasGuide] --> find[1 Get LiDAR: Find LiDAR, or add your own files]
     find --> osm[2 Extract map data: optional, needs internet]
     osm --> lidar[3 LiDAR analysis: prepares the data and the first map picture]
-    lidar --> mode{Expert mode?}
-    mode -->|Off: Basic| auto[The map file is saved straight away]
-    mode -->|On: Expert| pause[Pause: nothing is saved yet]
-    pause --> dem[Generate DEM first]
+    lidar --> make0[Make map: finished with the default settings]
+    make0 --> choice{Tune first?}
+    choice -->|Yes: Open tuning suite or Back to tune| dem[Generate DEM first]
     dem --> tools[Vegetation, Hillshade, Slope, Depressions — Contours is optional]
     tools --> tune[Tune, Save for Make map or Revert, and Compare]
     tune --> make[Press Make map]
-    make --> saved[Map file saved: .omap and .ocd]
-    auto --> saved
+    choice -->|No| preview[Preview of the map file: Save, Back to tune, Preview again, Cancel]
+    make --> preview
+    preview --> saved[Save keeps the map file: .omap and .ocd]
     saved --> out[Open the files, then Declination if you want the map turned to magnetic north]
 ```
 
@@ -44,7 +44,7 @@ The **Expert mode** toggle is at the top of the window. Switch it any time. Your
 | | **Basic** (Expert mode: Off) | **Expert** (Expert mode: On) |
 |---|---|---|
 | Step bar | **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file** | **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…**, **Output files** |
-| After the LiDAR step | Carries on and saves the map file for you | **Stops and waits.** Nothing is saved until you press **Make map** |
+| After the LiDAR step | Finishes the map with the default settings | Finishes the map with the default settings. The tuning suite opens only if you choose **Open tuning suite** |
 | Analysis tools | Hidden. **Analysis ▾** has one item that switches Expert on | Shown: **Generate DEM**, **Hillshade**, **Contours**, **Slope**, **Depressions**, **Vegetation**, **Compare** |
 | Templates | The four defaults every time: hillshade, map image, 0.2 m contours, field check notes | You tick which ones go in the map file |
 | Good for | A first map, safe defaults | Checking the ground, tuning vegetation, extra layers |
@@ -130,8 +130,8 @@ Press this **before** **③ LiDAR analysis** if you want those features in the m
 
 This is the main processing step. It prepares the files and builds the first orienteering map picture. Compare later calls the saved vegetation picture **Before**.
 
-- In **Basic**, press **Make map**. The run carries on and saves the map file when it finishes.
-- In **Expert**, press **③ LiDAR analysis**. When it finishes, LasGuide **stops**. A blue **Make map** button is pinned above the Layers pane, with the note *LiDAR analysis is done. Review the layers, then make the map.* Nothing is saved until you press that button (or **④ Build map file**, which is the same action).
+- In **Beginner** and **Expert**, the map is finished with the default settings. The tuning suite opens only if you choose **Open tuning suite**, or **Back to tune** in the preview.
+- **Make map** (or **④ Build map file**, which is the same action) shows a preview of the map file, with **Save**, **Back to tune**, **Preview again** and **Cancel**. The map file is kept when you press **Save**.
 
 ![A run in progress, Expert mode on](images/screens/run-progress.png)
 *A run in progress, with Expert mode on: **③ LiDAR analysis** is the current step, and the status bar reads **Pre-processing…**. The tile outline is on the OpenStreetMap basemap. Tune is closed.*
@@ -147,7 +147,7 @@ The app shows a rough time estimate before you start (and updates it during the 
 
 **While it runs:** watch the progress strip and the Run progress chips (Info, Reproject, Merge, Crop, Hillshade, Map). **Cancel** stops the run; finished tiles are kept. Do not start **Generate DEM** or **Make map** again until this step has finished. If you cancelled, the status says to press **③ LiDAR analysis** to start again and finish the rest.
 
-In Expert mode, this is the pause where the rest of this page earns its keep.
+To tune the layers, choose **Open tuning suite**. The next sections describe it.
 
 ### 6. Generate the DEM, then the analysis pictures (Expert)
 
@@ -256,7 +256,7 @@ After you reopen a project, each pane shows the layer its dropdown names — not
 
 ### 9. Save the map
 
-When you are happy with the layers, press the blue **Make map** button (or **④ Build map file**, or **Make map** in Basic). This writes the map file into the project folder: the `.omap`, and the `.ocd` unless you turned **Also save .ocd (OCAD)** off. The ticked templates (hillshade, map image, 0.2 m contours, field check notes) go in as georeferenced pictures beside it. **Keep those pictures next to the map file**, or the templates will not open in the right place.
+When you are happy with the layers, press the blue **Make map** button (or **④ Build map file**). **Make map** shows a preview of the map file, with **Save**, **Back to tune**, **Preview again** and **Cancel**. **Save** writes the map file into the project folder: the `.omap`, and the `.ocd` unless you turned **Also save .ocd (OCAD)** off. The ticked templates (hillshade, map image, 0.2 m contours, field check notes) go in as georeferenced pictures beside it. **Keep those pictures next to the map file**, or the templates will not open in the right place.
 
 In Expert mode you can change the template ticks under **More layers**. In Basic the four defaults are always used.
 
@@ -325,15 +325,15 @@ These should not lock the window:
 
 ### What is the right order, in one list?
 
-Get LiDAR → (optional) Extract map data → LiDAR analysis → in Expert, Generate DEM, then Vegetation and any other pictures you want → tune with the markers, **Save for Make map** or **Revert**, and **Compare** → **Make map** → open the files. You never need to run **Contours** just to get vegetation.
+Get LiDAR → (optional) Extract map data → LiDAR analysis → **Make map** → preview → **Save**. To tune first, choose **Open tuning suite**: Generate DEM, then Vegetation and any other pictures you want → tune with the markers, **Save for Make map** or **Revert**, and **Compare** → **Make map** → open the files. You never need to run **Contours** just to get vegetation.
 
 ### Do I have to use Expert mode?
 
 No. Basic (Expert mode: Off) takes you from files to a saved map with the default templates. Turn Expert on when you want to inspect hillshade, tune vegetation, or compare the original map with your changes.
 
-### Why does Expert mode stop after LiDAR analysis?
+### Does Expert mode stop after LiDAR analysis?
 
-So you can look at the layers and tune them before anything is saved. The blue **Make map** button stays pinned above Layers until you press it. Basic does not pause.
+No. The map is finished with the default settings in Beginner and Expert. To look at the layers and tune them, choose **Open tuning suite**, or **Back to tune** in the preview. The map file is kept when you press **Save** in the preview.
 
 ### What is “Before”?
 

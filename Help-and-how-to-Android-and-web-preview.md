@@ -38,11 +38,11 @@ In the installed app, **Notes** and **GPS** appear on the bottom bar once ④ Se
 ## Start a project
 
 1. Tap **Map**. The menu is titled **Projects**.
-2. Tap **Start a new project**, type a name, and tap **Create**.
+2. Tap **Start a new project**. The place search opens with the keyboard up. If you pick a place, that becomes the project name. If you just tap the map, it is named "Project 1", "Project 2", and so on.
 3. Search for the place, or pan and zoom to it.
 4. Tap the map to place the project.
 
-A new project starts with none of the four steps ticked. It is saved under the name you gave as soon as a map-data or LiDAR file-list download starts, or when you export.
+A new project starts with none of the four steps ticked. It is saved under its name as soon as a map-data or LiDAR file-list download starts, or when you export.
 
 ![The Projects menu: Start a new project, Open a project or map…, Livelox events near this area…, Close project and Recent files](images/android-help/projects-menu.png)
 
@@ -50,7 +50,7 @@ A new project starts with none of the four steps ticked. It is saved under the n
 
 ![The Start a new project dialog: it uses OpenStreetMap as the base, you tap the map to place the project after Create, with a name field and Cancel and Create](images/android-help/new-project.png)
 
-*Name the project, then tap **Create**.*
+*An older **Start a new project** dialog with a name field. Now the place search opens instead, and the name is optional.*
 
 ![Placing a project called Umsteadpark: the green banner says to tap the map to place it, with Cancel, and the search field shows Umsteadpark](images/android-help/iphone-place.png)
 

@@ -31,7 +31,7 @@ Only the **Map** step chip and the **Map** tab are shown in the left panel.
 6. **Download latest** gets the newest pullauta release.
 7. **▸ Show advanced options** opens the rest of the settings: CPU cores, **Also keep DXF files**, **Keep working files**, **Detect lakes and ponds**, **Add OpenStreetMap roads and water (ISOM)**, **0.2 m detail contours**, **Edit ini…**, **Reset ini**, **Work folder**, and similar. Most people never need them.
 
-Then add files or use Find LiDAR, and press **Make map**. With Expert mode off, the run carries straight on from the LiDAR step to the map file; only Expert mode pauses for the analysis tools. → [The workflow](Workflow). See [Getting started](Getting-Started) for the walkthrough.
+Then add files or use Find LiDAR, and press **Make map**. In Beginner and Expert, the map is finished with the default settings. **Make map** shows a preview of the map file; **Save** keeps it. The tuning suite opens only if you choose **Open tuning suite**, or **Back to tune** in the preview. → [The workflow](Workflow). See [Getting started](Getting-Started) for the walkthrough.
 
 ## What Simple mode does for you
 

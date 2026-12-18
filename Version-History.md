@@ -1,6 +1,6 @@
 # Version history
 
-What changed in each release, newest first. The newest **published** desktop release is **1.7.0** (17 December 2026). The current Android companion is **1.5.9** (17 December 2026). Published downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.9](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.9). The other pages describe the app as it works now and do not name a version. Some pictures are older; their captions say what the window does now.
+What changed in each release, newest first. The newest **published** desktop release is **1.7.2** (18 December 2026). The current Android companion is **1.5.10** (17 December 2026). Published downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.10](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.10). The other pages describe the app as it works now and do not name a version. Some pictures are older; their captions say what the window does now.
 
 LasGuide is free for non-commercial use. Greyed controls marked **Coming in a later version** are not working features yet. In 1.6.3 that list was Isolated trees, Form line position, Extra contours and roofs. Boulder detection works, and since 1.6.4 so does Isolated trees (417).
 
@@ -59,6 +59,66 @@ LasGuide Android is free for non-commercial use. The phone plans the project; [L
 - **Updates:** on every open (at most once an hour) the app checks for a newer published Android release. Drafts, previews and desktop releases are ignored.
 - **Also in this release:** dark mode follows the system; hints are a banner at the top of the map; Draw and Notes toolbars keep Select, Undo, Redo, Finish, Delete and Done on a second row; Search, Close, and Map / Notes / GPS / Layers are at least 48 dp tall; the area box is a dashed blue outline with a white halo.
 - **Not in this release:** the vegetation density overlay and sliders. Vegetation codes 405, 406, 408 and 410 remain as labels on field notes.
+
+## v1.7.2 (2026-12-18)
+*What's new in 1.7.2: the map is finished with the default settings, and Make map shows a preview before the map file is saved. Published 18 December 2026: [v1.7.2](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.7.2).*
+
+LasGuide is free for non-commercial use.
+
+### Finishing the map
+- The map is finished with the default settings in Beginner and Expert. The tuning suite opens only if you choose **Open tuning suite**, or **Back to tune** in the preview.
+- **Make map** shows a preview of the map file, with **Save**, **Back to tune**, **Preview again** and **Cancel**. **Preview again** shows the preview again without making the map again, unless form line sensitivity changed or the first density limit was lowered.
+- After a cropped run, lowering the first density limit makes the map again from the prepared LiDAR.
+- The Finished window waits until **Save** in the preview keeps the map file.
+- The ④ step keeps its finished tick when the tuning suite opens after the map file was saved.
+
+## v1.7.1 (2026-12-18)
+*What's new in 1.7.1: live previews render only inside a 500×500 m preview area, lower peak memory on large projects, and fixes for saving and restoring projects and for Compare. Published 18 December 2026: [v1.7.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.7.1).*
+
+LasGuide is free for non-commercial use.
+
+- **Memory and live previews:** live previews in LiDAR analysis and Compare render only inside the 500×500 m preview area, which follows the visible map view, with a notice explaining that applied changes run on the whole map chunk by chunk. Vegetation processing and LiDAR reads run in smaller chunks to lower peak memory on large multi-tile projects.
+- **Projects:** saving an empty project and then adding or downloading the first tiles keeps the saved project path, so the save banner does not return and Save does not create a duplicate folder ending in _2. Session restore keeps the open project path.
+- **Compare and map layers:** Compare keeps the finished baseline locked on the left, keeps sharp native detail on zoom, and keeps Highlight changes accurate. Cliffs draw as a single thin line on top with no tags or ticks; depressions, streams, boulders, multidirectional hillshade, contours Show on map, and official ISOM symbols are updated.
+
+## Android 1.5.10 (2026-12-17)
+*What's new in Android 1.5.10: Enter runs the search in the web preview, and the web preview ⋮ menu closes as expected. The phone app itself is unchanged from 1.5.9. Published 17 December 2026 as a sideload (not in the Play Store). Downloads on [android-v1.5.10](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.10).*
+
+LasGuide Android is free for non-commercial use. If you have 1.5.0, export your projects and uninstall it first; 1.5.1 and later install over each other.
+
+- **Enter searches in the web preview:** in the place search of the web test preview, pressing Enter (the keyboard's Search key) runs the search and moves the map, the same as tapping the result row.
+- **The web preview ⋮ menu closes:** in the Android and Android tablet views of the web test preview, the ⋮ menu closes when you tap outside it, tap ⋮ again or press Escape, and choosing Expert mode closes it too.
+
+## Android 1.5.9 (2026-12-17)
+*What's new in Android 1.5.9: Freehand has its own width and colour, an Eraser, tablet layouts, more zoom, and note text on the map. Published 17 December 2026 as a sideload (not in the Play Store). Downloads on [android-v1.5.9](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.9).*
+
+LasGuide Android is free for non-commercial use.
+
+- **Freehand width and colour:** in Draw (Expert) and in Notes, Freehand no longer uses an ISOM symbol. Pick **Width** (Thin, Medium, Thick or Extra thick) and a colour (Default, Red, Blue, Green, Orange or Purple).
+- **Eraser:** tap a stroke or drag across strokes to remove whole freehand strokes. **Undo** and **Redo** reverse it.
+- **Tablets and zoom:** on tablets, dialogs, map cards and button rows are kept to a comfortable width and centred. The map zooms in 8 times further than before.
+- **Notes:** a note's text is drawn next to its pin while the Notes layer is shown.
+
+## Android 1.5.8 (2026-12-17)
+*What's new in Android 1.5.8: Get Mapper when OpenOrienteering Mapper is not installed. Published 17 December 2026 as a sideload (not in the Play Store). Downloads on [android-v1.5.8](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.8).*
+
+LasGuide Android is free for non-commercial use.
+
+- **Get Mapper:** after an .omap is saved, if OpenOrienteering Mapper is not on the phone, LasGuide says so and offers **Get Mapper**, which opens Mapper's download page, with **Close**.
+
+## Android 1.5.7 (2026-12-17)
+*What's new in Android 1.5.7: an optional project name, nine languages, park outlines, NOAA Digital Coast in US LiDAR lists, aerial imagery and imagery templates for Mapper, Recent files, and opt-in usage counts. Published 17 December 2026 as a sideload (not in the Play Store). Downloads on [android-v1.5.7](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.7).*
+
+LasGuide Android is free for non-commercial use. If you have 1.5.0, export your projects and uninstall it first.
+
+- **Name is optional:** Start a new project opens the place search. A picked place becomes the project name; otherwise it is "Project 1", "Project 2", and so on.
+- **Nine languages**, with an in-app language picker in About.
+- **Park outlines:** picking a park draws its OpenStreetMap outline as a dashed green line, with **Buffer (m)** (default 100) and **Use park outline**.
+- **US LiDAR lists** also include NOAA Digital Coast.
+- **Aerial imagery** and visible imagery layers can be saved beside the .omap as templates. Finished .omap files are saved in the OOMapper folder.
+- **Recent files:** the last 10 saved projects and .omap exports.
+- **New layers:** Sentinel-2 satellite imagery and **Rough phone contours** (contours 101 and index contours 102).
+- **Opt-in usage counts**, off by default, and **Get LasGuide for desktop** in the ⋮ menu.
 
 ## v1.7.0 (2026-12-17)
 *What's new in 1.7.0: bug fixes on top of 1.6.9. The startup screen no longer stays over the map after tiles are added. A run checks free disk space before it starts. Beginner uses the same steps and step names as Expert. Save, Start fresh and New project keep the project in the right folder. Published 17 December 2026 as the full release: [v1.7.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.7.0).*

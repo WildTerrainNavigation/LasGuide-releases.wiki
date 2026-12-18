@@ -32,7 +32,7 @@ The step bar is **① Select area** → **② Extract map data** → **③ LiDAR
 2. The process tabs: **Map**, **Reproject**, **Merge/Crop**, **Hillshade**, and **Raster DEM**.
 3. **Crop** / **Change area…** in the map toolbar or Merge/Crop tab lets you draw a crop box or polygon on the map, once tiles are selected with **① Select area**. → [Crop and map types](Crop-and-Map-Types)
 4. **③ LiDAR analysis** runs the switched-on preparation steps and the map engine. The [Analysis Suite](Analysis-Suite) tools appear in the Layers picker at the top of the right panel once **④ Build map file** is the current step (the **Analysis** menu always works).
-4a. **The pause.** When ③ finishes, LasGuide stops so you can use the analysis tools. A blue **Make map** button is pinned above the layers and does the same as ④ Build map file. Nothing is saved until you press it. Expert mode Off does not pause. → [The workflow](Workflow#5-lidar-analysis-and-in-basic-make-map)
+4a. **Tuning (optional).** The map is finished with the default settings in Beginner and Expert. The tuning suite opens only if you choose **Open tuning suite**, or **Back to tune** in the preview. A blue **Make map** button does the same as ④ Build map file and shows a preview; **Save** in the preview keeps the map file. → [The workflow](Workflow#5-lidar-analysis-and-in-basic-make-map)
 5. **④ Build map file** writes the `.omap` and, unless you turn it off, the `.ocd`.
 
 Expert-only Map options include **Make the map (pullauta)** (uncheck it to prepare data only), **Detect buildings (experimental pullauta feature)** (off), **Only run on UTM in meters (guard)**, and **Copy prepared LAZ to output folder**.

@@ -1,6 +1,6 @@
 # Analysis Suite
 
-The Make map adjusters: Tune sliders, Compare, and the tool rows for vegetation, streams, cliffs, and the rest. KP (pullauta) is the LiDAR analysis that builds the map, and it is not the analysis suite.
+The Make map adjusters: Tune sliders, Compare, and the tool rows for vegetation, streams, cliffs, and the rest. pullauta is the LiDAR analysis that builds the map, and it is not the analysis suite.
 
 The Analysis Suite is an **Expert mode** set of tools for building a DEM and extra pictures (hillshade, contours, slope, depressions, vegetation), comparing them in a split view, choosing which pictures go into the map file as templates, and optionally writing the darkest vegetation as ISOM 411.
 
@@ -42,7 +42,7 @@ WhiteboxTools is not a CREATE button. **Contours** (contours from the DEM) and t
 1. Turn **Expert mode** on (or choose **Analysis › Switch to Expert for analysis tools**).
 2. **① Select area** — draw or load an area, or use [Find LiDAR](Finding-LiDAR).
 3. **② Extract map data** — OpenStreetMap for the area, if you want those layers in the map.
-4. Run **③ LiDAR analysis** far enough that **④ Build map file** is the current step, so the Layers picker and adjusters appear. The run stops there on purpose: a blue **Make map** button is pinned above the layers, and nothing is saved until you press it. → [The workflow](Workflow#5-lidar-analysis-and-in-basic-make-map)
+4. Run **③ LiDAR analysis** far enough that **④ Build map file** is the current step, so the Layers picker and adjusters appear. The map is finished with the default settings; the tuning suite opens only if you choose **Open tuning suite**, or **Back to tune** in the preview. **Make map** shows a preview, and **Save** keeps the map file. → [The workflow](Workflow#5-lidar-analysis-and-in-basic-make-map)
 
 ### 2. CREATE tools
 

@@ -50,9 +50,9 @@ The **ⓘ** button (**Info / CRS…**) shows each file's coordinate system and u
 
 **Cancel** on the bottom bar stops the run. Finished tiles are kept.
 
-In **Expert mode: On**, the run pauses after the LiDAR step so you can use the analysis tools. A blue **Make map** button is pinned above the layers. Expert mode Off carries straight on to the map file. → [The workflow](Workflow#5-lidar-analysis-and-in-basic-make-map)
+In Beginner and Expert, the map is finished with the default settings. The tuning suite opens only if you choose **Open tuning suite**, or **Back to tune** in the preview. **Make map** shows a preview of the map file; **Save** keeps it. → [The workflow](Workflow#5-lidar-analysis-and-in-basic-make-map)
 
-**4. Read the Finished window, then open the map file.** **④ Build map file** / **Output files** opens the finished `.omap` (and `.ocd`, unless you turned that off). To see the Finished window again later, use **Files › Open recent › your project › Show results…**.
+**4. Check the preview, press Save, then read the Finished window and open the map file.** **④ Build map file** / **Output files** opens the finished `.omap` (and `.ocd`, unless you turned that off). To see the Finished window again later, use **Files › Open recent › your project › Show results…**.
 
 If you open the `.ocd` in OCAD and the Symbol Box looks empty, use **Map → Symbol Set Conversion**: pick your ISOM 2017 symbol set and the ISOM 2000 to ISOM 2017 CRT, then click **OK**. → [Using LasGuide maps in OCAD: symbols](OCAD‐symbols)
 

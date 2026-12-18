@@ -2,7 +2,7 @@
 
 A short reminder of the workflow. LasGuide is free for non-commercial use. Site: [lasguide.app](https://lasguide.app). Hover any button in the app for a short tip; a grey button's tip says what is missing. Full walkthrough: [The workflow](Workflow).
 
-The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the Tune markers. Compare opens on **Before** and **Your changes**. Before an `.omap` is saved, a preview shows a **Save to:** line and has large **Save** and **Cancel** buttons. The Help menu item is **Help Guide**.
+The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the Tune markers. Compare opens on **Before** and **Your changes**. Before an `.omap` is saved, **Make map** shows a preview of the map file, with **Save**, **Back to tune**, **Preview again** and **Cancel**. The Help menu item is **Help Guide**.
 
 ## The four steps (Expert mode: On)
 
@@ -10,12 +10,12 @@ The Tune vegetation legend is four columns, or two rows of two on a narrow panel
 flowchart LR
     find[Find LiDAR] --> extract[Extract map data]
     extract --> lidar[LiDAR analysis]
-    lidar --> mode{Expert mode?}
-    mode -->|Off: Basic| build[Build map file]
-    mode -->|On: Expert| pause[Pause: Generate DEM, then Vegetation and other pictures]
-    pause --> tune[Tune, Save for Make map or Revert, and Compare]
-    tune --> build
-    build --> field[Field check]
+    lidar --> build[Make map: finished with the default settings]
+    build --> tune{Open tuning suite?}
+    tune -->|Yes| adj[Generate DEM, Tune, Save for Make map or Revert, and Compare]
+    adj --> prev
+    tune -->|No| prev[Preview: Save, Back to tune, Preview again, Cancel]
+    prev --> field[Field check]
     field --> oom[Open in Mapper or OCAD]
 ```
 
@@ -23,8 +23,8 @@ flowchart LR
 |---|---|
 | **① Select area** | Drag a box (or a polygon) on the map. LasGuide brings in every 2×2 km tile the box touches. |
 | **② Extract map data** | Optional. Downloads roads, paths, buildings and water from OpenStreetMap. Needs internet. You can skip it. |
-| **③ LiDAR analysis** | Prepares the data and the first map picture (the untouched pullauta render). In Expert mode the run **pauses** here. In Basic it carries on and saves the map file. |
-| **④ Build map file** | Saves the map (`.omap`, and `.ocd` unless you turned that off). Same action as the blue **Make map** button after the pause. |
+| **③ LiDAR analysis** | Prepares the data and the first map picture (the untouched pullauta render). The map is then finished with the default settings in Beginner and Expert. |
+| **④ Build map file** | Saves the map (`.omap`, and `.ocd` unless you turned that off). Shows a preview first. **Save** in the preview keeps the map file. Same action as the blue **Make map** button. |
 
 Then check the map in the field, and finish it in OpenOrienteering Mapper or OCAD.
 
@@ -36,7 +36,7 @@ In **Beginner** (Expert mode: Off) the step names are the same as Expert: **Sele
 2. Press **Vegetation** on its own when you want the vegetation picture. **You do not need to run Contours first**, and you do not need to run Contours again after a restore or a vegetation change. Opening a project adopts the DEM already in the folder. Each tool opens its own panel. **All layers** brings the overview back.
 3. Tune in the right-hand pane. Vegetation stays pinned (presets, density bar, area line, **Green opacity**). **Save for Make map** and **Revert** sit in the Tune bar.
 4. Use **Compare** to see **Before** next to **Your changes**.
-5. Press **Make map** when you are ready. The progress strip in the status bar names the step. The Layers bar says **Saved to map ✓** only after the map file is written.
+5. Press **Make map** when you are ready, check the preview, and press **Save**. The progress strip in the status bar names the step. The Layers bar says **Saved to map ✓** only after the map file is written.
 
 The Vegetation picture itself still draws brown guide contours as part of its own render. That is not the CREATE **Contours** tool (the optional Whitebox layer).
 

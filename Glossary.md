@@ -98,7 +98,7 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 
 | Term | Meaning |
 |---|---|
-| **pullauta (the map program)** | Also called KP (Karttapullautin). KP is the LiDAR analysis that builds the map from the point cloud. The program LasGuide runs to build the orienteering map (contours, vegetation, cliffs) from LiDAR. It is a separate program under the GPL-3.0, credited in [About](About). The first run may download it (needs internet once); Settings › Tools shows whether it is found and has **Download latest**. |
+| **pullauta (the map program)** | The program LasGuide runs to build the orienteering map (contours, vegetation, cliffs) from LiDAR. It is a separate program under the GPL-3.0, credited in [About](About). The first run may download it (needs internet once); Settings › Tools shows whether it is found and has **Download latest**. |
 | **WhiteboxTools** | A separate terrain-tools package (from whiteboxgeo.com) used for some analysis, notably **Contours** and the **Advanced ▾** items. It is not bundled; Settings › Tools has **Set up…** and **Locate a copy…**. Advanced Whitebox parameters write tool output files; they do not change symbols in the saved `.omap`. |
 | **MapAnt** | Ready-made orienteering maps, shown as a comparison basemap over OpenStreetMap. Credited on the map and in About. They are not LiDAR downloads. See [MapAnt maps](MapAnt). |
 | **OpenStreetMap (OSM)** | The map data used for **② Extract map data** (roads, paths, buildings and water) and for the basemap. Data © OpenStreetMap contributors (ODbL). |
@@ -110,14 +110,14 @@ Terms are grouped by topic. Items marked **Coming in a later version** are greye
 
 | Term | Meaning |
 |---|---|
-| **Beginner (Expert mode: Off)** | The **Expert mode** switch, turned off. Older pages call this **Basic** or **Simple**. It goes from LiDAR to a map with safe defaults. The step bar is **Select area**, **Extract map data**, **LiDAR analysis** and **Build map file**, the same as Expert. The run does not pause to tune. |
-| **Expert mode** | The **Expert mode** switch, turned on. It shows every step, pauses after LiDAR analysis, and shows the analysis tools. |
+| **Beginner (Expert mode: Off)** | The **Expert mode** switch, turned off. Older pages call this **Basic** or **Simple**. It goes from LiDAR to a map with safe defaults. The step bar is **Select area**, **Extract map data**, **LiDAR analysis** and **Build map file**, the same as Expert. The tuning suite opens only if you choose **Open tuning suite**, or **Back to tune** in the preview. |
+| **Expert mode** | The **Expert mode** switch, turned on. It shows every menu and the analysis tools. The tuning suite opens only if you choose **Open tuning suite**, or **Back to tune** in the preview. |
 | **Step bar** | The row under the top menus. Beginner and Expert: **① Select area** › **② Extract map data** › **③ LiDAR analysis** › **④ Build map file**, then **Scale**, the symbol set, **Declination…** and **Output files**. |
-| **LiDAR analysis (③)** | The step that prepares the data (reproject, merge, crop, hillshade, terrain). In Expert mode it pauses afterwards so you can use the analysis tools before **Make map**. |
-| **Make map** | The button that builds the map file. It stays grey until LiDAR analysis has finished successfully for the current files and area. |
+| **LiDAR analysis (③)** | The step that prepares the data (reproject, merge, crop, hillshade, terrain). The map is then finished with the default settings in Beginner and Expert. |
+| **Make map** | The button that builds the map file and shows a preview of it; **Save** in the preview keeps the file. It stays grey until LiDAR analysis has finished successfully for the current files and area. |
 | **Run progress** | The chips in the left panel (**Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map terrain**, **Map**) that show each preparation step's state. **Map terrain** is the DEM step. |
 | **Process options** | The panel with the Map tab and the Expert tabs (Reproject, Merge / Crop, Hillshade, Raster DEM). |
-| **Analysis Suite** | The Make map adjusters: Tune sliders, Compare, and the tool rows for vegetation, streams, cliffs, and the rest. KP (pullauta) is the LiDAR analysis that builds the map, and it is not the analysis suite. See [Analysis Suite](Analysis-Suite). |
+| **Analysis Suite** | The Make map adjusters: Tune sliders, Compare, and the tool rows for vegetation, streams, cliffs, and the rest. pullauta is the LiDAR analysis that builds the map, and it is not the analysis suite. See [Analysis Suite](Analysis-Suite). |
 | **Compare ◧** | Side-by-side views inside the main window. The left pane starts as **Original** (the reference map) and the right as **Live (your settings)**. **Linked** keeps pan and zoom together. The wheel zooms the right pane about the pointer. **⇄** swaps the pictures, captions and dropdowns. |
 | **Original** | Compare's left pane: the reference map. |
 | **Live (your settings)** | Compare's right pane: the map with the settings you are looking at now. |

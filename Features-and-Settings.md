@@ -65,7 +65,7 @@ The finder always shows a **Livelox events** box on step 1. After you set an are
 
 **What it does.** In Expert mode this is **③ LiDAR analysis** (in Simple mode the same work is inside **Make map**). The left **Run progress** chips show each preparation step: **Info**, **Reproject**, **Merge**, **Crop**, **Hillshade**, **Map terrain**, **Map**.
 
-**How it is handled.** LasGuide prepares the LAS/LAZ tiles, then runs the map program on each 2×2 km tile and merges the pictures. In Expert mode the app **pauses** when the LiDAR work is done so you can review layers and analysis tools; you then press **④ Build map file**. In Simple mode it continues and writes the `.omap` for you. **Pause** / **Resume** / **Stop** apply while a run is in progress.
+**How it is handled.** LasGuide prepares the LAS/LAZ tiles, then runs the map program on each 2×2 km tile and merges the pictures. The map is finished with the default settings in Beginner and Expert. The tuning suite opens only if you choose **Open tuning suite**, or **Back to tune** in the preview. **Make map** shows a preview, and **Save** keeps the `.omap` for you. **Pause** / **Resume** / **Stop** apply while a run is in progress.
 
 ### Info
 
@@ -269,7 +269,7 @@ Map toolbar (not the same as the Expert step **① Select area**): **Zoom to you
 
 **What it does.** Writes the orienteering map file into the run folder: a `.omap` for OpenOrienteering Mapper, and usually a `.ocd` for OCAD 12, plus the printed PNG and world file.
 
-**How it is handled.** After the map program has built the tile images (and you have pressed **④ Build map file** in Expert mode, or after **Make map** in Basic mode), LasGuide packs contours, vegetation, OSM roads/buildings/water, and the layout into `.omap`. Before an `.omap` is saved, a preview shows exactly what Save writes: the objects inside the capture-area frame, the scale, symbol set, coordinate system, object count, approximate size, and a **Save to:** line with the folder and file name. **Save** and **Cancel** sit at the top and are large. Cancel writes nothing. The automatic save with Expert mode off skips the preview. **Declination…** stays grey until that file exists. **Output files ▾** then offers the results folder, logs folder, and **Vegetation preview…**.
+**How it is handled.** After the map program has built the tile images, **Make map** (or **④ Build map file**) packs contours, vegetation, OSM roads/buildings/water, and the layout into `.omap`. Before an `.omap` is saved, a preview shows exactly what Save writes: the objects inside the capture-area frame, the scale, symbol set, coordinate system, object count, approximate size, and a **Save to:** line with the folder and file name. **Save**, **Back to tune**, **Preview again** and **Cancel** sit at the top and are large. Cancel writes nothing. **Declination…** stays grey until that file exists. **Output files ▾** then offers the results folder, logs folder, and **Vegetation preview…**.
 
 | Setting | Default | Notes |
 |---|---|---|
@@ -309,7 +309,7 @@ Step-bar scale choices: **Scale: 1:4,000** … **1:15,000**.
 
 ## Expert mode
 
-**What it does.** The **Expert mode** switch (Off / On) changes the step bar, which options are visible, and whether the app pauses after LiDAR analysis.
+**What it does.** The **Expert mode** switch (Off / On) changes which options and menus are visible.
 
 **How it is handled.**
 
