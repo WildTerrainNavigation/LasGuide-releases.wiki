@@ -37,7 +37,16 @@ Times are in Europe/Bucharest (UTC+2). These are not public releases. There are 
 
 Times are in Europe/Bucharest (UTC+2).
 
-### 1.7.2 (Windows, Mac and Linux) — current latest
+### 1.7.3 (Windows, Mac and Linux) — current latest
+
+[Download v1.7.3](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.7.3)
+
+- Released 18 December 2026, 06:20 (UTC+2)
+- Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
+- Commit `2b82e429d22804224fd1ae807a4b406cb1e35951` (`2b82e42`)
+- Build run number: 50220208033
+
+### 1.7.2 (Windows, Mac and Linux)
 
 [Download v1.7.2](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.7.2)
 

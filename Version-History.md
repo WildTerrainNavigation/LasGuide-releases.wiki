@@ -1,6 +1,6 @@
 # Version history
 
-What changed in each release, newest first. The newest **published** desktop release is **1.7.2** (18 December 2026). The current Android companion is **1.5.10** (17 December 2026). Published downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.10](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.10). The other pages describe the app as it works now and do not name a version. Some pictures are older; their captions say what the window does now.
+What changed in each release, newest first. The newest **published** desktop release is **1.7.3** (18 December 2026). The current Android companion is **1.5.10** (17 December 2026). Published downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.10](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.10). The other pages describe the app as it works now and do not name a version. Some pictures are older; their captions say what the window does now.
 
 LasGuide is free for non-commercial use. Greyed controls marked **Coming in a later version** are not working features yet. In 1.6.3 that list was Isolated trees, Form line position, Extra contours and roofs. Boulder detection works, and since 1.6.4 so does Isolated trees (417).
 
@@ -59,6 +59,27 @@ LasGuide Android is free for non-commercial use. The phone plans the project; [L
 - **Updates:** on every open (at most once an hour) the app checks for a newer published Android release. Drafts, previews and desktop releases are ignored.
 - **Also in this release:** dark mode follows the system; hints are a banner at the top of the map; Draw and Notes toolbars keep Select, Undo, Redo, Finish, Delete and Done on a second row; Search, Close, and Map / Notes / GPS / Layers are at least 48 dp tall; the area box is a dashed blue outline with a white halo.
 - **Not in this release:** the vegetation density overlay and sliders. Vegetation codes 405, 406, 408 and 410 remain as labels on field notes.
+
+## v1.7.3 (2026-12-18)
+*What's new in 1.7.3: MapAnt as the full map or as the Compare reference, and a Searching dialog and LiDAR space list in Clean up old projects. Published 18 December 2026: [v1.7.3](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.7.3).*
+
+LasGuide is free for non-commercial use.
+
+### MapAnt
+- MapAnt can be the full map for a selected area. The map and the saved file credit MapAnt. LasGuide does not say it made that map, and the MapAnt file is not sent to Make map.
+- A MapAnt full map can be up to 8 km on each side.
+- Spain saves MapAnt's OpenOrienteering Mapper file for the area and writes the MapAnt Spain credit into it.
+- Finland, Switzerland and Luxembourg can be saved as a display of that MapAnt map, still credited to MapAnt.
+- When LiDAR for the area is newer or better, Compare can show MapAnt on one side and the new map on the other. The new map is credited to the LiDAR source and LasGuide. MapAnt is the reference.
+- If LiDAR is missing, or it is available but not newer or better, MapAnt can still be the full map. That choice is also there after Compare.
+- A Swedish MapAnt map is not saved as the full map.
+
+### Old projects
+- Clean up old projects shows a Searching dialog while it looks. The dialog closes when the search finishes, is cancelled, or the window closes.
+- The search lists folders whose LiDAR and related run files are using space. It looks in the lidar folder, Downloads, Documents, Desktop, folders next to recent projects, and the LasGuide work folder. It only lists them.
+
+### Compare
+- Ticking or unticking a **Show:** checkbox repaints Compare straight away.
 
 ## v1.7.2 (2026-12-18)
 *What's new in 1.7.2: the map is finished with the default settings, and Make map shows a preview before the map file is saved. Published 18 December 2026: [v1.7.2](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.7.2).*
