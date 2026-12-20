@@ -27,6 +27,7 @@
 
 **Expert Analysis Suite**
 - [Analysis Suite](Analysis-Suite)
+- [Analysis Suite rules and KP comparison](Analysis-Suite-Rules-and-KP-Comparison)
 - [DEM generation](DEM-Generation)
 - [DEMs vs pullauta (background)](DEMs-and-pullauta)
 - [Hillshade](Hillshade)
