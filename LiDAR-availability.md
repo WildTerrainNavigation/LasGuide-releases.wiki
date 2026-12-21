@@ -77,8 +77,8 @@ Programme links here are the ones bundled with the app, unless a note says they 
 
 39 countries and territories.
 
-![Map of Europe: countries and regions that download in LasGuide, that open an official page, and that are not listed in Find LiDAR](images/europe-lidar-lasguide.png)
-*Europe: what Find LiDAR does in each country, and by region in Germany, Belgium, Spain and the United Kingdom. The colours follow what LasGuide does, not the country grades in the table. Borders from Natural Earth (public domain).*
+![Map of Europe: countries and regions that download in LasGuide, that open an official page, that are not listed in Find LiDAR, and MapAnt projects in purple hatch](images/europe-lidar-lasguide.png)
+*Europe: what Find LiDAR does in each country, and by region in Germany, Belgium, Spain and the United Kingdom. The colours follow what LasGuide does, not the country grades in the table. Borders from Natural Earth (public domain). A purple hatch and outline marks a MapAnt project: Spain, Finland, Switzerland, Luxembourg, Estonia, Norway, Sweden, France and four German states (Bavaria, North Rhine-Westphalia, Saarland and Berlin). MapAnt New Zealand is outside this map.*
 
 | Country | Grade | Source |
 |---|---|---|
@@ -129,14 +129,14 @@ Programme links here are the ones bundled with the app, unless a note says they 
 Find LiDAR opens official pages for Italy as a whole and for Lombardy (on request), Trentino, South Tyrol, Tuscany and Piedmont. No Italian region downloads in the app.
 
 ![Map of Italy: official pages for the whole country and for Lombardy, Trentino, South Tyrol, Tuscany and Piedmont](images/italy-lidar-lasguide.png)
-*Italy by region. Every region is an official page in Find LiDAR; bold names have their own regional official page.*
+*Italy by region. Every region is an official page in Find LiDAR; bold names have their own regional official page. No MapAnt project in Italy.*
 
 #### Germany
 
 **3 of 16** states download in the app (North Rhine-Westphalia, Bavaria and Brandenburg). Result rows for Rhineland-Palatinate, Thuringia, Saxony, Hesse, Berlin and Hamburg open the official page, and Lower Saxony is paid or on request. The other six states are not listed in Find LiDAR.
 
-![Map of Germany: states that download in the app, states with an official page, and states not listed in Find LiDAR](images/germany-lidar-lasguide.png)
-*Germany by state. North Rhine-Westphalia, Bavaria and Brandenburg download in the app. Rhineland-Palatinate, Thuringia, Saxony, Hesse, Berlin and Hamburg open an official page, and Lower Saxony is paid or on request. The other six states are not listed in Find LiDAR.*
+![Map of Germany: states that download in the app, states with an official page, states not listed in Find LiDAR, and MapAnt states in purple hatch](images/germany-lidar-lasguide.png)
+*Germany by state. North Rhine-Westphalia, Bavaria and Brandenburg download in the app. Rhineland-Palatinate, Thuringia, Saxony, Hesse, Berlin and Hamburg open an official page, and Lower Saxony is paid or on request. The other six states are not listed in Find LiDAR. A purple hatch and outline marks the MapAnt Germany states: Bavaria, North Rhine-Westphalia, Saarland and Berlin.*
 
 Checked 18 November 2026. State borders from [Natural Earth 1:10m Admin 1](https://www.naturalearthdata.com/) (public domain).
 
@@ -166,10 +166,10 @@ Items marked **unverified** were not confirmed on a live official page on 18 Nov
 18 countries and territories, including Central America, the Caribbean and Greenland. Apart from the United States and Canada, these remain **Not assessed** in the app. A source check on 18 November 2026 is in the notes below. None of these extra countries are in-app downloads yet.
 
 ![Map of Canada: provinces and territories that download in LasGuide, with Ontario and Nova Scotia also opening an official page](images/canada-lidar-lasguide.png)
-*Canada by province and territory. NRCan CanElevation lists downloads across Canada; British Columbia (LidarBC), Quebec (MRNF) and New Brunswick (GeoNB) also download in the app. Ontario and Nova Scotia also open an official page.*
+*Canada by province and territory. NRCan CanElevation lists downloads across Canada; British Columbia (LidarBC), Quebec (MRNF) and New Brunswick (GeoNB) also download in the app. Ontario and Nova Scotia also open an official page. No MapAnt project in Canada.*
 
 ![Map of the United States: USGS 3DEP downloads in every state, with extra state downloads in Kentucky, Pennsylvania and New York](images/united-states-lidar-lasguide.png)
-*United States by state. USGS 3DEP downloads in the app; Kentucky, Pennsylvania and New York also have their own state download. In Texas the newest TxGIO set is a website link.*
+*United States by state. USGS 3DEP downloads in the app; Kentucky, Pennsylvania and New York also have their own state download. In Texas the newest TxGIO set is a website link. No MapAnt project in the United States.*
 
 | Country | Grade | Source |
 |---|---|---|
