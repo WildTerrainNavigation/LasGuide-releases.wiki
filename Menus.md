@@ -188,10 +188,10 @@ Useful buttons on the tabs:
 
 The right-hand pane changes with the mode. With **Expert mode off**, the **Layers** pane (**View › Layers panel**) shows OpenStreetMap import, ISOM map-symbol toggles, templates, and **Build map options** (including **Save as .omap…** and **Also save .ocd (OCAD)**). In Expert mode the right-hand pane is **Tune** (the analysis adjusters), not Build map options; turn Expert mode off to change those ticks. To write the map file in Expert, press **Make map** or **④ Build map file**, or use **Output files** once a map exists. **Save as .omap…** is the same action as **④ Build map file**. Full description: [Layers](Layers).
 
-The map toolbar above the preview has the **basemap** list (OpenStreetMap, Satellite (Esri), OpenTopoMap, Topo (Esri), LiDAR availability, Livelox events (world), MapAnt for Spain, Finland, Switzerland and Luxembourg, and Blank (offline)), an **Opacity** slider, a **Basemap** picker (None or OpenStreetMap), a **Show:** row of checkboxes (Hillshade, Vegetation, Slope, Water, Streams and Cliffs), and **Zoom to your area**.
+The map toolbar above the preview has the **basemap** list (OpenStreetMap, Satellite (Esri), OpenTopoMap, Topo (Esri), LiDAR availability, Livelox events (world), MapAnt for Spain, Finland, Switzerland, Luxembourg, Estonia and New Zealand, and Blank (offline)), an **Opacity** slider, a **Basemap** picker (None or OpenStreetMap), a **Show:** row of checkboxes (Hillshade, Vegetation, Slope, Water, Streams and Cliffs), and **Zoom to your area**.
 
 ![The basemap list on the map toolbar](images/menu-basemap-list.png)
-*The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland and Luxembourg. MapAnt entries are comparison basemaps, not LiDAR sources. They sit on OpenStreetMap at the Opacity slider. Find LiDAR does not ask you to pick MapAnt instead of LiDAR — switch the basemap here if you want to compare.*
+*The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland, Luxembourg, Estonia and New Zealand. MapAnt entries are comparison basemaps, not LiDAR sources. They sit on OpenStreetMap at the Opacity slider. Find LiDAR does not ask you to pick MapAnt instead of LiDAR — switch the basemap here if you want to compare.*
 
 ## Log section
 

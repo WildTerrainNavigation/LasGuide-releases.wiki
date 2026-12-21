@@ -2,6 +2,8 @@
 
 A short reminder of the workflow. LasGuide is free for non-commercial use. Site: [lasguide.app](https://lasguide.app). Hover any button in the app for a short tip; a grey button's tip says what is missing. Full walkthrough: [The workflow](Workflow).
 
+**PDF:** [LasGuide Help Guide (latest PDF)](https://github.com/WildTerrainNavigation/LasGuide-releases/blob/main/docs/LasGuide-Help-Guide-latest.pdf) · [older guides](https://github.com/WildTerrainNavigation/LasGuide-releases/tree/main/docs/archive)
+
 The Tune vegetation legend is four columns, or two rows of two on a narrow panel. The live greens update while you drag the Tune markers. Compare opens on **Before** and **Your changes**. Before an `.omap` is saved, **Make map** shows a preview of the map file, with **Save**, **Back to tune**, **Preview again** and **Cancel**. The Help menu item is **Help Guide**.
 
 ## The four steps (Expert mode: On)

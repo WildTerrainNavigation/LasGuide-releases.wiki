@@ -1,8 +1,52 @@
 # Version history
 
-What changed in each release, newest first. The newest **published** desktop release is **1.7.3** (18 December 2026). The current Android companion is **1.5.10** (17 December 2026). Published downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.10](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.10). The other pages describe the app as it works now and do not name a version. Some pictures are older; their captions say what the window does now.
+What changed in each release, newest first. The newest **published** desktop release is **1.8.1** (20 December 2026). The current Android companion is **1.5.10** (17 December 2026). Published downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.10](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.10). The other pages describe the app as it works now and do not name a version. Some pictures are older; their captions say what the window does now.
 
 LasGuide is free for non-commercial use. Greyed controls marked **Coming in a later version** are not working features yet. In 1.6.3 that list was Isolated trees, Form line position, Extra contours and roofs. Boulder detection works, and since 1.6.4 so does Isolated trees (417).
+
+## v1.8.1 (2026-12-20)
+*What's new in 1.8.1: more Find LiDAR coverage and official pages, and fixes for the 1.8.0 playtest, layout and Tune problems. Published 20 December 2026: [v1.8.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.8.1).*
+
+LasGuide is free for non-commercial use.
+
+### Find LiDAR coverage and downloads
+- Added verified national and regional LiDAR coverage and official download pages for New Brunswick (direct download), Nova Scotia, Hungary, Portugal, Latin America, Lithuania, Ireland, Iceland, Hong Kong and Taiwan.
+- Fixed Quebec routing (including Mont-Tremblant) and updated moved official portals for Thuringia and South Tyrol.
+- Official-page countries are now offered directly in Find LiDAR.
+- Fixed Stop search / Find LiDAR cancel so cancelling stops cleanly instead of leaving a search running.
+
+### Playtest, layout and Tune fixes
+- Fixed Windows and Linux 1.8.0 GUI playtest bugs, including freezes, Compare layout alignment, and keeping **Skip analysis** whole beside **Make map** at 1024×540.
+- Fixed Tune-pane layout oscillation and kept the LiDAR quality line inside the 1024×540 Tune pane.
+- Kept Open land visible in Beginner mode and fixed stream-slider repaints so the map stays still while adjusting streams.
+- Stopped creating project folders on disk before Save project is chosen.
+- The free-space check now estimates from the files a run actually keeps.
+
+## v1.8.0 (2026-12-18)
+*What's new in 1.8.0: terrain presets and Suggest from data in Tune, more Find LiDAR and MapAnt coverage, and fixes. Published 18 December 2026: [v1.8.0](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.8.0).*
+
+LasGuide is free for non-commercial use.
+
+### Tune presets and Suggest from data
+- A Terrain preset at the top of the analysis panel sets every tool at once: Open farmland, Mixed forest, Rocky/steep, Wetland or Urban park.
+- Each tool keeps its own presets, named for the terrain. Vegetation: Open, Mixed, Dense. Water: Dry, Normal, Wet. Cliffs: Gentle, Normal, Rugged. Mixed and Normal are the settings the sliders already start on.
+- Choosing a tool's preset after a terrain preset changes only that tool.
+- The sliders sit under Fine-tune. It starts closed in Beginner and open in Expert. Dragging a slider sets that tool to Custom.
+- A preset refreshes the 500 m live preview straight away.
+- With Compare open, presets are one dropdown. Outside Compare they are buttons.
+- Suggest from data in the Tune panel estimates starting settings from the loaded map data.
+
+### Find LiDAR and MapAnt coverage
+- Added verified national LiDAR coverage and official download pages for Slovenia, Czechia, Belgium, Italy, Slovakia, Australia, Austria, South Korea and South Africa, and updated the official Japan LiDAR page.
+- Fixed Find LiDAR keeping a stale country when the selected place or map centre changes.
+- Added MapAnt Estonia and New Zealand, and updated MapAnt Luxembourg to its official host.
+
+### Fixes
+- Fixed the Whitebox checkbox swallowing clicks so the tick follows each click.
+- Fixed Knolls & depressions and other Advanced rows staying on *(running…)* after finishing.
+- Fixed Show parks re-listing on every redraw.
+- Fixed re-running Make map after lowering the first density limit on a cropped run when using kept prepared LiDAR.
+- Fixed 1024×540 window layout issues and playtest bugs.
 
 ## Android 1.5.5 (2026-12-07)
 *What's new in Android 1.5.5: a new project starts clean, paper and scale carry over from your last project, a shorter status line while you place a project, and quiet saving when a download starts. Published 7 December 2026 as a sideload (not in the Play Store). Built from commit `66efc85`. Downloads on [android-v1.5.5](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.5).*

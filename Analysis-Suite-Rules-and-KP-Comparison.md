@@ -1,37 +1,37 @@
-# Analysis Suite rules and Karttapullautin (KP) comparison
+# Analysis Suite rules and pullauta comparison
 
-This page lists the analysis rules of each LasGuide Analysis Suite tool, the **ISOM 2017-2 (Revision 6, January 2024)** regulations for every symbol those tools use, and how **Karttapullautin (KP, pullauta 2.15.1)** does the same step.
+This page lists the analysis rules of each LasGuide Analysis Suite tool, the **ISOM 2017-2 (Revision 6, January 2024)** regulations for every symbol those tools use, and how **pullauta (2.15.1)** does the same step.
 
-**Sources.** LasGuide source for 1.8.1 (PR #74 head `966d63d`) and the 1.8.2 branch `cursor/lasguide-182-418b` (`1e9922b`); the analysis modules are the same in both. Karttapullautin: pullauta 2.15.1 source and `pullauta.default.ini`. ISOM: the official *ISOM 2017-2 Revision 6 (January 2024)* PDF. All ISOM dimensions are in mm at the scale of 1:15 000. Anything not confirmed from these sources is marked **Unknown**.
+**Sources.** Current LasGuide desktop source (PR #74 head `966d63d`) and the next-release branch `cursor/lasguide-182-418b` (`1e9922b`); the analysis modules are the same in both. pullauta 2.15.1 source and `pullauta.default.ini`. ISOM: the official *ISOM 2017-2 Revision 6 (January 2024)* PDF. All ISOM dimensions are in mm at the scale of 1:15 000. Anything not confirmed from these sources is marked **Unknown**.
 
-## Start of the Analysis Suite: Forest or Sprint (1.8.2 product rule)
+## Start of the Analysis Suite: Forest or Sprint (planned product rule)
 
-For 1.8.2, **one of the first questions when entering the Analysis Suite asks whether the map is a Forest map (ISOM 2017-2) or a Sprint map (ISSprOM 2019-2).**
+For the next release, **one of the first questions when entering the Analysis Suite asks whether the map is a Forest map (ISOM 2017-2) or a Sprint map (ISSprOM 2019-2).**
 
 - **Forest (ISOM):** the detailed Analysis Suite tuning described on this page is offered.
 - **Sprint (ISSprOM):** the default settings are used.
 
-This is a product rule. It is **not implemented yet** in the 1.8.2 branch checked (`analysis_suite.py` has no Forest/Sprint question). Today the map type is chosen in **Set scale and symbol set**, and it already changes some defaults: the smallest lake or pond is **500 m²** on forest map types and **100 m²** on sprint map types (`lasguide_settings.MAP_TYPES`, `water_min_area`).
+This is a product rule. It is **not implemented yet** in the next-release branch checked (`analysis_suite.py` has no Forest/Sprint question). Today the map type is chosen in **Set scale and symbol set**, and it already changes some defaults: the smallest lake or pond is **500 m²** on forest map types and **100 m²** on sprint map types (`lasguide_settings.MAP_TYPES`, `water_min_area`).
 
 The regulations below are ISOM 2017-2. Sprint maps follow ISSprOM 2019-2, which has different sizes (for example, ISSprOM 202 has a minimum length of 1.1 mm).
 
 ## Summary comparison chart
 
-| Analysis tool | ISOM 2017-2 symbol | ISOM 2017-2 regs (short) | LasGuide rule and defaults | Karttapullautin (KP) equivalent and parameters | Key differences |
+| Analysis tool | ISOM 2017-2 symbol | ISOM 2017-2 regs (short) | LasGuide rule and defaults | pullauta (pullauta) equivalent and parameters | Key differences |
 |---|---|---|---|---|---|
-| Generate DEM | none (bare-earth grid) | none | Built-in engine. Lowest ground return (class 2) per cell; lowest point per cell if the file has no ground class. Default cell **1 m** (0.5, 1, 2 or 3 m). Holes filled from a mean pyramid. Grids over 25,000,000 cells are coarsened. | `xyz2heightmap` (`contours.rs`): **average** of ground (class 2) and water-class points on a **2 m** grid (`2.0 × scalefactor`). | LasGuide uses the lowest ground point at 1 m; KP averages ground points at 2 m. |
+| Generate DEM | none (bare-earth grid) | none | Built-in engine. Lowest ground return (class 2) per cell; lowest point per cell if the file has no ground class. Default cell **1 m** (0.5, 1, 2 or 3 m). Holes filled from a mean pyramid. Grids over 25,000,000 cells are coarsened. | `xyz2heightmap` (`contours.rs`): **average** of ground (class 2) and water-class points on a **2 m** grid (`2.0 × scalefactor`). | LasGuide uses the lowest ground point at 1 m; pullauta averages ground points at 2 m. |
 | Hillshade | none (template image) | none | Standard hillshade, light altitude 45°. **Multidirectional** (default on): azimuths 225°, 270°, 315°, 360° with weights 0.15, 0.25, 0.40, 0.20. Off: one light from 315°. No-return voids (lakes) drawn flat. | No hillshade in pullauta 2.15.1. | Hillshade is a LasGuide feature. |
 | Contours | 101, 101.1 slope line, 102, 103; knolls 109/110 | 101 line 0.14; 102 line 0.25, every fifth contour; 103 line 0.1, dashes 2.0, gaps 0.2; depression contour at least 1.1 × 0.7 (OM) with a slope line | Map contours, index contours and form lines come from pullauta. **Contour shift** `shift_m` 0 (pullauta `zoffset`), **Form line sensitivity** `form_sens` 37 (`formlinesteepness` 0.37). **Form line position** `form_pos` 50 is stored only. The **Contours** tool runs WhiteboxTools `ContoursFromRaster`. The 0.2 m detail contour template is pullauta `basemapinterval` = 0.2. LasGuide adds a 101.1 slope line to each closed depression contour. | Contours from the 2 m heightmap at 0.3 m levels, then merged. `contour_interval=5`, `indexcontours=12.5` (only when `formline=0`), `formline=2`, `formlinesteepness=0.37`, `formlineaddition=17`, `smoothing=0.7`, `curviness=1.1`, `zoffset=0`. | Same contour engine. LasGuide adds the Tune sliders, the Whitebox contour tool, the 0.2 m template and depression slope lines. |
-| Slope & Cliffs | 201 Impassable cliff, 202 Cliff | 201 top line 0.35, minimum length 0.6, gap between impassable cliffs > 0.25; 202 line 0.25, minimum height 1 m, minimum length 0.6, passage between two cliffs ≥ 0.15 | Slope image from the DEM. Cells at or above the **cliff angle**, default **35°** (slider 20–60°), are highlighted. Saved cliff ticks are kept only where the ground is at least that steep, has a real ground return within 2 m, and is not within 2 m of a building or water edge (`cliff_keep.py`). Ticks are joined into lines (`CLIFF_MIN_MM = 0.9`). All cliffs are written as **202**. | `makecliffs`: pairs of ground points, vertical drop per metre. `cliff1=1.15`, `cliff2=2.0`, `cliffthin=1`, `cliffsteepfactor=0.38`, `cliffflatplace=3.5`, `cliffnosmallciffs=5.5`. Writes 2.94 m ticks. | KP works in metres of drop; LasGuide filters KP's ticks by slope angle and joins them into lines. **LasGuide's 0.9 mm minimum does not match ISOM's 0.6 mm.** |
-| Depressions | 111 Small depression (112 Pit), closed depression contours | 111: minimum depth 1 m, minimum width 2 m, footprint 12 × 6 m, shall not touch other brown symbols; depression contour at least 1.1 × 0.7 (OM) | Cells of each depression found: at least **0.5 m** deep (slider 0.2–2 m) and at least **9 m²** (slider 9–200 m²). Candidates are dips narrower than a 12 m window, 9–600 m², up to 5 m deep (`landforms.py`). Written as 111. | Small closed contour loops are tested; tiny ones become dot knolls or U-depressions (`knolls=0.6`, `depression_length=181`, `decorate_depressions=0`). | Different methods: LasGuide measures depth below the filled surroundings; KP works from small contour loops. |
+| Slope & Cliffs | 201 Impassable cliff, 202 Cliff | 201 top line 0.35, minimum length 0.6, gap between impassable cliffs > 0.25; 202 line 0.25, minimum height 1 m, minimum length 0.6, passage between two cliffs ≥ 0.15 | Slope image from the DEM. Cells at or above the **cliff angle**, default **35°** (slider 20–60°), are highlighted. Saved cliff ticks are kept only where the ground is at least that steep, has a real ground return within 2 m, and is not within 2 m of a building or water edge (`cliff_keep.py`). Ticks are joined into lines (`CLIFF_MIN_MM = 0.9`). All cliffs are written as **202**. | `makecliffs`: pairs of ground points, vertical drop per metre. `cliff1=1.15`, `cliff2=2.0`, `cliffthin=1`, `cliffsteepfactor=0.38`, `cliffflatplace=3.5`, `cliffnosmallciffs=5.5`. Writes 2.94 m ticks. | pullauta works in metres of drop; LasGuide filters pullauta's ticks by slope angle and joins them into lines. **LasGuide's 0.9 mm minimum does not match ISOM's 0.6 mm.** |
+| Depressions | 111 Small depression (112 Pit), closed depression contours | 111: minimum depth 1 m, minimum width 2 m, footprint 12 × 6 m, shall not touch other brown symbols; depression contour at least 1.1 × 0.7 (OM) | Cells of each depression found: at least **0.5 m** deep (slider 0.2–2 m) and at least **9 m²** (slider 9–200 m²). Candidates are dips narrower than a 12 m window, 9–600 m², up to 5 m deep (`landforms.py`). Written as 111. | Small closed contour loops are tested; tiny ones become dot knolls or U-depressions (`knolls=0.6`, `depression_length=181`, `decorate_depressions=0`). | Different methods: LasGuide measures depth below the filled surroundings; pullauta works from small contour loops. |
 | Knolls (Contours tool) | 109 Small knoll, 110 Small elongated knoll | 109 dot ø 0.5, minimum height 1 m, footprint 7.5 × 7.5 m; 110 footprint 12 × 6 m; neither shall touch or overlap contours | Knoll sensitivity `knoll` 50 = **1.0 m** high; 100 halves the height, 0 doubles it. Length/width ≥ 2.0 gives 110. | `knolls=0.6`; small loops under 15 vertices become dot knolls (`merge.rs`). | LasGuide also writes its own 109/110/111 from the ground grid. |
 | Boulders | 204 Boulder, 205 Large boulder | 204 dot ø 0.4, "should be higher than 1 m", footprint 6 m; 205 dot ø 0.6, "should be more than 2 m high", footprint 9 m | **Boulder detection is off by default** (`boulder_on: False`). Sensitivity 50 = **1.0 m**; 100 halves it (0.5 m), 0 doubles it (2.0 m). **204** from the minimum height, **205** from **2.0 m**. Footprint up to 16 m² (`boulders.py`). | No boulder detection in pullauta 2.15.1. | Boulders are a LasGuide feature. |
 | Small watercourse | 305 Small crossable watercourse (304 when large) | 305 line 0.18, under 2 m wide; 304 line 0.30, over 2 m wide; both minimum length (isolated) 1 mm | Drainage on a 2 m grid (priority flood). Channel from **1 ha** catchment. 305 on level, low ground or from the solid catchment (**5 ha** default), unless the bed is steeper than 6°. 304 from max(50 ha, 25 × threshold). A class never steps down downstream. | No stream tracing. Only optional `waterclass` / `waterelevation` paint water points blue (commented out by default). | Streams are a LasGuide feature. |
 | Seasonal water channel | 306 Minor/seasonal water channel | line 0.18, dashes 1.25, gaps 0.25; minimum length (isolated) two dashes (2.75 mm) | Channels from 1 ha that are not 305/304. Minimum stream length **20 m** (5–100 m), never below the ISOM minimum for an isolated line. | None. | Seasonal channels are a LasGuide feature. |
 | Ponds / lakes | 301 Uncrossable body of water | blue with black bank line 0.12; minimum width (inside) 0.3; minimum area (inside) 0.55 × 0.55 | Class 9 water, no-return voids, sparse low-intensity flat returns, flat low-return lakes. Shore heights vary by at most 1.5 m. Smallest lake: **500 m²** forest, **100 m²** sprint; slider up to 20,000 m². Written as 301. | `waterclass` and `waterelevation` only, commented out by default. | LasGuide detects lakes from several LiDAR cues and filters by size. |
 | Marsh | 308 Marsh | blue lines 0.1 wide, 0.3 centre to centre; minimum area 0.5 × 0.4 | Open, flat, low ground that is not water, with lost or dark returns. Sensitivity **6** of 10. Minimum area **25 m²**. | None found. | Marsh from LiDAR is a LasGuide feature. |
-| Dry ditch (**proposed for 1.8.2, not in LasGuide**) | **108 Small erosion gully** | brown dots ø 0.25, 0.45 centre to centre; minimum depth 0.5 m; minimum length (isolated) two dots (0.7 mm); **contour lines shall be broken around this symbol** | Not implemented. The 1.8.2 mockup draws dry ditches as a proposal only. | None found. | Proposed only. |
-| Vegetation | 401, 402, 403, 404, 405, 406, 408, 410 (411 optional) | see the regs table; 405 is white; 406 green 30%; 408 green 60%; 410 green | Understory density = share of returns 0.5–3 m above ground among returns up to 3 m; canopy cover = share of returns above 3 m; both smoothed over about 14 m. Defaults: slow from **30**, walk from **60**, fight from **85**; canopy open edge **20**, forest edge **50**. | Height zones `zone1=1.0\|2.65\|99\|1`, `zone2=2.65\|3.4\|99\|0.1`, `zone3=3.4\|5.5\|8\|0.2`; `greenshades=0.2\|0.35\|0.5\|0.7\|1.3\|2.6\|4\|99\|99\|99\|99`; `yellowheight=0.9`, `yellowthresold=0.9`; `undergrowth=0.35`, `undergrowth2=0.56`; `medianboxsize=9`. | KP builds weighted green tones from height zones; LasGuide adds its own density and canopy measurement. |
+| Dry ditch (**proposed, not in LasGuide**) | **108 Small erosion gully** | brown dots ø 0.25, 0.45 centre to centre; minimum depth 0.5 m; minimum length (isolated) two dots (0.7 mm); **contour lines shall be broken around this symbol** | Not implemented. The 1.8.2 mockup draws dry ditches as a proposal only. | None found. | Proposed only. |
+| Vegetation | 401, 402, 403, 404, 405, 406, 408, 410 (411 optional) | see the regs table; 405 is white; 406 green 30%; 408 green 60%; 410 green | Understory density = share of returns 0.5–3 m above ground among returns up to 3 m; canopy cover = share of returns above 3 m; both smoothed over about 14 m. Defaults: slow from **30**, walk from **60**, fight from **85**; canopy open edge **20**, forest edge **50**. | Height zones `zone1=1.0\|2.65\|99\|1`, `zone2=2.65\|3.4\|99\|0.1`, `zone3=3.4\|5.5\|8\|0.2`; `greenshades=0.2\|0.35\|0.5\|0.7\|1.3\|2.6\|4\|99\|99\|99\|99`; `yellowheight=0.9`, `yellowthresold=0.9`; `undergrowth=0.35`, `undergrowth2=0.56`; `medianboxsize=9`. | pullauta builds weighted green tones from height zones; LasGuide adds its own density and canopy measurement. |
 
 ## ISOM 2017-2 regulations for every symbol used
 
@@ -86,41 +86,41 @@ So dry ditches are **always drawn as distinct brown dots**, and they **always br
 
 LasGuide's own symbol set already draws 108 this way (`symbol_sets.py`: brown dots of 0.25 mm every 0.45 mm). The bundled OpenOrienteering Mapper symbol set still carries the older description ("three dots", "should be broken").
 
-**Dry ditch detection is proposed for 1.8.2. LasGuide has no dry-ditch output today.**
+**Dry ditch detection is proposed for a later release. LasGuide has no dry-ditch output today.**
 
 ## Detailed rules by tool
 
 ### Generate DEM
 - **LasGuide** (`lidar_prep.build_ground_dem`, `_finalise_dem`): the lowest class 2 ground return in each cell; if a file has no ground class, the lowest point per cell (noise classes 7 and 18 are never used). Holes are filled from a mean pyramid. Default cell size 1 m. `MAX_CELLS = 25_000_000`. Output `dem/<name>_dtm.tif`.
-- **KP** (`contours.xyz2heightmap`): 2 m grid, cell height = average of class 2 and water-class points.
+- **pullauta** (`contours.xyz2heightmap`): 2 m grid, cell height = average of class 2 and water-class points.
 - **ISOM regs:** none; the DEM is not a map symbol.
 
 ### Hillshade
 - **LasGuide** (`lidar_prep.hillshade_array`): altitude 45°. Multidirectional blends 225°, 270°, 315° and 360° with weights 0.15, 0.25, 0.4 and 0.2 (default on). Single light: 315°. Voids are drawn flat.
-- **KP:** no hillshade stage.
+- **pullauta:** no hillshade stage.
 - **ISOM regs:** none; the hillshade is a template image.
 
 ### Contours
 - **LasGuide:** the map's contours, index contours and form lines are pullauta's output, exported as 101, 102 and 103 (`omap_export.py`). LasGuide adds a **101.1 slope line** to each closed depression contour, pointing downhill. `shift_m` (default 0, step 0.5 m) is written to pullauta `zoffset`. `form_sens` (default 37) is written to `formlinesteepness` as 0.37. `form_pos` (default 50) is stored only. In the live preview, form lines are half-interval lines kept only where the slope is under `4.0 + form_sens × 0.16` degrees. The Contours tool runs WhiteboxTools `ContoursFromRaster` with a 3-point smoothing filter. The 0.2 m detail contour template drops closed loops under 8 m and open pieces under 3 m.
-- **KP:** `smoothing=0.7`, `curviness=1.1`, `formline=2`, `formlinesteepness=0.37`, `formlineaddition=17`, `minimumgap=30`, `dashlength=60`, `gaplength=12`, `contour_interval=5`.
+- **pullauta:** `smoothing=0.7`, `curviness=1.1`, `formline=2`, `formlinesteepness=0.37`, `formlineaddition=17`, `minimumgap=30`, `dashlength=60`, `gaplength=12`, `contour_interval=5`.
 - **ISOM regs:** 101, 101.1, 102 and 103 in the table above. Contour interval 5 m; every fifth contour is an index contour; form lines are dashed and are not intermediate contours; a depression contour needs at least one slope line and is at least 1.1 × 0.7 mm (OM).
 
 ### Slope & Cliffs
 - **LasGuide:** slope in degrees from the DEM. A cell is a cliff when slope ≥ cliff angle. Default `cliff_deg` **35°**, slider 20–60°. Presets: Gentle 50°, Normal 35°, Rugged 25°. `cliff_keep.py` keeps a pullauta tick only when the ground under it is at least that steep, a real ground return is within 2.0 m, and no building or water edge is within 2 m. `map_drive.cliff_factor` scales pullauta `cliff1`/`cliff2` by tan(angle)/tan(35°).
 - **Cliff lines** (`omap_export.CliffLines`): `CLIFF_GAP_MM = 0.25`, `CLIFF_MIN_MM = 0.9`, `CLIFF_STEP_MM = 0.2`. Every cliff is exported as untagged **202**.
 - **Mismatch:** `CLIFF_MIN_MM = 0.9` does not match **ISOM 2017-2, where 201 and 202 have a minimum length of 0.6 mm**, or **ISSprOM 2019-2, where 202 has a minimum length of 1.1 mm**. The code comment calls 0.9 mm the minimum in both specifications.
-- **KP** (`cliffs.rs`): local relief in a 7 × 7 window; pairs of ground points; limits from `cliff1` (1.15) and `cliff2` (2.0) adjusted by steepness. Tick half-length 1.47 m.
+- **pullauta** (`cliffs.rs`): local relief in a 7 × 7 window; pairs of ground points; limits from `cliff1` (1.15) and `cliff2` (2.0) adjusted by steepness. Tick half-length 1.47 m.
 - **ISOM regs:** 201 and 202 in the table above.
 
 ### Depressions and knolls
 - **LasGuide** (`landforms.py`): opening/closing with a 12 m window. Candidates from 0.25 m relief, 9–600 m², up to 5 m high or deep. Depressions kept when depth ≥ max(0.25, `dep_depth`) and area ≥ max(9, `dep_min_m2`); defaults **0.5 m** and **9 m²**; written as 111. Knoll height = 1.0 × 2^((50 − sensitivity)/50); 110 when length/width ≥ 2.0. "Small knolls, depressions, pits and gullies" (`knolls_on`, on by default) turns knolls and depressions on or off. Closed depression contours also get a 101.1 slope line.
-- **KP:** `merge.rs` turns small loops under 15 vertices into dot knolls or U-depressions using `knolls` (0.6). `depression_length=181`, `decorate_depressions=0`.
+- **pullauta:** `merge.rs` turns small loops under 15 vertices into dot knolls or U-depressions using `knolls` (0.6). `depression_length=181`, `decorate_depressions=0`.
 - **ISOM regs:** 111, 112, 109, 110 and the depression contour rules of 101 in the table above. Note that ISOM 111 asks for a minimum depth of 1 m, while LasGuide's default smallest depth is 0.5 m.
 
 ### Boulders
 - **LasGuide** (`boulders.py`): a candidate is a small isolated bump above the median of 16 ring samples at 3.0 m, standing at least half its height above the opened ground (5 m opening), footprint ≤ 16 m², length/width ≤ 3.0, and not within 2.0 m of a drawn cliff. Candidates from 0.5 m relief are saved. Minimum drawn height = 1.0 × 2^((50 − sensitivity)/50): 25 → 1.41 m, 50 → 1.0 m, 75 → 0.71 m, 100 → 0.5 m. "Small boulders detection, from" (default 0.8 m, off) can lower the floor. 205 from 2.0 m, otherwise 204.
 - **Default:** `boulder_on: False`.
-- **KP:** none.
+- **pullauta:** none.
 - **ISOM regs:** 204 and 205 in the table above.
 
 ### Water: watercourses, seasonal channels, ponds, marsh
@@ -131,10 +131,10 @@ LasGuide's own symbol set already draws 108 this way (`symbol_sets.py`: brown do
 - **Clean-up:** seasonal gaps bridged up to 500 m; runs along data edges cut; straight runs of 150 m or more not in a valley dropped; parallel duplicates within 35 m removed; thalweg snap and smoothing.
 - **Ponds/lakes** (`water.py`): see chart. Slider stops 100 m² to 20,000 m². Written as 301.
 - **Marsh** (`water.marsh_params`): sensitivity 1 to 10. At 6: slope < 4.78°, roughness < 0.37 m, height < 0.80 m, dark < 0.72, returns at most 0.47 × the expected count, canopy ≤ 1.58 m. Minimum area 25 m². Never painted on open water. Written as 308.
-- **KP:** no stream, lake-size or marsh analysis.
+- **pullauta:** no stream, lake-size or marsh analysis.
 - **ISOM regs:** 301, 302, 304, 305, 306, 307, 308 and 310 in the table above.
 
-### Dry ditch (proposed for 1.8.2)
+### Dry ditch (proposed)
 - Not in LasGuide code on either branch checked. The mockup proposal traces dry ditches upslope from the upper end of a 306 channel where water gathers from at least 0.2 ha (Fewer), 0.15 ha (normal) or 0.1 ha (More), keeping only lines whose far end is higher than the seasonal channel. These are mockup values, not product rules.
 - **ISOM regs:** 108, brown dots ø 0.25 every 0.45 CC, minimum depth 0.5 m, at least two dots when isolated, and contour lines shall be broken around it (see above).
 
@@ -143,12 +143,12 @@ LasGuide's own symbol set already draws 108 this way (`symbol_sets.py`: brown do
 - **Saved map:** open land and scattered as 403; 406 under forest; 408 over walk and fight; 410 fight; 410 becomes **411** only when "Add Fight / no-go on the map" is on (off by default). With the scattered-trees option on, scattered open land becomes 404. The Expert option **Isolated trees** (off by default) draws 417. When the measured grids are missing, the export falls back to splitting pullauta's `_vege.png` tones, and pullauta's undergrowth strokes give 407/409.
 - `map_drive.py` scales pullauta `greenshades` by the first density cut / 30 and `yellowthresold` by sqrt(20 / open edge).
 - Presets: Open 45/75/92 with forest edge 70; Mixed 30/60/85 with 50; Dense 18/40/70 with 35.
-- **KP:** weighted vegetation hits per height zone, green shades by threshold list, yellow from low hits, undergrowth stripes.
+- **pullauta:** weighted vegetation hits per height zone, green shades by threshold list, yellow from low hits, undergrowth stripes.
 - **ISOM regs:** 401, 402, 403, 404, 405, 406, 408, 410, 411 and 417 in the table above.
 
 ## Open points
 - `CLIFF_MIN_MM = 0.9` does not match ISOM 2017-2 (0.6 mm) or ISSprOM 2019-2 (1.1 mm).
-- The Forest/Sprint question and dry ditch detection are 1.8.2 proposals, not yet in code.
+- The Forest/Sprint question and dry ditch detection are proposals for a later release, not yet in code.
 - Whether the bundled OpenOrienteering Mapper symbol set for 108 should be updated to the Revision 6 wording is **Unknown** (not decided).
 
 ## See also

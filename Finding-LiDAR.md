@@ -38,9 +38,9 @@ flowchart TD
     dem --> nextStep
 ```
 
-**MapAnt** (Spain, Finland, Switzerland, Luxembourg) is **not** a choice inside Find LiDAR. It is a comparison [basemap](Layers#basemaps) on the main map. If your area is in one of those countries, you can switch the basemap to MapAnt after (or while) you search, to compare the orienteering map with the LiDAR area. Find LiDAR still downloads LiDAR or a national elevation grid; it does not ask “use MapAnt instead of building from LiDAR.”
+**MapAnt** (Spain, Finland, Switzerland, Luxembourg, Estonia and New Zealand) is **not** a choice inside Find LiDAR. It is a comparison [basemap](Layers#basemaps) on the main map. If your area is in one of those countries, you can switch the basemap to MapAnt after (or while) you search, to compare the orienteering map with the LiDAR area. Find LiDAR still downloads LiDAR or a national elevation grid; it does not ask “use MapAnt instead of building from LiDAR.”
 
-In the United States and Canada the finder searches seven sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)** and **New York (NYS GIS)**, and **NRCan CanElevation** and **LidarBC** in Canada.
+In the United States and Canada the finder searches these sources at the same time: **USGS 3DEP** and **NOAA Digital Coast** for the whole United States, the state programs of **Kentucky (KyFromAbove)**, **Pennsylvania (PASDA)**, **New York (NYS GIS)** and **Texas (TxGIO)**, and **NRCan CanElevation**, **LidarBC**, **Quebec (MRNF)** and **New Brunswick (GeoNB)** in Canada. Ontario and Nova Scotia open an official page.
 
 In Europe and the UK, the country is taken from the area you search. These download in the app with no account: **Switzerland**, **France**, **Germany** (North Rhine-Westphalia, Bavaria and Brandenburg), **Scotland**, **England**, **Castilla y León** in Spain, **Finland**, **Latvia**, **Estonia**, **Luxembourg**, **Czechia** and **Poland**. **Sweden** still needs a free Geotorget account to download, and **Denmark** a free Datafordeler API key (used for that session only, not saved). The **Netherlands** downloads the AHN 0.5 m terrain grid, **New Zealand** the 1 m terrain grid, and **Quebec** classified LAZ from the public index, all in the app. **Wales** downloads its bare-earth elevation grid (added as a Raster DEM). For **Norway** and **Rhineland-Palatinate**, a result row opens the official download page.
 
@@ -59,6 +59,9 @@ Place search works worldwide. Places where LasGuide can't download LiDAR say "(n
 | New York | NYS GIS | Whole tiles (often 200 to 400 MB each), then only your crop area is kept. |
 | Canada | Natural Resources Canada (NRCan) | Fast: only your area. Heights are CGVD2013. |
 | British Columbia | LidarBC (tagged **BC**) | Whole tiles (the size is shown first), then only your crop area is kept. Projects that NRCan also has are shown once, from NRCan. |
+| Quebec | MRNF – Données lidar du Québec | Downloads classified LAZ in the app from the public index, no account. |
+| New Brunswick | GeoNB – lidar point cloud | Downloads 1 km classified LAZ in the app from the GeoNB index, newest flight per cell. |
+| Texas | TxGIO (Texas) | The index is searched, but the newest Texas set is listed as a website link to the TxGIO page, not downloaded. USGS 3DEP downloads still apply in Texas. |
 
 - Results show the year and point density. Newer is usually better.
 - The same data from two sources (for example NOAA's copy of a USGS project) is shown once.
@@ -118,7 +121,7 @@ These sources download in the app. Each source's credit and licence is shown in 
 | Finland | National Land Survey of Finland (NLS) laser scanning data | No account needed. The data is open. |
 | Latvia | LĢIA classified LAS (digitālā augstuma modeļa pamatdati), 1 km sheets, 2013–2019, CC BY 4.0 | No account needed. The files have no coordinate system in them, so LasGuide adds LKS-92 / Latvia TM (EPSG:3059). The files are large and uncompressed, often 200–400 MB per km². |
 | Estonia | Maa- ja Ruumiamet LAZ, 1 km sheets, L-EST97 (EPSG:3301) | No account needed. LasGuide takes the newest flight for each sheet. The credit names the data's year, as the licence asks. |
-| Luxembourg | Administration du cadastre et de la topographie (ACT) | No account needed. LiDAR 2019 is CC0. MapAnt Luxembourg is a separate comparison basemap, not this download. |
+| Luxembourg | Administration du cadastre et de la topographie (ACT) | No account needed. The LiDAR is CC0. MapAnt Luxembourg is a separate comparison basemap, not this download. |
 | Czechia | ČÚZK DMR 5G | Downloads in the app. No account needed. |
 | Poland | GUGiK | Downloads in the app. No account needed. |
 | New Zealand | Toitū Te Whenua LINZ – LiDAR 1 m DEM | Downloads the 1 m terrain grid in the app, no account. The point clouds stay on the LINZ Data Service. |

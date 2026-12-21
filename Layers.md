@@ -98,7 +98,7 @@ When analysis tools are available, the top of the Layers panel shows:
 The list is on the **map toolbar**, not inside the Layers panel.
 
 ![The basemap list on the map toolbar](images/menu-basemap-list.png)
-*The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland and Luxembourg. MapAnt entries are comparison basemaps, not LiDAR sources.*
+*The basemap list on the map toolbar: **OpenStreetMap**, **Satellite (Esri)**, **OpenTopoMap**, **Topo (Esri)**, **LiDAR availability**, **Livelox events (world)** and the MapAnt entries for Spain, Finland, Switzerland, Luxembourg, Estonia and New Zealand. MapAnt entries are comparison basemaps, not LiDAR sources.*
 
 | Basemap | What it is |
 |---|---|
@@ -108,7 +108,7 @@ The list is on the **map toolbar**, not inside the Layers panel.
 | **Topo (Esri)** | Esri world topographic map. |
 | **LiDAR availability** | OpenStreetMap under a grey veil, with free-LiDAR grades per country. → [LiDAR availability](LiDAR-availability) |
 | **Livelox events (world)** | OpenStreetMap with clustered [Livelox](https://www.livelox.com/) orienteering events. |
-| **MapAnt Spain / Finland / Switzerland / Luxembourg** | Existing orienteering maps as a **comparison** overlay, not a LiDAR source. Drawn on OpenStreetMap at the **Opacity** slider. Picking one zooms to that country (or to your selected area if it lies inside it). Credits and licences are in About and on [MapAnt maps](MapAnt). |
+| **MapAnt Spain / Finland / Switzerland / Luxembourg / Estonia / New Zealand** | Existing orienteering maps as a **comparison** overlay, not a LiDAR source. Drawn on OpenStreetMap at the **Opacity** slider. Picking one zooms to that country (or to your selected area if it lies inside it). Credits and licences are in About and on [MapAnt maps](MapAnt). |
 | **Blank (offline)** | No tiles. Useful when you are offline or want a plain background. |
 
 **Opacity** (default 70 %) fades the basemap so contours and tiles stay readable. The **Basemap** picker on the toolbar (**None** or **OpenStreetMap**) hides or shows the tiles without changing the list. It replaces the old **No basemap** button.

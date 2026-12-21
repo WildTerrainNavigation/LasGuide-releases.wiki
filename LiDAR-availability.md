@@ -3,7 +3,7 @@
 > Find LiDAR opens on a coverage map whose legend, **LiDAR in LasGuide**, shows what LasGuide can do with each survey: **Downloads in LasGuide** (blue), **Official page** (gold; paid or on-request surveys use this colour), **Add your own tiles** (green) and **No open lidar** (grey). The grades below (Excellent to Not assessed) are background on each country's data. See [Finding LiDAR](Finding-LiDAR#the-coverage-map).
 The map's basemap list includes **LiDAR availability**: a simple picture of where free national LiDAR is easier to get. The legend is titled **Free LiDAR available**. This page explains how those ratings are set, how often they are updated, and which sources sit behind them.
 
-This is LasGuide's own rough guide to *free* LiDAR, at country level. Coverage inside a country still varies (for example Alaska compared with the rest of the USA). A rating is not a promise that LasGuide can download the data for you. For the in-app finder (United States, Canada, much of Europe including Latvia, Estonia, Luxembourg, Czechia and Poland, and Scotland), see [Finding LiDAR](Finding-LiDAR).
+This is LasGuide's own rough guide to *free* LiDAR, at country level. Coverage inside a country still varies (for example Alaska compared with the rest of the USA). A rating is not a promise that LasGuide can download the data for you. For the in-app finder (United States, Canada, much of Europe and the UK, and New Zealand), see [Finding LiDAR](Finding-LiDAR).
 
 ## Contents
 
@@ -77,6 +77,9 @@ Programme links here are the ones bundled with the app, unless a note says they 
 
 39 countries and territories.
 
+![Map of Europe: countries and regions that download in LasGuide, that open an official page, and that are not listed in Find LiDAR](images/europe-lidar-lasguide.png)
+*Europe: what Find LiDAR does in each country, and by region in Germany, Belgium, Spain and the United Kingdom. The colours follow what LasGuide does, not the country grades in the table. Borders from Natural Earth (public domain).*
+
 | Country | Grade | Source |
 |---|---|---|
 | Albania | Not assessed | Checks coming soon |
@@ -121,12 +124,19 @@ Programme links here are the ones bundled with the app, unless a note says they 
 
 **French Guiana** is drawn as part of France on this map, so it currently appears **Good**. That follows the country outlines, not a separate check of Guiana LiDAR. IGN LiDAR HD is a metropolitan France program.
 
+#### Italy
+
+Find LiDAR opens official pages for Italy as a whole and for Lombardy (on request), Trentino, South Tyrol, Tuscany and Piedmont. No Italian region downloads in the app.
+
+![Map of Italy: official pages for the whole country and for Lombardy, Trentino, South Tyrol, Tuscany and Piedmont](images/italy-lidar-lasguide.png)
+*Italy by region. Every region is an official page in Find LiDAR; bold names have their own regional official page.*
+
 #### Germany
 
-**3 of 16** states download in the app (North Rhine-Westphalia, Bavaria and Brandenburg). A result row for Rhineland-Palatinate opens the official download page. Other states are not in the app.
+**3 of 16** states download in the app (North Rhine-Westphalia, Bavaria and Brandenburg). Result rows for Rhineland-Palatinate, Thuringia, Saxony, Hesse, Berlin and Hamburg open the official page, and Lower Saxony is paid or on request. The other six states are not listed in Find LiDAR.
 
-![Map of Germany: states that download in the app, states with an official page, and states with no free self-serve point-cloud tiles](images/germany-lasguide.png)
-*This map was drawn as a planning diagram (Brandenburg and Rhineland-Palatinate were then still marked as planned). Today, North Rhine-Westphalia, Bavaria and Brandenburg download in the app, and Rhineland-Palatinate is an official page link.*
+![Map of Germany: states that download in the app, states with an official page, and states not listed in Find LiDAR](images/germany-lidar-lasguide.png)
+*Germany by state. North Rhine-Westphalia, Bavaria and Brandenburg download in the app. Rhineland-Palatinate, Thuringia, Saxony, Hesse, Berlin and Hamburg open an official page, and Lower Saxony is paid or on request. The other six states are not listed in Find LiDAR.*
 
 Checked 18 November 2026. State borders from [Natural Earth 1:10m Admin 1](https://www.naturalearthdata.com/) (public domain).
 
@@ -155,11 +165,17 @@ Items marked **unverified** were not confirmed on a live official page on 18 Nov
 
 18 countries and territories, including Central America, the Caribbean and Greenland. Apart from the United States and Canada, these remain **Not assessed** in the app. A source check on 18 November 2026 is in the notes below. None of these extra countries are in-app downloads yet.
 
+![Map of Canada: provinces and territories that download in LasGuide, with Ontario and Nova Scotia also opening an official page](images/canada-lidar-lasguide.png)
+*Canada by province and territory. NRCan CanElevation lists downloads across Canada; British Columbia (LidarBC), Quebec (MRNF) and New Brunswick (GeoNB) also download in the app. Ontario and Nova Scotia also open an official page.*
+
+![Map of the United States: USGS 3DEP downloads in every state, with extra state downloads in Kentucky, Pennsylvania and New York](images/united-states-lidar-lasguide.png)
+*United States by state. USGS 3DEP downloads in the app; Kentucky, Pennsylvania and New York also have their own state download. In Texas the newest TxGIO set is a website link.*
+
 | Country | Grade | Source |
 |---|---|---|
 | Bahamas | Not assessed | Checks coming soon |
 | Belize | Not assessed | Checks coming soon |
-| Canada | Fair | NRCan CanElevation / HRDEM point clouds; British Columbia LidarBC ([open.canada.ca](https://open.canada.ca/)) |
+| Canada | Fair | NRCan CanElevation / HRDEM point clouds; British Columbia LidarBC ([open.canada.ca](https://open.canada.ca/)). Quebec and New Brunswick also download in LasGuide; Ontario and Nova Scotia open an official page. See the Canada map above |
 | Costa Rica | Not assessed | No national open LiDAR point-cloud program was confirmed on 18 November 2026. Not available in LasGuide |
 | Cuba | Not assessed | Checks coming soon |
 | Dominican Rep. | Not assessed | Checks coming soon |
@@ -174,7 +190,7 @@ Items marked **unverified** were not confirmed on a live official page on 18 Nov
 | Panama | Not assessed | Checks coming soon |
 | Puerto Rico | Not assessed | Checks coming soon |
 | Trinidad and Tobago | Not assessed | Checks coming soon |
-| United States of America | Good | USGS 3D Elevation Program (3DEP); Alaska is mostly IfSAR, not LiDAR ([USGS 3DEP](https://www.usgs.gov/3d-elevation-program)) |
+| United States of America | Good | USGS 3D Elevation Program (3DEP); Alaska is mostly IfSAR, not LiDAR ([USGS 3DEP](https://www.usgs.gov/3d-elevation-program)). Downloads in LasGuide, plus the state programs of Kentucky, Pennsylvania and New York; the newest Texas set is a website link. See the United States map above |
 
 #### Mexico
 

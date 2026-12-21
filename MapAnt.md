@@ -6,7 +6,7 @@ Processing the raw LiDAR yourself is better when you want a map you can adjust. 
 
 ## Where to find it
 
-The basemap list above the map, next to **Opacity**. Pick **MapAnt Spain**, **MapAnt Finland**, **MapAnt Switzerland** or **MapAnt Luxembourg**. The chosen MapAnt layer zooms to that country (or to the selected area, if it lies in that country) and is drawn on top of OpenStreetMap at the Opacity slider, not on a white world map.
+The basemap list above the map, next to **Opacity**. Pick **MapAnt Spain**, **MapAnt Finland**, **MapAnt Switzerland**, **MapAnt Luxembourg**, **MapAnt Estonia** or **MapAnt New Zealand**. The chosen MapAnt layer zooms to that country (or to the selected area, if it lies in that country) and is drawn on top of OpenStreetMap at the Opacity slider, not on a white world map.
 
 ![MapAnt Spain, zoomed to the country and drawn over OpenStreetMap, with Portugal, France and North Africa still visible around it](images/mapant-spain-over-osm-map.png)
 *MapAnt Spain over OpenStreetMap. MapAnt Spain (mapant.es) © MapAnt ES, CC BY 4.0. Derived from LiDAR-PNOA and BTN25 © Instituto Geográfico Nacional, and OpenStreetMap (ODbL).*
@@ -22,13 +22,14 @@ Most MapAnt projects use pullauta, the same map engine LasGuide runs, to turn na
 |---|---|---|
 | Finland ([mapant.fi](https://www.mapant.fi/about.php)) | pullauta, the original MapAnt (2016), plus National Land Survey topographic data | Map tiles (WMTS/WMS), PNG or KMZ export |
 | Norway ([mapant.no](https://mapant.no/)) | pullauta and LAStools, plus Kartverket FKB data | Map tiles, georeferenced PNG export |
-| Estonia ([MapAnt ee](https://routegadget.net/ee/about.php), beta) | pullauta (Rust version), merged with Land Board base maps | WMS, georeferenced PNG export |
+| Estonia ([MapAnt ee](https://routegadget.net/ee/about.php), beta) | pullauta (Rust version), merged with Land Board base maps | WMS, georeferenced PNG export. **MapAnt Estonia** is a basemap in LasGuide. |
 | Spain ([mapant.es](https://mapant.es)) | pullauta and LAStools, plus BTN25, SIGPAC and OpenStreetMap | Map tiles, GeoTIFF, OpenOrienteering Mapper file, GeoJSON, and the raw pullauta output files |
 | Sweden ([GoKartor](https://www.gokartor.se/licens/)) | pullauta for contours, finished in OCAD | Private non-commercial viewing; other use needs a licence |
 | Switzerland ([mapant.ch](https://mapant.ch)) | OCAD, not pullauta, from swisstopo data | Map tiles, georeferenced tiles for OCAD |
 | France ([mapant.fr](https://mapant.fr/blog/cassini-pour-les-nuls)) | Started with pullauta; now Cassini, a tool inspired by it | Map tiles |
-| Luxembourg ([mapant.orienteering.lu](https://mapant.orienteering.lu/)) | pullauta; in LasGuide the tiles come from mapant-lasguide.orienteering.lu | Map tiles. **MapAnt Luxembourg** is a basemap in LasGuide. |
-| Germany ([mapant-germany](https://github.com/grst/mapant-germany)), New Zealand ([omap.nz](https://omap.nz)) | pullauta | Map tiles (Germany: vector tiles, non-commercial licence). These are not basemaps in LasGuide. |
+| Luxembourg ([mapant.orienteering.lu](https://mapant.orienteering.lu/)) | pullauta; in LasGuide the tiles come from mapant.orienteering.lu | Map tiles. **MapAnt Luxembourg** is a basemap in LasGuide. |
+| New Zealand ([omap.nz](https://omap.nz)) | pullauta | Map tiles. **MapAnt New Zealand** is a basemap in LasGuide. |
+| Germany ([mapant-germany](https://github.com/grst/mapant-germany)) | pullauta | Map tiles (vector tiles, non-commercial licence). Not a basemap in LasGuide. |
 
 The full list of projects is on [mapant.net](https://mapant.net/).
 
@@ -45,7 +46,9 @@ The MapAnt layers in LasGuide are licensed [CC BY 4.0](https://creativecommons.o
 - **MapAnt Spain** ([mapant.es](https://mapant.es)): © MapAnt ES. Derived from LiDAR-PNOA and BTN25 © Instituto Geográfico Nacional, and OpenStreetMap (ODbL).
 - **MapAnt Finland** ([mapant.fi](https://mapant.fi)): laser scanning and Topographic Database data © National Land Survey of Finland (MML).
 - **MapAnt Switzerland** ([mapant.ch](https://mapant.ch)): © MapAnt CH / OCAD AG; source data © swisstopo; reprojected to Web Mercator by LasGuide.
-- **MapAnt Luxembourg**: tiles from mapant-lasguide.orienteering.lu. Credit: Administration du cadastre et de la topographie (ACT). If the tiles cannot be loaded securely, the map says so and keeps the credit and the zoom.
+- **MapAnt Luxembourg**: tiles from mapant.orienteering.lu. Credit: Administration du cadastre et de la topographie (ACT). If the tiles cannot be loaded securely, the map says so and keeps the credit and the zoom.
+- **MapAnt Estonia** (mapantee.gokartor.se): based on LiDAR and the Basic map © Estonian Land Board 2024. Reprojected to Web Mercator by LasGuide.
+- **MapAnt New Zealand** (omap.nz): contains data sourced from the LINZ Data Service, licensed for reuse under CC BY 4.0. Reprojected to Web Mercator by LasGuide.
 
 ## Also in the basemap list
 

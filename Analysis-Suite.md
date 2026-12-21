@@ -94,7 +94,7 @@ Results also appear in the Layers panel under "Results appear here after you run
 
 A shot of Compare is on the [Help Guide](Help-Guide).
 
-**MapAnt** (Spain, Finland, Switzerland, Luxembourg) is a [basemap](Layers#basemaps) on the main map preview, drawn over OpenStreetMap at the Opacity slider. Compare itself lists finished analysis and map pictures, not MapAnt as a layer of its own.
+**MapAnt** (Spain, Finland, Switzerland, Luxembourg, Estonia and New Zealand) is a [basemap](Layers#basemaps) on the main map preview, drawn over OpenStreetMap at the Opacity slider. Compare itself lists finished analysis and map pictures, not MapAnt as a layer of its own.
 
 ### 5. Templates, Fight 411, and export
 
