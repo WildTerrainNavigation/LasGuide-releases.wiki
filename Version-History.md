@@ -1,8 +1,68 @@
 # Version history
 
-What changed in each release, newest first. The newest **published** desktop release is **1.8.1** (20 December 2026). The current Android companion is **1.5.10** (17 December 2026). Published downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.10](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.10). The other pages describe the app as it works now and do not name a version. Some pictures are older; their captions say what the window does now.
+What changed in each release, newest first. The newest **published** desktop release is **1.8.4** (25 December 2026). The current Android companion is **1.5.10** (17 December 2026). Published downloads are on the [latest release](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/latest) and on [android-v1.5.10](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/android-v1.5.10). The other pages describe the app as it works now and do not name a version. Some pictures are older; their captions say what the window does now.
 
 LasGuide is free for non-commercial use. Greyed controls marked **Coming in a later version** are not working features yet. In 1.6.3 that list was Isolated trees, Form line position, Extra contours and roofs. Boulder detection works, and since 1.6.4 so does Isolated trees (417).
+
+## v1.8.4 (2026-12-25)
+*What's new in 1.8.4: bug fixes from the 1.8.3 playtest: saved tile maps kept for Rerun and Make map, Windows dialog and preview fixes, Save project with no project open, and Find LiDAR place picks. Published 25 December 2026: [v1.8.4](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.8.4).*
+
+LasGuide is free for non-commercial use.
+
+### Save
+- After a saved map, the tile maps stay in the project folder. File › Rerun all steps, then Build map file › Make map, can write the .omap again. Cleanup no longer deletes those tile maps.
+
+### Windows
+- After a save, the rotate dialog and the step tip wait until the Finished window is closed. They no longer open on top of it and block clicks.
+- Closing Preview before save no longer closes the app.
+- Support LasGuide opens the browser without freezing the window.
+- In Preview before save, Save responds at once and shows that the map is being saved.
+
+### Projects
+- Save project with no project open does not write the project into the folder the program runs from.
+
+### Find LiDAR
+- Picking a large place such as Tokyo puts the area on that place, not in the ocean at the centre of a bounding box that reaches distant islands.
+- After MapAnt Estonia, picking Wellington switches the map to MapAnt New Zealand and moves the view there.
+
+## v1.8.3 (2026-12-23)
+*What's new in 1.8.3: safer Replace when saving a map, clearer settings wording, and fixes for the preview and project folders. Published 23 December 2026: [v1.8.3](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.8.3).*
+
+LasGuide is free for non-commercial use.
+
+### Save
+- Replace on Build map file, and Make map → Replace, keeps the old saved .omap, .ocd and .crt until the new map is saved. The old map is then moved to a backup. If the new save fails or is cancelled, the old saved map stays in place.
+- A finished map waiting in a preview folder is named by its real path. Closing the preview does not say nothing was saved when that map is still there, and opening the project again still offers Save.
+
+### Settings
+- Keep working files after a run, and Also keep DXF files, say they do not protect the saved map.
+- Map files are no longer described as never overwritten. Replace moves the old saved map to a backup.
+- A blank Default output folder does not keep the last project's folder.
+
+### Preview
+- If Preview before save is open but hidden, restoring the minimized main window brings that preview back and it can take clicks.
+
+### Projects
+- A new area or tile is not saved into the previous or currently open project's folder. Adding a tile does not overwrite another project's .lgd.
+
+## v1.8.2 (2026-12-21)
+*What's new in 1.8.2: fixes for Find LiDAR and parks, project folders, CRS handling, multi-tile results, MapAnt output and crash recovery. Published 21 December 2026: [v1.8.2](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.8.2).*
+
+LasGuide is free for non-commercial use.
+
+### Find LiDAR, parks, and project folders
+- Clicking a visible park boundary on OpenStreetMap now selects the park even when Crop + Box mode is active, and keeps your current map layer and zoom instead of switching to LiDAR availability and zooming out.
+- New projects saved after picking a named park now default to the park name (for example `Raven_Rock_State_Park.lgd`) instead of the raw LiDAR dataset slug.
+- New-project Save As now defaults to the parent projects folder instead of opening inside a previous project's folder.
+- Fixed Find LiDAR panel layout at 1024×540 (`Save project…`, the area line, and park buttons stay unclipped), replaced the confusing diagonal arrow icon next to Pan with `Full`, and auto-hid Find LiDAR while Compare is open.
+
+### Multi-tile, CRS, MapAnt, and recovery fixes
+- Centralized `.crs.json` sidecar CRS lookup so files without a LAS header CRS (such as Czechia DMR 5G) keep their projected CRS across the UTM check, preview overlays, alignment check, `.omap` export, and `.prj` files.
+- Excluded class-9 water and class-18 noise from automatic ground marking and added a warning when a tile is mostly water with no usable ground.
+- Separated non-fatal warnings (such as missing OpenStreetMap data) from tile failures in the Results window so clean multi-tile runs report accurate tile counts.
+- Fixed reruns after retrying OSM so step ④ Build map file runs cleanly and `LasGuide map info.txt` keeps the save step, alignment check, and source CRS.
+- Fixed Luxembourg MapAnt full-map output so it writes to its own folder instead of a previous project's `Output:` folder.
+- Fixed crash-recovery restore of an unsaved session with finished tiles so ④ Build map file is enabled.
 
 ## v1.8.1 (2026-12-20)
 *What's new in 1.8.1: more Find LiDAR coverage and official pages, and fixes for the 1.8.0 playtest, layout and Tune problems. Published 20 December 2026: [v1.8.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.8.1).*

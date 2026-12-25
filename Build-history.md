@@ -37,7 +37,29 @@ Times are in Europe/Bucharest (UTC+2). These are not public releases. There are 
 
 Times are in Europe/Bucharest (UTC+2).
 
-### 1.8.1 (Windows, Mac and Linux) — current latest
+### 1.8.4 (Windows, Mac and Linux) — current latest
+
+[Download v1.8.4](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.8.4)
+
+- Released 25 December 2026, 10:28 (UTC+2)
+- Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
+- Source commit `a02fd41c2e86549d98b61b66c33fe02868428228` (`a02fd41`), the tip of `cursor/lasguide-183-hotfix-4760`
+
+### 1.8.3 (Windows, Mac and Linux)
+
+[Download v1.8.3](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.8.3)
+
+- Released 23 December 2026, 07:22 (UTC+2)
+- Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
+
+### 1.8.2 (Windows, Mac and Linux)
+
+[Download v1.8.2](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.8.2)
+
+- Released 21 December 2026, 22:41 (UTC+2)
+- Platforms: Windows x64, Mac (Apple silicon and Intel), Linux x86_64
+
+### 1.8.1 (Windows, Mac and Linux)
 
 [Download v1.8.1](https://github.com/WildTerrainNavigation/LasGuide-releases/releases/tag/v1.8.1)
 
