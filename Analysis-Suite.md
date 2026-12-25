@@ -140,10 +140,78 @@ A hillshade made in the LiDAR file's own coordinate system is moved onto the map
 
 **Known issues.** OpenStreetMap water and LiDAR streams can both appear on the same map. With Find LiDAR open and the text size at 125%, the Map type box can be a few pixels too narrow for Sprint 1:4000 (ISSprOM), so the last letters can clip.
 
+## Tuner defaults and decision rules
+
+This section lists the starting values of the Analysis Suite adjusters and how the presets and **Suggest from data** move them. The numbers come from the 1.8.4 code (`adjusters.py`, `tune_presets.py`, `tune_suggest.py`). A new project starts from these values. A saved project keeps the values you chose.
+
+### Starting values in 1.8.4
+
+| Tool | Control | Default in 1.8.4 | Range or notes |
+|---|---|---|---|
+| Vegetation | Forest density cuts | 30 / 60 / 85 | Slow running from 30, walk from 60, fight from 85 |
+| Vegetation | Canopy: open-land edge / forest edge | 20 / 50 | The forest edge 50 matches pullauta's green / white split |
+| Vegetation | Green opacity | 70 % | Changes the picture, not the saved map |
+| Vegetation | Rough open land with scattered trees (404) | Off | |
+| Vegetation | Isolated trees (417) | Off | Expert |
+| Vegetation | Add Fight / no-go as ISOM 411 | Off | Expert |
+| Watercourses | Seasonal streams from | 1 ha | Slider 0.1–50 ha |
+| Watercourses | Solid streams from | 5 ha | Five times the seasonal start; never below it |
+| Watercourses | Minimum stream length | 20 m | 5–100 m |
+| Ponds and marsh | Smallest lake or pond (301) | The map type's own minimum | Forest 500 m², Sprint 100 m²; the slider only raises it, up to 2 ha |
+| Ponds and marsh | Marsh sensitivity | 6 | 0–10; 0 removes marsh |
+| Cliffs | Cliff angle | 35° | Slider 20–60° |
+| Contours | Contour shift | 0 m | |
+| Contours | Knoll sensitivity | 50 | 0–100 |
+| Contours | Form line sensitivity | 37 | Matches the saved form-line steepness 0.37 |
+| Contours | Form line position | 50 | Middle of the slider; coming in a later version |
+| Contours | Small knolls, depressions, pits and gullies | On | |
+| Contours | Form lines | On | |
+| Depressions | Smallest depth | 0.5 m | 0.2–2 m |
+| Depressions | Smallest size | 9 m² | 9–200 m² |
+| Boulders | Boulder detection | Off | Sensitivity 50 (0–100); small boulders from 0.8 m |
+| Templates | Hillshade, Map image, 0.2 m contours, Field check notes | All on | |
+
+### Presets in 1.8.4
+
+Each tool with sliders has three preset buttons. **Normal** (or **Mixed** for vegetation) is the starting value, so pressing it changes nothing. When the sliders match no preset, the row shows **Custom**.
+
+| Tool | Presets |
+|---|---|
+| Vegetation | **Open**: cuts 45 / 75 / 92, forest edge 70. **Mixed**: 30 / 60 / 85, forest edge 50. **Dense**: 18 / 40 / 70, forest edge 35. Open land stays at 20. |
+| Watercourses | **Dry**: seasonal 5 ha, solid 25 ha, shortest stream 40 m. **Normal**: 1 ha, 5 ha, 20 m. **Wet**: 0.5 ha, 2.5 ha, 5 m. |
+| Ponds and marsh | **Dry**: lakes from 2,000 m², marsh 3. **Normal**: map type's smallest lake, marsh 6. **Wet**: map type's smallest lake, marsh 9. |
+| Cliffs | **Gentle**: 50°. **Normal**: 35°. **Rugged**: 25°. |
+| Contours | **Smooth**: knoll 25, form lines 20. **Normal**: knoll 50, form lines 37. **Detailed**: knoll 75, form lines 60. Shift stays 0 and form line position stays 50. |
+| Depressions | **Smooth**: from 1.0 m deep and 50 m². **Normal**: 0.5 m and 9 m². **Pitted**: 0.2 m and 9 m². |
+| Boulders | **Sparse**: 25. **Normal**: 50. **Stony**: 75. |
+
+### Suggest from data in 1.8.4
+
+**Suggest from data** previews values for one tool at a time. **Accept suggestion** keeps the preview; **Revert suggestion** puts the sliders back. A missing fact keeps that control's starting value. Nothing is saved until you accept.
+
+- **Map scale:** 1:15,000 when the area is over 4 km², 1:10,000 at or under 4 km².
+- **Vegetation:** more open land moves the cuts toward **Open**; more closed canopy moves them toward **Dense**. Half open gives **Mixed**. With no data it stays **Mixed**.
+- **Watercourses, ponds and marsh:** dry ground suggests seasonal streams from 5 ha and marsh 3; wet ground suggests seasonal from 0.5 ha and marsh 9. Solid streams stay five times the seasonal start. The shortest stream goes from 40 m (dry) to 5 m (wet). When lake sizes are known, the smallest pond comes from the small end of those sizes.
+- **Cliffs:** the 85th percentile of slopes of at least 15°, in whole degrees, kept between 20° and 60°. With fewer than eight steep samples it stays at 35°.
+- **Contours:** smoother ground suggests fewer knolls and form lines (knoll 25, form lines 20); rougher ground suggests more (75 and 60). The shift stays 0.
+- **Boulders:** 0 pointy spots per hectare suggests 25, 4 per hectare suggests 50, and 12 or more suggests 75.
+- **DEM grid:** 5 m when point spacing is 5 m or more; 2 m when the area is over 4 km² or spacing is 2 m or more; 0.5 m when spacing is under 0.6 m on a small area; otherwise 1 m.
+
+### Planned for 1.9.0 (not in 1.8.4)
+
+These are the 1.9.0 Analysis Suite rules agreed on 24 December 2026. They are **not** in the published 1.8.4.
+
+- **Order of the tools:** Vegetation and Water & Dry Ditches come first, because most mappers change them on most maps. Contours (already set by Karttapullautin, usually not needed) and Hillshade / Boulders & Pits (field-check candidates, only the significant ones get checked) are secondary and optional.
+- **Change highlights:** features added or grown compared with the default are marked with a light purple shade, not a line, so the shape of the change is visible. Features removed or shrunk are marked orange (`#E86F00`).
+- **Cliffs (ISOM 202):** untagged cliffs on the map are single lines that follow the contour. The two staggered wavy lines are only for the cliff icon. No cliff tags.
+- **Form lines (ISOM 2017-2, symbol 103):** short dashed brown lines, usually not continuous, only where extra information is needed between contours, such as a small dip on flat ground. They are not used as intermediate contours.
+- **Depressions (ISOM 111):** where depressions are highly concentrated, only the deepest ones within about a 100 m radius are kept, about two and at most six.
+- **Local workflow:** everything runs locally with no cloud account, changes can be rolled back, and the results export as clean georeferenced layers for OpenOrienteering Mapper. A local Gratic export is planned; there is no online "Open in Gratic".
+
 ## What each tool helps you find
 
 Hillshade shows trails, paths, small knolls, ditches and earthbanks. Vegetation shows runnability and which way runners will flow. Slope points to cliffs and bank edges, Depressions to pits and gullies, Contours to the shape of the ground, Water to streams and marsh. The full list, with a use case for each, is in [The workflow](Analysis-Suite#what-each-tool-helps-you-find). In Compare mode, hover over a side picker for the same hint.
 
 ## See also
 
-[Menus](Menus#analysis) · [Layers](Layers) · [Expert mode](Advanced-Mode) · [Simple mode](Simple-Mode) · [Export to OOM](Export-to-OOM) · [OCAD symbols](OCAD‐symbols) · [Vegetation analysis](Vegetation-analysis) · [DEM generation](DEM-Generation) · [Hillshade](Hillshade) · [Map generation](Map-Generation) · [Project files and folders](Project-Files-and-Folders)
+[Menus](Menus#analysis) · [Layers](Layers) · [Expert mode](Advanced-Mode) · [Simple mode](Simple-Mode) · [Export to OpenOrienteering Mapper](Export-to-OOM) · [OCAD symbols](OCAD‐symbols) · [Vegetation analysis](Vegetation-analysis) · [DEM generation](DEM-Generation) · [Hillshade](Hillshade) · [Map generation](Map-Generation) · [Project files and folders](Project-Files-and-Folders)
